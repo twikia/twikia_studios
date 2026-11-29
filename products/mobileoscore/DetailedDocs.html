@@ -90,6 +90,33 @@ code {
   font-size: 13px;
   color: #f0f6fc;
 }
+.toc {
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 18px 0 28px;
+}
+.toc strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.toc a { display: block; font-size: 14px; }
+.note-box {
+  margin: 14px 0 22px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, rgba(88, 166, 255, 0.14), rgba(63, 185, 80, 0.08));
+  border: 1px solid rgba(88, 166, 255, 0.35);
+}
 table {
   width: 100%;
   border-collapse: collapse;
@@ -139,10 +166,26 @@ tr:last-child td { border-bottom: 0; }
       <span class="brand-badge" aria-hidden="true">TS</span>
       <div>
         <h1>Mobile OS Core (v1.0.0) - Detailed Documentation</h1>
-        <p class="byline">By <strong>Twikia Studios</strong> &middot; UE 5.5 - 5.9 &middot; &copy; 2026 Twikia Studios</p>
+        <p class="byline">By <strong>Twikia Studios</strong> &middot; UE 5.5 - 5.8 &middot; &copy; 2026 Twikia Studios</p>
       </div>
     </div>
     <p class="pitch">Complete technical reference for UMobileOSCoreSubsystem, reboot-persistent local notifications, launcher icon badges, cold/warm deep-link URI parsing, native OS dialogs/share sheets/toasts, and battery telemetry.</p>
+
+    <div class="note-box">
+      <strong>Complete Text &amp; API Reference:</strong> This page documents every public class, component, subsystem, Details panel property, Blueprint/C++ method, delegate, interface, struct, and enum shipped in <strong>Mobile OS Core v1.0.0</strong> for Unreal Engine 5.5 - 5.8. For visual setup steps and editor screenshots, open the <a href="https://twikiastudios.com/products/mobileoscore/">User Guide</a> (or local <code>UserGuide.html</code>).
+    </div>
+
+    <div class="toc">
+      <strong>Quick Navigation</strong>
+      <div class="toc-list">
+        <a href="#features">1. Architecture &amp; Feature Breakdown</a>
+        <a href="#classes">2. Classes, Components &amp; Subsystems (1)</a>
+        <a href="#properties">3. Complete Details Panel Configuration &amp; Properties (8)</a>
+        <a href="#methods">4. Complete Methods &amp; Functions Reference (17)</a>
+        <a href="#delegates">5. Complete Event Delegates &amp; Callbacks (5)</a>
+        <a href="#types">6. Interfaces, Structs &amp; Enums (3)</a>
+      </div>
+    </div>
 
     <h2 id="features">1. Architecture &amp; Feature Breakdown</h2>
     <h3>Notifications, Badges &amp; Deep Links</h3><p>UMobileOSCoreSubsystem exposes reboot-persistent local notifications (with Android 13+ POST_NOTIFICATIONS and Android 12+ exact-alarm permission helpers), launcher icon badge clearing, and unified cold-start / warm deep-link URI capture and query-parameter decoding.</p><p>On Win64 Editor and non-mobile targets, all methods execute safe no-op stubs so multi-platform Blueprints compile and run cleanly in PIE without platform preprocessor guards.</p><h3>Native OS UI &amp; Battery Telemetry</h3><p>Trigger native modal alert dialogs (ShowNativeAlertDialog), OS share sheets (ShowNativeShareSheet), and native toasts (ShowNativeToast) directly from Blueprint or C++.</p><p>Monitor live battery percentage, temperature in Celsius, charging state (EMobileBatteryChargeState), overheat alerts, and low-battery alerts via GetBatteryState(), SetBatteryAlertThresholds(), and OnBatteryStateChanged.</p>
@@ -159,7 +202,9 @@ tr:last-child td { border-bottom: 0; }
     <h2 id="delegates">5. Complete Event Delegates &amp; Callbacks</h2>
     <table><thead><tr><th>Owner</th><th>Delegate</th><th>Signature / Parameters</th><th>Description</th></tr></thead><tbody><tr><td><code>UMobileOSCoreSubsystem</code></td><td><code>OnNotificationPermissionResult</code></td><td>bool, bGranted</td><td>Broadcast after a notification permission request completes. Full Documentation: https://twikiastudios.com/products/mobileoscore/detailed-docs/ (User Guide: https://twikiastudios.com/products/mobileoscore/)</td></tr><tr><td><code>UMobileOSCoreSubsystem</code></td><td><code>OnExactAlarmPermissionResult</code></td><td>bool, bGranted</td><td>Broadcast after returning from the exact-alarm settings page. Full Documentation: https://twikiastudios.com/products/mobileoscore/detailed-docs/ (User Guide: https://twikiastudios.com/products/mobileoscore/)</td></tr><tr><td><code>UMobileOSCoreSubsystem</code></td><td><code>OnDeepLinkReceived</code></td><td>const FMobileDeepLinkPayload&amp;, DeepLinkPayload</td><td>Broadcast for a warm deep link, a notification tap, or a consumed cold-start link. Full Documentation: https://twikiastudios.com/products/mobileoscore/detailed-docs/ (User Guide: https://twikiastudios.com/products/mobileoscore/)</td></tr><tr><td><code>UMobileOSCoreSubsystem</code></td><td><code>OnAlertButtonClicked</code></td><td>int32, ButtonIndex</td><td>Broadcast with the button index from the native alert dialog. Full Documentation: https://twikiastudios.com/products/mobileoscore/detailed-docs/ (User Guide: https://twikiastudios.com/products/mobileoscore/)</td></tr><tr><td><code>UMobileOSCoreSubsystem</code></td><td><code>OnBatteryStateChanged</code></td><td>const FMobileBatteryState&amp;, BatteryState</td><td>Broadcast whenever the OS reports a battery change. Full Documentation: https://twikiastudios.com/products/mobileoscore/detailed-docs/ (User Guide: https://twikiastudios.com/products/mobileoscore/)</td></tr></tbody></table>
 
-    <h2 id="types">6. Structs &amp; Enums</h2>
+    <h2 id="types">6. Interfaces, Structs &amp; Enums</h2>
+    <h3>Blueprint &amp; C++ Interfaces</h3>
+    <p><em>None defined in this module.</em></p>
     <h3>Structs</h3>
     <table><thead><tr><th>Struct</th><th>Header</th><th>Description</th></tr></thead><tbody><tr><td><code>FMobileBatteryState</code></td><td><code>MobileOSCoreTypes.h</code></td><td>Snapshot of battery charge percentage, temperature in Celsius, charging state, and threshold alert flags.</td></tr><tr><td><code>FMobileDeepLinkPayload</code></td><td><code>MobileOSCoreTypes.h</code></td><td>Decoded deep-link or notification-tap payload delivered on cold start or warm resume.</td></tr></tbody></table>
     <h3>Enums</h3>

@@ -90,6 +90,33 @@ code {
   font-size: 13px;
   color: #f0f6fc;
 }
+.toc {
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 18px 0 28px;
+}
+.toc strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.toc a { display: block; font-size: 14px; }
+.note-box {
+  margin: 14px 0 22px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, rgba(88, 166, 255, 0.14), rgba(63, 185, 80, 0.08));
+  border: 1px solid rgba(88, 166, 255, 0.35);
+}
 table {
   width: 100%;
   border-collapse: collapse;
@@ -139,10 +166,26 @@ tr:last-child td { border-bottom: 0; }
       <span class="brand-badge" aria-hidden="true">TS</span>
       <div>
         <h1>GeoLocation (v1.1.0) - Detailed Documentation</h1>
-        <p class="byline">By <strong>Twikia Studios</strong> &middot; UE 5.5 - 5.9 &middot; &copy; 2026 Twikia Studios</p>
+        <p class="byline">By <strong>Twikia Studios</strong> &middot; UE 5.5 - 5.8 &middot; &copy; 2026 Twikia Studios</p>
       </div>
     </div>
     <p class="pitch">Complete technical reference for UGeoLocationSubsystem, UGeoLocationListener, UGeoLocationAsync, IGeoLocationAccess, circular geofencing, and advisory spoof-risk assessment.</p>
+
+    <div class="note-box">
+      <strong>Complete Text &amp; API Reference:</strong> This page documents every public class, component, subsystem, Details panel property, Blueprint/C++ method, delegate, interface, struct, and enum shipped in <strong>GeoLocation v1.1.0</strong> for Unreal Engine 5.5 - 5.8. For visual setup steps and editor screenshots, open the <a href="https://twikiastudios.com/products/geolocation/">User Guide</a> (or local <code>UserGuide.html</code>).
+    </div>
+
+    <div class="toc">
+      <strong>Quick Navigation</strong>
+      <div class="toc-list">
+        <a href="#features">1. Architecture &amp; Feature Breakdown</a>
+        <a href="#classes">2. Classes, Components &amp; Subsystems (4)</a>
+        <a href="#properties">3. Complete Details Panel Configuration &amp; Properties (58)</a>
+        <a href="#methods">4. Complete Methods &amp; Functions Reference (8)</a>
+        <a href="#delegates">5. Complete Event Delegates &amp; Callbacks (9)</a>
+        <a href="#types">6. Interfaces, Structs &amp; Enums (15)</a>
+      </div>
+    </div>
 
     <h2 id="features">1. Architecture &amp; Feature Breakdown</h2>
     <h3>Subsystem, Async Requests &amp; Listener</h3><p>UGeoLocationSubsystem is a UGameInstanceSubsystem implementing IGeoLocationAccess for unified permission requests, continuous GPS/network location tracking, circular geofence registration, and Play Integrity checks across Android, iOS (experimental), and Win64 editor stubs.</p><p>Use UGeoLocationAsync::RequestLocationOperation in Blueprints for latent request-completion flows, or attach UGeoLocationListener to any actor to receive OnLocation, OnGeofence, and OnError broadcasts automatically.</p><h3>Spoof-Risk Scoring &amp; Math</h3><p>GeoMath::Assess evaluates each incoming FGeoFix against FGeoRiskConfig thresholds (MaximumSpeed, MaximumAccuracy, MockWeight, RootWeight, SpeedWeight) and outputs an FGeoRisk score plus FGameplayTagContainer reasons.</p><p>UGeoLocationLibrary::SimulateFix allows development-only synthetic fix injection directly in PIE without a physical mobile device.</p>

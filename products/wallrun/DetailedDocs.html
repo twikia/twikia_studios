@@ -90,6 +90,33 @@ code {
   font-size: 13px;
   color: #f0f6fc;
 }
+.toc {
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 18px 0 28px;
+}
+.toc strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.toc a { display: block; font-size: 14px; }
+.note-box {
+  margin: 14px 0 22px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, rgba(88, 166, 255, 0.14), rgba(63, 185, 80, 0.08));
+  border: 1px solid rgba(88, 166, 255, 0.35);
+}
 table {
   width: 100%;
   border-collapse: collapse;
@@ -139,10 +166,26 @@ tr:last-child td { border-bottom: 0; }
       <span class="brand-badge" aria-hidden="true">TS</span>
       <div>
         <h1>Wall Run (v1.3.0) - Detailed Documentation</h1>
-        <p class="byline">By <strong>Twikia Studios</strong> &middot; UE 5.5 - 5.9 &middot; &copy; 2026 Twikia Studios</p>
+        <p class="byline">By <strong>Twikia Studios</strong> &middot; UE 5.5 - 5.8 &middot; &copy; 2026 Twikia Studios</p>
       </div>
     </div>
     <p class="pitch">Complete technical reference for UWallRunComponent, UWallRunCameraFXComponent, wall detection and corner checks, directional wall-jump launch math, Enhanced Input binding, and character/listener contracts.</p>
+
+    <div class="note-box">
+      <strong>Complete Text &amp; API Reference:</strong> This page documents every public class, component, subsystem, Details panel property, Blueprint/C++ method, delegate, interface, struct, and enum shipped in <strong>Wall Run v1.3.0</strong> for Unreal Engine 5.5 - 5.8. For visual setup steps and editor screenshots, open the <a href="https://twikiastudios.com/products/wallrun/">User Guide</a> (or local <code>UserGuide.html</code>).
+    </div>
+
+    <div class="toc">
+      <strong>Quick Navigation</strong>
+      <div class="toc-list">
+        <a href="#features">1. Architecture &amp; Feature Breakdown</a>
+        <a href="#classes">2. Classes, Components &amp; Subsystems (2)</a>
+        <a href="#properties">3. Complete Details Panel Configuration &amp; Properties (30)</a>
+        <a href="#methods">4. Complete Methods &amp; Functions Reference (25)</a>
+        <a href="#delegates">5. Complete Event Delegates &amp; Callbacks (3)</a>
+        <a href="#types">6. Interfaces, Structs &amp; Enums (5)</a>
+      </div>
+    </div>
 
     <h2 id="features">1. Architecture &amp; Feature Breakdown</h2>
     <h3>Architecture &amp; Core Systems</h3><p>WallRun provides UWallRunComponent for wall detection, along-wall velocity projection, corner-angle transitions, vertical velocity dampening, cooldown management, and directional wall jumps, paired with UWallRunCameraFXComponent for smooth camera roll tilt and FOV widening.</p><p>Entry supports two modes: automatic airborne wall detection (bAutoDetectWalls = true) or hold-to-wall-run via IA_WallRun. Wall jumping can be triggered automatically via IA_WallJump or manually through TryWallJump(). When assigning IA_WallRun or IA_WallJump on the component, InputMappingContext is optional if your character or PlayerController already registers an Enhanced Input Mapping Context containing those actions.</p><h3>Wall Jump Launch Math &amp; Contracts</h3><p>ComputeWallJumpVelocity blends WallPushOffForce along the wall normal, WallUpForce vertically, and ForwardMaintainFactor along the player&#x27;s directional input, scaled proportionally to the character&#x27;s JumpZVelocity relative to JumpHeight. Optional inward/outward push scaling and inward velocity stripping prevent awkward wall-clipping or weak hops.</p><p>Implement IWallRunCharacterContract on custom characters to supply movement input and jump eligibility, or IWallRunListener to react to wall-run enter, exit, and launch events.</p>
@@ -159,9 +202,14 @@ tr:last-child td { border-bottom: 0; }
     <h2 id="delegates">5. Complete Event Delegates &amp; Callbacks</h2>
     <table><thead><tr><th>Owner</th><th>Delegate</th><th>Signature / Parameters</th><th>Description</th></tr></thead><tbody><tr><td><code>UWallRunComponent</code></td><td><code>OnWallRunEntered</code></td><td>const FVector &amp;, WallNormal</td><td>Broadcasts the wall surface normal immediately when the character enters a wall run.</td></tr><tr><td><code>UWallRunComponent</code></td><td><code>OnWallRunExited</code></td><td>void</td><td>Broadcasts immediately when the character exits an active wall run.</td></tr><tr><td><code>UWallRunComponent</code></td><td><code>OnWallJumpLaunched</code></td><td>const FVector &amp;, WallNormal, const FVector &amp;, LaunchVelocity</td><td>Broadcasts the wall normal and launch velocity (cm/s) immediately when a wall jump is executed.</td></tr></tbody></table>
 
-    <h2 id="types">6. Interfaces</h2>
+    <h2 id="types">6. Interfaces, Structs &amp; Enums</h2>
     <h3>Blueprint &amp; C++ Interfaces</h3>
     <table><thead><tr><th>Interface</th><th>Method</th><th>Specifiers</th><th>Inputs / Outputs</th><th>Functionality</th></tr></thead><tbody><tr><td><code>IWallRunCharacterContract</code></td><td><code>GetWallRunMoveInput</code></td><td>BlueprintCallable, BlueprintNativeEvent</td><td>Return: FVector2D</td><td>Returns the horizontal 2D movement input vector (X = right, Y = forward).</td></tr><tr><td><code>IWallRunCharacterContract</code></td><td><code>CanExecuteWallJump</code></td><td>BlueprintCallable, BlueprintNativeEvent</td><td>Return: bool</td><td>Returns whether a wall jump is currently allowed.</td></tr><tr><td><code>IWallRunListener</code></td><td><code>OnWallRunEntered</code></td><td>BlueprintCallable, BlueprintNativeEvent</td><td>In: const FVector &amp;WallNormal</td><td>Called when wall running begins against a surface with the given world normal.</td></tr><tr><td><code>IWallRunListener</code></td><td><code>OnWallRunExited</code></td><td>BlueprintCallable, BlueprintNativeEvent</td><td>None</td><td>Called when wall running stops.</td></tr><tr><td><code>IWallRunListener</code></td><td><code>OnWallJumpLaunched</code></td><td>BlueprintCallable, BlueprintNativeEvent</td><td>In: const FVector &amp;WallNormal<br />In: const FVector &amp;LaunchVelocity</td><td>Called after a wall jump launches the character with the computed launch velocity (cm/s).</td></tr></tbody></table>
+    <h3>Structs</h3>
+    <p><em>None defined in this module.</em></p>
+    <h3>Enums</h3>
+    <p><em>None defined in this module.</em></p>
+
     <div class="footer">
       <span class="footer-brand"><span class="brand-badge-sm" aria-hidden="true">TS</span><span>Wall Run v1.3.0 - Twikia Studios</span></span>
       <span><a href="https://twikiastudios.com/products/wallrun/">User Guide</a> &middot; <a href="https://discord.com/channels/1404270114395914301/1576331468744036492" target="_blank" rel="noopener noreferrer">Discord Support</a> &middot; &copy; 2026 Twikia Studios. All rights reserved.</span>

@@ -90,6 +90,33 @@ code {
   font-size: 13px;
   color: #f0f6fc;
 }
+.toc {
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 18px 0 28px;
+}
+.toc strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.toc a { display: block; font-size: 14px; }
+.note-box {
+  margin: 14px 0 22px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, rgba(88, 166, 255, 0.14), rgba(63, 185, 80, 0.08));
+  border: 1px solid rgba(88, 166, 255, 0.35);
+}
 table {
   width: 100%;
   border-collapse: collapse;
@@ -139,10 +166,26 @@ tr:last-child td { border-bottom: 0; }
       <span class="brand-badge" aria-hidden="true">TS</span>
       <div>
         <h1>Simple Flying Enemy Combat (v1.0.0) - Detailed Documentation</h1>
-        <p class="byline">By <strong>Twikia Studios</strong> &middot; UE 5.5 - 5.9 &middot; &copy; 2026 Twikia Studios</p>
+        <p class="byline">By <strong>Twikia Studios</strong> &middot; UE 5.5 - 5.8 &middot; &copy; 2026 Twikia Studios</p>
       </div>
     </div>
     <p class="pitch">Complete technical reference for all 6 flying enemy AI archetypes, player gun and projectile systems, health/armor/dodge/regen, hit-flash materials, world health bars, floating damage/CRIT popups, and combat function libraries.</p>
+
+    <div class="note-box">
+      <strong>Complete Text &amp; API Reference:</strong> This page documents every public class, component, subsystem, Details panel property, Blueprint/C++ method, delegate, interface, struct, and enum shipped in <strong>Simple Flying Enemy Combat v1.0.0</strong> for Unreal Engine 5.5 - 5.8. For visual setup steps and editor screenshots, open the <a href="https://twikiastudios.com/products/simple-flying-enemy-combat/">User Guide</a> (or local <code>UserGuide.html</code>).
+    </div>
+
+    <div class="toc">
+      <strong>Quick Navigation</strong>
+      <div class="toc-list">
+        <a href="#features">1. Architecture &amp; Feature Breakdown</a>
+        <a href="#classes">2. Classes, Components &amp; Subsystems (32)</a>
+        <a href="#properties">3. Complete Details Panel Configuration &amp; Properties (317)</a>
+        <a href="#methods">4. Complete Methods &amp; Functions Reference (336)</a>
+        <a href="#delegates">5. Complete Event Delegates &amp; Callbacks (21)</a>
+        <a href="#types">6. Interfaces, Structs &amp; Enums (19)</a>
+      </div>
+    </div>
 
     <h2 id="features">1. Architecture &amp; Feature Breakdown</h2>
     <h3>Combat &amp; Projectile Systems</h3><p>Player and enemy ranged combat shares UBulletSpawnerComponent and ABullet subclasses (ABullet, ABulletBomb, ABulletSaw) driven by UDataAsset gun presets (standard rifle, multi-split shotgun, explosive launcher, ricochet and pierce saw). UGunComponent, UGunCosmeticComponent, and UShootInputComponent separate firing logic, muzzle/recoil cosmetics, and Enhanced Input binding.</p><p>UHealthComponent manages HP, armor absorption, dodge chance, passive regeneration, critical hitboxes (UCritBoxComponent), and crimson screen-space feedback (UDamageHUDWidget), while UHitFlashComponent and UDamagePopupComponent provide emissive hit-flashes and floating damage/CRIT numbers.</p><h3>Flying Enemy AI Archetypes &amp; Steering</h3><p>Six distinct archetypes (Persistor, BombBot, MachineGunner, NailGunner, Stalker, LaserBallBot) run on UFlyingEnemyStateMachine and specialized logic components inheriting UFlyingEnemyBaseLogic / UFlyingAirBaseLogic.</p><p>UFlyingEnemyFunctionLibrary provides obstacle-avoidance ray steering, constricting spiral orbits, and predictive lead-aiming helpers reusable in both C++ and Blueprints.</p>
