@@ -34,7 +34,7 @@ function initWebsite() {
 }
 
 /**
- * Cycles through plugins map screenshots with crisp hard cuts.
+ * Cycles through plugins map screenshots with crisp hard cuts and randomized 0.5s-1.5s intervals.
  */
 function initPluginsSlideshow() {
     const frames = document.querySelectorAll('.plugins-slideshow .card-slideshow-frame');
@@ -43,14 +43,20 @@ function initPluginsSlideshow() {
     }
 
     let currentIndex = 0;
-    setInterval(() => {
-        if (document.hidden) {
-            return;
-        }
-        frames[currentIndex].classList.remove('is-active');
-        currentIndex = (currentIndex + 1) % frames.length;
-        frames[currentIndex].classList.add('is-active');
-    }, 650);
+
+    function scheduleNextCut() {
+        const delayMs = 500 + Math.random() * 1000;
+        setTimeout(() => {
+            if (!document.hidden) {
+                frames[currentIndex].classList.remove('is-active');
+                currentIndex = (currentIndex + 1) % frames.length;
+                frames[currentIndex].classList.add('is-active');
+            }
+            scheduleNextCut();
+        }, delayMs);
+    }
+
+    scheduleNextCut();
 }
 
 // Initialize navigation

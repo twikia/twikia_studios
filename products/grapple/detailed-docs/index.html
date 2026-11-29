@@ -90,33 +90,6 @@ code {
   font-size: 13px;
   color: #f0f6fc;
 }
-.toc {
-  background: var(--surface);
-  border-radius: 10px;
-  padding: 14px 18px;
-  margin: 18px 0 28px;
-}
-.toc strong {
-  display: block;
-  margin-bottom: 8px;
-  font-size: 13px;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-.toc-list {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.toc a { display: block; font-size: 14px; }
-.note-box {
-  margin: 14px 0 22px;
-  padding: 14px 18px;
-  border-radius: 10px;
-  background: linear-gradient(90deg, rgba(88, 166, 255, 0.14), rgba(63, 185, 80, 0.08));
-  border: 1px solid rgba(88, 166, 255, 0.35);
-}
 table {
   width: 100%;
   border-collapse: collapse;
@@ -171,22 +144,6 @@ tr:last-child td { border-bottom: 0; }
     </div>
     <p class="pitch">Complete technical reference for UGrappleComponent, UGrappleCameraFXComponent, AGrappleSplineActor, framerate-independent pull and swing math, Enhanced Input auto-binding, and blueprint/C++ contracts.</p>
 
-    <div class="note-box">
-      <strong>Complete Text &amp; API Reference:</strong> This page documents every public class, component, subsystem, Details panel property, Blueprint/C++ method, delegate, interface, struct, and enum shipped in <strong>Grapple v1.3.0</strong> for Unreal Engine 5.5 - 5.9. For visual setup steps and editor screenshots, open the <a href="https://twikiastudios.com/products/grapple/">User Guide</a> (or local <code>UserGuide.html</code>).
-    </div>
-
-    <div class="toc">
-      <strong>Quick Navigation</strong>
-      <div class="toc-list">
-        <a href="#features">1. Architecture &amp; Feature Breakdown</a>
-        <a href="#classes">2. Classes, Components &amp; Subsystems (3)</a>
-        <a href="#properties">3. Complete Details Panel Configuration &amp; Properties (31)</a>
-        <a href="#methods">4. Complete Methods &amp; Functions Reference (15)</a>
-        <a href="#delegates">5. Complete Event Delegates &amp; Callbacks (3)</a>
-        <a href="#types">6. Interfaces, Structs &amp; Enums (10)</a>
-      </div>
-    </div>
-
     <h2 id="features">1. Architecture &amp; Feature Breakdown</h2>
     <h3>Architecture &amp; Core Systems</h3><p>Grapple is split into three focused runtime building blocks: UGrappleComponent (state machine, aim raycasts, exponential pull and WASD perpendicular swing forces, auto-release distance, duration timer, cooldown timer, and bGrappleAllowed runtime permission gate), UGrappleCameraFXComponent (smooth FOV widening and lateral camera roll toward the tether), and AGrappleSplineActor (procedural sagging rope spline and hook mesh).</p><p>Every tunable is exposed on the Details panel and editable at runtime from Blueprint or C++. Enhanced Input bindings are optional: assign InputMappingContext and IA_Grapple on UGrappleComponent for zero-graph input handling, or leave IA_Grapple unset and drive TryEnterGrapple() and ExitGrapple() directly from custom Blueprint or C++ input handlers.</p><p>Use SetGrappleAllowed(bool) or bGrappleAllowed to gate grapple entry during stun, stamina depletion, or scripted zones cleanly (disabling while tethered detaches immediately). Switch TraceChannel on UGrappleComponent to a custom Grapple collision trace channel in Project Settings so surfaces configured to Ignore that channel do not respond to grapple traces.</p><h3>Physics, Framing &amp; Contracts</h3><p>All pull and swing impulses pass through VectorFrameRateCorrection(BaseImpulse, DeltaTime), normalizing movement to a 60 FPS reference step so swing arcs and pull distances remain consistent across 30, 60, 120, and 240 FPS.</p><p>Custom pawns or rope actors can implement IGrappleCharacterContract, IGrappleSplineContract, and IGrappleListener to override view origin, aim direction, anchor socket location, or react to attach/detach events without subclassing.</p>
 
@@ -202,14 +159,9 @@ tr:last-child td { border-bottom: 0; }
     <h2 id="delegates">5. Complete Event Delegates &amp; Callbacks</h2>
     <table><thead><tr><th>Owner</th><th>Delegate</th><th>Signature / Parameters</th><th>Description</th></tr></thead><tbody><tr><td><code>UGrappleComponent</code></td><td><code>OnGrappleStateChanged</code></td><td>bool, bIsGrappling</td><td>Broadcasts true when a grapple attaches and false when it detaches.</td></tr><tr><td><code>UGrappleComponent</code></td><td><code>OnGrappleEntered</code></td><td>const FVector &amp;, GrapplePoint</td><td>Broadcasts the world-space anchor point immediately when a grapple attaches.</td></tr><tr><td><code>UGrappleComponent</code></td><td><code>OnGrappleExited</code></td><td>float, CooldownDuration</td><td>Broadcasts the active Cooldown duration in seconds when a grapple detaches.</td></tr></tbody></table>
 
-    <h2 id="types">6. Interfaces, Structs &amp; Enums</h2>
+    <h2 id="types">6. Interfaces</h2>
     <h3>Blueprint &amp; C++ Interfaces</h3>
     <table><thead><tr><th>Interface</th><th>Method</th><th>Specifiers</th><th>Inputs / Outputs</th><th>Functionality</th></tr></thead><tbody><tr><td><code>IGrappleCharacterContract</code></td><td><code>GetGrappleViewLocation</code></td><td>BlueprintCallable, BlueprintNativeEvent</td><td>Return: FVector</td><td>Returns the world-space eye/camera origin from which grapple traces are cast.</td></tr><tr><td><code>IGrappleCharacterContract</code></td><td><code>GetGrappleViewForward</code></td><td>BlueprintCallable, BlueprintNativeEvent</td><td>Return: FVector</td><td>Returns the normalized world-space forward aim vector for grapple traces.</td></tr><tr><td><code>IGrappleCharacterContract</code></td><td><code>GetGrappleRightVector</code></td><td>BlueprintCallable, BlueprintNativeEvent</td><td>Return: FVector</td><td>Returns the normalized world-space right vector used to compute perpendicular swing forces.</td></tr><tr><td><code>IGrappleCharacterContract</code></td><td><code>GetGrappleMoveInput</code></td><td>BlueprintCallable, BlueprintNativeEvent</td><td>Return: FVector2D</td><td>Returns the 2D horizontal movement input (X = right, Y = forward) used for mid-air swing steering.</td></tr><tr><td><code>IGrappleCharacterContract</code></td><td><code>GetGrappleAnchorOrigin</code></td><td>BlueprintCallable, BlueprintNativeEvent</td><td>Return: FVector</td><td>Returns the world-space origin where the grapple tether attaches on the character (e.g., hand or launcher socket).</td></tr><tr><td><code>IGrappleSplineContract</code></td><td><code>ShowSpline</code></td><td>BlueprintCallable, BlueprintNativeEvent</td><td>In: const FVector &amp;HitLocation</td><td>Shows the grapple rope/spline and snaps its endpoint to the world hit location.</td></tr><tr><td><code>IGrappleSplineContract</code></td><td><code>HideSpline</code></td><td>BlueprintCallable, BlueprintNativeEvent</td><td>None</td><td>Hides the grapple rope/spline when the grapple detaches.</td></tr><tr><td><code>IGrappleSplineContract</code></td><td><code>UpdateSplineTarget</code></td><td>BlueprintCallable, BlueprintNativeEvent</td><td>In: const FVector &amp;TargetPositionWorld<br />In: const FVector &amp;PlayerVelocity</td><td>Updates the spline endpoint and mid-air sag curvature each tick using the target world position and player velocity.</td></tr><tr><td><code>IGrappleListener</code></td><td><code>OnGrappleEntered</code></td><td>BlueprintCallable, BlueprintNativeEvent</td><td>In: const FVector &amp;GrapplePoint</td><td>Called when a grapple attaches to the specified world-space anchor point.</td></tr><tr><td><code>IGrappleListener</code></td><td><code>OnGrappleExited</code></td><td>BlueprintCallable, BlueprintNativeEvent</td><td>In: float CooldownDuration</td><td>Called when a grapple detaches and begins its cooldown period.</td></tr></tbody></table>
-    <h3>Structs</h3>
-    <p><em>None defined in this module.</em></p>
-    <h3>Enums</h3>
-    <p><em>None defined in this module.</em></p>
-
     <div class="footer">
       <span class="footer-brand"><span class="brand-badge-sm" aria-hidden="true">TS</span><span>Grapple v1.3.0 - Twikia Studios</span></span>
       <span><a href="https://twikiastudios.com/products/grapple/">User Guide</a> &middot; <a href="https://discord.com/channels/1404270114395914301/1576331468744036492" target="_blank" rel="noopener noreferrer">Discord Support</a> &middot; &copy; 2026 Twikia Studios. All rights reserved.</span>
