@@ -24,6 +24,11 @@ function initInteractiveElements() {
     const clickableElements = document.querySelectorAll('a, button, .feature, .social-link, .video-feature-card, .cta-button');
     
     clickableElements.forEach(element => {
+        // Skip stretched card cover links and video preview links so card layout/clicks stay intact
+        if (element.classList.contains('plugin-card-cover-link') || element.classList.contains('plugin-video-link')) {
+            return;
+        }
+
         // Skip navbar links for hover effects and background resets
         if (element.classList.contains('nav-link')) {
             // Only add ripple effect for navbar links
@@ -181,7 +186,7 @@ rippleStyle.textContent = `
     }
     
     /* Ensure all clickable elements have proper positioning for effects */
-    a, button, .feature, .social-link, .video-feature-link, .cta-button {
+    a:not(.plugin-card-cover-link), button, .feature, .social-link, .video-feature-link, .cta-button {
         position: relative;
         overflow: hidden;
         transition: transform 0.2s ease;

@@ -216,6 +216,7 @@
     width: 100%;
     height: 100%;
     border: none;
+    pointer-events: none;
 }
 
 .game-details {
@@ -300,6 +301,7 @@
     border: none;
     background: #000;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    pointer-events: none;
 }
 
 /* Play Features Side */
@@ -571,6 +573,7 @@
     border-radius: 16px;
     background: #000;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    pointer-events: none;
 }
 
 .project-image {
@@ -591,6 +594,7 @@
     max-height: 350px;
     margin: 0 auto;
     display: block;
+    pointer-events: none;
 }
 
 .vertical-video-placeholder {
@@ -853,6 +857,7 @@
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
     background: #000;
     display: block;
+    pointer-events: none;
 }
 
 .video-iframe-center {
@@ -864,6 +869,7 @@
     /* Increased from default */
     height: 600px;
     /* Increased from default */
+    pointer-events: none;
 }
 
 .videos-middle {

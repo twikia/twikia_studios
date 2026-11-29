@@ -41,23 +41,24 @@
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
 }
 
-/* Screenshotted Small Plugin Buttons */
+/* Plugin Cards Grid */
 .plugins-grid {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 18px;
+    gap: 20px;
     width: 100%;
     max-width: 1120px;
     margin: 0 auto;
 }
 
 .plugin-button-card {
+    position: relative;
     display: flex;
     flex-direction: column;
-    width: calc((100% - 54px) / 4);
+    width: calc((100% - 40px) / 3);
     min-width: 0;
-    min-height: 345px;
+    min-height: 365px;
     text-decoration: none;
     color: var(--text-primary);
     background: rgba(255, 255, 255, 0.08);
@@ -73,6 +74,7 @@
 }
 
 .plugin-button-card:hover {
+    transform: translateY(-2px);
     background: rgba(255, 255, 255, 0.13);
     border-color: rgba(123, 142, 247, 0.55);
     box-shadow:
@@ -91,24 +93,60 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.plugin-shot-img {
+.plugin-video-link,
+.plugin-shot-link {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.plugin-video-slot {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.plugin-hover-iframe {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
+    border: 0;
+    pointer-events: none;
+}
+
+.plugin-shot-img {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.35s ease;
+    opacity: 1;
+    transition: transform 0.35s ease, opacity 0.25s ease;
+    pointer-events: none;
 }
 
 .plugin-button-card:hover .plugin-shot-img {
     transform: scale(1.04);
 }
 
+.plugin-button-card.is-streaming .plugin-shot-img {
+    opacity: 0;
+}
+
 .plugin-version-pill {
     position: absolute;
     top: 8px;
     right: 8px;
+    z-index: 3;
     font-family: var(--font-ui);
     font-size: 0.68rem;
     font-weight: 600;
@@ -120,26 +158,50 @@
     border: 1px solid rgba(255, 255, 255, 0.18);
     padding: 2px 8px;
     border-radius: 999px;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.plugin-button-card.is-streaming .plugin-version-pill {
+    opacity: 0;
 }
 
 .plugin-button-body {
-    padding: 18px 16px 20px;
+    position: relative;
+    padding: 18px 16px 18px;
     display: flex;
     flex-direction: column;
     flex: 1;
-    gap: 12px;
+    gap: 10px;
+    cursor: pointer;
+}
+
+/* Full-body overlay link covering the entire non-video area of the card */
+a.plugin-card-cover-link {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    z-index: 1 !important;
+    display: block !important;
+    transform: none !important;
+    text-decoration: none;
+    cursor: pointer;
 }
 
 .plugin-button-top {
+    position: relative;
+    z-index: 2;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
+    pointer-events: none;
 }
 
 .plugin-button-title {
     font-family: var(--font-display);
-    font-size: 1.05rem;
+    font-size: 1.08rem;
     font-weight: 700;
     line-height: 1.25;
     color: #ffffff;
@@ -161,39 +223,110 @@
 }
 
 .plugin-button-desc {
+    position: relative;
+    z-index: 2;
     margin-top: 2px;
     font-family: var(--font-body);
-    font-size: 0.8rem;
-    line-height: 1.48;
+    font-size: 0.82rem;
+    line-height: 1.5;
     color: rgba(240, 242, 255, 0.78);
+    pointer-events: none;
 }
 
-.plugin-button-cta {
+/* Two action buttons on each card, layered above the body cover link */
+.plugin-card-actions {
+    position: relative;
+    z-index: 2;
     margin-top: auto;
-    padding-top: 10px;
-    font-family: var(--font-ui);
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--primary-dim);
+    padding-top: 8px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.plugin-action-btn {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-family: var(--font-ui);
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.plugin-action-fab {
+    color: #ffffff;
+    background: linear-gradient(135deg, rgba(123, 142, 247, 0.32), rgba(56, 189, 248, 0.24));
+    border: 1px solid rgba(123, 142, 247, 0.52);
+}
+
+.plugin-action-fab:hover {
+    background: linear-gradient(135deg, rgba(123, 142, 247, 0.48), rgba(56, 189, 248, 0.36));
+    border-color: rgba(165, 180, 252, 0.85);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(123, 142, 247, 0.28);
+}
+
+.plugin-action-docs {
+    color: var(--primary-dim);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.plugin-action-docs:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.42);
+    transform: translateY(-1px);
+}
+
+.fab-toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    z-index: 9999;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #ffffff;
+    background: rgba(15, 20, 34, 0.92);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(123, 142, 247, 0.55);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.fab-toast.is-visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
 }
 
 @media (max-width: 960px) {
     .plugin-button-card {
-        width: calc((100% - 18px) / 2);
-        max-width: 300px;
+        width: calc((100% - 20px) / 2);
+        max-width: 360px;
     }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 600px) {
     .products-hero {
         padding: 100px 0 48px;
     }
 
     .plugin-button-card {
         width: 100%;
-        max-width: 320px;
+        max-width: 380px;
     }
 }

@@ -143,40 +143,9 @@ function handleWindowResize() {
     }
 }
 
-// Initialize video autoplay functionality
+// Initialize video autoplay functionality (handled via YouTube IFrame API in video-observer.js)
 function initVideoAutoplay() {
-    const firstVideo = document.getElementById('first-video');
-
-    if (!firstVideo) {
-        console.log('First video element not found');
-        return;
-    }
-
-    // Create intersection observer for the first video
-    const videoObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                // When video comes into view, add autoplay parameter
-                const currentSrc = firstVideo.src;
-                if (!currentSrc.includes('autoplay=1')) {
-                    // YouTube requires mute=1 for autoplay to work reliably
-                    const newSrc = currentSrc.includes('?')
-                        ? currentSrc + '&autoplay=1&mute=1'
-                        : currentSrc + '?autoplay=1&mute=1';
-                    firstVideo.src = newSrc;
-                    console.log('Autoplay enabled for first video');
-                }
-                // Unobserve after triggering autoplay
-                videoObserver.unobserve(entry.target);
-            }
-        });
-    }, {
-        threshold: 0.5, // Trigger when 30% of video is visible
-        rootMargin: '0px 0px -100px 0px'
-    });
-
-    // Start observing the first video
-    videoObserver.observe(firstVideo);
+    // Intentionally delegated to video-observer.js so iframe src is not reloaded
 }
 
 // Export functions for use in other modules

@@ -11,8 +11,8 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Unreal Engine plugins and user guides by Twikia Studios.">
-    <meta name="keywords" content="Unreal Engine, Plugins, Grapple, WallRun, Twikia Studios, User Guide">
+    <meta name="description" content="Unreal Engine plugins, Fab listings, and user documentation by Twikia Studios.">
+    <meta name="keywords" content="Unreal Engine, Plugins, Grapple, WallRun, Twikia Studios, Fab, User Guide">
     <meta name="author" content="Tai Polanowski">
 
     <title>Products &amp; Plugins — Twikia Studios</title>
@@ -30,7 +30,7 @@
     <!-- Modular CSS -->
     <link rel="stylesheet" href="../src/css/base.css">
     <link rel="stylesheet" href="../src/css/header.css">
-    <link rel="stylesheet" href="../src/css/products.css">
+    <link rel="stylesheet" href="../src/css/products.css?v=2">
     <link rel="stylesheet" href="../src/css/footer.css">
 
     <!-- ES Module Shims for better browser compatibility -->
@@ -84,102 +84,142 @@
         <div class="container">
             <div class="products-header">
                 <h1 class="products-title">Products &amp; User Guides</h1>
-                <p class="products-subtitle">Blueprint and C++ friendly plugins built for Unreal Engine 5.5&ndash;5.8. Select a plugin below to open its full user guide.</p>
+                <p class="products-subtitle">Blueprint and C++ friendly plugins built for Unreal Engine 5.5&ndash;5.8. Hover a card to preview the showcase, click the video to watch on YouTube, or click the card to open its User Guide.</p>
             </div>
 
             <div class="plugins-grid">
-                <a href="grapple/" class="plugin-button-card" aria-label="Open Grapple v1.3.0 User Guide">
+                <article class="plugin-button-card" data-yt-id="e6dSMXW2ndQ" data-yt-title="Grapple">
                     <div class="plugin-shot-wrap">
-                        <img src="grapple/Docs/Store/fab_main_image.jpg" alt="Grapple UE5 Demo Screenshot" class="plugin-shot-img">
+                        <a href="https://youtu.be/e6dSMXW2ndQ" target="_blank" rel="noopener noreferrer" class="plugin-video-link" aria-label="Watch Grapple showcase video on YouTube">
+                            <div class="plugin-video-slot" aria-hidden="true"></div>
+                            <img src="grapple/Docs/Store/fab_main_image.jpg" alt="Grapple UE5 Demo Screenshot" class="plugin-shot-img" loading="lazy">
+                        </a>
                         <span class="plugin-version-pill">v1.3.0</span>
                     </div>
                     <div class="plugin-button-body">
+                        <a href="grapple/" class="plugin-card-cover-link" aria-label="Open Grapple v1.3.0 User Guide"></a>
                         <div class="plugin-button-top">
                             <span class="plugin-button-title">Grapple</span>
                             <span class="plugin-button-tag">UE 5.5&ndash;5.8</span>
                         </div>
                         <p class="plugin-button-desc">Framerate-independent grappling hook physics, WASD swing steering, and live procedural rope tether.</p>
-                        <span class="plugin-button-cta">Open User Guide &rarr;</span>
+                        <div class="plugin-card-actions">
+                            <a href="#fab-coming-soon" class="plugin-action-btn plugin-action-fab" data-fab-coming-soon="true" title="Fab listing coming soon">Fab Listing</a>
+                            <a href="grapple/" class="plugin-action-btn plugin-action-docs">User Docs</a>
+                        </div>
                     </div>
-                </a>
+                </article>
 
-                <a href="wallrun/" class="plugin-button-card" aria-label="Open WallRun v1.3.0 User Guide">
+                <article class="plugin-button-card" data-yt-id="FDm-T4McdOU" data-yt-title="WallRun">
                     <div class="plugin-shot-wrap">
-                        <img src="wallrun/Docs/Store/fab_main_image.jpg" alt="WallRun UE5 Demo Screenshot" class="plugin-shot-img">
+                        <a href="https://youtu.be/FDm-T4McdOU" target="_blank" rel="noopener noreferrer" class="plugin-video-link" aria-label="Watch WallRun showcase video on YouTube">
+                            <div class="plugin-video-slot" aria-hidden="true"></div>
+                            <img src="wallrun/Docs/Store/fab_main_image.jpg" alt="WallRun UE5 Demo Screenshot" class="plugin-shot-img" loading="lazy">
+                        </a>
                         <span class="plugin-version-pill">v1.3.0</span>
                     </div>
                     <div class="plugin-button-body">
+                        <a href="wallrun/" class="plugin-card-cover-link" aria-label="Open WallRun v1.3.0 User Guide"></a>
                         <div class="plugin-button-top">
                             <span class="plugin-button-title">WallRun</span>
                             <span class="plugin-button-tag">UE 5.5&ndash;5.8</span>
                         </div>
                         <p class="plugin-button-desc">First-person wall running, directional wall leaps, and smooth camera tilt &amp; FOV feedback.</p>
-                        <span class="plugin-button-cta">Open User Guide &rarr;</span>
+                        <div class="plugin-card-actions">
+                            <a href="#fab-coming-soon" class="plugin-action-btn plugin-action-fab" data-fab-coming-soon="true" title="Fab listing coming soon">Fab Listing</a>
+                            <a href="wallrun/" class="plugin-action-btn plugin-action-docs">User Docs</a>
+                        </div>
                     </div>
-                </a>
+                </article>
 
-                <a href="movementsuite/" class="plugin-button-card" aria-label="Open MovementSuite v1.3.0 User Guide">
+                <article class="plugin-button-card">
                     <div class="plugin-shot-wrap">
-                        <img src="movementsuite/Docs/Images/demo_arena.png" alt="MovementSuite UE5 Demo Screenshot" class="plugin-shot-img">
+                        <a href="movementsuite/" class="plugin-shot-link" aria-label="Open MovementSuite v1.3.0 User Guide">
+                            <img src="movementsuite/Docs/Images/demo_arena.png" alt="MovementSuite UE5 Demo Screenshot" class="plugin-shot-img" loading="lazy">
+                        </a>
                         <span class="plugin-version-pill">v1.3.0</span>
                     </div>
                     <div class="plugin-button-body">
+                        <a href="movementsuite/" class="plugin-card-cover-link" aria-label="Open MovementSuite v1.3.0 User Guide"></a>
                         <div class="plugin-button-top">
                             <span class="plugin-button-title">MovementSuite</span>
                             <span class="plugin-button-tag">UE 5.5&ndash;5.8</span>
                         </div>
                         <p class="plugin-button-desc">Modular sprint, slide, wall run, grapple, dashes, jetpack, combo multiplier, and time dilation suite.</p>
-                        <span class="plugin-button-cta">Open User Guide &rarr;</span>
+                        <div class="plugin-card-actions">
+                            <a href="#fab-coming-soon" class="plugin-action-btn plugin-action-fab" data-fab-coming-soon="true" title="Fab listing coming soon">Fab Listing</a>
+                            <a href="movementsuite/" class="plugin-action-btn plugin-action-docs">User Docs</a>
+                        </div>
                     </div>
-                </a>
+                </article>
 
-                <a href="simple-flying-enemy-combat/" class="plugin-button-card" aria-label="Open Simple Flying Enemy Combat v1.0.0 User Guide">
+                <article class="plugin-button-card">
                     <div class="plugin-shot-wrap">
-                        <img src="simple-flying-enemy-combat/Docs/Images/demo_arena.png" alt="Simple Flying Enemy Combat UE5 Demo Screenshot" class="plugin-shot-img">
+                        <a href="simple-flying-enemy-combat/" class="plugin-shot-link" aria-label="Open Simple Flying Enemy Combat v1.0.0 User Guide">
+                            <img src="simple-flying-enemy-combat/Docs/Images/demo_arena.png" alt="Simple Flying Enemy Combat UE5 Demo Screenshot" class="plugin-shot-img" loading="lazy">
+                        </a>
                         <span class="plugin-version-pill">v1.0.0</span>
                     </div>
                     <div class="plugin-button-body">
+                        <a href="simple-flying-enemy-combat/" class="plugin-card-cover-link" aria-label="Open Simple Flying Enemy Combat v1.0.0 User Guide"></a>
                         <div class="plugin-button-top">
                             <span class="plugin-button-title">Simple Flying Enemy Combat</span>
                             <span class="plugin-button-tag">UE 5.5&ndash;5.8</span>
                         </div>
                         <p class="plugin-button-desc">Six flying enemy AI archetypes, multi-mode projectile weapons, hit-flash, health bars, and damage popups.</p>
-                        <span class="plugin-button-cta">Open User Guide &rarr;</span>
+                        <div class="plugin-card-actions">
+                            <a href="#fab-coming-soon" class="plugin-action-btn plugin-action-fab" data-fab-coming-soon="true" title="Fab listing coming soon">Fab Listing</a>
+                            <a href="simple-flying-enemy-combat/" class="plugin-action-btn plugin-action-docs">User Docs</a>
+                        </div>
                     </div>
-                </a>
+                </article>
 
-                <a href="geolocation/" class="plugin-button-card" aria-label="Open GeoLocation v1.1.0 User Guide">
+                <article class="plugin-button-card">
                     <div class="plugin-shot-wrap">
-                        <img src="geolocation/Docs/Images/demo_arena.png" alt="GeoLocation UE5 Demo Screenshot" class="plugin-shot-img">
+                        <a href="geolocation/" class="plugin-shot-link" aria-label="Open GeoLocation v1.1.0 User Guide">
+                            <img src="geolocation/Docs/Images/demo_arena.png" alt="GeoLocation UE5 Demo Screenshot" class="plugin-shot-img" loading="lazy">
+                        </a>
                         <span class="plugin-version-pill">v1.1.0</span>
                     </div>
                     <div class="plugin-button-body">
+                        <a href="geolocation/" class="plugin-card-cover-link" aria-label="Open GeoLocation v1.1.0 User Guide"></a>
                         <div class="plugin-button-top">
                             <span class="plugin-button-title">GeoLocation</span>
                             <span class="plugin-button-tag">UE 5.5&ndash;5.8</span>
                         </div>
                         <p class="plugin-button-desc">Background GPS tracking, native circular geofences, and advisory spoof-risk scoring for mobile UE5.</p>
-                        <span class="plugin-button-cta">Open User Guide &rarr;</span>
+                        <div class="plugin-card-actions">
+                            <a href="#fab-coming-soon" class="plugin-action-btn plugin-action-fab" data-fab-coming-soon="true" title="Fab listing coming soon">Fab Listing</a>
+                            <a href="geolocation/" class="plugin-action-btn plugin-action-docs">User Docs</a>
+                        </div>
                     </div>
-                </a>
+                </article>
 
-                <a href="mobileoscore/" class="plugin-button-card" aria-label="Open Mobile OS Core v1.0.0 User Guide">
+                <article class="plugin-button-card">
                     <div class="plugin-shot-wrap">
-                        <img src="mobileoscore/Docs/Images/twikia-studios-logo.png" alt="Mobile OS Core UE5 Demo Screenshot" class="plugin-shot-img">
+                        <a href="mobileoscore/" class="plugin-shot-link" aria-label="Open Mobile OS Core v1.0.0 User Guide">
+                            <img src="mobileoscore/Docs/Images/twikia-studios-logo.png" alt="Mobile OS Core UE5 Demo Screenshot" class="plugin-shot-img" loading="lazy">
+                        </a>
                         <span class="plugin-version-pill">v1.0.0</span>
                     </div>
                     <div class="plugin-button-body">
+                        <a href="mobileoscore/" class="plugin-card-cover-link" aria-label="Open Mobile OS Core v1.0.0 User Guide"></a>
                         <div class="plugin-button-top">
                             <span class="plugin-button-title">Mobile OS Core</span>
                             <span class="plugin-button-tag">UE 5.5&ndash;5.8</span>
                         </div>
                         <p class="plugin-button-desc">Reboot-persistent local notifications, launcher badges, deep links, native alerts/share, and battery telemetry.</p>
-                        <span class="plugin-button-cta">Open User Guide &rarr;</span>
+                        <div class="plugin-card-actions">
+                            <a href="#fab-coming-soon" class="plugin-action-btn plugin-action-fab" data-fab-coming-soon="true" title="Fab listing coming soon">Fab Listing</a>
+                            <a href="mobileoscore/" class="plugin-action-btn plugin-action-docs">User Docs</a>
+                        </div>
                     </div>
-                </a>
+                </article>
             </div>
         </div>
     </section>
+
+    <div id="fab-toast" class="fab-toast" role="status" aria-live="polite">Fab Store listing coming soon!</div>
 
     <!-- Footer -->
     <footer id="footer" class="footer">
@@ -203,16 +243,14 @@
                         </ul>
                     </div>
                     <div class="footer-section">
-                        <h4>Support The Community!</h4>
-                        <p>Enjoying the content? I believe in creating free content, with little to no ads, and no
-                            paywalls.
-                            Your support makes that possible and helps me dedicate more time to new projects.
-                            If you had some fun, consider donating a coffee!
-                            <br>☕ <a href="https://ko-fi.com/twikia_studios" class="footer-support-link" target="_blank"
-                                rel="noopener noreferrer">Support on Ko-fi</a><span>&nbsp;&nbsp;</span><a
-                                href="https://buymeacoffee.com/twikia_studios" class="footer-support-link"
-                                target="_blank" rel="noopener noreferrer">Buy me a coffee</a>
-                        </p>
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="https://discord.gg/vQdEHdub3A" target="_blank"
+                                    rel="noopener noreferrer">Discord</a></li>
+                            <li><a href="https://discord.com/channels/1404270114395914301/1576331468744036492"
+                                    target="_blank" rel="noopener noreferrer">Fab Support Channel</a></li>
+                            <li><a href="mailto:twikiastudios@gmail.com">twikiastudios@gmail.com</a></li>
+                        </ul>
                     </div>
                     <div class="footer-section">
                         <h4>Get Involved!</h4>
@@ -229,7 +267,7 @@
             </div>
             <div class="footer-bottom">
                 <p>&copy; 2025 Twikia Studios. All rights reserved. | <a href="../privacy_policy.html">Privacy Policy</a> |
-                    <a href="../disclaimer.html">Disclaimer</a> | <a href="../curious-commuter/">Curious Commuter Support</a>
+                    <a href="../disclaimer.html">Disclaimer</a>
                 </p>
             </div>
         </div>
@@ -238,7 +276,86 @@
     <!-- JavaScript -->
     <script src="../src/js/main.js"></script>
     <script type="module" src="../src/js/three-scene.js"></script>
-    <script src="../src/js/ui.js"></script>
+    <script src="../src/js/ui.js?v=2"></script>
+    <script>
+        (function () {
+            var toast = document.getElementById('fab-toast');
+            var hideTimer = null;
+            document.querySelectorAll('[data-fab-coming-soon="true"]').forEach(function (btn) {
+                btn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (!toast) return;
+                    toast.classList.add('is-visible');
+                    clearTimeout(hideTimer);
+                    hideTimer = setTimeout(function () {
+                        toast.classList.remove('is-visible');
+                    }, 2400);
+                });
+            });
+
+            var activeCard = null;
+
+            function stopStream(card) {
+                if (!card) return;
+                card.classList.remove('is-streaming');
+                var slot = card.querySelector('.plugin-video-slot');
+                if (slot) slot.innerHTML = '';
+                if (activeCard === card) {
+                    activeCard = null;
+                }
+            }
+
+            function startStream(card) {
+                var ytId = card.getAttribute('data-yt-id');
+                if (!ytId) return;
+                if (activeCard && activeCard !== card) {
+                    stopStream(activeCard);
+                }
+                if (activeCard === card) return;
+
+                var slot = card.querySelector('.plugin-video-slot');
+                if (!slot) return;
+
+                activeCard = card;
+
+                var iframe = document.createElement('iframe');
+                iframe.className = 'plugin-hover-iframe';
+                iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(ytId)
+                    + '?autoplay=1&mute=1&playsinline=1&controls=0&loop=1&playlist='
+                    + encodeURIComponent(ytId)
+                    + '&modestbranding=1&rel=0&cc_load_policy=0&iv_load_policy=3&disablekb=1&fs=0&vq=medium';
+                iframe.title = (card.getAttribute('data-yt-title') || 'Plugin') + ' Preview';
+                iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+                iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+                iframe.setAttribute('tabindex', '-1');
+
+                iframe.addEventListener('load', function () {
+                    if (activeCard === card) {
+                        card.classList.add('is-streaming');
+                    }
+                });
+
+                slot.innerHTML = '';
+                slot.appendChild(iframe);
+            }
+
+            document.querySelectorAll('.plugin-button-card[data-yt-id]').forEach(function (card) {
+                card.addEventListener('mouseenter', function () {
+                    startStream(card);
+                });
+                card.addEventListener('mouseleave', function () {
+                    stopStream(card);
+                });
+            });
+
+            document.addEventListener('visibilitychange', function () {
+                if (document.hidden && activeCard) {
+                    stopStream(activeCard);
+                }
+            });
+        })();
+    </script>
 </body>
 
 </html>
