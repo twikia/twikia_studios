@@ -28,6 +28,29 @@ function initWebsite() {
 
     // Initialize video autoplay functionality
     initVideoAutoplay();
+
+    // Initialize quick-cut slideshow for plugins quadrant card
+    initPluginsSlideshow();
+}
+
+/**
+ * Cycles through plugins map screenshots with crisp hard cuts.
+ */
+function initPluginsSlideshow() {
+    const frames = document.querySelectorAll('.plugins-slideshow .card-slideshow-frame');
+    if (frames.length <= 1) {
+        return;
+    }
+
+    let currentIndex = 0;
+    setInterval(() => {
+        if (document.hidden) {
+            return;
+        }
+        frames[currentIndex].classList.remove('is-active');
+        currentIndex = (currentIndex + 1) % frames.length;
+        frames[currentIndex].classList.add('is-active');
+    }, 650);
 }
 
 // Initialize navigation

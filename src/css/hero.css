@@ -208,7 +208,7 @@
 }
 
 /* Card Size Variations - Visual Hierarchy */
-/* Steam - Most Important (Largest) */
+/* Videos - Most Important (Largest) */
 .quadrant-card.top-left {
     width: 300px;
     height: 170px;
@@ -220,13 +220,13 @@
     height: 155px;
 }
 
-/* Videos - Third Priority (Medium) */
+/* Games - Third Priority (Medium) */
 .quadrant-card.bottom-left {
     width: 250px;
     height: 145px;
 }
 
-/* Games - Fourth Priority (Standard) */
+/* Plugins - Fourth Priority (Standard) */
 .quadrant-card.bottom-right {
     width: 230px;
     height: 135px;
@@ -279,25 +279,14 @@
     transform: scale(1.01);
 }
 
-/* Crossfading screenshot preview for multi-product quadrant card */
-.card-preview-frame {
+/* Quick-cut slideshow frames for plugins quadrant card */
+.card-slideshow-frame {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.card-slideshow-frame.is-active {
     opacity: 1;
-}
-
-.card-preview-frame--alt {
-    animation: cardPreviewSwap 8s ease-in-out infinite;
-}
-
-@keyframes cardPreviewSwap {
-    0%, 42% {
-        opacity: 0;
-    }
-    50%, 92% {
-        opacity: 1;
-    }
-    100% {
-        opacity: 0;
-    }
 }
 
 
