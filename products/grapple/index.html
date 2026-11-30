@@ -72,6 +72,8 @@ h2 {
 }
 h3 { font-size: 17px; margin: 18px 0 6px; color: #f4f8fc; }
 p { margin: 8px 0 12px; }
+ul, ol { margin: 8px 0 14px; padding-left: 22px; }
+li { margin: 5px 0; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 code {
@@ -84,10 +86,17 @@ code {
 }
 pre {
   background: #121820;
+  border: 1px solid var(--border);
   padding: 14px 16px;
   border-radius: 8px;
   overflow-x: auto;
   font-size: 13px;
+  margin: 10px 0 16px;
+}
+pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
 }
 img {
   display: block;
@@ -121,10 +130,45 @@ img.folder-shot { width: 100%; max-width: 720px; margin: 10px 0 6px; }
   color: var(--text);
 }
 .demo-highlight strong { color: #7ee787; }
-.folder-caption {
-  color: var(--muted);
-  font-size: 13.5px;
-  margin: 0 0 14px;
+.callout-warn {
+  margin: 14px 0 18px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: rgba(240, 168, 48, 0.12);
+  border: 1px solid rgba(240, 168, 48, 0.38);
+  color: var(--text);
+}
+.callout-warn strong { color: #ffd480; }
+.callout-info {
+  margin: 14px 0 18px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: rgba(88, 166, 255, 0.10);
+  border: 1px solid rgba(88, 166, 255, 0.32);
+  color: var(--text);
+}
+.callout-info strong { color: #a5d6ff; }
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 14px 0 24px;
+}
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.panel h3 {
+  margin-top: 0;
+  font-size: 16px;
+}
+.panel ol, .panel ul {
+  margin-bottom: 0;
+}
+@media (max-width: 820px) {
+  .two-col { grid-template-columns: 1fr; }
 }
 .caption {
   color: var(--muted);
@@ -151,17 +195,6 @@ img.folder-shot { width: 100%; max-width: 720px; margin: 10px 0 6px; }
   gap: 6px;
 }
 .toc a { display: block; font-size: 14px; }
-.toc a.toc-ext-link { display: inline-flex; align-items: center; gap: 6px; }
-.ext-icon { display: inline-block; vertical-align: middle; flex-shrink: 0; opacity: 0.85; }
-.detailed-docs-cta {
-  margin: 22px 0 32px;
-  padding: 16px 20px;
-  border-radius: 10px;
-  background: linear-gradient(90deg, rgba(88, 166, 255, 0.14), rgba(63, 185, 80, 0.08));
-  border: 1px solid rgba(88, 166, 255, 0.32);
-}
-.detailed-docs-cta a { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
-.detailed-docs-cta .cta-sub { color: var(--muted); font-size: 13.5px; margin: 4px 0 12px; }
 .boundary {
   margin: 42px 0 32px;
   padding: 18px 22px;
@@ -185,12 +218,127 @@ img.folder-shot { width: 100%; max-width: 720px; margin: 10px 0 6px; }
   margin: 0;
   flex: 0 1 auto;
 }
+.filter-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.filter-input {
+  flex: 1 1 260px;
+  background: #121820;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  outline: none;
+}
+.filter-input:focus {
+  border-color: var(--accent);
+}
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.filter-btn {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.filter-btn:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+.filter-btn.active {
+  background: rgba(88, 166, 255, 0.18);
+  border-color: var(--accent);
+  color: #a5d6ff;
+}
+.download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(63, 185, 80, 0.16);
+  border: 1px solid rgba(63, 185, 80, 0.42);
+  color: #7ee787;
+  border-radius: 7px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.download-btn:hover {
+  background: rgba(63, 185, 80, 0.25);
+  text-decoration: none;
+}
+.filter-status {
+  font-size: 12.5px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.module-group {
+  margin: 14px 0 20px;
+}
+.module-group:first-child {
+  margin-top: 0;
+}
+.module-group h2 {
+  margin-top: 10px;
+}
+.scroll-panel {
+  max-height: min(680px, 68vh);
+  overflow-y: auto;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(15, 20, 26, 0.45);
+  scrollbar-width: thin;
+  scrollbar-color: #364556 #121820;
+}
+.scroll-panel::-webkit-scrollbar {
+  width: 9px;
+}
+.scroll-panel::-webkit-scrollbar-track {
+  background: #121820;
+  border-radius: 8px;
+}
+.scroll-panel::-webkit-scrollbar-thumb {
+  background: #364556;
+  border-radius: 8px;
+  border: 2px solid #121820;
+}
+.scroll-panel::-webkit-scrollbar-thumb:hover {
+  background: #4b5e74;
+}
 .grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 16px;
   grid-auto-flow: dense;
-  margin: 14px 0 26px;
+  margin: 12px 0 22px;
 }
 .card {
   background: var(--surface);
@@ -202,13 +350,81 @@ img.folder-shot { width: 100%; max-width: 720px; margin: 10px 0 6px; }
 .card.small { grid-column: span 2; }
 .card.medium { grid-column: span 3; }
 .card.large { grid-column: span 6; }
-.card h3 { margin: 0 0 8px; font-size: 15px; }
+.card h3 { margin: 0 0 8px; font-size: 15px; word-break: break-word; }
 .card img { margin: 0 0 10px; max-width: 100%; align-self: flex-start; }
 .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+.card p + p { margin-top: 6px; }
 .card ul { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--text); }
 .card li { margin: 4px 0; }
+.api-card {
+  border: 1px solid var(--border);
+}
+.api-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+.api-tag {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--surface-2);
+  color: var(--accent);
+}
+.tag-class { color: #7ee787; background: rgba(63, 185, 80, 0.14); }
+.tag-prop { color: #a5d6ff; background: rgba(88, 166, 255, 0.14); }
+.tag-method { color: #d2a8ff; background: rgba(188, 140, 255, 0.14); }
+.tag-delegate { color: #ffd480; background: rgba(240, 168, 48, 0.16); }
+.tag-type { color: #ffa657; background: rgba(255, 166, 87, 0.14); }
+.tag-arch { color: #79c0ff; background: rgba(121, 192, 255, 0.14); }
+.tag-dep { color: #7ee787; background: rgba(63, 185, 80, 0.14); }
+.api-owner {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-family: Consolas, "Cascadia Mono", monospace;
+}
+.api-meta {
+  font-size: 12.5px !important;
+  color: #c5d1df !important;
+  margin-bottom: 6px !important;
+}
 @media (max-width: 820px) {
   .grid .small, .grid .medium, .grid .large { grid-column: span 6; }
+}
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0 22px;
+}
+details.faq-item, details.changelog-dropdown {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+details.faq-item summary, details.changelog-dropdown summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #f4f8fc;
+  font-size: 15px;
+}
+details.faq-item p {
+  margin: 10px 0 2px;
+  color: #cdd8e5;
+  font-size: 14px;
+}
+details.changelog-dropdown {
+  margin: 14px 0 28px;
+}
+details.changelog-dropdown ul {
+  margin: 10px 0 4px;
 }
 .media-links {
   margin: 10px 0 20px;
@@ -295,46 +511,101 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
       <img class="brand-icon-lg" src="Docs/Images/twikia-studios-logo.png" alt="Twikia Studios" />
       <div>
         <h1>Grapple (v1.3.0) - User Guide</h1>
-        <p class="byline">By <strong>Twikia Studios</strong> &middot; UE 5.5 - 5.8 &middot; &copy; 2026 Twikia Studios</p>
+        <p class="byline">By <strong>Twikia Studios</strong> &middot; UE 5.5 - 5.8 &middot; &copy; 2026 Twikia Studios &middot; <a href="https://discord.com/channels/1404270114395914301/1576331468744036492" target="_blank" rel="noopener noreferrer">Discord Support</a></p>
       </div>
     </div>
-    <p class="pitch">Blueprint and C++ friendly grappling hook physics with options exposed cleanly in the Details panel, and everything tunable across C++, Blueprints, and Details panels. Swing around corners with WASD steering, pull across arenas, filter grappleable surfaces by custom Trace Channel, gate entry with a simple bool, and render a live sagging rope tether.</p>
+    <p class="pitch">Blueprint and C++ friendly grappling hook physics with every setting tunable across C++, Blueprints, and the Details panel.</p>
 
     <div class="toc">
       <strong>Quick Navigation</strong>
       <div class="toc-list">
-        <a href="#setup">Setup</a><a href="#extras-wiring">Extras A - Tether Rope, Camera &amp; Surface/Input Wiring</a><a href="#extras-callbacks">Extras B - Event Callbacks</a><a href="#extras-queries">Extras C - Triggers, Queries &amp; Contracts</a><a href="#api-reference">Appendix - API Reference</a>
+        <a href="#demo">1. Immediate First-Person Demo Map</a><a href="#setup">2. Installation &amp; Character Setup (Blueprint &amp; C++)</a><a href="#level-camera-setup">3. Level Collision, Traces &amp; Camera Setup</a><a href="#module-reference">4. Grapple Reference (Blueprint Nodes, Rope &amp; Callbacks)</a><a href="#troubleshooting">5. Troubleshooting FAQ &amp; Changelog</a><a href="#api-reference">6. API Reference &amp; Dependencies</a>
       </div>
     </div>
 
-    <h2 id="demo">Immediate First-Person Demo Map</h2>
-    <div class="demo-highlight"><strong>No setup needed:</strong> Open <code>/Grapple/Examples/Maps/GrappleDemo</code> and press <strong>Play (PIE)</strong>. All functionality will work out of the box in the demo for testing.</div>
+    <h2 id="demo">1. Immediate First-Person Demo Map</h2>
     <img class="hero" src="Docs/Images/thumb_demo.jpg" alt="Grapple Demo" />
+    <div class="demo-highlight"><strong>No setup needed:</strong> Open <code>/Grapple/Examples/Maps/GrappleDemo</code> and press <strong>Play (PIE)</strong>. All functionality will work out of the box in the demo for testing.</div>
     <div class="folder-row"><img class="folder-shot" src="Docs/Images/demo_folder.png" alt="Content Browser: Blueprints" /><img class="folder-shot" src="Docs/Images/demo_map_folder.png" alt="Content Browser: Demo Map" /></div>
-    
+    <div class="callout-warn"><strong>Can't find the folder?</strong> In the Content Browser, click <strong>Settings</strong> (gear icon) and enable <strong>Show Plugin Content</strong> so the <code>Grapple</code> folder appears.</div>
     <table><thead><tr><th>Input</th><th>Action</th></tr></thead><tbody><tr><td><code>WASD / Mouse</code></td><td>Move, steer your pendulum swing in mid-air, and look around</td></tr><tr><td><code>SpaceBar</code></td><td>Jump off the ground before launching your grapple</td></tr><tr><td><code>Q or E or LMB or RMB (Hold)</code></td><td>Fire the grapple toward your crosshair, hold to swing and pull, release to detach</td></tr></tbody></table>
     
 
-    <h2 id="setup">Setup</h2>
+    <h2 id="setup">2. Installation &amp; Character Setup (Blueprint &amp; C++)</h2>
+    <div class="two-col">
+      <div class="panel">
+        <h3>Option A: Fab Library</h3>
+        <ol><li>Open <strong>Epic Games Launcher &gt; Fab Library</strong> (or the <strong>Fab plugin</strong> inside Unreal Editor) and click <strong>Install to Engine</strong> for your target UE version.</li><li>Open your project, go to <strong>Edit &gt; Plugins &gt; Installed</strong>, search for <strong>Grapple</strong>, and check <strong>Enabled</strong>.</li><li>Restart Unreal Editor when prompted.</li></ol>
+      </div>
+      <div class="panel">
+        <h3>Option B: Manual Project Install (Source / UE 5.5 - 5.8)</h3>
+        <ol><li>Copy the <code>Grapple</code> folder into <code>&lt;YourProject&gt;/Plugins/Grapple/</code>.</li><li>Confirm the built-in <strong>Enhanced Input</strong> plugin is enabled under <strong>Edit &gt; Plugins</strong>.</li><li>Launch the project (or regenerate project files) and allow Unreal Editor to compile <code>GrappleRuntime</code>.</li></ol>
+      </div>
+    </div>
     <div class="step"><h3>Step 1: Add Grapple to Your Character</h3><p>Copy <code>Grapple</code> into <code>Plugins/</code>, enable it, and drag <strong>Grapple</strong> onto your <code>ACharacter</code>, then assign <code>InputMappingContext</code> and <code>IA_Grapple</code> in Details (<code>InputMappingContext</code> is optional if your character already registers one; change <strong>Trace Channel</strong> to a custom <code>Grapple</code> trace profile in Project Settings so surfaces set to <code>Ignore</code> do not respond).</p><div class="setup-visuals"><img src="Docs/Images/Nodes/node_add_grapple_component.png" alt="Add Grapple to Your Character" /><img src="Docs/Images/Nodes/details_grapple_setup.png" alt="Add Grapple to Your Character Details" /></div></div><div class="step"><h3>Step 2: Add Camera FX (Optional)</h3><p>Drag in <strong>Grapple Camera FX</strong> to lean camera roll and widen FOV smoothly while swinging.</p><div class="setup-visuals"><img src="Docs/Images/Nodes/node_add_grapple_camerafx.png" alt="Add Camera FX (Optional)" /><img src="Docs/Images/Nodes/details_grapple_camerafx.png" alt="Add Camera FX (Optional) Details" /></div></div>
+    <table><thead><tr><th>Input Action</th><th>Required Value Type</th><th>Where Assigned &amp; Behavior</th></tr></thead><tbody><tr><td><code>IA_Move</code>, <code>IA_Look</code>, <code>IA_Jump</code></td><td><code>Axis2D</code> / <code>Digital (bool)</code></td><td>Keep wired in your Character Blueprint (or C++ character). <code>Grapple</code> reads movement steering from your character and leaves look/move/jump as character behavior.</td></tr><tr><td><code>IA_Grapple</code></td><td><code>Digital (bool)</code></td><td>Assign under <code>Grapple &gt; Configs|Input</code> (with optional <code>InputMappingContext</code>). <code>Started</code> calls <code>TryEnterGrapple()</code>; <code>Completed</code>/<code>Canceled</code> calls <code>ExitGrapple()</code>. Leave unset to drive those nodes manually in Blueprint.</td></tr></tbody></table>
+        <div class="step" id="cpp-setup">
+      <h3>C++ Setup: Build.cs &amp; Header Include</h3>
+      <p>To use <strong>Grapple</strong> directly from C++, add the runtime module (<code>GrappleRuntime</code>) in your project's <code>&lt;ProjectName&gt;.Build.cs</code> and include <code>UGrappleComponent</code> (plus optional <code>UGrappleCameraFXComponent</code> and <code>AGrappleSplineActor</code>) in your character header/source:</p>
+      <pre><code>// &lt;ProjectName&gt;.Build.cs (plugin name is Grapple; runtime C++ module name is GrappleRuntime)
+PublicDependencyModuleNames.Add(&quot;GrappleRuntime&quot;);</code></pre>
+      <pre><code>// In your ACharacter .h / .cpp
+#include &quot;Grapple/GrappleComponent.h&quot;
+#include &quot;Grapple/GrappleCameraFXComponent.h&quot;
+
+// Optional: attach in your ACharacter constructor
+Grapple = CreateDefaultSubobject&lt;UGrappleComponent&gt;(TEXT(&quot;Grapple&quot;));
+GrappleCameraFX = CreateDefaultSubobject&lt;UGrappleCameraFXComponent&gt;(TEXT(&quot;GrappleCameraFX&quot;));</code></pre>
+    </div>
 
     <div class="boundary" id="end-setup">
       <h2>End of Setup</h2>
-      <p>Your players can now latch, pull, and swing consistently at any framerate. Everything below lets you spawn the live tether rope spline, gate grappling with a simple bool, filter surfaces via a custom Trace Channel, customize audio/FX events, and polish HUD cooldown meters.</p>
+      <p>Your players can now latch, pull, and swing consistently at any framerate. Everything below covers trace channel filtering, third-person and multi-camera setup, tether rope wiring, Blueprint events, troubleshooting, and the full searchable API reference.</p>
+    </div>
+    
+    <h2 id="level-camera-setup">3. Level Collision, Traces &amp; Camera Setup</h2>
+    <h3 id="collision-rules">Trace Channels, Collision Filtering &amp; Anchor Rules</h3>
+    <div class="setup-visuals"><img src="Docs/Images/Nodes/details_grapple_tuning.png" alt="Grapple Configs, Trace Channel, and Tuning Details" /></div>
+    <table><thead><tr><th>System</th><th>Trace Channel / Query</th><th>Requirements &amp; Level Setup Rules</th></tr></thead><tbody><tr><td><strong>Default Grapple Line Trace</strong> (<code>TrySetGrapple</code>)</td><td><code>Visibility</code> (<code>ECC_Visibility</code>) single line trace out to <code>GrappleLength</code> (<code>7000 cm</code> default)</td><td>Any mesh or actor that <strong>Blocks <code>Visibility</code></strong> can be grappled with zero actor tags required. The owning character and registered <code>AGrappleSplineActor</code> are ignored automatically. Set trigger volumes, fog boxes, foliage, and invisible blockers to <strong>Ignore <code>Visibility</code></strong> so they do not stop grapple rays mid-air.</td></tr><tr><td><strong>Custom <code>Grapple</code> Trace Channel</strong> (Recommended)</td><td>Custom Trace Channel created in <strong>Project Settings &gt; Engine &gt; Collision &gt; Trace Channels</strong></td><td>Create a dedicated <code>Grapple</code> channel (default <code>Block</code> or <code>Ignore</code>) and select it in <strong>Trace Channel</strong> under <code>Configs</code>. Set non-grappleable walls, ceilings, or slippery props to <strong>Ignore</strong> that channel so shots pass cleanly through or reject invalid surfaces.</td></tr><tr><td><strong>Auto-Release &amp; Permission Gate</strong> (<code>StopDistance</code>, <code>bGrappleAllowed</code>)</td><td>World distance check + boolean runtime gate</td><td>Grapple detaches automatically when distance to <code>GrapplePoint</code> falls below <code>StopDistance</code> (<code>250 cm</code> default) or <code>GrappleDuration</code> expires. Call <code>SetGrappleAllowed(false)</code> during stun, low stamina, or no-grapple zones (detaches active tethers immediately).</td></tr></tbody></table>
+
+    <h3 id="camera-setup">Camera Setup, Third-Person Rigs &amp; Custom View Origins</h3>
+    <div class="callout-info">
+      <strong>Default Auto-Binding &amp; Screen-Center Aim:</strong> On <code>BeginPlay()</code>, <code>UGrappleCameraFXComponent</code> automatically finds the first <code>UCameraComponent</code> on your character, caches <code>OriginalFOV</code>, and drives roll via <code>PlayerController-&gt;ControlRotation</code> when <code>bUsePawnControlRotation = true</code> (or the camera's parent <code>USpringArmComponent</code> / relative rotation when false). <code>TrySetGrapple</code> traces from <code>PlayerController-&gt;GetPlayerViewPoint()</code> by default.
+      <ul><li><strong>First-Person vs Third-Person Rigs:</strong> For standard FPS cameras with <code>bUsePawnControlRotation = true</code>, roll applies smoothly and resets to <code>0</code> on detach and <code>EndPlay()</code>. In Third-Person rigs where the <code>SpringArm</code> uses Pawn Control Rotation and the child <code>Camera</code> does not, pass both explicitly: <code>BindCameraReferences(Camera, SpringArm)</code> so roll does not conflict.</li><li><strong>Multi-Camera / ADS / Runtime Camera Swaps:</strong> Whenever switching active cameras (FPS/TPS toggle, ADS zoom, vehicle exit), call <code>BindCameraReferences(NewCamera, OptionalRotationTarget)</code> so <code>OriginalFOV</code> and roll re-bind to the active camera immediately.</li><li><strong>Custom Aim Origin or Shoulder Offset (<code>IGrappleCharacterContract</code>):</strong> Implement <code>IGrappleCharacterContract</code> (<code>#include "Grapple/GrappleContract.h"</code>: <code>GetGrappleViewLocation</code>, <code>GetGrappleViewForward</code>, <code>GetGrappleRightVector</code>, <code>GetGrappleMoveInput</code>, <code>GetGrappleAnchorOrigin</code>) on your character to offset trace origins or anchor the rope to a specific hand or launcher socket.</li></ul>
+    </div>
+    <div class="setup-visuals stacked"><img src="Docs/Images/Nodes/node_wire_bind_camera_refs.png" alt="Bind Camera References Blueprint Graph" /></div>
+
+    <h2 id="module-reference">4. Grapple Reference (Blueprint Nodes, Rope &amp; Callbacks)</h2>
+    <div class="filter-bar">
+      <div class="filter-controls">
+        <input id="node-search" class="filter-input" type="search" placeholder="Search 16 Grapple nodes, callbacks, or wiring guides (e.g. Spline, Camera, Allowed, Cooldown)..." aria-label="Filter Grapple nodes" />
+        <div class="filter-pills" role="group" aria-label="Module category filter">
+          <button type="button" class="filter-btn node-filter-btn active" data-filter="all">All (16)</button><button type="button" class="filter-btn node-filter-btn" data-filter="wiring">Wiring &amp; Rope (4)</button><button type="button" class="filter-btn node-filter-btn" data-filter="callbacks">Callbacks (3)</button><button type="button" class="filter-btn node-filter-btn" data-filter="queries">Triggers &amp; Queries (9)</button>
+        </div>
+      </div>
+      <div class="filter-status">
+        <span id="filter-count">Showing 16 of 16 items</span>
+      </div>
     </div>
 
-    <h2 id="extras-wiring">Extras A - Tether Rope, Camera &amp; Surface/Input Wiring</h2>
+    <div class="scroll-panel" id="module-scroll">
+    <div class="module-group" data-group="wiring">
+<h2 id="extras-wiring">Extras A - Tether Rope, Camera &amp; Surface/Input Wiring</h2>
 <div class="grid">
 <div class="card large"><h3>Spawn &amp; Attach Spline Actor</h3><img src="Docs/Images/Nodes/node_wire_spawn_attach_spline.png" alt="Spawn &amp; Attach Spline Actor" /><p>Spawn <code>AGrappleSplineActor</code>, attach it to your character, and pass it into <code>SetSplineActor</code> so the rope renders automatically on every shot.</p><ul><li><strong>Thickness &amp; Heaviness</strong>: adjust rope width and mid-air curve sag</li><li><strong>Velocity Stiffness</strong>: tighten the rope dynamically as pull speed rises</li></ul></div>
 <div class="card large"><h3>Gate Grapple Entry with a Simple Bool</h3><img src="Docs/Images/Nodes/node_wire_grapple_allowed.png" alt="Gate Grapple Entry with a Simple Bool" /><p>Toggle <code>SetGrappleAllowed</code> dynamically from combat, stamina, or trigger volumes to lock out grappling on demand and read <code>IsGrappleAllowed</code> for HUD feedback.</p><ul><li><strong>Custom Trace Channel Filtering</strong>: create a <code>Grapple</code> trace channel in Project Settings, assign it to <strong>Trace Channel</strong> in Details, and set non-grappleable walls to <code>Ignore</code> so rays pass through or reject them cleanly</li></ul></div>
-<div class="card medium"><h3>Bind Explicit Camera Targets</h3><img src="Docs/Images/Nodes/node_wire_bind_camera_refs.png" alt="Bind Explicit Camera Targets" /><p>Use <code>BindCameraReferences</code> when your character has multiple camera rigs.</p></div>
+<div class="card medium"><h3>Bind Explicit Camera Targets</h3><img src="Docs/Images/Nodes/node_wire_bind_camera_refs.png" alt="Bind Explicit Camera Targets" /><p>Use <code>BindCameraReferences</code> when your character has multiple camera rigs or a Third-Person <code>SpringArm</code>.</p></div>
 <div class="card medium"><h3>Explicit Use of the Grapple</h3><img src="Docs/Images/Nodes/node_wire_grapple_input.png" alt="Explicit Use of the Grapple" /><p>Prefer Blueprint Enhanced Input events over Details bindings? Wire your input directly to <code>TryEnterGrapple</code> and <code>ExitGrapple</code>.</p></div>
-</div><h2 id="extras-callbacks">Extras B - Event Callbacks</h2>
+</div>
+</div><div class="module-group" data-group="callbacks">
+<h2 id="extras-callbacks">Extras B - Event Callbacks</h2>
 <div class="grid">
 <div class="card small"><h3>OnGrappleStateChanged</h3><img src="Docs/Images/Nodes/node_cb_on_grapple_state_changed.png" alt="OnGrappleStateChanged" /><p>Broadcasts true on latch and false on release.</p></div>
 <div class="card small"><h3>OnGrappleEntered</h3><img src="Docs/Images/Nodes/node_cb_on_grapple_entered.png" alt="OnGrappleEntered" /><p>Provides the exact world anchor coordinates on attach.</p></div>
 <div class="card small"><h3>OnGrappleExited</h3><img src="Docs/Images/Nodes/node_cb_on_grapple_exited.png" alt="OnGrappleExited" /><p>Reports cooldown duration when the grapple detaches.</p></div>
-</div><h2 id="extras-queries">Extras C - Triggers, Queries &amp; Contracts</h2>
+</div>
+</div><div class="module-group" data-group="queries">
+<h2 id="extras-queries">Extras C - Triggers, Queries &amp; Contracts</h2>
 <div class="grid">
 <div class="card small"><h3>TryEnterGrapple</h3><img src="Docs/Images/Nodes/node_trig_try_enter_grapple.png" alt="TryEnterGrapple" /><p>Ray-casts along view direction and latches onto targets.</p></div>
 <div class="card small"><h3>ExitGrapple</h3><img src="Docs/Images/Nodes/node_trig_exit_grapple.png" alt="ExitGrapple" /><p>Releases tether, hides rope, and starts cooldown.</p></div>
@@ -346,17 +617,109 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
 <div class="card small"><h3>GetGrapplePoint</h3><img src="Docs/Images/Nodes/node_pure_get_grapple_point.png" alt="GetGrapplePoint" /><p>Returns current anchor coordinates in world space.</p></div>
 <div class="card small"><h3>IGrappleCharacterContract</h3><img src="Docs/Images/Nodes/node_iface_grapple_contract.png" alt="IGrappleCharacterContract" /><p>Supply custom eye origin, aim forward, or swing input.</p></div>
 </div>
+</div>
+    </div>
     
 
-    <h2 id="api-reference">Appendix - API Reference</h2>
-    <p class="caption">This table highlights the primary entry points. Additional properties, helper functions, Blueprint nodes, and native C++ APIs are available in Unreal Editor Details panels, Blueprint context menus, and the plugin C++ headers.</p>
-    <table><thead><tr><th>Name</th><th>Type</th><th>Inputs / Outputs</th><th>Functionality</th></tr></thead><tbody><tr><td><code>UGrappleComponent</code></td><td>Component</td><td>In: Owner <code>ACharacter</code><br />In: <code>IA_Grapple</code>, <code>TraceChannel</code></td><td>Handles anchor traces (supporting custom <code>Grapple</code> trace profiles to exclude non-grapple surfaces), exponential pull + swing forces, <code>bGrappleAllowed</code> gate, and cooldown timers</td></tr><tr><td><code>UGrappleCameraFXComponent</code></td><td>Component</td><td>In: <code>Camera</code> / <code>SpringArm</code><br />In: Profile tunables</td><td>Smoothly tilts camera roll toward the tether and expands FOV while airborne</td></tr><tr><td><code>AGrappleSplineActor</code> / <code>CalculateSpline</code></td><td>Actor / Callable</td><td>In: <code>TargetLocationLocal</code><br />In: <code>PlayerVelocityLocal</code></td><td>Procedural sag-curved rope mesh updated seamlessly from attach to release</td></tr><tr><td><code>TryEnterGrapple</code> / <code>ExitGrapple</code></td><td>Callable</td><td>Return: <code>bool bAttached</code></td><td>Launches aim trace to latch onto valid geometry, or detaches and arms cooldown</td></tr><tr><td><code>SetGrappleAllowed</code> / <code>IsGrappleAllowed</code></td><td>Callable / Pure</td><td>In: <code>bool bAllowed</code><br />Return: <code>bool</code></td><td>Simple boolean gate controlling whether grapple entry is allowed (detaches active grapple when disabled)</td></tr><tr><td><code>TrySetGrapple</code> / <code>ComputeGrappleForces</code></td><td>Callable</td><td>Out: <code>OutImpactPoint</code><br />Return: <code>FVector</code> / <code>bool</code></td><td>Runs view raycasts on <code>TraceChannel</code> and computes radial pull + <code>WASD</code> perpendicular swing impulses</td></tr><tr><td><code>SetSplineActor</code> / <code>BindCameraReferences</code></td><td>Callable</td><td>In: <code>SplineActor</code><br />In: <code>Camera</code>, <code>Target</code></td><td>Connects custom tether rope actors and explicit camera/spring-arm rigs</td></tr><tr><td><code>IsGrappling</code> / <code>IsOnCooldown</code> / <code>GetCooldownRemainingRatio</code> / <code>GetGrapplePoint</code></td><td>Pure</td><td>Return: <code>bool</code> / <code>float</code> / <code>FVector</code></td><td>Inspect tether state, <code>[0..1]</code> readiness for crosshair tinting, and anchor position</td></tr><tr><td><code>VectorFrameRateCorrection</code></td><td>Pure</td><td>In: <code>BaseImpulse</code>, <code>DeltaTime</code><br />Return: <code>FVector</code></td><td>Keeps pull and swing arc distances identical across any frame rate</td></tr><tr><td><code>OnGrappleStateChanged</code> / <code>OnGrappleEntered</code> / <code>OnGrappleExited</code></td><td>Events</td><td>Out: <code>bIsGrappling</code><br />Out: <code>GrapplePoint</code> / <code>Cooldown</code></td><td>Fires hook attach sparks, rope tension loops, and detach wind-down cues</td></tr></tbody></table>
+    <h2 id="troubleshooting">5. Troubleshooting FAQ</h2>
+    <p class="caption">Need help or want to report a bug? Ask directly in the <a href="https://discord.com/channels/1404270114395914301/1576331468744036492" target="_blank" rel="noopener noreferrer">Twikia Studios Discord Support Channel</a>.</p>
+    <div class="faq-list">
+      <details class="faq-item"><summary>Demo folder or GrappleDemo map is not visible in Content Browser</summary><p>In the Unreal Editor Content Browser, click <strong>Settings</strong> (gear icon) and check <strong>Show Plugin Content</strong>. Then open <code>Plugins &gt; Grapple Content &gt; Examples &gt; Maps &gt; GrappleDemo</code>.</p></details>
+      <details class="faq-item"><summary>Grapple ray hits invisible trigger volumes, glass, or non-grappleable surfaces</summary><p>By default <code>TraceChannel</code> uses <code>ECC_Visibility</code>. Either set trigger volumes/glass/fog boxes to <strong>Ignore <code>Visibility</code></strong>, or create a dedicated <code>Grapple</code> Trace Channel in <strong>Project Settings &gt; Collision</strong>, assign it on <code>Grapple</code> in Details, and set non-grappleable geometry to <strong>Ignore</strong>.</p></details>
+      <details class="faq-item"><summary>Tether rope spline does not appear when grappling</summary><p><code>UGrappleComponent</code> does not spawn a rope actor automatically unless you spawn <code>AGrappleSplineActor</code> (or your own <code>IGrappleSplineContract</code> actor), attach it to your character, and register it via <code>SetSplineActor</code> on <code>BeginPlay</code>.</p></details>
+      <details class="faq-item"><summary>Camera roll or FOV does not apply on Third-Person or multi-camera characters</summary><p>Call <code>GrappleCameraFX-&gt;BindCameraReferences(Camera, SpringArm)</code> whenever spawning or swapping cameras. Ensure <code>OriginalFOV</code> reflects your active camera's default FOV.</p></details>
+      <details class="faq-item"><summary>Grapple input does not trigger on my custom Character</summary><p>Ensure <strong>Enhanced Input</strong> is enabled, <code>IA_Grapple</code> uses <code>Digital (bool)</code>, your Character is locally possessed by a <code>PlayerController</code>, and either <code>InputMappingContext</code> is assigned on <code>Grapple</code> or already added by your Character/Controller.</p></details>
+    </div>
 
-    <div class="detailed-docs-cta">
-      <strong>Need the complete technical reference?</strong>
-      <p><a href="Grapple_API_Reference.md" download="Grapple_API_Reference.md">Download Detailed Methods &amp; APIs (.md) &darr;</a></p>
-      <p class="cta-sub">An outline of all technical details, classes, Details panel variables, Blueprint/C++ methods, delegates, and interfaces &mdash; ready for offline reference or your AI assistant.</p>
-      <p>Need setup help or want to report a bug? Ask in the <a href="https://discord.com/channels/1404270114395914301/1576331468744036492" target="_blank" rel="noopener noreferrer">Twikia Studios Discord Support Channel <svg class="ext-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2Zm6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1Z"/></svg></a>.</p>
+    <details class="changelog-dropdown" id="changelog">
+      <summary>Changelog - v1.3.0</summary>
+      <ul><li>Added <code>TraceChannel</code> filtering support so custom collision channels cleanly include or ignore grappleable geometry.</li><li>Added <code>bGrappleAllowed</code> / <code>SetGrappleAllowed</code> / <code>IsGrappleAllowed</code> runtime gating and optional <code>InputMappingContext</code> handling when your character already registers mappings.</li><li>Added comprehensive C++ UHT tooltips, level trace and camera setup documentation, and searchable API reference integration.</li></ul>
+    </details>
+
+    <h2 id="api-reference">6. API Reference &amp; Dependencies</h2>
+    <div class="filter-bar">
+      <div class="filter-controls">
+        <input id="api-search" class="filter-input" type="search" placeholder="Search 67 API entries (classes, properties, methods, delegates, interfaces, dependencies)..." aria-label="Filter Grapple API Reference" />
+        <a class="download-btn" href="Docs/DetailedDocs.md" download="Grapple_v1.3.0_DetailedDocs.md">Download Detailed API (.md)</a>
+      </div>
+      <div class="filter-pills" role="group" aria-label="API category filter">
+        <button type="button" class="filter-btn api-filter-btn active" data-api-filter="all">All (67)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="architecture">Architecture (2)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="classes">Classes (3)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="properties">Properties (31)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="methods">Methods (15)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="delegates">Delegates (3)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="types">Interfaces &amp; Types (10)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="dependencies">Dependencies (3)</button>
+      </div>
+      <div class="filter-status">
+        <span id="api-filter-count">Showing 67 of 67 entries</span>
+      </div>
+    </div>
+
+    <div class="scroll-panel" id="api-scroll">
+      <div class="grid" id="api-grid">
+<div class="card medium api-card" data-api-cat="architecture"><div class="api-card-head"><span class="api-tag tag-arch">Architecture</span></div><h3>Architecture &amp; Core Systems</h3><p>Grapple is split into three focused runtime building blocks: UGrappleComponent (state machine, aim raycasts, exponential pull and WASD perpendicular swing forces, auto-release distance, duration timer, cooldown timer, and bGrappleAllowed runtime permission gate), UGrappleCameraFXComponent (smooth FOV widening and lateral camera roll toward the tether), and AGrappleSplineActor (procedural sagging rope spline and hook mesh).</p><p>Enhanced Input bindings are optional: assign InputMappingContext and IA_Grapple on UGrappleComponent for zero-graph input handling, or leave IA_Grapple unset and drive TryEnterGrapple() and ExitGrapple() directly from custom Blueprint or C++ handlers.</p></div>
+<div class="card medium api-card" data-api-cat="architecture"><div class="api-card-head"><span class="api-tag tag-arch">Architecture</span></div><h3>Physics, Framerate Independence &amp; Contracts</h3><p>All pull and swing impulses pass through VectorFrameRateCorrection(BaseImpulse, DeltaTime), normalizing movement to a 60 FPS reference step so swing arcs and pull distances remain identical across 30, 60, 120, and 240 FPS.</p><p>Custom pawns or rope actors can implement IGrappleCharacterContract, IGrappleSplineContract, and IGrappleListener to override view origin, aim direction, anchor socket location, or react to attach/detach events without subclassing.</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">GrappleCameraFXComponent.h</span></div><h3><code>UGrappleCameraFXComponent</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UActorComponent, public IGrappleListener</code></p><p>Smoothly tilts camera roll toward the grapple tether and widens FOV while swinging.</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">GrappleComponent.h</span></div><h3><code>UGrappleComponent</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UActorComponent</code></p><p>Standalone first-person grapple state, physics-inspired pull/swing, auto-release, and cooldown component for ACharacter owners.</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">GrappleSplineActor.h</span></div><h3><code>AGrappleSplineActor</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public AActor, public IGrappleSplineContract</code></p><p>Procedural sagging rope tether and hook actor implementing IGrappleSplineContract for UGrappleComponent.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGrappleCameraFXComponent</span></div><h3><code>GrappleFOVOffset</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Configs &middot; <strong>Default:</strong> <code>10.0f</code></p><p>Additional field-of-view offset in degrees added on top of OriginalFOV while grappling.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGrappleCameraFXComponent</span></div><h3><code>FOVEnterSpeed</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Configs &middot; <strong>Default:</strong> <code>8.0f</code></p><p>Interpolation speed used to blend camera FOV toward the widened grapple FOV on attach.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGrappleCameraFXComponent</span></div><h3><code>FOVExitSpeed</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Configs &middot; <strong>Default:</strong> <code>6.0f</code></p><p>Interpolation speed used to restore camera FOV back to OriginalFOV after detaching.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGrappleCameraFXComponent</span></div><h3><code>MaxCameraRollDegrees</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Configs &middot; <strong>Default:</strong> <code>12.0f</code></p><p>Maximum camera roll angle in degrees applied when swinging laterally relative to the grapple anchor.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGrappleCameraFXComponent</span></div><h3><code>RollInterpSpeed</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Configs &middot; <strong>Default:</strong> <code>8.0f</code></p><p>Interpolation speed used to smooth camera roll transitions during and after a grapple swing.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGrappleCameraFXComponent</span></div><h3><code>OriginalFOV</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> State &middot; <strong>Default:</strong> <code>90.0f</code></p><p>Baseline camera FOV in degrees captured from the bound UCameraComponent on BeginPlay.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGrappleCameraFXComponent</span></div><h3><code>TargetFOV</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> State &middot; <strong>Default:</strong> <code>90.0f</code></p><p>Current target FOV in degrees that the camera is interpolating toward.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGrappleCameraFXComponent</span></div><h3><code>CurrentGrappleRoll</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> State &middot; <strong>Default:</strong> <code>0.0f</code></p><p>Current camera roll offset in degrees applied by the grapple camera FX.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGrappleComponent</span></div><h3><code>GrappleLength</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Configs &middot; <strong>Default:</strong> <code>7000.0f</code></p><p>Maximum raycast distance in centimeters (cm) that the grapple can reach and latch onto geometry.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGrappleComponent</span></div><h3><code>GrappleDuration</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Configs &middot; <strong>Default:</strong> <code>2.0f</code></p><p>Maximum time in seconds that a single grapple tether can remain active before automatically detaching.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGrappleComponent</span></div><h3><code>GrappleStrengthMultiplier</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Configs &middot; <strong>Default:</strong> <code>1.0f</code></p><p>Global multiplier applied to both radial pull and pendulum swing forces (1.0 = default baseline strength).</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGrappleComponent</span></div><h3><code>SwingingStrength</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Configs|Tuning &middot; <strong>Default:</strong> <code>15.0f</code></p><p>Lateral acceleration strength applied when steering mid-air with WASD perpendicular to the tether line.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGrappleComponent</span></div><h3><code>PullStrength</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Configs|Tuning &middot; <strong>Default:</strong> <code>8.0f</code></p><p>Radial pull acceleration strength applied toward the anchor point while tethered.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGrappleComponent</span></div><h3><code>Cooldown</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Configs &middot; <strong>Default:</strong> <code>2.5f</code></p><p>Cooldown duration in seconds after detaching before the grapple can be fired again.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGrappleComponent</span></div><h3><code>StopDistance</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Configs &middot; <strong>Default:</strong> <code>250.0f</code></p><p>Distance threshold in centimeters (cm) from the anchor point at which the grapple automatically detaches on arrival.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGrappleComponent</span></div><h3><code>bGrappleAllowed</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> Configs &middot; <strong>Default:</strong> <code>true</code></p><p>Runtime permission gate controlling whether TryEnterGrapple and TrySetGrapple are allowed to acquire an anchor. Set to false cleanly via SetGrappleAllowed to block grappling during stamina depletion, hitstun, or scripted zones.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGrappleComponent</span></div><h3><code>TraceChannel</code></h3><p class="api-meta"><code>TEnumAsByte&lt;ECollisionChannel&gt;</code> &middot; <strong>Category:</strong> Configs &middot; <strong>Default:</strong> <code>ECC_Visibility</code></p><p>Collision trace channel used by TrySetGrapple when raycasting for valid anchor surfaces. Change this to a custom Grapple trace channel (configured in Project Settings &gt; Engine &gt; Collision) so specific walls, glass, or non-grapple surfaces set to Ignore do not respond to grapple traces.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGrappleComponent</span></div><h3><code>InputMappingContext</code></h3><p class="api-meta"><code>TObjectPtr&lt;UInputMappingContext&gt;</code> &middot; <strong>Category:</strong> Configs|Input &middot; <strong>Default:</strong> <code>-</code></p><p>Enhanced Input Mapping Context automatically registered on the local player when IA_Grapple is assigned.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGrappleComponent</span></div><h3><code>IA_Grapple</code></h3><p class="api-meta"><code>TObjectPtr&lt;UInputAction&gt;</code> &middot; <strong>Category:</strong> Configs|Input &middot; <strong>Default:</strong> <code>-</code></p><p>Enhanced Input Action bound automatically for hold-to-grapple (Triggered/Started enters, Completed/Canceled exits). Leave unset to drive TryEnterGrapple/ExitGrapple manually.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGrappleComponent</span></div><h3><code>InputMappingPriority</code></h3><p class="api-meta"><code>int32</code> &middot; <strong>Category:</strong> Configs|Input &middot; <strong>Default:</strong> <code>1</code></p><p>Priority level used when adding InputMappingContext to UEnhancedInputLocalPlayerSubsystem.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">AGrappleSplineActor</span></div><h3><code>AnchorOrigin</code></h3><p class="api-meta"><code>TObjectPtr&lt;USceneComponent&gt;</code> &middot; <strong>Category:</strong> Components &middot; <strong>Default:</strong> <code>-</code></p><p>Root scene component representing the character-side rope attachment origin.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">AGrappleSplineActor</span></div><h3><code>SplineMesh</code></h3><p class="api-meta"><code>TObjectPtr&lt;USplineMeshComponent&gt;</code> &middot; <strong>Category:</strong> Components &middot; <strong>Default:</strong> <code>-</code></p><p>Spline mesh component stretched from the character anchor to the grapple target point.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">AGrappleSplineActor</span></div><h3><code>HookMesh</code></h3><p class="api-meta"><code>TObjectPtr&lt;UStaticMeshComponent&gt;</code> &middot; <strong>Category:</strong> Components &middot; <strong>Default:</strong> <code>-</code></p><p>Hook static mesh positioned at the world-space grapple impact point.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">AGrappleSplineActor</span></div><h3><code>ChainMeshAsset</code></h3><p class="api-meta"><code>TSoftObjectPtr&lt;UStaticMesh&gt;</code> &middot; <strong>Category:</strong> Configs &middot; <strong>Default:</strong> <code>-</code></p><p>Soft reference to the static mesh used along the rope spline body.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">AGrappleSplineActor</span></div><h3><code>HookMeshAsset</code></h3><p class="api-meta"><code>TSoftObjectPtr&lt;UStaticMesh&gt;</code> &middot; <strong>Category:</strong> Configs &middot; <strong>Default:</strong> <code>-</code></p><p>Soft reference to the static mesh placed at the anchor end of the rope.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">AGrappleSplineActor</span></div><h3><code>Thickness</code></h3><p class="api-meta"><code>FVector2D</code> &middot; <strong>Category:</strong> Configs &middot; <strong>Default:</strong> <code>FVector2D(0.075f, 0.075f)</code></p><p>Cross-section scale (width, height) applied to the spline mesh segments.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">AGrappleSplineActor</span></div><h3><code>VelocityStiffness</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Configs &middot; <strong>Default:</strong> <code>-0.0006f</code></p><p>Multiplier controlling how much player velocity pulls the rope taut and reduces mid-air slack.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">AGrappleSplineActor</span></div><h3><code>Gravity</code></h3><p class="api-meta"><code>FVector</code> &middot; <strong>Category:</strong> Configs &middot; <strong>Default:</strong> <code>FVector(0.0f, 0.0f, -2.0f)</code></p><p>Gravity direction vector applied to the rope midpoint sag calculation.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">AGrappleSplineActor</span></div><h3><code>Heaviness</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Configs &middot; <strong>Default:</strong> <code>150.0f</code></p><p>Rope weight multiplier controlling the vertical sag magnitude along the tether.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">AGrappleSplineActor</span></div><h3><code>bSplineVisible</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> State &middot; <strong>Default:</strong> <code>false</code></p><p>True while the grapple spline and hook meshes are visible during an active grapple.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">AGrappleSplineActor</span></div><h3><code>CurrentTargetWorld</code></h3><p class="api-meta"><code>FVector</code> &middot; <strong>Category:</strong> State &middot; <strong>Default:</strong> <code>FVector::ZeroVector</code></p><p>Current world-space target location of the grapple hook tip.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UGrappleCameraFXComponent</span></div><h3><code>BindCameraReferences</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: UCameraComponent* InCamera<br />In: USceneComponent* InRotationTarget = nullptr</p><p>Explicitly binds a camera component and optional rotation target when the owner uses multiple cameras or non-standard rigs.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UGrappleComponent</span></div><h3><code>TrySetGrapple</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> Out: FVector &amp;OutImpactPoint<br />Return: bool</p><p>Performs a single line trace along the owner&#x27;s view direction up to GrappleLength (cm) and outputs the world hit location if valid geometry is found.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UGrappleComponent</span></div><h3><code>TryEnterGrapple</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> Return: bool</p><p>Attempts to fire the grapple along the view ray, attach to the hit point, show the registered spline tether, and start the max duration timer.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UGrappleComponent</span></div><h3><code>ExitGrapple</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> None</p><p>Detaches the active grapple tether, hides the spline actor, broadcasts OnGrappleExited / OnGrappleStateChanged, and starts the cooldown timer.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UGrappleComponent</span></div><h3><code>ComputeGrappleForceSwing</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> Out: FVector &amp;OutNormalizedSwing<br />Return: FVector</p><p>Computes the perpendicular pendulum swing force vector from the player&#x27;s WASD input relative to the anchor vector and outputs the normalized swing direction.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UGrappleComponent</span></div><h3><code>ComputeGrappleForceTowardAnchor</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> Return: FVector</p><p>Computes the radial pull force vector directed toward the active grapple anchor point scaled by PullStrength and GrappleStrengthMultiplier.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UGrappleComponent</span></div><h3><code>VectorFrameRateCorrection</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> In: const FVector &amp;BaseImpulse<br />In: float DeltaTime<br />Return: FVector</p><p>Scales a base impulse vector by DeltaTime relative to a 60 FPS reference step so grapple pull and swing distances stay consistent across framerates.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UGrappleComponent</span></div><h3><code>SetSplineActor</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: AActor *InSplineActor</p><p>Registers an AGrappleSplineActor (or any actor implementing IGrappleSplineContract) to render and update the procedural rope tether during active grapples.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UGrappleComponent</span></div><h3><code>SetGrappleAllowed</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: bool bAllowed</p><p>Enables or disables grapple permission at runtime; detaches an active grapple immediately when set to false.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UGrappleComponent</span></div><h3><code>IsGrappleAllowed</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: bool</p><p>Returns true when grappling is currently permitted by the bGrappleAllowed gate.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UGrappleComponent</span></div><h3><code>IsGrappling</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: bool</p><p>Returns true while the player is actively tethered to a grapple point.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UGrappleComponent</span></div><h3><code>IsOnCooldown</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: bool</p><p>Returns true while the grapple is on cooldown after detaching and cannot be re-entered.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UGrappleComponent</span></div><h3><code>GetCooldownRemainingRatio</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: float</p><p>Returns the normalized [0..1] cooldown remaining ratio (1.0 when just exited, 0.0 when ready to fire) for HUD meters and crosshair feedback.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UGrappleComponent</span></div><h3><code>GetGrapplePoint</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: FVector</p><p>Returns the world-space coordinates of the current (or most recent) grapple anchor point.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">AGrappleSplineActor</span></div><h3><code>CalculateSpline</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: const FVector&amp; TargetLocationInLocalSpace<br />In: const FVector&amp; PlayerVelocityLocal</p><p>Recomputes spline start/end tangents and hook orientation in local space using the target offset and player velocity.</p></div>
+<div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">UGrappleComponent</span></div><h3><code>OnGrappleStateChanged</code></h3><p class="api-meta"><strong>Params:</strong> <code>bool, bIsGrappling</code></p><p>Broadcasts true when a grapple attaches and false when it detaches.</p></div>
+<div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">UGrappleComponent</span></div><h3><code>OnGrappleEntered</code></h3><p class="api-meta"><strong>Params:</strong> <code>const FVector &amp;, GrapplePoint</code></p><p>Broadcasts the world-space anchor point immediately when a grapple attaches.</p></div>
+<div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">UGrappleComponent</span></div><h3><code>OnGrappleExited</code></h3><p class="api-meta"><strong>Params:</strong> <code>float, CooldownDuration</code></p><p>Broadcasts the active Cooldown duration in seconds when a grapple detaches.</p></div>
+<div class="card small api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Interface</span><span class="api-owner">IGrappleCharacterContract</span></div><h3><code>GetGrappleViewLocation</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable, BlueprintNativeEvent<br /><strong>I/O:</strong> Return: FVector</p><p>Returns the world-space eye/camera origin from which grapple traces are cast.</p></div>
+<div class="card small api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Interface</span><span class="api-owner">IGrappleCharacterContract</span></div><h3><code>GetGrappleViewForward</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable, BlueprintNativeEvent<br /><strong>I/O:</strong> Return: FVector</p><p>Returns the normalized world-space forward aim vector for grapple traces.</p></div>
+<div class="card small api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Interface</span><span class="api-owner">IGrappleCharacterContract</span></div><h3><code>GetGrappleRightVector</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable, BlueprintNativeEvent<br /><strong>I/O:</strong> Return: FVector</p><p>Returns the normalized world-space right vector used to compute perpendicular swing forces.</p></div>
+<div class="card small api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Interface</span><span class="api-owner">IGrappleCharacterContract</span></div><h3><code>GetGrappleMoveInput</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable, BlueprintNativeEvent<br /><strong>I/O:</strong> Return: FVector2D</p><p>Returns the 2D horizontal movement input (X = right, Y = forward) used for mid-air swing steering.</p></div>
+<div class="card small api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Interface</span><span class="api-owner">IGrappleCharacterContract</span></div><h3><code>GetGrappleAnchorOrigin</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable, BlueprintNativeEvent<br /><strong>I/O:</strong> Return: FVector</p><p>Returns the world-space origin where the grapple tether attaches on the character (e.g., hand or launcher socket).</p></div>
+<div class="card small api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Interface</span><span class="api-owner">IGrappleSplineContract</span></div><h3><code>ShowSpline</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable, BlueprintNativeEvent<br /><strong>I/O:</strong> In: const FVector &amp;HitLocation</p><p>Shows the grapple rope/spline and snaps its endpoint to the world hit location.</p></div>
+<div class="card small api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Interface</span><span class="api-owner">IGrappleSplineContract</span></div><h3><code>HideSpline</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable, BlueprintNativeEvent<br /><strong>I/O:</strong> None</p><p>Hides the grapple rope/spline when the grapple detaches.</p></div>
+<div class="card small api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Interface</span><span class="api-owner">IGrappleSplineContract</span></div><h3><code>UpdateSplineTarget</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable, BlueprintNativeEvent<br /><strong>I/O:</strong> In: const FVector &amp;TargetPositionWorld<br />In: const FVector &amp;PlayerVelocity</p><p>Updates the spline endpoint and mid-air sag curvature each tick using the target world position and player velocity.</p></div>
+<div class="card small api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Interface</span><span class="api-owner">IGrappleListener</span></div><h3><code>OnGrappleEntered</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable, BlueprintNativeEvent<br /><strong>I/O:</strong> In: const FVector &amp;GrapplePoint</p><p>Called when a grapple attaches to the specified world-space anchor point.</p></div>
+<div class="card small api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Interface</span><span class="api-owner">IGrappleListener</span></div><h3><code>OnGrappleExited</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable, BlueprintNativeEvent<br /><strong>I/O:</strong> In: float CooldownDuration</p><p>Called when a grapple detaches and begins its cooldown period.</p></div>
+<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Plugin Dependency</span></div><h3>Required Engine Plugin: EnhancedInput</h3><p>Declared enabled in <code>Grapple.uplugin</code>. No Niagara or third-party plugins are required.</p></div>
+<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">UE Module Dependencies</span></div><h3>Runtime Module: GrappleRuntime</h3><p><code>PublicDependencyModuleNames</code>: <code>Core</code>, <code>CoreUObject</code>, <code>Engine</code>, <code>InputCore</code>, <code>EnhancedInput</code>, <code>UMG</code>.</p></div>
+<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Runtime Scope</span></div><h3>Target Platform &amp; Replication</h3><p>Tested platform: <code>Win64</code> (<code>PlatformAllowList: ["Win64"]</code>). Single-player only (not network replicated; binds on <code>IsLocalController()</code>).</p></div>
+      </div>
     </div>
 
     <div class="footer">
@@ -391,6 +754,88 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
           box.setAttribute('aria-hidden', 'true');
         }
       });
+
+      // Module Reference Search & Filter
+      var searchInput = document.getElementById('node-search');
+      var filterCount = document.getElementById('filter-count');
+      var groups = Array.prototype.slice.call(document.querySelectorAll('.module-group'));
+      var nodeFilterBtns = Array.prototype.slice.call(document.querySelectorAll('.node-filter-btn[data-filter]'));
+      var activeNodeFilter = 'all';
+
+      function applyModuleFilter() {
+        var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        var total = 0;
+        var shown = 0;
+        groups.forEach(function (group) {
+          var groupKey = group.getAttribute('data-group');
+          var matchesCat = activeNodeFilter === 'all' || activeNodeFilter === groupKey;
+          var cards = Array.prototype.slice.call(group.querySelectorAll('.card'));
+          var groupShown = 0;
+          cards.forEach(function (card) {
+            total += 1;
+            var text = card.textContent.toLowerCase();
+            var match = matchesCat && (!q || text.indexOf(q) !== -1);
+            card.style.display = match ? '' : 'none';
+            if (match) {
+              shown += 1;
+              groupShown += 1;
+            }
+          });
+          group.style.display = groupShown > 0 ? '' : 'none';
+        });
+        if (filterCount) {
+          filterCount.textContent = 'Showing ' + shown + ' of ' + total + ' items';
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyModuleFilter);
+      }
+      nodeFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeNodeFilter = btn.getAttribute('data-filter') || 'all';
+          nodeFilterBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+          applyModuleFilter();
+        });
+      });
+      applyModuleFilter();
+
+      // API Reference Search & Filter
+      var apiSearch = document.getElementById('api-search');
+      var apiCount = document.getElementById('api-filter-count');
+      var apiCards = Array.prototype.slice.call(document.querySelectorAll('#api-grid .api-card'));
+      var apiFilterBtns = Array.prototype.slice.call(document.querySelectorAll('.api-filter-btn[data-api-filter]'));
+      var activeApiFilter = 'all';
+
+      function applyApiFilter() {
+        var q = apiSearch ? apiSearch.value.trim().toLowerCase() : '';
+        var total = apiCards.length;
+        var shown = 0;
+        apiCards.forEach(function (card) {
+          var cat = card.getAttribute('data-api-cat');
+          var matchesCat = activeApiFilter === 'all' || activeApiFilter === cat;
+          var match = matchesCat && (!q || card.textContent.toLowerCase().indexOf(q) !== -1);
+          card.style.display = match ? '' : 'none';
+          if (match) {
+            shown += 1;
+          }
+        });
+        if (apiCount) {
+          apiCount.textContent = 'Showing ' + shown + ' of ' + total + ' entries';
+        }
+      }
+
+      if (apiSearch) {
+        apiSearch.addEventListener('input', applyApiFilter);
+      }
+      apiFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeApiFilter = btn.getAttribute('data-api-filter') || 'all';
+          apiFilterBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+          applyApiFilter();
+        });
+      });
+      applyApiFilter();
     })();
   </script>
 </body>
