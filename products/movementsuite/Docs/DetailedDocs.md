@@ -1,4 +1,4 @@
-# MovementSuite (v1.3.0) - Detailed API Reference
+# MovementSuite (v1.4.0) - Detailed API Reference
 
 By **Twikia Studios** · UE 5.5 - 5.8 · Tested Platform: `Win64` · Single-Player Only (Not Network Replicated)
 
@@ -32,7 +32,8 @@ Every component supports both direct Enhanced Input asset assignment in Details 
 | UMovementAbilityJetpackComponent | public UMovementBaseComponent | MovementAbilityJetpackComponent.h | Fuel-based vertical jetpack thruster with falling recovery boost and automatic refill. |
 | UMovementAbilityJumpComponent | public UMovementBaseComponent | MovementAbilityJumpComponent.h | Context-aware jump ability supporting normal, sprint (4x), slide (1.7x + boost), wall jump, and DFP double jump. |
 | UMovementBaseComponent | public UActorComponent, public IMovementModuleInterface | MovementBaseComponent.h | Base movement component implementing IMovementModuleInterface. Supports both C++ subclassing and Blueprint inheritance (BlueprintNativeEvent overrides), automatic Enhanced Input binding, cooldown timers, camera FX, combo notifications, and suite coordination. |
-| UMovementCameraFXComponent | public UActorComponent | MovementCameraFXComponent.h | Stack-driven camera FOV, roll/offset smoothing, spring-arm length, and HUD slosh component. |
+| UMovementCameraModifier | public UCameraModifier | MovementCameraFXComponent.h | Player-camera modifier that applies summed additive offsets from UMovementCameraFXComponent. |
+| UMovementCameraFXComponent | public UActorComponent | MovementCameraFXComponent.h | Stack-driven additive camera FOV, roll/offset smoothing, spring-arm length, and HUD slosh component. |
 | UMovementComboManagerComponent | public UActorComponent | MovementComboManagerComponent.h | Tracks unique recent movement states (history length 5) with state-dependent decay rates. |
 | AMovementGrappleSplineActor | public AActor | MovementGrappleSplineActor.h | Grapple visual actor matching Dying for Parts BP_GrappleSpline (chain spline mesh + hook static mesh with sag, velocity stiffness, and hook look-at rotation). |
 | UMovementStateDiveComponent | public UMovementBaseComponent | MovementStateDiveComponent.h | Mid-air diving state accelerating downward along Z using framerate-corrected velocity change impulses. |
@@ -94,14 +95,21 @@ Every component supports both direct Enhanced Input asset assignment in Details 
 | UMovementBaseComponent | ComboManager | TObjectPtr<UMovementComboManagerComponent> | General | nullptr | Configures combo manager. |
 | UMovementBaseComponent | CameraFX | TObjectPtr<UMovementCameraFXComponent> | General | nullptr | Configures camera fx. |
 | UMovementBaseComponent | SuiteCoordinator | TWeakObjectPtr<UMovementSuiteComponent> | General | - | Configures suite coordinator. |
+| FMovementCameraFXOffset | FOVDegrees | float | CameraFX | 0.0f | Additive field of view in degrees on top of the camera's current FOV. |
+| FMovementCameraFXOffset | LocationOffset | FVector | CameraFX | FVector::ZeroVector | Camera-local location offset in cm (X forward, Y right, Z up). |
+| FMovementCameraFXOffset | RotationOffset | FRotator | CameraFX | FRotator::ZeroRotator | Camera-local rotation offset in degrees (Roll tilts about view forward). |
+| FMovementCameraFXOffset | SpringArmLengthOffset | float | CameraFX | 0.0f | Positive spring-arm length offset in cm (pulls the camera back along view forward). |
+| UMovementCameraModifier | Source | TWeakObjectPtr<UMovementCameraFXComponent> | General | - | Weak link to the Movement Camera FX component supplying offsets. |
 | UMovementCameraFXComponent | bEnabled | bool | CameraFX | true | Enables or gates enabled behavior. |
-| UMovementCameraFXComponent | BaseFOV | float | CameraFX | 90.0f | Configures base fov (degrees) under CameraFX. |
+| UMovementCameraFXComponent | BaseFOV | float | CameraFX | 90.0f | Reference FOV in degrees that movement profiles were authored against; profile FOV deltas add on top of the live camera FOV. |
 | UMovementCameraFXComponent | MinSmoothSpeed | float | CameraFX | 4.0f | Configures min smooth speed (cm/s) under CameraFX. |
 | UMovementCameraFXComponent | SloshInterpSpeed | float | CameraFX | 4.0f | Configures slosh interp speed (cm/s) under CameraFX. |
 | UMovementCameraFXComponent | MaxWallTiltDegrees | float | CameraFX | 15.0f | Configures max wall tilt degrees (degrees) under CameraFX. |
 | UMovementCameraFXComponent | MaxGrappleTiltDegrees | float | CameraFX | 12.0f | Configures max grapple tilt degrees (degrees) under CameraFX. |
-| UMovementCameraFXComponent | SpringArm | TWeakObjectPtr<USpringArmComponent> | General | - | Configures spring arm. |
-| UMovementCameraFXComponent | Camera | TWeakObjectPtr<UCameraComponent> | General | - | Configures camera. |
+| UMovementCameraFXComponent | SpringArm | TWeakObjectPtr<USpringArmComponent> | General | - | Configures spring arm under General. |
+| UMovementCameraFXComponent | Camera | TWeakObjectPtr<UCameraComponent> | General | - | Configures camera under General. |
+| UMovementCameraFXComponent | RegisteredModifier | TWeakObjectPtr<UMovementCameraModifier> | General | - | Configures registered modifier under General. |
+| UMovementCameraFXComponent | CameraManager | TWeakObjectPtr<APlayerCameraManager> | General | - | Configures camera manager under General. |
 | UMovementComboManagerComponent | bEnabled | bool | Combo | true | Enables or gates enabled behavior. |
 | UMovementComboManagerComponent | InitialComboTime | float | Combo | 2.0f | Configures initial combo time (seconds) under Combo. |
 | UMovementComboManagerComponent | MaxComboTime | float | Combo | 4.1f | Configures max combo time (seconds) under Combo. |
@@ -298,12 +306,15 @@ Every component supports both direct Enhanced Input asset assignment in Details 
 | UMovementBaseComponent | NotifyResourceChanged | BlueprintCallable | In: float CurrentValue<br>In: float MaxValue | Executes notify resource changed for the owning actor or component. |
 | UMovementBaseComponent | RequestSuiteStateEntry | BlueprintCallable | Return: bool | Helper for Blueprint/C++ subclasses calling into Suite exclusivity or direct entry. |
 | UMovementBaseComponent | RequestSuiteStateExit | BlueprintCallable | In: bool bStartCooldown = true | Executes request suite state exit for the owning actor or component. |
-| UMovementCameraFXComponent | BindCameraTargets | BlueprintCallable | In: USpringArmComponent* InSpringArm<br>In: UCameraComponent* InCamera | Binds optional spring arm and camera targets for live transform/FOV updates. |
-| UMovementCameraFXComponent | PushCameraState | BlueprintCallable | In: EMovementState State<br>In: const FMovementCameraProfile& Profile | Pushes a movement state camera profile onto the active state stack. |
-| UMovementCameraFXComponent | PopCameraState | BlueprintCallable | In: EMovementState State | Removes a movement state camera profile from the stack and returns to previous or base defaults. |
+| UMovementCameraFXComponent | BindCameraTargets | BlueprintCallable | In: USpringArmComponent* InSpringArm<br>In: UCameraComponent* InCamera | Stores optional spring arm and camera references for offset queries (no absolute writes). |
+| UMovementCameraFXComponent | PushCameraState | BlueprintCallable | In: EMovementState State<br>In: const FMovementCameraProfile& Profile | Pushes a movement state camera profile onto the active state stack as additive offsets. |
+| UMovementCameraFXComponent | PopCameraState | BlueprintCallable | In: EMovementState State | Removes a movement state camera profile from the stack and blends additive offsets back toward zero. |
 | UMovementCameraFXComponent | ApplyProfile | BlueprintCallable | In: EMovementState State<br>In: const FMovementCameraProfile& Profile | Convenience alias matching Apply/Clear naming for pushed camera profiles. |
 | UMovementCameraFXComponent | ClearProfile | BlueprintCallable | In: EMovementState State | Convenience alias matching Apply/Clear naming for popped camera profiles. |
-| UMovementCameraFXComponent | StepCameraFX | BlueprintCallable | In: float DeltaTime<br>In: const FVector& Velocity<br>In: const FVector& WallNormal<br>In: bool bWallRunning<br>In: const FVector& GrapplePoint<br>In: bool bGrappling | Computes lateral HUD slosh offset in [-15, 15] and applies wall-run/grapple FX updates. |
+| UMovementCameraFXComponent | SetCameraFXLayer | BlueprintCallable | In: FName LayerId<br>In: const FMovementCameraFXOffset& TargetOffset<br>In: float BlendSpeed = 8.0f | Blends a named custom additive layer toward TargetOffset without writing the camera. |
+| UMovementCameraFXComponent | RemoveCameraFXLayer | BlueprintCallable | In: FName LayerId | Blends a named custom additive layer to zero and removes it once settled. |
+| UMovementCameraFXComponent | ResetCameraFX | BlueprintCallable | None | Clears the state stack and all custom layers, broadcasting reset delegates. |
+| UMovementCameraFXComponent | StepCameraFX | BlueprintCallable | In: float DeltaTime<br>In: const FVector& Velocity<br>In: const FVector& WallNormal<br>In: bool bWallRunning<br>In: const FVector& GrapplePoint<br>In: bool bGrappling | Computes lateral HUD slosh offset in [-15, 15] and advances built-in additive camera FX offsets. |
 | UMovementCameraFXComponent | CalculateSmoothTime | BlueprintPure | In: float RequestedSpeed<br>Return: float | Computes effective smoothing rate clamped at MinSmoothSpeed (minimum 4.0). |
 | UMovementCameraFXComponent | SetCameraFXEnabled | BlueprintCallable | In: bool bInEnabled | Individual tuning setters. |
 | UMovementCameraFXComponent | SetBaseFOV | BlueprintCallable | In: float InBaseFOV | Executes set base fov for the owning actor or component. |
@@ -312,8 +323,13 @@ Every component supports both direct Enhanced Input asset assignment in Details 
 | UMovementCameraFXComponent | SetMaxWallTiltDegrees | BlueprintCallable | In: float InMaxWallTiltDegrees | Executes set max wall tilt degrees for the owning actor or component. |
 | UMovementCameraFXComponent | SetMaxGrappleTiltDegrees | BlueprintCallable | In: float InMaxGrappleTiltDegrees | Executes set max grapple tilt degrees for the owning actor or component. |
 | UMovementCameraFXComponent | GetUiSloshAcceleration | BlueprintPure | Return: float | Returns the smoothed HUD lateral slosh value in [-15, 15]. |
-| UMovementCameraFXComponent | GetCurrentFOV | BlueprintPure | Return: float | Returns the current camera FOV in degrees. |
-| UMovementCameraFXComponent | GetCurrentRelativeRotation | BlueprintPure | Return: FRotator | Returns the current relative camera rotation including roll/grapple tilt. |
+| UMovementCameraFXComponent | GetCurrentFOV | BlueprintPure | Return: float | Returns live camera FOV in degrees plus summed additive FOV offset. |
+| UMovementCameraFXComponent | GetCurrentRelativeRotation | BlueprintPure | Return: FRotator | Returns the summed additive camera-local rotation offset including roll/tilt. |
+| UMovementCameraFXComponent | GetCameraFXLayerOffset | BlueprintPure | In: FName LayerId<br>Return: FMovementCameraFXOffset | Returns the current blended offset of one custom layer (zero if unknown). |
+| UMovementCameraFXComponent | GetTotalCameraFXOffset | BlueprintPure | Return: FMovementCameraFXOffset | Returns the total additive offset currently applied on top of the camera view. |
+| UMovementCameraFXComponent | GetActiveCameraProfile | BlueprintPure | Out: FMovementCameraProfile& OutProfile<br>Return: bool | Returns the active top-of-stack camera profile, or false if the stack is empty. |
+| UMovementCameraFXComponent | GetActiveCameraState | BlueprintPure | Return: EMovementState | Returns the movement state at the top of the camera stack, or None if empty. |
+| UMovementCameraFXComponent | GetCameraStateDepth | BlueprintPure | Return: int32 | Returns the number of profiles on the camera state stack. |
 | UMovementComboManagerComponent | NotifyStateEntered | BlueprintCallable | In: EMovementState NewState | Registers a movement state entry, advancing the combo if not in recent history, and updates decay rate. |
 | UMovementComboManagerComponent | NotifyStateEnteredWithDecay | BlueprintCallable | In: EMovementState NewState<br>In: float InDecayRate<br>In: FName CustomId = NAME_None | Variant allowing custom decay rate override for extensible modules. |
 | UMovementComboManagerComponent | NotifyStateExited | BlueprintCallable | In: EMovementState ExitedState | Restores default decay rate when leaving a special-decay movement state. |
@@ -461,6 +477,10 @@ Every component supports both direct Enhanced Input asset assignment in Details 
 | UMovementBaseComponent | OnCooldownChanged | EMovementState, State, bool, bIsOnCooldown, float, RemainingCooldown, float, TotalCooldown | Multicast event delegate OnCooldownChanged broadcast when cooldown changed occurs. |
 | UMovementBaseComponent | OnResourceUpdated | EMovementState, State, float, CurrentValue, float, MaxValue, float, NormalizedPercent | Multicast event delegate OnResourceUpdated broadcast when resource updated occurs. |
 | UMovementBaseComponent | OnMovementRejected | EMovementState, State, FName, Reason | Multicast event delegate OnMovementRejected broadcast when movement rejected occurs. |
+| UMovementCameraFXComponent | OnCameraFXLayerChanged | FName, LayerId, FMovementCameraFXOffset, TargetOffset | Fired when a named custom additive layer target changes. |
+| UMovementCameraFXComponent | OnCameraFXReset | void | Fired when ResetCameraFX clears stack and custom layers. |
+| UMovementCameraFXComponent | OnCameraStatePushed | EMovementState, State, FMovementCameraProfile, Profile | Fired when a movement state camera profile is pushed onto the stack. |
+| UMovementCameraFXComponent | OnCameraStatePopped | EMovementState, State | Fired when a movement state camera profile is removed from the stack. |
 | UMovementComboManagerComponent | OnComboUpdated | int32, ComboNumber, float, ComboTimeLeft | Multicast event delegate OnComboUpdated broadcast when combo updated occurs. |
 | UMovementComboManagerComponent | OnComboDetailsUpdated | int32, ComboNumber, float, ComboTimeLeft, float, MaxComboTime, float, DecayRate | Multicast event delegate OnComboDetailsUpdated broadcast when combo details updated occurs. |
 | UMovementSuiteComponent | OnMovementStateChanged | EMovementState, NewState, EMovementState, PreviousState | Multicast event delegate OnMovementStateChanged broadcast when movement state changed occurs. |
@@ -506,6 +526,7 @@ Every component supports both direct Enhanced Input asset assignment in Details 
 
 | Struct | Header | Description |
 | --- | --- | --- |
+| FMovementCameraFXOffset | MovementCameraFXComponent.h | Additive camera offset applied on top of the live view (FOV degrees, camera-local location/rotation, spring-arm pull). |
 | FMovementCameraProfile | MovementTypes.h | Data structure FMovementCameraProfile storing movement camera profile configuration and runtime state. |
 | FMovementModuleSettings | MovementTypes.h | Shared operational, input, camera, and combo settings interchangeable across movements via EMovementState or CustomId. Individual movement tuning variables keep their own properties and setters on each movement component. |
 | FMovementCustomModuleEntry | MovementTypes.h | Entry allowing unlimited user-defined movement components (C++ or Blueprint subclasses of UMovementBaseComponent or any UActorComponent implementing UMovementModuleInterface) to be registered into UMovementSuiteComponent and driven by an assigned UInputAction. |

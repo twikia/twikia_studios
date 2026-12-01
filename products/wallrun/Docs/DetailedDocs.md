@@ -1,4 +1,4 @@
-# WallRun (v1.3.0) - Detailed API Reference
+# WallRun (v1.4.0) - Detailed API Reference
 
 By **Twikia Studios** · UE 5.5 - 5.8 · Tested Platform: `Win64` · Single-Player Only (Not Network Replicated)
 
@@ -26,19 +26,22 @@ Implement IWallRunCharacterContract on custom characters to supply movement inpu
 
 | Class | Inherits From | Header | Description |
 | --- | --- | --- | --- |
-| UWallRunCameraFXComponent | public UActorComponent | WallRunCameraFXComponent.h | Smoothly rolls and shifts camera FOV while wall running. |
+| UWallRunCameraModifier | public UCameraModifier | WallRunCameraFXComponent.h | Camera modifier that applies additive Wall Run camera FX from UWallRunCameraFXComponent. |
+| UWallRunCameraFXComponent | public UActorComponent | WallRunCameraFXComponent.h | Additive camera roll and FOV layers while wall running, applied via UWallRunCameraModifier without writing the camera component. |
 | UWallRunComponent | public UActorComponent | WallRunComponent.h | Standalone wall-running and wall-jumping state/ability component for ACharacter owners. |
 
 ## 3. Complete Details Panel Configuration & Properties
 
 | Owner | Property | Type | Category | Default | Description |
 | --- | --- | --- | --- | --- | --- |
-| UWallRunCameraFXComponent | BaseFOV | float | WallRun\|CameraFX | 90.0f | Baseline camera field-of-view in degrees restored when wall running ends. |
-| UWallRunCameraFXComponent | WallRunFOV | float | WallRun\|CameraFX | 105.0f | Target camera field-of-view in degrees blended in while actively wall running. |
-| UWallRunCameraFXComponent | MaxTiltDegrees | float | WallRun\|CameraFX | 15.0f | Maximum camera roll tilt angle in degrees away from the active wall surface. |
-| UWallRunCameraFXComponent | BlendSpeed | float | WallRun\|CameraFX | 10.0f | Interpolation speed used to smooth camera roll and FOV transitions when entering or exiting a wall run. |
-| UWallRunCameraFXComponent | TargetSpringArm | FComponentReference | WallRun\|CameraFX | - | Optional custom SpringArm target in Details (leave unset to auto-bind the character's default SpringArm on BeginPlay). |
-| UWallRunCameraFXComponent | TargetCamera | FComponentReference | WallRun\|CameraFX | - | Optional custom Camera target in Details (leave unset to auto-bind the character's default Camera on BeginPlay). |
+| FWallRunCameraFXOffset | FOVDegrees | float | WallRun\|CameraFX | 0.0f | Degrees added on top of the camera's current field of view. |
+| FWallRunCameraFXOffset | RollDegrees | float | WallRun\|CameraFX | 0.0f | Degrees of roll added about the view forward axis on top of the current camera rotation. |
+| UWallRunCameraFXComponent | BaseFOV | float | WallRun\|CameraFX | 90.0f | Reference field of view in degrees used to express wall-run FOV as an additive delta (WallRunFOV - BaseFOV); never written to the camera. |
+| UWallRunCameraFXComponent | WallRunFOV | float | WallRun\|CameraFX | 105.0f | Target total FOV in degrees while wall running; only the additive delta (WallRunFOV - BaseFOV) is applied on top of the camera's current FOV. |
+| UWallRunCameraFXComponent | MaxTiltDegrees | float | WallRun\|CameraFX | 15.0f | Maximum additive camera roll in degrees about the view axis while wall running. |
+| UWallRunCameraFXComponent | BlendSpeed | float | WallRun\|CameraFX | 10.0f | Interpolation speed used to blend each layer's current offset toward its target. |
+| UWallRunCameraFXComponent | TargetSpringArm | FComponentReference | WallRun\|CameraFX | - | Optional Spring Arm reference; FX apply only when this camera's owning actor is the view target (leave unset to use the owner's camera). |
+| UWallRunCameraFXComponent | TargetCamera | FComponentReference | WallRun\|CameraFX | - | Optional Camera reference for FOV readback and view-target matching (leave unset to auto-bind the character's default Camera on BeginPlay). |
 | UWallRunCameraFXComponent | SpringArm | TWeakObjectPtr<USpringArmComponent> | General | - | Configures spring arm under General. |
 | UWallRunCameraFXComponent | Camera | TWeakObjectPtr<UCameraComponent> | General | - | Configures camera under General. |
 | UWallRunComponent | bAutoDetectWalls | bool | WallRun\|Setup | false | Detect walls automatically while airborne with movement input (toggleable in Details -> WallRun\|Setup; no C++ needed). Disable to require a hold key or Blueprint logic. |
@@ -46,6 +49,7 @@ Implement IWallRunCharacterContract on custom characters to supply movement inpu
 | UWallRunComponent | WallRunSpeed | float | WallRun\|Config | 1000.0f | Target horizontal movement speed in cm/s along the wall surface while wall running. |
 | UWallRunComponent | ZDampening | float | WallRun\|Config | 0.2f | Vertical velocity dampening factor [0..1] applied to Z velocity while wall running (lower values reduce downward gravity drop). |
 | UWallRunComponent | WallDetectionRadius | float | WallRun\|Config | 120.0f | Lateral sphere/line trace reach in centimeters (cm) from the character capsule used to detect runnable walls. |
+| UWallRunComponent | WallTraceChannel | TEnumAsByte<ETraceTypeQuery> | WallRun\|Config | TraceTypeQuery1 | Collision trace channel used by the wall-detection sphere sweep; runnable walls must Block this channel and ignored geometry must Ignore it (default Visibility; set any project trace channel in Details). |
 | UWallRunComponent | MaxWallNormalZ | float | WallRun\|Config | 0.3f | Maximum absolute Z component allowed on a surface normal to qualify as a runnable vertical wall (e.g. 0.3 rejects floors and steep ramps). |
 | UWallRunComponent | CornerNormalDotThreshold | float | WallRun\|Config | 0.9999f | Dot-product threshold between the active wall normal and a newly detected wall normal below which a corner transition is detected. |
 | UWallRunComponent | WallRunCooldown | float | WallRun\|Config | 0.3f | Cooldown duration in seconds after exiting a wall run before wall running can re-engage. |
@@ -68,10 +72,15 @@ Implement IWallRunCharacterContract on custom characters to supply movement inpu
 
 | Owner | Method | Specifiers | Inputs / Outputs | Functionality |
 | --- | --- | --- | --- | --- |
-| UWallRunCameraFXComponent | BindCameraTargets | BlueprintCallable | In: USpringArmComponent* InSpringArm<br>In: UCameraComponent* InCamera | Resolves the SpringArm and Camera components to drive with roll and FOV FX. |
-| UWallRunCameraFXComponent | UpdateWallTilt | BlueprintCallable | In: const FVector& WallNormal<br>In: bool bWallRunning | Enters or updates active wall-run camera roll and FOV from the current wall normal. |
-| UWallRunCameraFXComponent | GetCurrentRollDegrees | BlueprintPure | Return: float | Returns the current camera roll offset in degrees. |
-| UWallRunCameraFXComponent | GetCurrentFOV | BlueprintPure | Return: float | Returns the current interpolated camera FOV in degrees. |
+| UWallRunCameraFXComponent | BindCameraTargets | BlueprintCallable | In: USpringArmComponent* InSpringArm<br>In: UCameraComponent* InCamera | Resolves the SpringArm and Camera components used for reference binding and view-target checks. |
+| UWallRunCameraFXComponent | UpdateWallTilt | BlueprintCallable | In: const FVector& WallNormal<br>In: bool bWallRunning | Updates the built-in WallRun layer targets from the wall normal (additive FOV and roll; does not modify the camera). |
+| UWallRunCameraFXComponent | SetCameraFXLayer | BlueprintCallable | In: FName LayerId<br>In: const FWallRunCameraFXOffset& TargetOffset | Sets or updates a named custom camera FX layer that blends toward the target additive offset. |
+| UWallRunCameraFXComponent | RemoveCameraFXLayer | BlueprintCallable | In: FName LayerId | Blends a custom layer's target to zero and removes it once settled. |
+| UWallRunCameraFXComponent | ResetCameraFX | BlueprintCallable | None | Sets every layer target to zero and removes custom layers once settled. |
+| UWallRunCameraFXComponent | GetCameraFXLayerOffset | BlueprintPure | In: FName LayerId<br>Return: FWallRunCameraFXOffset | Returns the current blended additive offset for a layer (zero if unknown). |
+| UWallRunCameraFXComponent | GetTotalCameraFXOffset | BlueprintPure | Return: FWallRunCameraFXOffset | Sum of every layer's current blended additive offset (what the modifier applies on top of the view). |
+| UWallRunCameraFXComponent | GetCurrentRollDegrees | BlueprintPure | Return: float | Returns the current total additive roll in degrees across all layers. |
+| UWallRunCameraFXComponent | GetCurrentFOV | BlueprintPure | Return: float | Returns the camera's current FOV plus total additive FOV offset in degrees (does not read a written WallRun FOV). |
 | UWallRunComponent | CheckIfNearWall | BlueprintCallable | Out: FVector &OutWallNormal<br>Return: bool | Tests whether a nearby vertical surface satisfies the wall-normal filter and returns its normal. |
 | UWallRunComponent | CheckWallNormal | BlueprintPure | In: const FVector &WallNormal<br>Return: bool | Returns true when the given impact normal is vertical enough for wall running (\|Normal.Z\| <= MaxWallNormalZ). |
 | UWallRunComponent | CheckIfCorner | BlueprintPure | In: const FVector &CandidateNormal<br>Return: bool | Returns true when the detected wall normal differs sufficiently from the active wall normal to indicate a corner. |
@@ -98,6 +107,8 @@ Implement IWallRunCharacterContract on custom characters to supply movement inpu
 
 | Owner | Delegate | Signature / Parameters | Description |
 | --- | --- | --- | --- |
+| UWallRunCameraFXComponent | OnCameraFXLayerChanged | FName, LayerId, const FWallRunCameraFXOffset&, TargetOffset | Broadcast when a layer's target offset is set or cleared (including the built-in WallRun layer from UpdateWallTilt). |
+| UWallRunCameraFXComponent | OnCameraFXReset | void | Broadcast when ResetCameraFX targets all layers to zero. |
 | UWallRunComponent | OnWallRunEntered | const FVector &, WallNormal | Broadcasts the wall surface normal immediately when the character enters a wall run. |
 | UWallRunComponent | OnWallRunExited | void | Broadcasts immediately when the character exits an active wall run. |
 | UWallRunComponent | OnWallJumpLaunched | const FVector &, WallNormal, const FVector &, LaunchVelocity | Broadcasts the wall normal and launch velocity (cm/s) immediately when a wall jump is executed. |
@@ -111,3 +122,9 @@ Implement IWallRunCharacterContract on custom characters to supply movement inpu
 | IWallRunListener | OnWallRunEntered | BlueprintCallable, BlueprintNativeEvent | In: const FVector &WallNormal | Called when wall running begins against a surface with the given world normal. |
 | IWallRunListener | OnWallRunExited | BlueprintCallable, BlueprintNativeEvent | None | Called when wall running stops. |
 | IWallRunListener | OnWallJumpLaunched | BlueprintCallable, BlueprintNativeEvent | In: const FVector &WallNormal<br>In: const FVector &LaunchVelocity | Called after a wall jump launches the character with the computed launch velocity (cm/s). |
+
+## Structs
+
+| Struct | Header | Description |
+| --- | --- | --- |
+| FWallRunCameraFXOffset | WallRunCameraFXComponent.h | Additive FOV and roll offsets applied on top of the active camera view (degrees). |
