@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NP45SB32"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dash v1.1.0 - User Guide</title>
+  <style>
+:root {
+  --bg: #0f141a;
+  --surface: #161d26;
+  --surface-2: #1c2530;
+  --border: #2a3542;
+  --text: #e7edf4;
+  --muted: #9aa7b8;
+  --accent: #58a6ff;
+  --green: #3fb950;
+  --amber: #f0a830;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.62 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 36px 24px 72px;
+}
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.title-row h1 { font-size: 34px; margin: 0 0 4px; letter-spacing: -0.02em; }
+.byline { font-size: 13px; color: var(--muted); margin: 0; }
+.byline strong { color: var(--text); }
+img.brand-icon-lg {
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+img.brand-icon-sm {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.pitch { font-size: 17px; color: var(--muted); margin: 0 0 22px; }
+h2 {
+  font-size: 22px;
+  margin: 40px 0 14px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+h3 { font-size: 17px; margin: 18px 0 6px; color: #f4f8fc; }
+p { margin: 8px 0 12px; }
+ul, ol { margin: 8px 0 14px; padding-left: 22px; }
+li { margin: 5px 0; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code {
+  background: rgba(110, 118, 129, 0.22);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: 13px;
+  color: #f0f6fc;
+}
+pre {
+  background: #121820;
+  border: 1px solid var(--border);
+  padding: 14px 16px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 13px;
+  margin: 10px 0 16px;
+}
+pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 8px 0 12px;
+}
+img.hero { width: 100%; margin: 14px 0 10px; }
+img.folder-shot { width: 100%; max-width: 720px; margin: 10px 0 6px; }
+.folder-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 10px 0 14px;
+}
+.folder-row img.folder-shot {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+}
+@media (max-width: 820px) {
+  .folder-row { grid-template-columns: 1fr; }
+}
+.demo-highlight {
+  margin: 12px 0 16px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, rgba(63, 185, 80, 0.16), rgba(88, 166, 255, 0.12));
+  border: 1px solid rgba(63, 185, 80, 0.38);
+  color: var(--text);
+}
+.demo-highlight strong { color: #7ee787; }
+.callout-warn {
+  margin: 14px 0 18px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: rgba(240, 168, 48, 0.12);
+  border: 1px solid rgba(240, 168, 48, 0.38);
+  color: var(--text);
+}
+.callout-warn strong { color: #ffd480; }
+.callout-info {
+  margin: 14px 0 18px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: rgba(88, 166, 255, 0.10);
+  border: 1px solid rgba(88, 166, 255, 0.32);
+  color: var(--text);
+}
+.callout-info strong { color: #a5d6ff; }
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 14px 0 24px;
+}
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.panel h3 {
+  margin-top: 0;
+  font-size: 16px;
+}
+.panel ol, .panel ul {
+  margin-bottom: 0;
+}
+@media (max-width: 820px) {
+  .two-col { grid-template-columns: 1fr; }
+}
+.caption {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 18px;
+}
+.toc {
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 18px 0 28px;
+}
+.toc strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.toc a { display: block; font-size: 14px; }
+.boundary {
+  margin: 42px 0 32px;
+  padding: 18px 22px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, rgba(240, 168, 48, 0.16), rgba(88, 166, 255, 0.08));
+}
+.boundary h2 { border: 0; margin: 0 0 6px; padding: 0; color: #ffd480; }
+.boundary p { margin: 0; color: var(--text); }
+.step { margin: 22px 0 30px; }
+.setup-visuals {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.setup-visuals.stacked {
+  flex-direction: column;
+}
+.setup-visuals > img {
+  margin: 0;
+  flex: 0 1 auto;
+}
+.filter-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.filter-input {
+  flex: 1 1 260px;
+  background: #121820;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  outline: none;
+}
+.filter-input:focus {
+  border-color: var(--accent);
+}
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.filter-btn {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.filter-btn:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+.filter-btn.active {
+  background: rgba(88, 166, 255, 0.18);
+  border-color: var(--accent);
+  color: #a5d6ff;
+}
+.download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(63, 185, 80, 0.16);
+  border: 1px solid rgba(63, 185, 80, 0.42);
+  color: #7ee787;
+  border-radius: 7px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.download-btn:hover {
+  background: rgba(63, 185, 80, 0.25);
+  text-decoration: none;
+}
+.filter-status {
+  font-size: 12.5px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.module-group {
+  margin: 14px 0 20px;
+}
+.module-group:first-child {
+  margin-top: 0;
+}
+.module-group h2 {
+  margin-top: 10px;
+}
+.scroll-panel {
+  max-height: min(680px, 68vh);
+  overflow-y: auto;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(15, 20, 26, 0.45);
+  scrollbar-width: thin;
+  scrollbar-color: #364556 #121820;
+}
+.scroll-panel::-webkit-scrollbar {
+  width: 9px;
+}
+.scroll-panel::-webkit-scrollbar-track {
+  background: #121820;
+  border-radius: 8px;
+}
+.scroll-panel::-webkit-scrollbar-thumb {
+  background: #364556;
+  border-radius: 8px;
+  border: 2px solid #121820;
+}
+.scroll-panel::-webkit-scrollbar-thumb:hover {
+  background: #4b5e74;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  grid-auto-flow: dense;
+  margin: 12px 0 22px;
+}
+.card {
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+}
+.card.small { grid-column: span 2; }
+.card.medium { grid-column: span 3; }
+.card.large { grid-column: span 6; }
+.card h3 { margin: 0 0 8px; font-size: 15px; word-break: break-word; }
+.card img { margin: 0 0 10px; max-width: 100%; align-self: flex-start; }
+.card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+.card p + p { margin-top: 6px; }
+.card ul { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--text); }
+.card li { margin: 4px 0; }
+.api-card {
+  border: 1px solid var(--border);
+}
+.api-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+.api-tag {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--surface-2);
+  color: var(--accent);
+}
+.tag-class { color: #7ee787; background: rgba(63, 185, 80, 0.14); }
+.tag-prop { color: #a5d6ff; background: rgba(88, 166, 255, 0.14); }
+.tag-method { color: #d2a8ff; background: rgba(188, 140, 255, 0.14); }
+.tag-delegate { color: #ffd480; background: rgba(240, 168, 48, 0.16); }
+.tag-type { color: #ffa657; background: rgba(255, 166, 87, 0.14); }
+.tag-arch { color: #79c0ff; background: rgba(121, 192, 255, 0.14); }
+.tag-dep { color: #7ee787; background: rgba(63, 185, 80, 0.14); }
+.api-owner {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-family: Consolas, "Cascadia Mono", monospace;
+}
+.api-meta {
+  font-size: 12.5px !important;
+  color: #c5d1df !important;
+  margin-bottom: 6px !important;
+}
+@media (max-width: 820px) {
+  .grid .small, .grid .medium, .grid .large { grid-column: span 6; }
+}
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0 22px;
+}
+details.faq-item, details.changelog-dropdown {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+details.faq-item summary, details.changelog-dropdown summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #f4f8fc;
+  font-size: 15px;
+}
+details.faq-item p {
+  margin: 10px 0 2px;
+  color: #cdd8e5;
+  font-size: 14px;
+}
+details.changelog-dropdown {
+  margin: 14px 0 28px;
+}
+details.changelog-dropdown ul {
+  margin: 10px 0 4px;
+}
+.media-links {
+  margin: 10px 0 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 24px;
+  background: var(--surface);
+  border-radius: 8px;
+  overflow: hidden;
+}
+th, td {
+  padding: 10px 14px;
+  text-align: left;
+  vertical-align: top;
+  font-size: 14px;
+  border-bottom: 1px solid var(--border);
+}
+th { background: var(--surface-2); color: #fff; }
+tr:last-child td { border-bottom: 0; }
+.footer {
+  margin-top: 48px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+img:not(.brand-icon-lg):not(.brand-icon-sm) {
+  cursor: zoom-in;
+  transition: opacity 0.15s ease;
+}
+img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
+  opacity: 0.92;
+}
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(8, 11, 15, 0.88);
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  cursor: zoom-out;
+}
+.lightbox.open {
+  display: flex;
+}
+.lightbox img {
+  max-width: 94vw;
+  max-height: 92vh;
+  width: auto;
+  height: auto;
+  margin: 0;
+  border-radius: 10px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.65);
+  cursor: default;
+}
+.site-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+.site-breadcrumb a {
+  color: var(--accent);
+}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="site-breadcrumb" aria-label="Breadcrumb"><a href="../">&larr; Back to Products</a><span>&middot;</span><a href="https://discord.com/channels/1404270114395914301/1576331468744036492" target="_blank" rel="noopener noreferrer">Discord Support &#8599;</a><span>&middot;</span><a href="../../">Twikia Studios Home</a></nav>
+    <div class="title-row">
+      <img class="brand-icon-lg" src="Docs/Images/twikia-studios-logo.png" alt="Twikia Studios" />
+      <div>
+        <h1>Dash (v1.1.0) - User Guide</h1>
+        <p class="byline">By <strong>Twikia Studios</strong> &middot; UE 5.5 - 5.8 &middot; &copy; 2026 Twikia Studios</p>
+      </div>
+    </div>
+    <p class="pitch">Simple Dash gives your character an air dash, a forward dash, a back dash, and tunable multi-jump (air jumps), on the ground and in the air. Set the air dash and air jump caps in Details.</p>
+
+    <div class="toc">
+      <strong>Quick Navigation</strong>
+      <div class="toc-list">
+        <a href="#demo">1. Ramp Demo Map</a><a href="#setup">2. Installation &amp; Character Setup (Blueprint &amp; C++)</a><a href="#level-camera-setup">3. More Setup &amp; Customization</a><a href="#module-reference">4. Dash Nodes</a><a href="#troubleshooting">5. Troubleshooting FAQ &amp; Changelog</a><a href="#api-reference">6. API Reference &amp; Dependencies</a>
+      </div>
+    </div>
+
+    <h2 id="demo">1. Ramp Demo Map</h2>
+    
+    <div class="demo-highlight"><strong>No setup needed:</strong> Open <code>/Dash/Examples/Maps/DashDemo</code> and press <strong>Play (PIE)</strong>. The ramps are there so you can try air dashes and air jumps. The demo uses <strong>unlimited air jumps</strong> and <strong>zero dash cooldowns</strong> for easy testing.</div>
+    
+    <div class="callout-warn"><strong>Can't find the folder?</strong> In the Content Browser, enable <strong>Show Plugin Content</strong>.</div>
+    <table><thead><tr><th>Input</th><th>Action</th></tr></thead><tbody><tr><td><code>WASD / Mouse</code></td><td>Move and look</td></tr><tr><td><code>SpaceBar</code></td><td>Jump. Multi-jump in the demo (unlimited air jumps until land)</td></tr><tr><td><code>Left Shift</code></td><td>Air dash along your move input. Limited by Max Air Dashes until you land</td></tr><tr><td><code>E</code></td><td>Forward dash, on the ground or in the air</td></tr><tr><td><code>Q</code></td><td>Back dash, on the ground or in the air</td></tr></tbody></table>
+    
+
+    <h2 id="setup">2. Installation &amp; Character Setup (Blueprint &amp; C++)</h2>
+    <div class="two-col">
+      <div class="panel">
+        <h3>Option A: Fab Library</h3>
+        <ol><li>Install <strong>Dash</strong> to your engine from Fab.</li><li>Enable <strong>Dash</strong> under <strong>Edit &gt; Plugins</strong> and restart.</li></ol>
+      </div>
+      <div class="panel">
+        <h3>Option B: Manual Project Install (Source / UE 5.5 - 5.8)</h3>
+        <ol><li>Copy <code>Dash</code> into <code>&lt;YourProject&gt;/Plugins/Dash/</code>.</li><li>Enable <strong>Enhanced Input</strong>, then compile <code>DashRuntime</code>.</li></ol>
+      </div>
+    </div>
+    <div class="step"><h3>Step 1: Add the dashes and air jump</h3><p>Add Air Dash, Forward Dash, Back Dash, Air Jump, and Dash Camera FX to your Character. Assign IA_AirDash, IA_ForwardDash, and IA_BackDash. Wire <strong>Space</strong> on the character to <code>AirJump.TryJump</code> and release to <code>AirJump.StopJump</code>.</p></div><div class="step"><h3>Step 2: Set the air dash cap</h3><p>Max Air Dashes defaults to 2. The count resets when you land. Turn off Limit Air Dashes for no cap.</p></div><div class="step"><h3>Step 3: Tune multi-jump</h3><p>On <strong>Air Jump</strong>, set <strong>Max Air Jumps</strong> (<code>-1</code> = infinite air jumps until land, <code>0</code> = ground jump only). Tune <strong>Ground Jump Z Velocity</strong> and <strong>Air Jump Z Velocity</strong> (cm/s).</p></div><div class="step"><h3>Step 4: Try the ramps</h3><p>The demo map has 15, 25, 35, and 45 degree ramps plus a launch gap for air dashes and air jumps.</p></div>
+    <table><thead><tr><th>Input Action</th><th>Value Type</th><th>Behavior</th></tr></thead><tbody><tr><td><code>IA_Jump</code> (character)</td><td>Digital (bool)</td><td>Calls <code>TryJump</code> / <code>StopJump</code> on Air Jump. Ground jump uses movement Jump; air jumps launch upward.</td></tr><tr><td><code>IA_AirDash</code></td><td>Digital (bool)</td><td>Air only. Direction comes from move input. Rejected at the cap.</td></tr><tr><td><code>IA_ForwardDash</code></td><td>Digital (bool)</td><td>Ground and air. Optional knockback cone.</td></tr><tr><td><code>IA_BackDash</code></td><td>Digital (bool)</td><td>Ground and air, opposite the view.</td></tr></tbody></table>
+        <div class="step" id="cpp-setup">
+      <h3>C++ Setup: Build.cs &amp; Header Include</h3>
+      <p>Add <code>DashRuntime</code> to your Build.cs and create the dash components, air jump, plus camera FX.</p>
+      <pre><code>PublicDependencyModuleNames.Add(&quot;DashRuntime&quot;);</code></pre>
+      <pre><code>#include &quot;Dash/AirDashComponent.h&quot;
+#include &quot;Dash/AirJumpComponent.h&quot;
+#include &quot;Dash/ForwardDashComponent.h&quot;
+#include &quot;Dash/BackDashComponent.h&quot;
+#include &quot;Dash/DashCameraFXComponent.h&quot;</code></pre>
+    </div>
+
+    <div class="boundary" id="end-setup">
+      <h2>End of Setup</h2>
+      <p>Air, forward, and back dashes plus tunable multi-jump are live. Camera offsets are added on top of your current camera.</p>
+    </div>
+    
+    <h2 id="level-camera-setup">3. More Setup &amp; Customization</h2>
+    <h3 id="collision-rules">Forward dash overlap</h3>
+    
+    <table><thead><tr><th>System</th><th>Trace Channel / Query</th><th>Requirements &amp; Level Setup Rules</th></tr></thead><tbody><tr><td><strong>Forward dash knockback</strong></td><td>Sphere overlap on Pawn and PhysicsBody</td><td>Characters in the cone are launched. Simulating physics bodies receive an impulse. The owner is ignored.</td></tr></tbody></table>
+
+    <h3 id="camera-setup">Camera Setup</h3>
+    
+    <div class="callout-info">
+      <strong>Added on top of your camera.</strong> Whatever your camera is already doing, this plugin adds a small offset and takes it back off when the move ends. Your own effects keep working.
+      <ul><li>In BeginPlay the camera component checks the <strong>Target Spring Arm</strong> and <strong>Target Camera</strong> pickers first, then the first Spring Arm and Camera on your character. The movement components find the Camera FX component on the same actor.</li><li>If the camera is spawned later or you swap rigs, call <code>BindCameraTargets(SpringArm, Camera)</code> after the swap.</li><li>Add your own offset with <code>SetCameraFXLayer</code>. Clear one layer with <code>RemoveCameraFXLayer</code>, or clear everything with <code>ResetCameraFX</code>. <code>GetTotalCameraFXOffset</code> is the sum currently being added.</li><li>For a custom pawn, vehicle, or AI, implement the character contract or call <code>SetMoveInputOverride</code>.</li></ul>
+    </div>
+
+    <h2 id="module-reference">4. Dash Nodes</h2>
+    <div class="filter-bar">
+      <div class="filter-controls">
+        <input id="node-search" class="filter-input" type="search" placeholder="Search air, forward, or back dash" aria-label="Filter Dash nodes" />
+        <div class="filter-pills" role="group" aria-label="Module category filter">
+          <button type="button" class="filter-btn node-filter-btn active" data-filter="all">All (9)</button><button type="button" class="filter-btn node-filter-btn" data-filter="nodes">Nodes (9)</button>
+        </div>
+      </div>
+      <div class="filter-status">
+        <span id="filter-count">Showing 9 of 9 items</span>
+      </div>
+    </div>
+
+    <div class="scroll-panel" id="module-scroll">
+    <div class="module-group" data-group="nodes">
+<h2 id="extras-nodes">Nodes</h2>
+<div class="grid">
+<div class="card small"><h3>TryAirDash</h3><p>Dashes on the move input while falling, until Max Air Dashes is used.</p></div>
+<div class="card small"><h3>TryForwardDash</h3><p>Dashes along the view on the ground or in the air, with an optional knockback cone.</p></div>
+<div class="card small"><h3>TryBackDash</h3><p>Dashes opposite the view on the ground or in the air.</p></div>
+<div class="card small"><h3>ResetAirDashes</h3><p>Clears the air dash count. Landing does this automatically.</p></div>
+<div class="card small"><h3>TryJump</h3><p>Ground jump sets Jump Z Velocity and calls character Jump. Air jump launches upward until Max Air Jumps is reached (<code>-1</code> = unlimited).</p></div>
+<div class="card small"><h3>StopJump</h3><p>Forwards StopJumping on the character.</p></div>
+<div class="card small"><h3>ResetAirJumps</h3><p>Clears the air jump count. Landing does this automatically.</p></div>
+<div class="card small"><h3>SetCameraFXLayer</h3><p>Adds your own camera offset beside the built-in dash layers.</p></div>
+</div>
+</div>
+    </div>
+    
+
+    <h2 id="troubleshooting">5. Troubleshooting FAQ</h2>
+    <p class="caption">Need help or want to report a bug? Ask directly in the <a href="https://discord.com/channels/1404270114395914301/1576331468744036492" target="_blank" rel="noopener noreferrer">Twikia Studios Discord Support Channel</a>.</p>
+    <div class="faq-list">
+      <details class="faq-item"><summary>Air dash does nothing on the ground</summary><p>Air dash only works while falling. Use forward or back dash on the ground.</p></details>
+      <details class="faq-item"><summary>The third air dash is rejected</summary><p>Max Air Dashes is 2 until you land. Raise the cap or disable Limit Air Dashes.</p></details>
+      <details class="faq-item"><summary>Extra jump rejected in air</summary><p>Raise Max Air Jumps or set it to <code>-1</code> for unlimited. Landing resets the count.</p></details>
+      <details class="faq-item"><summary>Ground dash feels stuck</summary><p>Ground dash adds a small lift so floor friction does not cancel it. Raise Ground Lift Velocity if a heavy friction setup still stops it.</p></details>
+    </div>
+
+    <details class="changelog-dropdown" id="changelog" open>
+      <summary>Changelog - v1.1.0</summary>
+      <ul><li>Added <strong>UAirJumpComponent</strong> for tunable multi-jump: Max Air Jumps (<code>-1</code> unlimited), ground and air Z velocity, landing reset.</li><li>Demo: unlimited air jumps and zero dash cooldowns for testing.</li></ul>
+    </details>
+    <details class="changelog-dropdown">
+      <summary>Changelog - v1.0.0</summary>
+      <ul><li>First release: air dash with a landing-reset cap, ground and air forward dash, ground and air back dash, and additive camera FX.</li></ul>
+    </details>
+
+    <h2 id="api-reference">6. API Reference &amp; Dependencies</h2>
+    <div class="filter-bar">
+      <div class="filter-controls">
+        <input id="api-search" class="filter-input" type="search" placeholder="Search 110 API entries (classes, properties, methods, delegates, interfaces, dependencies)..." aria-label="Filter Dash API Reference" />
+        <a class="download-btn" href="Docs/DetailedDocs.md" download="Dash_v1.1.0_DetailedDocs.md">Download Detailed API (.md)</a>
+      </div>
+      <div class="filter-pills" role="group" aria-label="API category filter">
+        <button type="button" class="filter-btn api-filter-btn active" data-api-filter="all">All (110)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="dependencies">Dependencies (3)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="architecture">Architecture (2)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="classes">Classes (7)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="properties">Properties (45)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="methods">Methods (40)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="delegates">Delegates (10)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="types">Interfaces &amp; Types (5)</button>
+      </div>
+      <div class="filter-status">
+        <span id="api-filter-count">Showing 110 of 110 entries</span>
+      </div>
+    </div>
+
+    <div class="scroll-panel" id="api-scroll">
+      <div class="grid" id="api-grid">
+<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Plugin Dependency</span></div><h3>Enhanced Input</h3><p>Required.</p></div>
+<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Module</span></div><h3>DashRuntime</h3><p>Core, CoreUObject, Engine, InputCore, EnhancedInput, UMG, Slate, SlateCore.</p></div>
+<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Platform</span></div><h3>Win64</h3><p>Single player.</p></div>
+<div class="card medium api-card" data-api-cat="architecture"><div class="api-card-head"><span class="api-tag tag-arch">Architecture</span></div><h3>Dash and jump components</h3><p>UAirDashComponent, UForwardDashComponent, and UBackDashComponent share cooldown, input, and camera helpers. UAirJumpComponent handles ground and air jumps with a per-landing cap. There is no manager. Air dash direction is the movement input vector.</p></div>
+<div class="card medium api-card" data-api-cat="architecture"><div class="api-card-head"><span class="api-tag tag-arch">Architecture</span></div><h3>Camera</h3><p>UDashCameraFXComponent adds offsets through a camera modifier. Built-in layers are AirDash, ForwardDash, and BackDash. Other layers are tracked separately and summed.</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">AirDashComponent.h</span></div><h3><code>UAirDashComponent</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UDashBaseComponent</code></p><p>Runtime class UAirDashComponent.</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">AirJumpComponent.h</span></div><h3><code>UAirJumpComponent</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UActorComponent</code></p><p>Tunable multi-jump for characters.</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">BackDashComponent.h</span></div><h3><code>UBackDashComponent</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UDashBaseComponent</code></p><p>Runtime class UBackDashComponent.</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">DashBaseComponent.h</span></div><h3><code>UDashBaseComponent</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UActorComponent</code></p><p>Runtime class UDashBaseComponent.</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">DashCameraFXComponent.h</span></div><h3><code>UDashCameraModifier</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UCameraModifier</code></p><p>Runtime class UDashCameraModifier.</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">DashCameraFXComponent.h</span></div><h3><code>UDashCameraFXComponent</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UActorComponent</code></p><p>Runtime class UDashCameraFXComponent.</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">ForwardDashComponent.h</span></div><h3><code>UForwardDashComponent</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UDashBaseComponent</code></p><p>Runtime class UForwardDashComponent.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UAirDashComponent</span></div><h3><code>DashSpeed</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Dash|AirDash &middot; <strong>Default:</strong> <code>1200.0f</code></p><p>Configures dash speed under Dash|AirDash.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UAirDashComponent</span></div><h3><code>AirDashUpwardImpulse</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Dash|AirDash &middot; <strong>Default:</strong> <code>400.0f</code></p><p>Configures air dash upward impulse under Dash|AirDash.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UAirDashComponent</span></div><h3><code>DashDuration</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Dash|AirDash &middot; <strong>Default:</strong> <code>0.15f</code></p><p>Configures dash duration under Dash|AirDash.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UAirDashComponent</span></div><h3><code>EndingDampen</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Dash|AirDash &middot; <strong>Default:</strong> <code>0.7f</code></p><p>Configures ending dampen under Dash|AirDash.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UAirDashComponent</span></div><h3><code>MaxAirDashes</code></h3><p class="api-meta"><code>int32</code> &middot; <strong>Category:</strong> Dash|AirDash &middot; <strong>Default:</strong> <code>2</code></p><p>Configures max air dashes under Dash|AirDash.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UAirDashComponent</span></div><h3><code>bLimitAirDashes</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> Dash|AirDash &middot; <strong>Default:</strong> <code>true</code></p><p>Configures b limit air dashes under Dash|AirDash.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UAirDashComponent</span></div><h3><code>AirDashesUsed</code></h3><p class="api-meta"><code>int32</code> &middot; <strong>Category:</strong> Dash|AirDash &middot; <strong>Default:</strong> <code>0</code></p><p>Configures air dashes used under Dash|AirDash.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UAirJumpComponent</span></div><h3><code>bEnabled</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> Dash|AirJump &middot; <strong>Default:</strong> <code>true</code></p><p>Enables or disables TryJump.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UAirJumpComponent</span></div><h3><code>GroundJumpZVelocity</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Dash|AirJump &middot; <strong>Default:</strong> <code>700.0f</code></p><p>Jump Z velocity before ground Jump.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UAirJumpComponent</span></div><h3><code>AirJumpZVelocity</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Dash|AirJump &middot; <strong>Default:</strong> <code>700.0f</code></p><p>Upward launch speed for air jumps.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UAirJumpComponent</span></div><h3><code>MaxAirJumps</code></h3><p class="api-meta"><code>int32</code> &middot; <strong>Category:</strong> Dash|AirJump &middot; <strong>Default:</strong> <code>1</code></p><p>Air jumps per landing; -1 unlimited, 0 ground only.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UAirJumpComponent</span></div><h3><code>AirJumpsUsed</code></h3><p class="api-meta"><code>int32</code> &middot; <strong>Category:</strong> Dash|AirJump &middot; <strong>Default:</strong> <code>0</code></p><p>Air jumps used since last landing reset.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UAirJumpComponent</span></div><h3><code>LastRejectReason</code></h3><p class="api-meta"><code>FName</code> &middot; <strong>Category:</strong> Dash|AirJump &middot; <strong>Default:</strong> <code>-</code></p><p>Last TryJump rejection reason.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UBackDashComponent</span></div><h3><code>DashStrength</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Dash|BackDash &middot; <strong>Default:</strong> <code>3200.0f</code></p><p>Configures dash strength under Dash|BackDash.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UBackDashComponent</span></div><h3><code>DampStrength</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Dash|BackDash &middot; <strong>Default:</strong> <code>0.3f</code></p><p>Configures damp strength under Dash|BackDash.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UBackDashComponent</span></div><h3><code>GroundLiftVelocity</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Dash|BackDash &middot; <strong>Default:</strong> <code>150.0f</code></p><p>Configures ground lift velocity under Dash|BackDash.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UBackDashComponent</span></div><h3><code>bUseViewPitchInAir</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> Dash|BackDash &middot; <strong>Default:</strong> <code>true</code></p><p>Configures b use view pitch in air under Dash|BackDash.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDashBaseComponent</span></div><h3><code>bEnabled</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> Dash|Setup &middot; <strong>Default:</strong> <code>true</code></p><p>Configures b enabled under Dash|Setup.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDashBaseComponent</span></div><h3><code>CooldownDuration</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Dash|Setup &middot; <strong>Default:</strong> <code>0.0f</code></p><p>Configures cooldown duration under Dash|Setup.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDashBaseComponent</span></div><h3><code>InputAction</code></h3><p class="api-meta"><code>TObjectPtr&lt;UInputAction&gt;</code> &middot; <strong>Category:</strong> Dash|Input &middot; <strong>Default:</strong> <code>-</code></p><p>Configures input action under Dash|Input.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDashBaseComponent</span></div><h3><code>InputMappingContext</code></h3><p class="api-meta"><code>TObjectPtr&lt;UInputMappingContext&gt;</code> &middot; <strong>Category:</strong> Dash|Input &middot; <strong>Default:</strong> <code>-</code></p><p>Configures input mapping context under Dash|Input.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDashBaseComponent</span></div><h3><code>InputMappingPriority</code></h3><p class="api-meta"><code>int32</code> &middot; <strong>Category:</strong> Dash|Input &middot; <strong>Default:</strong> <code>1</code></p><p>Configures input mapping priority under Dash|Input.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDashBaseComponent</span></div><h3><code>bDashActive</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> Dash|State &middot; <strong>Default:</strong> <code>false</code></p><p>Configures b dash active under Dash|State.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDashBaseComponent</span></div><h3><code>bOnCooldown</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> Dash|State &middot; <strong>Default:</strong> <code>false</code></p><p>Configures b on cooldown under Dash|State.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDashBaseComponent</span></div><h3><code>LastRejectReason</code></h3><p class="api-meta"><code>FName</code> &middot; <strong>Category:</strong> Dash|State &middot; <strong>Default:</strong> <code>-</code></p><p>Configures last reject reason under Dash|State.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDashCameraFXOffset</span></div><h3><code>FOVDegrees</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Dash|CameraFX &middot; <strong>Default:</strong> <code>0.0f</code></p><p>Configures fovdegrees under Dash|CameraFX.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDashCameraFXOffset</span></div><h3><code>LocationOffset</code></h3><p class="api-meta"><code>FVector</code> &middot; <strong>Category:</strong> Dash|CameraFX &middot; <strong>Default:</strong> <code>FVector::ZeroVector</code></p><p>Configures location offset under Dash|CameraFX.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDashCameraFXOffset</span></div><h3><code>RotationOffset</code></h3><p class="api-meta"><code>FRotator</code> &middot; <strong>Category:</strong> Dash|CameraFX &middot; <strong>Default:</strong> <code>FRotator::ZeroRotator</code></p><p>Configures rotation offset under Dash|CameraFX.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDashCameraFXOffset</span></div><h3><code>SpringArmLengthOffset</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Dash|CameraFX &middot; <strong>Default:</strong> <code>0.0f</code></p><p>Configures spring arm length offset under Dash|CameraFX.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDashCameraFXComponent</span></div><h3><code>BaseFOV</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Dash|CameraFX &middot; <strong>Default:</strong> <code>90.0f</code></p><p>Configures base fov under Dash|CameraFX.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDashCameraFXComponent</span></div><h3><code>BlendSpeed</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Dash|CameraFX &middot; <strong>Default:</strong> <code>8.0f</code></p><p>Configures blend speed under Dash|CameraFX.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDashCameraFXComponent</span></div><h3><code>bEnabled</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> Dash|CameraFX &middot; <strong>Default:</strong> <code>true</code></p><p>Configures b enabled under Dash|CameraFX.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDashCameraFXComponent</span></div><h3><code>TargetSpringArm</code></h3><p class="api-meta"><code>FComponentReference</code> &middot; <strong>Category:</strong> Dash|CameraFX &middot; <strong>Default:</strong> <code>-</code></p><p>Configures target spring arm under Dash|CameraFX.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDashCameraFXComponent</span></div><h3><code>TargetCamera</code></h3><p class="api-meta"><code>FComponentReference</code> &middot; <strong>Category:</strong> Dash|CameraFX &middot; <strong>Default:</strong> <code>-</code></p><p>Configures target camera under Dash|CameraFX.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDashCameraFXComponent</span></div><h3><code>SpringArm</code></h3><p class="api-meta"><code>TWeakObjectPtr&lt;USpringArmComponent&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures spring arm under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDashCameraFXComponent</span></div><h3><code>Camera</code></h3><p class="api-meta"><code>TWeakObjectPtr&lt;UCameraComponent&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures camera under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UForwardDashComponent</span></div><h3><code>DashStrength</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Dash|ForwardDash &middot; <strong>Default:</strong> <code>2200.0f</code></p><p>Configures dash strength under Dash|ForwardDash.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UForwardDashComponent</span></div><h3><code>DampStrength</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Dash|ForwardDash &middot; <strong>Default:</strong> <code>0.3f</code></p><p>Configures damp strength under Dash|ForwardDash.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UForwardDashComponent</span></div><h3><code>ConeRadius</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Dash|ForwardDash &middot; <strong>Default:</strong> <code>250.0f</code></p><p>Configures cone radius under Dash|ForwardDash.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UForwardDashComponent</span></div><h3><code>ConeReach</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Dash|ForwardDash &middot; <strong>Default:</strong> <code>350.0f</code></p><p>Configures cone reach under Dash|ForwardDash.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UForwardDashComponent</span></div><h3><code>KnockbackStrength</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Dash|ForwardDash &middot; <strong>Default:</strong> <code>1200.0f</code></p><p>Configures knockback strength under Dash|ForwardDash.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UForwardDashComponent</span></div><h3><code>bEnableKnockback</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> Dash|ForwardDash &middot; <strong>Default:</strong> <code>true</code></p><p>Configures b enable knockback under Dash|ForwardDash.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UForwardDashComponent</span></div><h3><code>GroundLiftVelocity</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Dash|ForwardDash &middot; <strong>Default:</strong> <code>150.0f</code></p><p>Configures ground lift velocity under Dash|ForwardDash.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UForwardDashComponent</span></div><h3><code>bUseViewPitchInAir</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> Dash|ForwardDash &middot; <strong>Default:</strong> <code>true</code></p><p>Configures b use view pitch in air under Dash|ForwardDash.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UAirDashComponent</span></div><h3><code>TryAirDash</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> Return: bool</p><p>Executes air dash.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UAirDashComponent</span></div><h3><code>FinishAirDash</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> None</p><p>Executes finish air dash.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UAirDashComponent</span></div><h3><code>ResetAirDashes</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> None</p><p>Executes reset air dashes.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UAirDashComponent</span></div><h3><code>GetAirDashesUsed</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: int32</p><p>Executes air dashes used.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UAirDashComponent</span></div><h3><code>GetAirDashesRemaining</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: int32</p><p>Executes air dashes remaining.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UAirDashComponent</span></div><h3><code>SetMaxAirDashes</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: int32 InMax</p><p>Executes max air dashes.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UAirDashComponent</span></div><h3><code>SetLimitAirDashes</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: bool bInLimit</p><p>Executes limit air dashes.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UAirDashComponent</span></div><h3><code>HandleLanded</code></h3><p class="api-meta"><strong>Specifiers:</strong> UFUNCTION<br /><strong>I/O:</strong> In: const FHitResult&amp; Hit</p><p>Executes handle landed.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UAirDashComponent</span></div><h3><code>HandleMovementModeChanged</code></h3><p class="api-meta"><strong>Specifiers:</strong> UFUNCTION<br /><strong>I/O:</strong> In: ACharacter* Character<br />In: EMovementMode PrevMovementMode<br />In: uint8 PreviousCustomMode</p><p>Executes handle movement mode changed.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UAirJumpComponent</span></div><h3><code>TryJump</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> Return: bool</p><p>Ground or air jump.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UAirJumpComponent</span></div><h3><code>StopJump</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> None</p><p>Forwards StopJumping on the character.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UAirJumpComponent</span></div><h3><code>ResetAirJumps</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> None</p><p>Clears air jump count.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UAirJumpComponent</span></div><h3><code>GetAirJumpsUsed</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: int32</p><p>Air jumps used this stint.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UAirJumpComponent</span></div><h3><code>GetAirJumpsRemaining</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: int32</p><p>Remaining air jumps; -1 when unlimited.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UAirJumpComponent</span></div><h3><code>SetMaxAirJumps</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: int32 InMax</p><p>Sets MaxAirJumps.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UAirJumpComponent</span></div><h3><code>GetLastRejectReason</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: FName</p><p>Last TryJump rejection reason.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UBackDashComponent</span></div><h3><code>TryBackDash</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> Return: bool</p><p>Executes back dash.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDashBaseComponent</span></div><h3><code>SetDashEnabled</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: bool bInEnabled</p><p>Executes dash enabled.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDashBaseComponent</span></div><h3><code>SetCooldownDuration</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: float InDuration</p><p>Executes cooldown duration.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDashBaseComponent</span></div><h3><code>IsDashActive</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: bool</p><p>Executes dash active.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDashBaseComponent</span></div><h3><code>IsOnCooldown</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: bool</p><p>Executes on cooldown.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDashBaseComponent</span></div><h3><code>GetLastRejectReason</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: FName</p><p>Executes last reject reason.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDashBaseComponent</span></div><h3><code>BindCameraFX</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: UDashCameraFXComponent* InCameraFX</p><p>Executes bind camera fx.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDashBaseComponent</span></div><h3><code>SetMoveInputOverride</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: FVector2D MoveInput</p><p>Executes move input override.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDashBaseComponent</span></div><h3><code>ClearMoveInputOverride</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> None</p><p>Executes clear move input override.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDashBaseComponent</span></div><h3><code>SetViewDirectionOverride</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: FVector ViewDirection</p><p>Executes view direction override.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDashBaseComponent</span></div><h3><code>ClearViewDirectionOverride</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> None</p><p>Executes clear view direction override.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDashBaseComponent</span></div><h3><code>TryActivateDash</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> Return: bool</p><p>Executes activate dash.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDashCameraFXComponent</span></div><h3><code>BindCameraTargets</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: USpringArmComponent* InSpringArm<br />In: UCameraComponent* InCamera</p><p>Executes bind camera targets.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDashCameraFXComponent</span></div><h3><code>SetBuiltInCameraFX</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: FName LayerId<br />In: const FDashCameraFXOffset&amp; TargetOffset</p><p>Executes built in camera fx.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDashCameraFXComponent</span></div><h3><code>SetCameraFXLayer</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: FName LayerId<br />In: const FDashCameraFXOffset&amp; TargetOffset</p><p>Executes camera fxlayer.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDashCameraFXComponent</span></div><h3><code>ResetCameraFX</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> None</p><p>Executes reset camera fx.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDashCameraFXComponent</span></div><h3><code>GetCameraFXLayerOffset</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> In: FName LayerId<br />Return: FDashCameraFXOffset</p><p>Executes camera fxlayer offset.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDashCameraFXComponent</span></div><h3><code>GetTotalCameraFXOffset</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: FDashCameraFXOffset</p><p>Executes total camera fxoffset.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDashCameraFXComponent</span></div><h3><code>GetCurrentFOV</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: float</p><p>Executes current fov.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDashCameraFXComponent</span></div><h3><code>GetCurrentRollDegrees</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: float</p><p>Executes current roll degrees.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDashCameraFXComponent</span></div><h3><code>RunTickForTest</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: float DeltaTime</p><p>Executes run tick for test.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UForwardDashComponent</span></div><h3><code>TryForwardDash</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> Return: bool</p><p>Executes forward dash.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UForwardDashComponent</span></div><h3><code>GetLastKnockbackCount</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: int32</p><p>Executes last knockback count.</p></div>
+<div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">UAirDashComponent</span></div><h3><code>OnAirDashCountChanged</code></h3><p class="api-meta"><strong>Params:</strong> <code>int32, Used, int32, Max</code></p><p>Multicast event delegate OnAirDashCountChanged.</p></div>
+<div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">UAirJumpComponent</span></div><h3><code>OnAirJumpPerformed</code></h3><p class="api-meta"><strong>Params:</strong> <code>void</code></p><p>Fired when TryJump succeeds.</p></div>
+<div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">UAirJumpComponent</span></div><h3><code>OnAirJumpRejected</code></h3><p class="api-meta"><strong>Params:</strong> <code>FName, Reason</code></p><p>Fired when TryJump fails.</p></div>
+<div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">UAirJumpComponent</span></div><h3><code>OnAirJumpCountChanged</code></h3><p class="api-meta"><strong>Params:</strong> <code>int32, Used, int32, Max</code></p><p>Air jump count changed; Max is -1 when unlimited.</p></div>
+<div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">UDashBaseComponent</span></div><h3><code>OnDashStarted</code></h3><p class="api-meta"><strong>Params:</strong> <code>void</code></p><p>Multicast event delegate OnDashStarted.</p></div>
+<div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">UDashBaseComponent</span></div><h3><code>OnDashEnded</code></h3><p class="api-meta"><strong>Params:</strong> <code>void</code></p><p>Multicast event delegate OnDashEnded.</p></div>
+<div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">UDashBaseComponent</span></div><h3><code>OnDashRejected</code></h3><p class="api-meta"><strong>Params:</strong> <code>FName, Reason</code></p><p>Multicast event delegate OnDashRejected.</p></div>
+<div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">UDashBaseComponent</span></div><h3><code>OnCooldownChanged</code></h3><p class="api-meta"><strong>Params:</strong> <code>bool, bIsOnCooldown, float, Remaining, float, Total</code></p><p>Multicast event delegate OnCooldownChanged.</p></div>
+<div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">UDashCameraFXComponent</span></div><h3><code>OnCameraFXLayerChanged</code></h3><p class="api-meta"><strong>Params:</strong> <code>FName, LayerId, FDashCameraFXOffset, TargetOffset</code></p><p>Multicast event delegate OnCameraFXLayerChanged.</p></div>
+<div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">UDashCameraFXComponent</span></div><h3><code>OnCameraFXReset</code></h3><p class="api-meta"><strong>Params:</strong> <code>void</code></p><p>Multicast event delegate OnCameraFXReset.</p></div>
+<div class="card small api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Interface</span><span class="api-owner">IDashCharacterContract</span></div><h3><code>GetDashMoveInput</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable, BlueprintNativeEvent<br /><strong>I/O:</strong> Return: FVector2D</p><p>Horizontal move input (X right, Y forward). User Guide: https://twikiastudios.com/products/dash/</p></div>
+<div class="card small api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Interface</span><span class="api-owner">IDashCharacterContract</span></div><h3><code>GetDashViewDirection</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable, BlueprintNativeEvent<br /><strong>I/O:</strong> Return: FVector</p><p>World view direction; zero means not provided. User Guide: https://twikiastudios.com/products/dash/</p></div>
+<div class="card small api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Interface</span><span class="api-owner">IDashListener</span></div><h3><code>OnDashStarted</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable, BlueprintNativeEvent<br /><strong>I/O:</strong> In: FName DashId</p><p>Called when a dash starts. User Guide: https://twikiastudios.com/products/dash/</p></div>
+<div class="card small api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Interface</span><span class="api-owner">IDashListener</span></div><h3><code>OnDashEnded</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable, BlueprintNativeEvent<br /><strong>I/O:</strong> In: FName DashId</p><p>Called when a dash ends. User Guide: https://twikiastudios.com/products/dash/</p></div>
+<div class="card medium api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Struct</span><span class="api-owner">DashCameraFXComponent.h</span></div><h3><code>FDashCameraFXOffset</code></h3><p>Data structure FDashCameraFXOffset storing configuration and runtime state.</p></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span class="footer-brand"><img class="brand-icon-sm" src="Docs/Images/twikia-studios-logo.png" alt="Twikia Studios" /><span>Dash v1.1.0 - Twikia Studios</span></span>
+      <span><a href="https://twikiastudios.com/products/dash/">https://twikiastudios.com/products/dash/</a> &middot; &copy; 2026 Twikia Studios. All rights reserved.</span>
+    </div>
+  </div>
+  <div class="lightbox" id="img-lightbox" aria-hidden="true">
+    <img id="img-lightbox-target" src="" alt="" />
+  </div>
+  <script>
+    (function () {
+      var box = document.getElementById('img-lightbox');
+      var target = document.getElementById('img-lightbox-target');
+      document.querySelectorAll('img:not(.brand-icon-lg):not(.brand-icon-sm)').forEach(function (img) {
+        img.addEventListener('click', function () {
+          target.src = img.src;
+          target.alt = img.alt || '';
+          box.classList.add('open');
+          box.setAttribute('aria-hidden', 'false');
+        });
+      });
+      box.addEventListener('click', function (e) {
+        if (e.target === box) {
+          box.classList.remove('open');
+          box.setAttribute('aria-hidden', 'true');
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && box.classList.contains('open')) {
+          box.classList.remove('open');
+          box.setAttribute('aria-hidden', 'true');
+        }
+      });
+
+      // Module Reference Search & Filter
+      var searchInput = document.getElementById('node-search');
+      var filterCount = document.getElementById('filter-count');
+      var groups = Array.prototype.slice.call(document.querySelectorAll('.module-group'));
+      var nodeFilterBtns = Array.prototype.slice.call(document.querySelectorAll('.node-filter-btn[data-filter]'));
+      var activeNodeFilter = 'all';
+
+      function applyModuleFilter() {
+        var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        var total = 0;
+        var shown = 0;
+        groups.forEach(function (group) {
+          var groupKey = group.getAttribute('data-group');
+          var matchesCat = activeNodeFilter === 'all' || activeNodeFilter === groupKey;
+          var cards = Array.prototype.slice.call(group.querySelectorAll('.card'));
+          var groupShown = 0;
+          cards.forEach(function (card) {
+            total += 1;
+            var text = card.textContent.toLowerCase();
+            var match = matchesCat && (!q || text.indexOf(q) !== -1);
+            card.style.display = match ? '' : 'none';
+            if (match) {
+              shown += 1;
+              groupShown += 1;
+            }
+          });
+          group.style.display = groupShown > 0 ? '' : 'none';
+        });
+        if (filterCount) {
+          filterCount.textContent = 'Showing ' + shown + ' of ' + total + ' items';
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyModuleFilter);
+      }
+      nodeFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeNodeFilter = btn.getAttribute('data-filter') || 'all';
+          nodeFilterBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+          applyModuleFilter();
+        });
+      });
+      applyModuleFilter();
+
+      // API Reference Search & Filter
+      var apiSearch = document.getElementById('api-search');
+      var apiCount = document.getElementById('api-filter-count');
+      var apiCards = Array.prototype.slice.call(document.querySelectorAll('#api-grid .api-card'));
+      var apiFilterBtns = Array.prototype.slice.call(document.querySelectorAll('.api-filter-btn[data-api-filter]'));
+      var activeApiFilter = 'all';
+
+      function applyApiFilter() {
+        var q = apiSearch ? apiSearch.value.trim().toLowerCase() : '';
+        var total = apiCards.length;
+        var shown = 0;
+        apiCards.forEach(function (card) {
+          var cat = card.getAttribute('data-api-cat');
+          var matchesCat = activeApiFilter === 'all' || activeApiFilter === cat;
+          var match = matchesCat && (!q || card.textContent.toLowerCase().indexOf(q) !== -1);
+          card.style.display = match ? '' : 'none';
+          if (match) {
+            shown += 1;
+          }
+        });
+        if (apiCount) {
+          apiCount.textContent = 'Showing ' + shown + ' of ' + total + ' entries';
+        }
+      }
+
+      if (apiSearch) {
+        apiSearch.addEventListener('input', applyApiFilter);
+      }
+      apiFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeApiFilter = btn.getAttribute('data-api-filter') || 'all';
+          apiFilterBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+          applyApiFilter();
+        });
+      });
+      applyApiFilter();
+    })();
+  </script>
+</body>
+</html>
