@@ -1,4 +1,4 @@
-# Grapple (v1.4.0) - Detailed API Reference
+# Grapple (v1.5.0) - Detailed API Reference
 
 By **Twikia Studios** · UE 5.5 - 5.8 · Tested Platform: `Win64` · Single-Player Only (Not Network Replicated)
 
@@ -36,7 +36,10 @@ Custom pawns or rope actors can implement IGrappleCharacterContract, IGrappleSpl
 | Owner | Property | Type | Category | Default | Description |
 | --- | --- | --- | --- | --- | --- |
 | FGrappleCameraFXOffset | FOVDegrees | float | Grapple\|CameraFX | 0.0f | Degrees added on top of the camera's current field of view. |
-| FGrappleCameraFXOffset | RollDegrees | float | Grapple\|CameraFX | 0.0f | Degrees of roll added about the view forward axis on top of the current camera rotation. |
+| FGrappleCameraFXOffset | LocationOffset | FVector | Grapple\|CameraFX | FVector::ZeroVector | Camera-local location offset in cm (X forward, Y right, Z up). |
+| FGrappleCameraFXOffset | RotationOffset | FRotator | Grapple\|CameraFX | FRotator::ZeroRotator | Camera-local rotation offset in degrees (Pitch, Yaw, Roll about view axes). |
+| FGrappleCameraFXLayerSettings | Offset | FGrappleCameraFXOffset | Grapple\|CameraFX | - | Additive offset this layer blends toward. |
+| FGrappleCameraFXLayerSettings | BlendSpeed | float | Grapple\|CameraFX | 8.0f | Interpolation speed used when blending this layer's current offset toward Offset. |
 | UGrappleCameraFXComponent | GrappleFOVOffset | float | Configs | 10.0f | Additive field-of-view offset in degrees applied on top of the camera's current FOV while grappling. |
 | UGrappleCameraFXComponent | FOVEnterSpeed | float | Configs | 8.0f | Interpolation speed used to blend grapple layer FOV toward GrappleFOVOffset on attach. |
 | UGrappleCameraFXComponent | FOVExitSpeed | float | Configs | 6.0f | Interpolation speed used to blend grapple layer FOV back to zero after detaching. |
@@ -74,7 +77,7 @@ Custom pawns or rope actors can implement IGrappleCharacterContract, IGrappleSpl
 | Owner | Method | Specifiers | Inputs / Outputs | Functionality |
 | --- | --- | --- | --- | --- |
 | UGrappleCameraFXComponent | BindCameraReferences | BlueprintCallable | In: UCameraComponent* InCamera<br>In: USceneComponent* InRotationTarget = nullptr | Explicitly binds a camera component for view-target checks when the owner uses multiple cameras or non-standard rigs. |
-| UGrappleCameraFXComponent | SetCameraFXLayer | BlueprintCallable | In: FName LayerId<br>In: const FGrappleCameraFXOffset& TargetOffset | Sets or updates a named custom camera FX layer that blends toward the target additive offset. |
+| UGrappleCameraFXComponent | SetCameraFXLayer | BlueprintCallable | In: FName LayerId<br>In: const FGrappleCameraFXLayerSettings& LayerSettings | Sets or updates a named custom camera FX layer that blends toward the target additive offset. |
 | UGrappleCameraFXComponent | RemoveCameraFXLayer | BlueprintCallable | In: FName LayerId | Blends a custom layer's target to zero and removes it once settled. |
 | UGrappleCameraFXComponent | ResetCameraFX | BlueprintCallable | None | Sets every layer target to zero and removes custom layers once settled. |
 | UGrappleCameraFXComponent | GetCameraFXLayerOffset | BlueprintPure | In: FName LayerId<br>Return: FGrappleCameraFXOffset | Returns the current blended additive offset for a layer (zero if unknown). |
@@ -100,7 +103,7 @@ Custom pawns or rope actors can implement IGrappleCharacterContract, IGrappleSpl
 
 | Owner | Delegate | Signature / Parameters | Description |
 | --- | --- | --- | --- |
-| UGrappleCameraFXComponent | OnCameraFXLayerChanged | FName, LayerId, const FGrappleCameraFXOffset&, TargetOffset | Broadcast when a layer's target offset is set or cleared (including the built-in Grapple layer). |
+| UGrappleCameraFXComponent | OnCameraFXLayerChanged | FName, LayerId, const FGrappleCameraFXLayerSettings&, TargetLayerSettings | Broadcast when a layer's target offset is set or cleared (including the built-in Grapple layer). |
 | UGrappleCameraFXComponent | OnCameraFXReset | void | Broadcast when ResetCameraFX targets all layers to zero. |
 | UGrappleComponent | OnGrappleStateChanged | bool, bIsGrappling | Broadcasts true when a grapple attaches and false when it detaches. |
 | UGrappleComponent | OnGrappleEntered | const FVector &, GrapplePoint | Broadcasts the world-space anchor point immediately when a grapple attaches. |
@@ -125,4 +128,5 @@ Custom pawns or rope actors can implement IGrappleCharacterContract, IGrappleSpl
 
 | Struct | Header | Description |
 | --- | --- | --- |
-| FGrappleCameraFXOffset | GrappleCameraFXComponent.h | Additive FOV and roll offsets applied on top of the active camera view (degrees). |
+| FGrappleCameraFXOffset | GrappleCameraFXComponent.h | Additive camera offsets applied on top of the active camera view. |
+| FGrappleCameraFXLayerSettings | GrappleCameraFXComponent.h | Target offset and per-layer blend speed for a named custom Camera FX layer. |

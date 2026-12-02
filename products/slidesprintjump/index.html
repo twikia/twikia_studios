@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NP45SB32"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SlideSprintJump v1.0.0 - User Guide</title>
+  <style>
+:root {
+  --bg: #0f141a;
+  --surface: #161d26;
+  --surface-2: #1c2530;
+  --border: #2a3542;
+  --text: #e7edf4;
+  --muted: #9aa7b8;
+  --accent: #58a6ff;
+  --green: #3fb950;
+  --amber: #f0a830;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.62 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 36px 24px 72px;
+}
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.title-row h1 { font-size: 34px; margin: 0 0 4px; letter-spacing: -0.02em; }
+.byline { font-size: 13px; color: var(--muted); margin: 0; }
+.byline strong { color: var(--text); }
+img.brand-icon-lg {
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+img.brand-icon-sm {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.pitch { font-size: 17px; color: var(--muted); margin: 0 0 22px; }
+h2 {
+  font-size: 22px;
+  margin: 40px 0 14px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+h3 { font-size: 17px; margin: 18px 0 6px; color: #f4f8fc; }
+p { margin: 8px 0 12px; }
+ul, ol { margin: 8px 0 14px; padding-left: 22px; }
+li { margin: 5px 0; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code {
+  background: rgba(110, 118, 129, 0.22);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: 13px;
+  color: #f0f6fc;
+}
+pre {
+  background: #121820;
+  border: 1px solid var(--border);
+  padding: 14px 16px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 13px;
+  margin: 10px 0 16px;
+}
+pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 8px 0 12px;
+}
+img.hero { width: 100%; margin: 14px 0 10px; }
+img.folder-shot { width: 100%; max-width: 720px; margin: 10px 0 6px; }
+.folder-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 10px 0 14px;
+}
+.folder-row img.folder-shot {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+}
+@media (max-width: 820px) {
+  .folder-row { grid-template-columns: 1fr; }
+}
+.demo-highlight {
+  margin: 12px 0 16px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, rgba(63, 185, 80, 0.16), rgba(88, 166, 255, 0.12));
+  border: 1px solid rgba(63, 185, 80, 0.38);
+  color: var(--text);
+}
+.demo-highlight strong { color: #7ee787; }
+.callout-warn {
+  margin: 14px 0 18px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: rgba(240, 168, 48, 0.12);
+  border: 1px solid rgba(240, 168, 48, 0.38);
+  color: var(--text);
+}
+.callout-warn strong { color: #ffd480; }
+.callout-info {
+  margin: 14px 0 18px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: rgba(88, 166, 255, 0.10);
+  border: 1px solid rgba(88, 166, 255, 0.32);
+  color: var(--text);
+}
+.callout-info strong { color: #a5d6ff; }
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 14px 0 24px;
+}
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.panel h3 {
+  margin-top: 0;
+  font-size: 16px;
+}
+.panel ol, .panel ul {
+  margin-bottom: 0;
+}
+@media (max-width: 820px) {
+  .two-col { grid-template-columns: 1fr; }
+}
+.caption {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 18px;
+}
+.toc {
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 18px 0 28px;
+}
+.toc strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.toc a { display: block; font-size: 14px; }
+.boundary {
+  margin: 42px 0 32px;
+  padding: 18px 22px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, rgba(240, 168, 48, 0.16), rgba(88, 166, 255, 0.08));
+}
+.boundary h2 { border: 0; margin: 0 0 6px; padding: 0; color: #ffd480; }
+.boundary p { margin: 0; color: var(--text); }
+.step { margin: 22px 0 30px; }
+.setup-visuals {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.setup-visuals.stacked {
+  flex-direction: column;
+}
+.setup-visuals > img {
+  margin: 0;
+  flex: 0 1 auto;
+}
+.filter-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.filter-input {
+  flex: 1 1 260px;
+  background: #121820;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  outline: none;
+}
+.filter-input:focus {
+  border-color: var(--accent);
+}
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.filter-btn {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.filter-btn:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+.filter-btn.active {
+  background: rgba(88, 166, 255, 0.18);
+  border-color: var(--accent);
+  color: #a5d6ff;
+}
+.download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(63, 185, 80, 0.16);
+  border: 1px solid rgba(63, 185, 80, 0.42);
+  color: #7ee787;
+  border-radius: 7px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.download-btn:hover {
+  background: rgba(63, 185, 80, 0.25);
+  text-decoration: none;
+}
+.filter-status {
+  font-size: 12.5px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.module-group {
+  margin: 14px 0 20px;
+}
+.module-group:first-child {
+  margin-top: 0;
+}
+.module-group h2 {
+  margin-top: 10px;
+}
+.scroll-panel {
+  max-height: min(680px, 68vh);
+  overflow-y: auto;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(15, 20, 26, 0.45);
+  scrollbar-width: thin;
+  scrollbar-color: #364556 #121820;
+}
+.scroll-panel::-webkit-scrollbar {
+  width: 9px;
+}
+.scroll-panel::-webkit-scrollbar-track {
+  background: #121820;
+  border-radius: 8px;
+}
+.scroll-panel::-webkit-scrollbar-thumb {
+  background: #364556;
+  border-radius: 8px;
+  border: 2px solid #121820;
+}
+.scroll-panel::-webkit-scrollbar-thumb:hover {
+  background: #4b5e74;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  grid-auto-flow: dense;
+  margin: 12px 0 22px;
+}
+.card {
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+}
+.card.small { grid-column: span 2; }
+.card.medium { grid-column: span 3; }
+.card.large { grid-column: span 6; }
+.card h3 { margin: 0 0 8px; font-size: 15px; word-break: break-word; }
+.card img { margin: 0 0 10px; max-width: 100%; align-self: flex-start; }
+.card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+.card p + p { margin-top: 6px; }
+.card ul { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--text); }
+.card li { margin: 4px 0; }
+.api-card {
+  border: 1px solid var(--border);
+}
+.api-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+.api-tag {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--surface-2);
+  color: var(--accent);
+}
+.tag-class { color: #7ee787; background: rgba(63, 185, 80, 0.14); }
+.tag-prop { color: #a5d6ff; background: rgba(88, 166, 255, 0.14); }
+.tag-method { color: #d2a8ff; background: rgba(188, 140, 255, 0.14); }
+.tag-delegate { color: #ffd480; background: rgba(240, 168, 48, 0.16); }
+.tag-type { color: #ffa657; background: rgba(255, 166, 87, 0.14); }
+.tag-arch { color: #79c0ff; background: rgba(121, 192, 255, 0.14); }
+.tag-dep { color: #7ee787; background: rgba(63, 185, 80, 0.14); }
+.api-owner {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-family: Consolas, "Cascadia Mono", monospace;
+}
+.api-meta {
+  font-size: 12.5px !important;
+  color: #c5d1df !important;
+  margin-bottom: 6px !important;
+}
+@media (max-width: 820px) {
+  .grid .small, .grid .medium, .grid .large { grid-column: span 6; }
+}
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0 22px;
+}
+details.faq-item, details.changelog-dropdown {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+details.faq-item summary, details.changelog-dropdown summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #f4f8fc;
+  font-size: 15px;
+}
+details.faq-item p {
+  margin: 10px 0 2px;
+  color: #cdd8e5;
+  font-size: 14px;
+}
+details.changelog-dropdown {
+  margin: 14px 0 28px;
+}
+details.changelog-dropdown ul {
+  margin: 10px 0 4px;
+}
+.media-links {
+  margin: 10px 0 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 24px;
+  background: var(--surface);
+  border-radius: 8px;
+  overflow: hidden;
+}
+th, td {
+  padding: 10px 14px;
+  text-align: left;
+  vertical-align: top;
+  font-size: 14px;
+  border-bottom: 1px solid var(--border);
+}
+th { background: var(--surface-2); color: #fff; }
+tr:last-child td { border-bottom: 0; }
+.footer {
+  margin-top: 48px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+img:not(.brand-icon-lg):not(.brand-icon-sm) {
+  cursor: zoom-in;
+  transition: opacity 0.15s ease;
+}
+img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
+  opacity: 0.92;
+}
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(8, 11, 15, 0.88);
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  cursor: zoom-out;
+}
+.lightbox.open {
+  display: flex;
+}
+.lightbox img {
+  max-width: 94vw;
+  max-height: 92vh;
+  width: auto;
+  height: auto;
+  margin: 0;
+  border-radius: 10px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.65);
+  cursor: default;
+}
+.site-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+.site-breadcrumb a {
+  color: var(--accent);
+}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="site-breadcrumb" aria-label="Breadcrumb"><a href="../">&larr; Back to Products</a><span>&middot;</span><a href="https://discord.com/channels/1404270114395914301/1576331468744036492" target="_blank" rel="noopener noreferrer">Discord Support &#8599;</a><span>&middot;</span><a href="../../">Twikia Studios Home</a></nav>
+    <div class="title-row">
+      <img class="brand-icon-lg" src="Docs/Images/twikia-studios-logo.png" alt="Twikia Studios" />
+      <div>
+        <h1>SlideSprintJump (v1.0.0) - User Guide</h1>
+        <p class="byline">By <strong>Twikia Studios</strong> &middot; UE 5.5 - 5.8 &middot; &copy; 2026 Twikia Studios</p>
+      </div>
+    </div>
+    <p class="pitch">Simple Slide Sprint Jump gives your character sprint, slide, and jump variants in minutes, tunable across C++, Blueprints, and the Details panel.</p>
+    <div class="callout-warn"><strong>Coming Soon:</strong> This plugin is coming soon to Fab. Documentation and APIs may receive final polish prior to release.</div>
+
+    <div class="toc">
+      <strong>Quick Navigation</strong>
+      <div class="toc-list">
+        <a href="#demo">1. Immediate First-Person Demo Map</a><a href="#setup">2. Installation &amp; Character Setup (Blueprint &amp; C++)</a><a href="#level-camera-setup">3. More Setup &amp; Customization</a><a href="#module-reference">4. Slide Sprint Jump Nodes</a><a href="#troubleshooting">5. Troubleshooting FAQ &amp; Changelog</a><a href="#api-reference">6. API Reference &amp; Dependencies</a>
+      </div>
+    </div>
+
+    <h2 id="demo">1. Immediate First-Person Demo Map</h2>
+    <img class="hero" src="Docs/Images/thumb_demo.jpg" alt="SlideSprintJump Demo" />
+    <div class="demo-highlight"><strong>No setup needed:</strong> Open <code>/SlideSprintJump/Examples/Maps/SlideSprintJumpDemo</code> and press <strong>Play (PIE)</strong>. All functionality will work out of the box in the demo for testing.</div>
+    <div class="folder-row"><img class="folder-shot" src="Docs/Images/demo_folder.png" alt="Content Browser: Blueprints" /><img class="folder-shot" src="Docs/Images/demo_map_folder.png" alt="Content Browser: Demo Map" /></div>
+    <div class="callout-warn"><strong>Can't find the folder?</strong> In the Content Browser, enable <strong>Show Plugin Content</strong>.</div>
+    <table><thead><tr><th>Input</th><th>Action</th></tr></thead><tbody><tr><td><code>WASD / Mouse</code></td><td>Move and look</td></tr><tr><td><code>Left Shift (hold)</code></td><td>Sprint</td></tr><tr><td><code>C (hold)</code></td><td>Slide. Entering a slide ends the sprint</td></tr><tr><td><code>SpaceBar</code></td><td>Jump. Sprint, slide, and a second mid-air press each use their own jump</td></tr></tbody></table>
+    
+
+    <h2 id="setup">2. Installation &amp; Character Setup (Blueprint &amp; C++)</h2>
+    <div class="two-col">
+      <div class="panel">
+        <h3>Option A: Fab Library</h3>
+        <ol><li>Install <strong>Slide Sprint Jump</strong> to your engine from Fab.</li><li>Enable <strong>SlideSprintJump</strong> under <strong>Edit &gt; Plugins</strong> and restart.</li></ol>
+      </div>
+      <div class="panel">
+        <h3>Option B: Manual Project Install (Source / UE 5.5 - 5.8)</h3>
+        <ol><li>Copy <code>SlideSprintJump</code> into <code>&lt;YourProject&gt;/Plugins/SlideSprintJump/</code>.</li><li>Enable <strong>Enhanced Input</strong>, then compile <code>SlideSprintJumpRuntime</code>.</li></ol>
+      </div>
+    </div>
+    <div class="step"><h3>Step 1: Add the components</h3><p>Add Sprint, Slide, Jump, and Slide Sprint Jump Camera FX to your Character. Assign IA_Sprint, IA_Slide, and IA_Jump, plus a mapping context if your pawn does not already register one.</p><div class="setup-visuals"><img src="Docs/Images/Nodes/node_add_ssj_components.png" alt="Add the components" /><img src="Docs/Images/Nodes/details_sprint_setup.png" alt="Add the components Details" /></div></div><div class="step"><h3>Step 2: Tune the feel</h3><p>Sprint speed, slide boost, and each jump height are on the component Details panel.</p><div class="setup-visuals"><img src="Docs/Images/Nodes/details_slide_setup.png" alt="Tune the feel" /><img src="Docs/Images/Nodes/details_jump_setup.png" alt="Tune the feel Details" /></div></div><div class="step"><h3>Step 3: Read the events</h3><p>Bind OnSprintStarted, OnSlideStarted, and OnJumpPerformed for animation, audio, and UI.</p><div class="setup-visuals"><img src="Docs/Images/Nodes/details_ssj_camerafx.png" alt="Read the events" /></div></div>
+    <table><thead><tr><th>Input Action</th><th>Value Type</th><th>Behavior</th></tr></thead><tbody><tr><td><code>IA_Sprint</code></td><td>Digital (bool)</td><td>Hold to sprint. Released on the ground only.</td></tr><tr><td><code>IA_Slide</code></td><td>Digital (bool)</td><td>Hold to slide. Ends an active sprint.</td></tr><tr><td><code>IA_Jump</code></td><td>Digital (bool)</td><td>Ground, sprint, slide, or double jump based on the current state.</td></tr></tbody></table>
+        <div class="step" id="cpp-setup">
+      <h3>C++ Setup: Build.cs &amp; Header Include</h3>
+      <p>Add <code>SlideSprintJumpRuntime</code> to your Build.cs and create the components on your character.</p>
+      <pre><code>PublicDependencyModuleNames.Add(&quot;SlideSprintJumpRuntime&quot;);</code></pre>
+      <pre><code>#include &quot;SlideSprintJump/SprintComponent.h&quot;
+#include &quot;SlideSprintJump/SlideComponent.h&quot;
+#include &quot;SlideSprintJump/JumpComponent.h&quot;
+#include &quot;SlideSprintJump/SlideSprintJumpCameraFXComponent.h&quot;</code></pre>
+    </div>
+
+    <div class="boundary" id="end-setup">
+      <h2>End of Setup</h2>
+      <p>Sprint, slide, and jumps are live. The sections below cover camera offsets, the Blueprint nodes, and the API.</p>
+    </div>
+    
+    <h2 id="level-camera-setup">3. More Setup &amp; Customization</h2>
+    <h3 id="collision-rules">What the plugin touches</h3>
+    
+    <table><thead><tr><th>System</th><th>Trace Channel / Query</th><th>Requirements &amp; Level Setup Rules</th></tr></thead><tbody></tbody></table>
+
+    <h3 id="camera-setup">Camera Setup</h3>
+    <div class="setup-visuals stacked"><img src="Docs/Images/Nodes/node_wire_ssj_camera_bind.png" alt="BindCameraTargets on BeginPlay" /></div>
+    <div class="callout-info">
+      <strong>Added on top of your camera.</strong> Whatever your camera is already doing, this plugin adds a small offset and takes it back off when the move ends. Your own effects keep working.
+      <ul><li>In BeginPlay the camera component checks the <strong>Target Spring Arm</strong> and <strong>Target Camera</strong> pickers first, then the first Spring Arm and Camera on your character. The movement components find the Camera FX component on the same actor.</li><li>If the camera is spawned later or you swap rigs, call <code>BindCameraTargets(SpringArm, Camera)</code> after the swap.</li><li>Add your own offset with <code>SetCameraFXLayer</code>. Clear one layer with <code>RemoveCameraFXLayer</code>, or clear everything with <code>ResetCameraFX</code>. <code>GetTotalCameraFXOffset</code> is the sum currently being added.</li><li>For a custom pawn, vehicle, or AI, implement the character contract or call <code>SetMoveInputOverride</code>.</li></ul>
+    </div>
+
+    <h2 id="module-reference">4. Slide Sprint Jump Nodes</h2>
+    <div class="filter-bar">
+      <div class="filter-controls">
+        <input id="node-search" class="filter-input" type="search" placeholder="Search sprint, slide, or jump nodes" aria-label="Filter SlideSprintJump nodes" />
+        <div class="filter-pills" role="group" aria-label="Module category filter">
+          <button type="button" class="filter-btn node-filter-btn active" data-filter="all">All (9)</button><button type="button" class="filter-btn node-filter-btn" data-filter="nodes">Nodes (9)</button>
+        </div>
+      </div>
+      <div class="filter-status">
+        <span id="filter-count">Showing 9 of 9 items</span>
+      </div>
+    </div>
+
+    <div class="scroll-panel" id="module-scroll">
+    <div class="module-group" data-group="nodes">
+<h2 id="extras-nodes">Nodes</h2>
+<div class="grid">
+<div class="card small"><h3>TryEnterSprint</h3><img src="Docs/Images/Nodes/node_trig_try_enter_sprint.png" alt="TryEnterSprint" /><p>Hold to raise MaxWalkSpeed, release to blend it back.</p></div>
+<div class="card small"><h3>ExitSprint</h3><img src="Docs/Images/Nodes/node_trig_exit_sprint.png" alt="ExitSprint" /><p>Blend sprint speed back to normal walk speed.</p></div>
+<div class="card small"><h3>TryEnterSlide</h3><img src="Docs/Images/Nodes/node_trig_try_enter_slide.png" alt="TryEnterSlide" /><p>Boost, steer, and end any active sprint.</p></div>
+<div class="card small"><h3>ExitSlide</h3><img src="Docs/Images/Nodes/node_trig_exit_slide.png" alt="ExitSlide" /><p>Restore friction and exit the slide state.</p></div>
+<div class="card small"><h3>TryJump</h3><img src="Docs/Images/Nodes/node_trig_try_jump.png" alt="TryJump" /><p>Picks ground, sprint, slide, or double jump and returns the variant.</p></div>
+<div class="card small"><h3>SetCameraFXLayer</h3><img src="Docs/Images/Nodes/node_trig_set_camerafx_layer.png" alt="SetCameraFXLayer" /><p>Adds your own camera offset on top of the built-in layers.</p></div>
+<div class="card small"><h3>RemoveCameraFXLayer</h3><img src="Docs/Images/Nodes/node_trig_remove_camerafx_layer.png" alt="RemoveCameraFXLayer" /><p>Removes a named custom camera FX layer.</p></div>
+<div class="card small"><h3>ResetCameraFX</h3><img src="Docs/Images/Nodes/node_trig_reset_camerafx.png" alt="ResetCameraFX" /><p>Clears all active camera FX layers.</p></div>
+<div class="card small"><h3>GetTotalCameraFXOffset</h3><img src="Docs/Images/Nodes/node_pure_get_total_camerafx_offset.png" alt="GetTotalCameraFXOffset" /><p>Reads the current summed camera FX offset.</p></div>
+</div>
+</div>
+    </div>
+    
+
+    <h2 id="troubleshooting">5. Troubleshooting FAQ</h2>
+    <p class="caption">Need help or want to report a bug? Ask directly in the <a href="https://discord.com/channels/1404270114395914301/1576331468744036492" target="_blank" rel="noopener noreferrer">Twikia Studios Discord Support Channel</a>.</p>
+    <div class="faq-list">
+      <details class="faq-item"><summary>Sprint will not start</summary><p>The character must be on the ground and not sliding.</p></details>
+      <details class="faq-item"><summary>Slide ends immediately</summary><p>Speed dropped under Min Slide Speed. Raise Initial Boost or lower Min Slide Speed.</p></details>
+      <details class="faq-item"><summary>Camera FOV is unchanged on the component</summary><p>The offset is applied by a camera modifier. The camera component itself is left alone.</p></details>
+    </div>
+
+    <details class="changelog-dropdown" id="changelog">
+      <summary>Changelog - v1.0.0</summary>
+      <ul><li>First release: sprint, slide, ground/sprint/slide/double jump, and additive camera FX layers.</li></ul>
+    </details>
+
+    <h2 id="api-reference">6. API Reference &amp; Dependencies</h2>
+    <div class="filter-bar">
+      <div class="filter-controls">
+        <input id="api-search" class="filter-input" type="search" placeholder="Search 116 API entries (classes, properties, methods, delegates, interfaces, dependencies)..." aria-label="Filter SlideSprintJump API Reference" />
+        <a class="download-btn" href="Docs/DetailedDocs.md" download="SlideSprintJump_v1.0.0_DetailedDocs.md">Download Detailed API (.md)</a>
+      </div>
+      <div class="filter-pills" role="group" aria-label="API category filter">
+        <button type="button" class="filter-btn api-filter-btn active" data-api-filter="all">All (116)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="dependencies">Dependencies (3)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="architecture">Architecture (2)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="classes">Classes (5)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="properties">Properties (43)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="methods">Methods (44)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="delegates">Delegates (11)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="types">Interfaces &amp; Types (8)</button>
+      </div>
+      <div class="filter-status">
+        <span id="api-filter-count">Showing 116 of 116 entries</span>
+      </div>
+    </div>
+
+    <div class="scroll-panel" id="api-scroll">
+      <div class="grid" id="api-grid">
+<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Plugin Dependency</span></div><h3>Enhanced Input</h3><p>Required.</p></div>
+<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Module</span></div><h3>SlideSprintJumpRuntime</h3><p>Core, CoreUObject, Engine, InputCore, EnhancedInput, UMG, Slate, SlateCore.</p></div>
+<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Platform</span></div><h3>Win64</h3><p>Single player.</p></div>
+<div class="card medium api-card" data-api-cat="architecture"><div class="api-card-head"><span class="api-tag tag-arch">Architecture</span></div><h3>Components</h3><p>USprintComponent, USlideComponent, and UJumpComponent run on their own. There is no manager. Slide ends sprint. Jump reads the sibling that is currently active.</p></div>
+<div class="card medium api-card" data-api-cat="architecture"><div class="api-card-head"><span class="api-tag tag-arch">Architecture</span></div><h3>Camera</h3><p>USlideSprintJumpCameraFXComponent adds FOV, location, rotation, and spring-arm pull through a camera modifier. Built-in layers are Sprint, Slide, and Jump. Your layers are added on top and tracked separately.</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">JumpComponent.h</span></div><h3><code>UJumpComponent</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UActorComponent</code></p><p>Ground, sprint, slide, and double jump component for ACharacter owners. User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">SlideComponent.h</span></div><h3><code>USlideComponent</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UActorComponent</code></p><p>Ground slide component for ACharacter owners. User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">SlideSprintJumpCameraFXComponent.h</span></div><h3><code>USlideSprintJumpCameraModifier</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UCameraModifier</code></p><p>Player-camera modifier applying summed additive offsets from USlideSprintJumpCameraFXComponent. User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">SlideSprintJumpCameraFXComponent.h</span></div><h3><code>USlideSprintJumpCameraFXComponent</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UActorComponent</code></p><p>Additive multi-layer camera FOV, location, rotation, and spring-arm FX without writing the camera. User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">SprintComponent.h</span></div><h3><code>USprintComponent</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UActorComponent</code></p><p>Sprint speed override component for ACharacter owners. User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UJumpComponent</span></div><h3><code>bEnabled</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> SlideSprintJump|Jump &middot; <strong>Default:</strong> <code>true</code></p><p>Configures b enabled under SlideSprintJump|Jump.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UJumpComponent</span></div><h3><code>JumpHeight</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> SlideSprintJump|Jump &middot; <strong>Default:</strong> <code>700.0f</code></p><p>Configures jump height under SlideSprintJump|Jump.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UJumpComponent</span></div><h3><code>SprintJumpMultiplier</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> SlideSprintJump|Jump &middot; <strong>Default:</strong> <code>4.0f</code></p><p>Configures sprint jump multiplier under SlideSprintJump|Jump.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UJumpComponent</span></div><h3><code>SlideJumpMultiplier</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> SlideSprintJump|Jump &middot; <strong>Default:</strong> <code>1.7f</code></p><p>Configures slide jump multiplier under SlideSprintJump|Jump.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UJumpComponent</span></div><h3><code>SlideHorizontalBoost</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> SlideSprintJump|Jump &middot; <strong>Default:</strong> <code>1400.0f</code></p><p>Configures slide horizontal boost under SlideSprintJump|Jump.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UJumpComponent</span></div><h3><code>bEnableDoubleJump</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> SlideSprintJump|Jump &middot; <strong>Default:</strong> <code>true</code></p><p>Configures b enable double jump under SlideSprintJump|Jump.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UJumpComponent</span></div><h3><code>DoubleJumpZVelocity</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> SlideSprintJump|Jump &middot; <strong>Default:</strong> <code>4000.0f</code></p><p>Configures double jump zvelocity under SlideSprintJump|Jump.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UJumpComponent</span></div><h3><code>DoubleJumpEndZDampen</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> SlideSprintJump|Jump &middot; <strong>Default:</strong> <code>0.4f</code></p><p>Configures double jump end zdampen under SlideSprintJump|Jump.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UJumpComponent</span></div><h3><code>DoubleJumpDampDelay</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> SlideSprintJump|Jump &middot; <strong>Default:</strong> <code>0.1f</code></p><p>Configures double jump damp delay under SlideSprintJump|Jump.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UJumpComponent</span></div><h3><code>DoubleJumpCooldown</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> SlideSprintJump|Jump &middot; <strong>Default:</strong> <code>1.0f</code></p><p>Configures double jump cooldown under SlideSprintJump|Jump.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UJumpComponent</span></div><h3><code>IA_Jump</code></h3><p class="api-meta"><code>TObjectPtr&lt;UInputAction&gt;</code> &middot; <strong>Category:</strong> SlideSprintJump|Jump|Input &middot; <strong>Default:</strong> <code>-</code></p><p>Configures ia_jump under SlideSprintJump|Jump|Input.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UJumpComponent</span></div><h3><code>InputMappingContext</code></h3><p class="api-meta"><code>TObjectPtr&lt;UInputMappingContext&gt;</code> &middot; <strong>Category:</strong> SlideSprintJump|Jump|Input &middot; <strong>Default:</strong> <code>-</code></p><p>Configures input mapping context under SlideSprintJump|Jump|Input.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UJumpComponent</span></div><h3><code>InputMappingPriority</code></h3><p class="api-meta"><code>int32</code> &middot; <strong>Category:</strong> SlideSprintJump|Jump|Input &middot; <strong>Default:</strong> <code>1</code></p><p>Configures input mapping priority under SlideSprintJump|Jump|Input.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UJumpComponent</span></div><h3><code>bOnDoubleJumpCooldown</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> SlideSprintJump|Jump &middot; <strong>Default:</strong> <code>false</code></p><p>Configures b on double jump cooldown under SlideSprintJump|Jump.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">USlideComponent</span></div><h3><code>bEnabled</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> SlideSprintJump|Slide &middot; <strong>Default:</strong> <code>true</code></p><p>Configures b enabled under SlideSprintJump|Slide.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">USlideComponent</span></div><h3><code>InitialBoost</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> SlideSprintJump|Slide &middot; <strong>Default:</strong> <code>800.0f</code></p><p>Configures initial boost under SlideSprintJump|Slide.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">USlideComponent</span></div><h3><code>MinSlideSpeed</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> SlideSprintJump|Slide &middot; <strong>Default:</strong> <code>700.0f</code></p><p>Configures min slide speed under SlideSprintJump|Slide.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">USlideComponent</span></div><h3><code>TurnSpeed</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> SlideSprintJump|Slide &middot; <strong>Default:</strong> <code>1.5f</code></p><p>Configures turn speed under SlideSprintJump|Slide.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">USlideComponent</span></div><h3><code>DecelerationTick</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> SlideSprintJump|Slide &middot; <strong>Default:</strong> <code>0.12f</code></p><p>Configures deceleration tick under SlideSprintJump|Slide.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">USlideComponent</span></div><h3><code>DownhillImpulse</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> SlideSprintJump|Slide &middot; <strong>Default:</strong> <code>30.0f</code></p><p>Configures downhill impulse under SlideSprintJump|Slide.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">USlideComponent</span></div><h3><code>UphillImpulse</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> SlideSprintJump|Slide &middot; <strong>Default:</strong> <code>-20.0f</code></p><p>Configures uphill impulse under SlideSprintJump|Slide.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">USlideComponent</span></div><h3><code>CooldownDuration</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> SlideSprintJump|Slide &middot; <strong>Default:</strong> <code>0.8f</code></p><p>Configures cooldown duration under SlideSprintJump|Slide.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">USlideComponent</span></div><h3><code>IA_Slide</code></h3><p class="api-meta"><code>TObjectPtr&lt;UInputAction&gt;</code> &middot; <strong>Category:</strong> SlideSprintJump|Slide|Input &middot; <strong>Default:</strong> <code>-</code></p><p>Configures ia_slide under SlideSprintJump|Slide|Input.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">USlideComponent</span></div><h3><code>InputMappingContext</code></h3><p class="api-meta"><code>TObjectPtr&lt;UInputMappingContext&gt;</code> &middot; <strong>Category:</strong> SlideSprintJump|Slide|Input &middot; <strong>Default:</strong> <code>-</code></p><p>Configures input mapping context under SlideSprintJump|Slide|Input.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">USlideComponent</span></div><h3><code>InputMappingPriority</code></h3><p class="api-meta"><code>int32</code> &middot; <strong>Category:</strong> SlideSprintJump|Slide|Input &middot; <strong>Default:</strong> <code>1</code></p><p>Configures input mapping priority under SlideSprintJump|Slide|Input.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FSlideSprintJumpCameraFXOffset</span></div><h3><code>FOVDegrees</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> SlideSprintJump|CameraFX &middot; <strong>Default:</strong> <code>0.0f</code></p><p>Additive field of view in degrees. User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FSlideSprintJumpCameraFXOffset</span></div><h3><code>LocationOffset</code></h3><p class="api-meta"><code>FVector</code> &middot; <strong>Category:</strong> SlideSprintJump|CameraFX &middot; <strong>Default:</strong> <code>FVector::ZeroVector</code></p><p>Camera-local location offset in cm. User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FSlideSprintJumpCameraFXOffset</span></div><h3><code>RotationOffset</code></h3><p class="api-meta"><code>FRotator</code> &middot; <strong>Category:</strong> SlideSprintJump|CameraFX &middot; <strong>Default:</strong> <code>FRotator::ZeroRotator</code></p><p>Camera-local rotation offset in degrees. User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FSlideSprintJumpCameraFXOffset</span></div><h3><code>SpringArmLengthOffset</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> SlideSprintJump|CameraFX &middot; <strong>Default:</strong> <code>0.0f</code></p><p>Spring-arm length pull along view forward in cm. User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">USlideSprintJumpCameraFXComponent</span></div><h3><code>bEnabled</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> SlideSprintJump|CameraFX &middot; <strong>Default:</strong> <code>true</code></p><p>Enables camera FX blending and modifier application. User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">USlideSprintJumpCameraFXComponent</span></div><h3><code>BaseFOV</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> SlideSprintJump|CameraFX &middot; <strong>Default:</strong> <code>90.0f</code></p><p>Reference FOV in degrees; never written to the camera. User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">USlideSprintJumpCameraFXComponent</span></div><h3><code>BlendSpeed</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> SlideSprintJump|CameraFX &middot; <strong>Default:</strong> <code>8.0f</code></p><p>Layer blend speed (1/s). User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">USlideSprintJumpCameraFXComponent</span></div><h3><code>TargetSpringArm</code></h3><p class="api-meta"><code>FComponentReference</code> &middot; <strong>Category:</strong> SlideSprintJump|CameraFX &middot; <strong>Default:</strong> <code>-</code></p><p>Optional spring arm for view-target resolution. User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">USlideSprintJumpCameraFXComponent</span></div><h3><code>TargetCamera</code></h3><p class="api-meta"><code>FComponentReference</code> &middot; <strong>Category:</strong> SlideSprintJump|CameraFX &middot; <strong>Default:</strong> <code>-</code></p><p>Optional camera for FOV readback. User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">USlideSprintJumpCameraFXComponent</span></div><h3><code>SpringArm</code></h3><p class="api-meta"><code>TWeakObjectPtr&lt;USpringArmComponent&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures spring arm under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">USlideSprintJumpCameraFXComponent</span></div><h3><code>Camera</code></h3><p class="api-meta"><code>TWeakObjectPtr&lt;UCameraComponent&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures camera under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">USprintComponent</span></div><h3><code>bEnabled</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> SlideSprintJump|Sprint &middot; <strong>Default:</strong> <code>true</code></p><p>Enables sprint entry. User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">USprintComponent</span></div><h3><code>SprintSpeed</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> SlideSprintJump|Sprint &middot; <strong>Default:</strong> <code>2000.0f</code></p><p>Sprint max walk speed in cm/s (ClampMin 0). User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">USprintComponent</span></div><h3><code>ExitInterpSpeed</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> SlideSprintJump|Sprint &middot; <strong>Default:</strong> <code>5.0f</code></p><p>Exit blend speed when restoring walk speed (1/s, ClampMin 0.1). User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">USprintComponent</span></div><h3><code>ExitSnapTolerance</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> SlideSprintJump|Sprint &middot; <strong>Default:</strong> <code>25.0f</code></p><p>Snap tolerance in cm/s when exit blend completes (ClampMin 0.1). User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">USprintComponent</span></div><h3><code>IA_Sprint</code></h3><p class="api-meta"><code>TObjectPtr&lt;UInputAction&gt;</code> &middot; <strong>Category:</strong> SlideSprintJump|Sprint|Input &middot; <strong>Default:</strong> <code>-</code></p><p>Hold sprint input action. User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">USprintComponent</span></div><h3><code>InputMappingContext</code></h3><p class="api-meta"><code>TObjectPtr&lt;UInputMappingContext&gt;</code> &middot; <strong>Category:</strong> SlideSprintJump|Sprint|Input &middot; <strong>Default:</strong> <code>-</code></p><p>Enhanced input mapping context for sprint. User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">USprintComponent</span></div><h3><code>InputMappingPriority</code></h3><p class="api-meta"><code>int32</code> &middot; <strong>Category:</strong> SlideSprintJump|Sprint|Input &middot; <strong>Default:</strong> <code>1</code></p><p>Mapping context priority (higher wins). User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UJumpComponent</span></div><h3><code>TryJump</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> Return: bool</p><p>Executes jump.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UJumpComponent</span></div><h3><code>StopJump</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> None</p><p>Executes stop jump.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UJumpComponent</span></div><h3><code>GetLastJumpVariant</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: EJumpVariant</p><p>Executes last jump variant.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UJumpComponent</span></div><h3><code>GetLastRejectReason</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: FName</p><p>Executes last reject reason.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UJumpComponent</span></div><h3><code>SetMoveInputOverride</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: FVector2D Input</p><p>Executes move input override.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UJumpComponent</span></div><h3><code>ClearMoveInputOverride</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> None</p><p>Executes clear move input override.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UJumpComponent</span></div><h3><code>BindCameraFX</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: USlideSprintJumpCameraFXComponent* InCameraFX</p><p>Executes bind camera fx.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UJumpComponent</span></div><h3><code>ClearDoubleJumpCooldown</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> None</p><p>Test helper to clear double-jump cooldown gate. User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UJumpComponent</span></div><h3><code>HandleJumpStarted</code></h3><p class="api-meta"><strong>Specifiers:</strong> UFUNCTION<br /><strong>I/O:</strong> None</p><p>Executes handle jump started.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">USlideComponent</span></div><h3><code>TryEnterSlide</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> Return: bool</p><p>Executes slide.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">USlideComponent</span></div><h3><code>ExitSlide</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> None</p><p>Executes slide.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">USlideComponent</span></div><h3><code>IsSliding</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: bool</p><p>Executes sliding.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">USlideComponent</span></div><h3><code>StepSlide</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: float DeltaTime</p><p>Executes step slide.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">USlideComponent</span></div><h3><code>SetMoveInputOverride</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: FVector2D Input</p><p>Executes move input override.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">USlideComponent</span></div><h3><code>ClearMoveInputOverride</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> None</p><p>Executes clear move input override.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">USlideComponent</span></div><h3><code>BindCameraFX</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: USlideSprintJumpCameraFXComponent* InCameraFX</p><p>Executes bind camera fx.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">USlideComponent</span></div><h3><code>IsOnCooldown</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: bool</p><p>Executes on cooldown.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">USlideComponent</span></div><h3><code>GetLastRejectReason</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: FName</p><p>Executes last reject reason.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">USlideComponent</span></div><h3><code>HandleSlideTriggered</code></h3><p class="api-meta"><strong>Specifiers:</strong> UFUNCTION<br /><strong>I/O:</strong> None</p><p>Executes handle slide triggered.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">USlideComponent</span></div><h3><code>HandleSlideStarted</code></h3><p class="api-meta"><strong>Specifiers:</strong> UFUNCTION<br /><strong>I/O:</strong> None</p><p>Executes handle slide started.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">USlideSprintJumpCameraFXComponent</span></div><h3><code>BindCameraTargets</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: USpringArmComponent* InSpringArm<br />In: UCameraComponent* InCamera</p><p>Binds spring arm and camera references. User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">USlideSprintJumpCameraFXComponent</span></div><h3><code>SetBuiltInCameraFX</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: FName LayerId<br />In: const FSlideSprintJumpCameraFXOffset&amp; TargetOffset</p><p>Sets Sprint, Slide, or Jump built-in layer targets. User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">USlideSprintJumpCameraFXComponent</span></div><h3><code>SetCameraFXLayer</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: FName LayerId<br />In: const FSlideSprintJumpCameraFXOffset&amp; TargetOffset</p><p>Adds or updates a custom user layer (not Sprint/Slide/Jump). User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">USlideSprintJumpCameraFXComponent</span></div><h3><code>RemoveCameraFXLayer</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: FName LayerId</p><p>Blends a user layer to zero and removes when settled. User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">USlideSprintJumpCameraFXComponent</span></div><h3><code>ResetCameraFX</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> None</p><p>Zeroes all layer targets; user layers are marked for removal. User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">USlideSprintJumpCameraFXComponent</span></div><h3><code>GetCameraFXLayerOffset</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> In: FName LayerId<br />Return: FSlideSprintJumpCameraFXOffset</p><p>Current blended offset for a layer (zero if missing). User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">USlideSprintJumpCameraFXComponent</span></div><h3><code>GetTotalCameraFXOffset</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: FSlideSprintJumpCameraFXOffset</p><p>Sum of all layers&#x27; current offsets. User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">USlideSprintJumpCameraFXComponent</span></div><h3><code>GetCurrentFOV</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: float</p><p>Live camera FOV plus total additive FOV degrees. User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">USlideSprintJumpCameraFXComponent</span></div><h3><code>GetCurrentRollDegrees</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: float</p><p>Total additive roll in degrees across layers. User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">USlideSprintJumpCameraFXComponent</span></div><h3><code>RunTickForTest</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: float DeltaTime</p><p>Executes run tick for test.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">USprintComponent</span></div><h3><code>TryEnterSprint</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> Return: bool</p><p>Attempts to enter sprint. User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">USprintComponent</span></div><h3><code>ExitSprint</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> None</p><p>Exits sprint and blends walk speed back. User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">USprintComponent</span></div><h3><code>IsSprinting</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: bool</p><p>True while sprint speed is applied (false during exit blend). User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">USprintComponent</span></div><h3><code>SetMoveInputOverride</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: FVector2D Input</p><p>Overrides planar move input for tests or AI (X right, Y forward). User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">USprintComponent</span></div><h3><code>ClearMoveInputOverride</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> None</p><p>Clears move input override. User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">USprintComponent</span></div><h3><code>SetSprintSpeed</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: float NewSpeed</p><p>Executes sprint speed.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">USprintComponent</span></div><h3><code>SetExitInterpSpeed</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: float NewSpeed</p><p>Executes exit interp speed.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">USprintComponent</span></div><h3><code>SetExitSnapTolerance</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: float NewTolerance</p><p>Executes exit snap tolerance.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">USprintComponent</span></div><h3><code>SetSprintEnabled</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: bool bNewEnabled</p><p>Executes sprint enabled.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">USprintComponent</span></div><h3><code>BindCameraFX</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: USlideSprintJumpCameraFXComponent* InCameraFX</p><p>Links camera FX for built-in Sprint layer. User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">USprintComponent</span></div><h3><code>GetLastRejectReason</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: FName</p><p>Last TryEnterSprint rejection reason. User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">USprintComponent</span></div><h3><code>RunTickForTest</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: float DeltaTime</p><p>Executes run tick for test.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">USprintComponent</span></div><h3><code>HandleSprintStarted</code></h3><p class="api-meta"><strong>Specifiers:</strong> UFUNCTION<br /><strong>I/O:</strong> None</p><p>Executes handle sprint started.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">USprintComponent</span></div><h3><code>HandleSprintTriggered</code></h3><p class="api-meta"><strong>Specifiers:</strong> UFUNCTION<br /><strong>I/O:</strong> None</p><p>Executes handle sprint triggered.</p></div>
+<div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">UJumpComponent</span></div><h3><code>OnJumpPerformed</code></h3><p class="api-meta"><strong>Params:</strong> <code>EJumpVariant, Variant</code></p><p>Multicast event delegate OnJumpPerformed.</p></div>
+<div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">UJumpComponent</span></div><h3><code>OnJumpRejected</code></h3><p class="api-meta"><strong>Params:</strong> <code>FName, Reason</code></p><p>Multicast event delegate OnJumpRejected.</p></div>
+<div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">USlideComponent</span></div><h3><code>OnSlideStarted</code></h3><p class="api-meta"><strong>Params:</strong> <code>void</code></p><p>Multicast event delegate OnSlideStarted.</p></div>
+<div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">USlideComponent</span></div><h3><code>OnSlideStopped</code></h3><p class="api-meta"><strong>Params:</strong> <code>void</code></p><p>Multicast event delegate OnSlideStopped.</p></div>
+<div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">USlideComponent</span></div><h3><code>OnSlideRejected</code></h3><p class="api-meta"><strong>Params:</strong> <code>FName, Reason</code></p><p>Multicast event delegate OnSlideRejected.</p></div>
+<div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">USlideComponent</span></div><h3><code>OnCooldownChanged</code></h3><p class="api-meta"><strong>Params:</strong> <code>bool, bIsOnCooldown, float, Remaining, float, Total</code></p><p>Multicast event delegate OnCooldownChanged.</p></div>
+<div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">USlideSprintJumpCameraFXComponent</span></div><h3><code>OnCameraFXLayerChanged</code></h3><p class="api-meta"><strong>Params:</strong> <code>FName, LayerId, FSlideSprintJumpCameraFXOffset, TargetOffset</code></p><p>Broadcast when a layer target changes. User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">USlideSprintJumpCameraFXComponent</span></div><h3><code>OnCameraFXReset</code></h3><p class="api-meta"><strong>Params:</strong> <code>void</code></p><p>Broadcast when ResetCameraFX zeroes all layers. User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">USprintComponent</span></div><h3><code>OnSprintStarted</code></h3><p class="api-meta"><strong>Params:</strong> <code>void</code></p><p>Multicast event delegate OnSprintStarted.</p></div>
+<div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">USprintComponent</span></div><h3><code>OnSprintStopped</code></h3><p class="api-meta"><strong>Params:</strong> <code>void</code></p><p>Multicast event delegate OnSprintStopped.</p></div>
+<div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">USprintComponent</span></div><h3><code>OnSprintRejected</code></h3><p class="api-meta"><strong>Params:</strong> <code>FName, Reason</code></p><p>Multicast event delegate OnSprintRejected.</p></div>
+<div class="card small api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Interface</span><span class="api-owner">ISlideSprintJumpCharacterContract</span></div><h3><code>GetMoveInput2D</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable, BlueprintNativeEvent<br /><strong>I/O:</strong> Return: FVector2D</p><p>Returns horizontal movement input (X = right, Y = forward). User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Interface</span><span class="api-owner">ISlideSprintJumpListener</span></div><h3><code>OnSprintStarted</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable, BlueprintNativeEvent<br /><strong>I/O:</strong> None</p><p>Called when sprint begins. User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Interface</span><span class="api-owner">ISlideSprintJumpListener</span></div><h3><code>OnSprintStopped</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable, BlueprintNativeEvent<br /><strong>I/O:</strong> None</p><p>Called when sprint ends. User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Interface</span><span class="api-owner">ISlideSprintJumpListener</span></div><h3><code>OnSlideStarted</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable, BlueprintNativeEvent<br /><strong>I/O:</strong> None</p><p>Called when slide begins. User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Interface</span><span class="api-owner">ISlideSprintJumpListener</span></div><h3><code>OnSlideStopped</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable, BlueprintNativeEvent<br /><strong>I/O:</strong> None</p><p>Called when slide ends. User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card small api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Interface</span><span class="api-owner">ISlideSprintJumpListener</span></div><h3><code>OnJumpPerformed</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable, BlueprintNativeEvent<br /><strong>I/O:</strong> In: EJumpVariant Variant</p><p>Called after a jump with the resolved variant. User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card medium api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Struct</span><span class="api-owner">SlideSprintJumpCameraFXComponent.h</span></div><h3><code>FSlideSprintJumpCameraFXOffset</code></h3><p>Additive camera offset (FOV degrees, camera-local cm location/rotation, spring-arm pull cm). User Guide: https://twikiastudios.com/products/slidesprintjump/</p></div>
+<div class="card medium api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Enum</span></div><h3><code>EJumpVariant</code></h3><p class="api-meta"><strong>Values:</strong> <code>/**, /**, /**, /**</code></p><p>Enumeration EJumpVariant defining modes and states.</p></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span class="footer-brand"><img class="brand-icon-sm" src="Docs/Images/twikia-studios-logo.png" alt="Twikia Studios" /><span>SlideSprintJump v1.0.0 - Twikia Studios</span></span>
+      <span><a href="https://twikiastudios.com/products/slidesprintjump/">https://twikiastudios.com/products/slidesprintjump/</a> &middot; &copy; 2026 Twikia Studios. All rights reserved.</span>
+    </div>
+  </div>
+  <div class="lightbox" id="img-lightbox" aria-hidden="true">
+    <img id="img-lightbox-target" src="" alt="" />
+  </div>
+  <script>
+    (function () {
+      var box = document.getElementById('img-lightbox');
+      var target = document.getElementById('img-lightbox-target');
+      document.querySelectorAll('img:not(.brand-icon-lg):not(.brand-icon-sm)').forEach(function (img) {
+        img.addEventListener('click', function () {
+          target.src = img.src;
+          target.alt = img.alt || '';
+          box.classList.add('open');
+          box.setAttribute('aria-hidden', 'false');
+        });
+      });
+      box.addEventListener('click', function (e) {
+        if (e.target === box) {
+          box.classList.remove('open');
+          box.setAttribute('aria-hidden', 'true');
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && box.classList.contains('open')) {
+          box.classList.remove('open');
+          box.setAttribute('aria-hidden', 'true');
+        }
+      });
+
+      // Module Reference Search & Filter
+      var searchInput = document.getElementById('node-search');
+      var filterCount = document.getElementById('filter-count');
+      var groups = Array.prototype.slice.call(document.querySelectorAll('.module-group'));
+      var nodeFilterBtns = Array.prototype.slice.call(document.querySelectorAll('.node-filter-btn[data-filter]'));
+      var activeNodeFilter = 'all';
+
+      function applyModuleFilter() {
+        var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        var total = 0;
+        var shown = 0;
+        groups.forEach(function (group) {
+          var groupKey = group.getAttribute('data-group');
+          var matchesCat = activeNodeFilter === 'all' || activeNodeFilter === groupKey;
+          var cards = Array.prototype.slice.call(group.querySelectorAll('.card'));
+          var groupShown = 0;
+          cards.forEach(function (card) {
+            total += 1;
+            var text = card.textContent.toLowerCase();
+            var match = matchesCat && (!q || text.indexOf(q) !== -1);
+            card.style.display = match ? '' : 'none';
+            if (match) {
+              shown += 1;
+              groupShown += 1;
+            }
+          });
+          group.style.display = groupShown > 0 ? '' : 'none';
+        });
+        if (filterCount) {
+          filterCount.textContent = 'Showing ' + shown + ' of ' + total + ' items';
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyModuleFilter);
+      }
+      nodeFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeNodeFilter = btn.getAttribute('data-filter') || 'all';
+          nodeFilterBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+          applyModuleFilter();
+        });
+      });
+      applyModuleFilter();
+
+      // API Reference Search & Filter
+      var apiSearch = document.getElementById('api-search');
+      var apiCount = document.getElementById('api-filter-count');
+      var apiCards = Array.prototype.slice.call(document.querySelectorAll('#api-grid .api-card'));
+      var apiFilterBtns = Array.prototype.slice.call(document.querySelectorAll('.api-filter-btn[data-api-filter]'));
+      var activeApiFilter = 'all';
+
+      function applyApiFilter() {
+        var q = apiSearch ? apiSearch.value.trim().toLowerCase() : '';
+        var total = apiCards.length;
+        var shown = 0;
+        apiCards.forEach(function (card) {
+          var cat = card.getAttribute('data-api-cat');
+          var matchesCat = activeApiFilter === 'all' || activeApiFilter === cat;
+          var match = matchesCat && (!q || card.textContent.toLowerCase().indexOf(q) !== -1);
+          card.style.display = match ? '' : 'none';
+          if (match) {
+            shown += 1;
+          }
+        });
+        if (apiCount) {
+          apiCount.textContent = 'Showing ' + shown + ' of ' + total + ' entries';
+        }
+      }
+
+      if (apiSearch) {
+        apiSearch.addEventListener('input', applyApiFilter);
+      }
+      apiFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeApiFilter = btn.getAttribute('data-api-filter') || 'all';
+          apiFilterBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+          applyApiFilter();
+        });
+      });
+      applyApiFilter();
+    })();
+  </script>
+</body>
+</html>

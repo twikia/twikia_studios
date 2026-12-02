@@ -10,9 +10,9 @@ By **Twikia Studios** · UE 5.5 - 5.8 · Tested Platform: `Win64` · Single-Play
 
 ## 1. Architecture & Feature Breakdown
 
-### Dash and jump components
+### Three components
 
-UAirDashComponent, UForwardDashComponent, and UBackDashComponent share cooldown, input, and camera helpers. UAirJumpComponent handles ground and air jumps with a per-landing cap. There is no manager. Air dash direction is the movement input vector.
+UAirDashComponent, UForwardDashComponent, and UBackDashComponent share cooldown, input, and camera helpers. There is no manager. Air dash direction is the movement input vector.
 
 ### Camera
 
@@ -23,7 +23,7 @@ UDashCameraFXComponent adds offsets through a camera modifier. Built-in layers a
 | Class | Inherits From | Header | Description |
 | --- | --- | --- | --- |
 | UAirDashComponent | public UDashBaseComponent | AirDashComponent.h | Runtime class UAirDashComponent. |
-| UAirJumpComponent | public UActorComponent | AirJumpComponent.h | Tunable multi-jump for characters. |
+| UAirJumpComponent | public UActorComponent | AirJumpComponent.h | Runtime class UAirJumpComponent. |
 | UBackDashComponent | public UDashBaseComponent | BackDashComponent.h | Runtime class UBackDashComponent. |
 | UDashBaseComponent | public UActorComponent | DashBaseComponent.h | Runtime class UDashBaseComponent. |
 | UDashCameraModifier | public UCameraModifier | DashCameraFXComponent.h | Runtime class UDashCameraModifier. |
@@ -41,12 +41,12 @@ UDashCameraFXComponent adds offsets through a camera modifier. Built-in layers a
 | UAirDashComponent | MaxAirDashes | int32 | Dash\|AirDash | 2 | Configures max air dashes under Dash\|AirDash. |
 | UAirDashComponent | bLimitAirDashes | bool | Dash\|AirDash | true | Configures b limit air dashes under Dash\|AirDash. |
 | UAirDashComponent | AirDashesUsed | int32 | Dash\|AirDash | 0 | Configures air dashes used under Dash\|AirDash. |
-| UAirJumpComponent | bEnabled | bool | Dash\|AirJump | true | Enables or disables TryJump. |
-| UAirJumpComponent | GroundJumpZVelocity | float | Dash\|AirJump | 700.0f | Jump Z velocity (cm/s) before ground Jump. |
-| UAirJumpComponent | AirJumpZVelocity | float | Dash\|AirJump | 700.0f | Upward launch speed (cm/s) for air jumps. |
-| UAirJumpComponent | MaxAirJumps | int32 | Dash\|AirJump | 1 | Air jumps per landing; -1 unlimited, 0 ground only. |
-| UAirJumpComponent | AirJumpsUsed | int32 | Dash\|AirJump | 0 | Air jumps used since last landing reset. |
-| UAirJumpComponent | LastRejectReason | FName | Dash\|AirJump | - | Last TryJump rejection reason. |
+| UAirJumpComponent | bEnabled | bool | Dash\|AirJump | true | When false, TryJump always rejects with reason Disabled. User Guide: https://twikiastudios.com/products/dash/ |
+| UAirJumpComponent | GroundJumpZVelocity | float | Dash\|AirJump | 700.0f | Jump Z velocity (cm/s) applied to character movement before a ground Jump(). User Guide: https://twikiastudios.com/products/dash/ |
+| UAirJumpComponent | AirJumpZVelocity | float | Dash\|AirJump | 700.0f | Upward launch speed (cm/s) for air jumps via LaunchCharacter. User Guide: https://twikiastudios.com/products/dash/ |
+| UAirJumpComponent | MaxAirJumps | int32 | Dash\|AirJump | 1 | Air jumps allowed per landing cycle. -1 = unlimited until land, 0 = ground jump only. User Guide: https://twikiastudios.com/products/dash/ |
+| UAirJumpComponent | AirJumpsUsed | int32 | Dash\|AirJump | 0 | Number of air jumps used since last landing reset. User Guide: https://twikiastudios.com/products/dash/ |
+| UAirJumpComponent | LastRejectReason | FName | Dash\|AirJump | - | Last TryJump rejection reason; cleared on success. User Guide: https://twikiastudios.com/products/dash/ |
 | UBackDashComponent | DashStrength | float | Dash\|BackDash | 3200.0f | Configures dash strength under Dash\|BackDash. |
 | UBackDashComponent | DampStrength | float | Dash\|BackDash | 0.3f | Configures damp strength under Dash\|BackDash. |
 | UBackDashComponent | GroundLiftVelocity | float | Dash\|BackDash | 150.0f | Configures ground lift velocity under Dash\|BackDash. |
@@ -92,15 +92,15 @@ UDashCameraFXComponent adds offsets through a camera modifier. Built-in layers a
 | UAirDashComponent | SetLimitAirDashes | BlueprintCallable | In: bool bInLimit | Executes limit air dashes. |
 | UAirDashComponent | HandleLanded | UFUNCTION | In: const FHitResult& Hit | Executes handle landed. |
 | UAirDashComponent | HandleMovementModeChanged | UFUNCTION | In: ACharacter* Character<br>In: EMovementMode PrevMovementMode<br>In: uint8 PreviousCustomMode | Executes handle movement mode changed. |
-| UAirJumpComponent | TryJump | BlueprintCallable | Return: bool | Ground or air jump. |
-| UAirJumpComponent | StopJump | BlueprintCallable | None | Forwards StopJumping on the character. |
-| UAirJumpComponent | ResetAirJumps | BlueprintCallable | None | Clears air jump count. |
-| UAirJumpComponent | GetAirJumpsUsed | BlueprintPure | Return: int32 | Air jumps used this stint. |
-| UAirJumpComponent | GetAirJumpsRemaining | BlueprintPure | Return: int32 | Remaining air jumps; -1 when unlimited. |
-| UAirJumpComponent | SetMaxAirJumps | BlueprintCallable | In: int32 InMax | Sets MaxAirJumps. |
-| UAirJumpComponent | GetLastRejectReason | BlueprintPure | Return: FName | Last TryJump rejection reason. |
-| UAirJumpComponent | HandleLanded | UFUNCTION | In: const FHitResult& Hit | Resets air jumps on land. |
-| UAirJumpComponent | HandleMovementModeChanged | UFUNCTION | In: ACharacter* Character<br>In: EMovementMode PrevMovementMode<br>In: uint8 PreviousCustomMode | Resets air jumps on walk modes. |
+| UAirJumpComponent | TryJump | BlueprintCallable | Return: bool | Attempt a ground or air jump. User Guide: https://twikiastudios.com/products/dash/ |
+| UAirJumpComponent | StopJump | BlueprintCallable | None | Forwards StopJumping on the owning character. User Guide: https://twikiastudios.com/products/dash/ |
+| UAirJumpComponent | ResetAirJumps | BlueprintCallable | None | Clears air jump count and broadcasts OnAirJumpCountChanged. User Guide: https://twikiastudios.com/products/dash/ |
+| UAirJumpComponent | GetAirJumpsUsed | BlueprintPure | Return: int32 | Air jumps consumed this stint. User Guide: https://twikiastudios.com/products/dash/ |
+| UAirJumpComponent | GetAirJumpsRemaining | BlueprintPure | Return: int32 | Remaining air jumps; -1 when MaxAirJumps is unlimited. User Guide: https://twikiastudios.com/products/dash/ |
+| UAirJumpComponent | SetMaxAirJumps | BlueprintCallable | In: int32 InMax | Sets MaxAirJumps and broadcasts count. User Guide: https://twikiastudios.com/products/dash/ |
+| UAirJumpComponent | GetLastRejectReason | BlueprintPure | Return: FName | Returns the last TryJump rejection reason. User Guide: https://twikiastudios.com/products/dash/ |
+| UAirJumpComponent | HandleLanded | UFUNCTION | In: const FHitResult& Hit | Executes handle landed. |
+| UAirJumpComponent | HandleMovementModeChanged | UFUNCTION | In: ACharacter* Character<br>In: EMovementMode PrevMovementMode<br>In: uint8 PreviousCustomMode | Executes handle movement mode changed. |
 | UBackDashComponent | TryBackDash | BlueprintCallable | Return: bool | Executes back dash. |
 | UDashBaseComponent | SetDashEnabled | BlueprintCallable | In: bool bInEnabled | Executes dash enabled. |
 | UDashBaseComponent | SetCooldownDuration | BlueprintCallable | In: float InDuration | Executes cooldown duration. |
@@ -130,9 +130,9 @@ UDashCameraFXComponent adds offsets through a camera modifier. Built-in layers a
 | Owner | Delegate | Signature / Parameters | Description |
 | --- | --- | --- | --- |
 | UAirDashComponent | OnAirDashCountChanged | int32, Used, int32, Max | Multicast event delegate OnAirDashCountChanged. |
-| UAirJumpComponent | OnAirJumpPerformed | void | Fired when TryJump succeeds. |
-| UAirJumpComponent | OnAirJumpRejected | FName, Reason | Fired when TryJump fails. |
-| UAirJumpComponent | OnAirJumpCountChanged | int32, Used, int32, Max | Air jump count changed; Max is -1 when unlimited. |
+| UAirJumpComponent | OnAirJumpPerformed | void | Multicast event delegate OnAirJumpPerformed. |
+| UAirJumpComponent | OnAirJumpRejected | FName, Reason | Multicast event delegate OnAirJumpRejected. |
+| UAirJumpComponent | OnAirJumpCountChanged | int32, Used, int32, Max | Multicast event delegate OnAirJumpCountChanged. |
 | UDashBaseComponent | OnDashStarted | void | Multicast event delegate OnDashStarted. |
 | UDashBaseComponent | OnDashEnded | void | Multicast event delegate OnDashEnded. |
 | UDashBaseComponent | OnDashRejected | FName, Reason | Multicast event delegate OnDashRejected. |

@@ -1,4 +1,4 @@
-# MovementSuite (v1.4.0) - Detailed API Reference
+# MovementSuite (v1.5.0) - Detailed API Reference
 
 By **Twikia Studios** · UE 5.5 - 5.8 · Tested Platform: `Win64` · Single-Player Only (Not Network Replicated)
 
@@ -99,6 +99,8 @@ Every component supports both direct Enhanced Input asset assignment in Details 
 | FMovementCameraFXOffset | LocationOffset | FVector | CameraFX | FVector::ZeroVector | Camera-local location offset in cm (X forward, Y right, Z up). |
 | FMovementCameraFXOffset | RotationOffset | FRotator | CameraFX | FRotator::ZeroRotator | Camera-local rotation offset in degrees (Roll tilts about view forward). |
 | FMovementCameraFXOffset | SpringArmLengthOffset | float | CameraFX | 0.0f | Positive spring-arm length offset in cm (pulls the camera back along view forward). |
+| FMovementCameraFXLayerSettings | Offset | FMovementCameraFXOffset | CameraFX | - | Additive offset this layer blends toward. |
+| FMovementCameraFXLayerSettings | BlendSpeed | float | CameraFX | 8.0f | Interpolation speed used when blending this layer's current offset toward Offset. |
 | UMovementCameraModifier | Source | TWeakObjectPtr<UMovementCameraFXComponent> | General | - | Weak link to the Movement Camera FX component supplying offsets. |
 | UMovementCameraFXComponent | bEnabled | bool | CameraFX | true | Enables or gates enabled behavior. |
 | UMovementCameraFXComponent | BaseFOV | float | CameraFX | 90.0f | Reference FOV in degrees that movement profiles were authored against; profile FOV deltas add on top of the live camera FOV. |
@@ -311,7 +313,7 @@ Every component supports both direct Enhanced Input asset assignment in Details 
 | UMovementCameraFXComponent | PopCameraState | BlueprintCallable | In: EMovementState State | Removes a movement state camera profile from the stack and blends additive offsets back toward zero. |
 | UMovementCameraFXComponent | ApplyProfile | BlueprintCallable | In: EMovementState State<br>In: const FMovementCameraProfile& Profile | Convenience alias matching Apply/Clear naming for pushed camera profiles. |
 | UMovementCameraFXComponent | ClearProfile | BlueprintCallable | In: EMovementState State | Convenience alias matching Apply/Clear naming for popped camera profiles. |
-| UMovementCameraFXComponent | SetCameraFXLayer | BlueprintCallable | In: FName LayerId<br>In: const FMovementCameraFXOffset& TargetOffset<br>In: float BlendSpeed = 8.0f | Blends a named custom additive layer toward TargetOffset without writing the camera. |
+| UMovementCameraFXComponent | SetCameraFXLayer | BlueprintCallable | In: FName LayerId<br>In: const FMovementCameraFXLayerSettings& LayerSettings | Blends a named custom additive layer toward LayerSettings.Offset without writing the camera. |
 | UMovementCameraFXComponent | RemoveCameraFXLayer | BlueprintCallable | In: FName LayerId | Blends a named custom additive layer to zero and removes it once settled. |
 | UMovementCameraFXComponent | ResetCameraFX | BlueprintCallable | None | Clears the state stack and all custom layers, broadcasting reset delegates. |
 | UMovementCameraFXComponent | StepCameraFX | BlueprintCallable | In: float DeltaTime<br>In: const FVector& Velocity<br>In: const FVector& WallNormal<br>In: bool bWallRunning<br>In: const FVector& GrapplePoint<br>In: bool bGrappling | Computes lateral HUD slosh offset in [-15, 15] and advances built-in additive camera FX offsets. |
@@ -477,7 +479,7 @@ Every component supports both direct Enhanced Input asset assignment in Details 
 | UMovementBaseComponent | OnCooldownChanged | EMovementState, State, bool, bIsOnCooldown, float, RemainingCooldown, float, TotalCooldown | Multicast event delegate OnCooldownChanged broadcast when cooldown changed occurs. |
 | UMovementBaseComponent | OnResourceUpdated | EMovementState, State, float, CurrentValue, float, MaxValue, float, NormalizedPercent | Multicast event delegate OnResourceUpdated broadcast when resource updated occurs. |
 | UMovementBaseComponent | OnMovementRejected | EMovementState, State, FName, Reason | Multicast event delegate OnMovementRejected broadcast when movement rejected occurs. |
-| UMovementCameraFXComponent | OnCameraFXLayerChanged | FName, LayerId, FMovementCameraFXOffset, TargetOffset | Fired when a named custom additive layer target changes. |
+| UMovementCameraFXComponent | OnCameraFXLayerChanged | FName, LayerId, const FMovementCameraFXLayerSettings&, TargetLayerSettings | Fired when a named custom additive layer target changes. |
 | UMovementCameraFXComponent | OnCameraFXReset | void | Fired when ResetCameraFX clears stack and custom layers. |
 | UMovementCameraFXComponent | OnCameraStatePushed | EMovementState, State, FMovementCameraProfile, Profile | Fired when a movement state camera profile is pushed onto the stack. |
 | UMovementCameraFXComponent | OnCameraStatePopped | EMovementState, State | Fired when a movement state camera profile is removed from the stack. |
@@ -527,6 +529,7 @@ Every component supports both direct Enhanced Input asset assignment in Details 
 | Struct | Header | Description |
 | --- | --- | --- |
 | FMovementCameraFXOffset | MovementCameraFXComponent.h | Additive camera offset applied on top of the live view (FOV degrees, camera-local location/rotation, spring-arm pull). |
+| FMovementCameraFXLayerSettings | MovementCameraFXComponent.h | Target offset and per-layer blend speed for a named custom Camera FX layer. |
 | FMovementCameraProfile | MovementTypes.h | Data structure FMovementCameraProfile storing movement camera profile configuration and runtime state. |
 | FMovementModuleSettings | MovementTypes.h | Shared operational, input, camera, and combo settings interchangeable across movements via EMovementState or CustomId. Individual movement tuning variables keep their own properties and setters on each movement component. |
 | FMovementCustomModuleEntry | MovementTypes.h | Entry allowing unlimited user-defined movement components (C++ or Blueprint subclasses of UMovementBaseComponent or any UActorComponent implementing UMovementModuleInterface) to be registered into UMovementSuiteComponent and driven by an assigned UInputAction. |

@@ -1,4 +1,4 @@
-# WallRun (v1.4.0) - Detailed API Reference
+# WallRun (v1.5.0) - Detailed API Reference
 
 By **Twikia Studios** · UE 5.5 - 5.8 · Tested Platform: `Win64` · Single-Player Only (Not Network Replicated)
 
@@ -35,11 +35,14 @@ Implement IWallRunCharacterContract on custom characters to supply movement inpu
 | Owner | Property | Type | Category | Default | Description |
 | --- | --- | --- | --- | --- | --- |
 | FWallRunCameraFXOffset | FOVDegrees | float | WallRun\|CameraFX | 0.0f | Degrees added on top of the camera's current field of view. |
-| FWallRunCameraFXOffset | RollDegrees | float | WallRun\|CameraFX | 0.0f | Degrees of roll added about the view forward axis on top of the current camera rotation. |
+| FWallRunCameraFXOffset | LocationOffset | FVector | WallRun\|CameraFX | FVector::ZeroVector | Camera-local location offset in cm (X forward, Y right, Z up). |
+| FWallRunCameraFXOffset | RotationOffset | FRotator | WallRun\|CameraFX | FRotator::ZeroRotator | Camera-local rotation offset in degrees (Pitch, Yaw, Roll about view axes). |
+| FWallRunCameraFXLayerSettings | Offset | FWallRunCameraFXOffset | WallRun\|CameraFX | - | Additive offset this layer blends toward. |
+| FWallRunCameraFXLayerSettings | BlendSpeed | float | WallRun\|CameraFX | 8.0f | Interpolation speed used when blending this layer's current offset toward Offset. |
 | UWallRunCameraFXComponent | BaseFOV | float | WallRun\|CameraFX | 90.0f | Reference field of view in degrees used to express wall-run FOV as an additive delta (WallRunFOV - BaseFOV); never written to the camera. |
 | UWallRunCameraFXComponent | WallRunFOV | float | WallRun\|CameraFX | 105.0f | Target total FOV in degrees while wall running; only the additive delta (WallRunFOV - BaseFOV) is applied on top of the camera's current FOV. |
 | UWallRunCameraFXComponent | MaxTiltDegrees | float | WallRun\|CameraFX | 15.0f | Maximum additive camera roll in degrees about the view axis while wall running. |
-| UWallRunCameraFXComponent | BlendSpeed | float | WallRun\|CameraFX | 10.0f | Interpolation speed used to blend each layer's current offset toward its target. |
+| UWallRunCameraFXComponent | BlendSpeed | float | WallRun\|CameraFX | 10.0f | Interpolation speed used to blend the built-in WallRun layer's current offset toward its target. |
 | UWallRunCameraFXComponent | TargetSpringArm | FComponentReference | WallRun\|CameraFX | - | Optional Spring Arm reference; FX apply only when this camera's owning actor is the view target (leave unset to use the owner's camera). |
 | UWallRunCameraFXComponent | TargetCamera | FComponentReference | WallRun\|CameraFX | - | Optional Camera reference for FOV readback and view-target matching (leave unset to auto-bind the character's default Camera on BeginPlay). |
 | UWallRunCameraFXComponent | SpringArm | TWeakObjectPtr<USpringArmComponent> | General | - | Configures spring arm under General. |
@@ -74,7 +77,7 @@ Implement IWallRunCharacterContract on custom characters to supply movement inpu
 | --- | --- | --- | --- | --- |
 | UWallRunCameraFXComponent | BindCameraTargets | BlueprintCallable | In: USpringArmComponent* InSpringArm<br>In: UCameraComponent* InCamera | Resolves the SpringArm and Camera components used for reference binding and view-target checks. |
 | UWallRunCameraFXComponent | UpdateWallTilt | BlueprintCallable | In: const FVector& WallNormal<br>In: bool bWallRunning | Updates the built-in WallRun layer targets from the wall normal (additive FOV and roll; does not modify the camera). |
-| UWallRunCameraFXComponent | SetCameraFXLayer | BlueprintCallable | In: FName LayerId<br>In: const FWallRunCameraFXOffset& TargetOffset | Sets or updates a named custom camera FX layer that blends toward the target additive offset. |
+| UWallRunCameraFXComponent | SetCameraFXLayer | BlueprintCallable | In: FName LayerId<br>In: const FWallRunCameraFXLayerSettings& LayerSettings | Sets or updates a named custom camera FX layer that blends toward the target additive offset. |
 | UWallRunCameraFXComponent | RemoveCameraFXLayer | BlueprintCallable | In: FName LayerId | Blends a custom layer's target to zero and removes it once settled. |
 | UWallRunCameraFXComponent | ResetCameraFX | BlueprintCallable | None | Sets every layer target to zero and removes custom layers once settled. |
 | UWallRunCameraFXComponent | GetCameraFXLayerOffset | BlueprintPure | In: FName LayerId<br>Return: FWallRunCameraFXOffset | Returns the current blended additive offset for a layer (zero if unknown). |
@@ -107,7 +110,7 @@ Implement IWallRunCharacterContract on custom characters to supply movement inpu
 
 | Owner | Delegate | Signature / Parameters | Description |
 | --- | --- | --- | --- |
-| UWallRunCameraFXComponent | OnCameraFXLayerChanged | FName, LayerId, const FWallRunCameraFXOffset&, TargetOffset | Broadcast when a layer's target offset is set or cleared (including the built-in WallRun layer from UpdateWallTilt). |
+| UWallRunCameraFXComponent | OnCameraFXLayerChanged | FName, LayerId, const FWallRunCameraFXLayerSettings&, TargetLayerSettings | Broadcast when a layer's target offset is set or cleared (including the built-in WallRun layer from UpdateWallTilt). |
 | UWallRunCameraFXComponent | OnCameraFXReset | void | Broadcast when ResetCameraFX targets all layers to zero. |
 | UWallRunComponent | OnWallRunEntered | const FVector &, WallNormal | Broadcasts the wall surface normal immediately when the character enters a wall run. |
 | UWallRunComponent | OnWallRunExited | void | Broadcasts immediately when the character exits an active wall run. |
@@ -127,4 +130,5 @@ Implement IWallRunCharacterContract on custom characters to supply movement inpu
 
 | Struct | Header | Description |
 | --- | --- | --- |
-| FWallRunCameraFXOffset | WallRunCameraFXComponent.h | Additive FOV and roll offsets applied on top of the active camera view (degrees). |
+| FWallRunCameraFXOffset | WallRunCameraFXComponent.h | Additive camera offsets applied on top of the active camera view. |
+| FWallRunCameraFXLayerSettings | WallRunCameraFXComponent.h | Target offset and per-layer blend speed for a named custom Camera FX layer. |

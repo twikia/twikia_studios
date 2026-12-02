@@ -72,6 +72,8 @@ h2 {
 }
 h3 { font-size: 17px; margin: 18px 0 6px; color: #f4f8fc; }
 p { margin: 8px 0 12px; }
+ul, ol { margin: 8px 0 14px; padding-left: 22px; }
+li { margin: 5px 0; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 code {
@@ -84,10 +86,17 @@ code {
 }
 pre {
   background: #121820;
+  border: 1px solid var(--border);
   padding: 14px 16px;
   border-radius: 8px;
   overflow-x: auto;
   font-size: 13px;
+  margin: 10px 0 16px;
+}
+pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
 }
 img {
   display: block;
@@ -121,10 +130,45 @@ img.folder-shot { width: 100%; max-width: 720px; margin: 10px 0 6px; }
   color: var(--text);
 }
 .demo-highlight strong { color: #7ee787; }
-.folder-caption {
-  color: var(--muted);
-  font-size: 13.5px;
-  margin: 0 0 14px;
+.callout-warn {
+  margin: 14px 0 18px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: rgba(240, 168, 48, 0.12);
+  border: 1px solid rgba(240, 168, 48, 0.38);
+  color: var(--text);
+}
+.callout-warn strong { color: #ffd480; }
+.callout-info {
+  margin: 14px 0 18px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: rgba(88, 166, 255, 0.10);
+  border: 1px solid rgba(88, 166, 255, 0.32);
+  color: var(--text);
+}
+.callout-info strong { color: #a5d6ff; }
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 14px 0 24px;
+}
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.panel h3 {
+  margin-top: 0;
+  font-size: 16px;
+}
+.panel ol, .panel ul {
+  margin-bottom: 0;
+}
+@media (max-width: 820px) {
+  .two-col { grid-template-columns: 1fr; }
 }
 .caption {
   color: var(--muted);
@@ -151,16 +195,6 @@ img.folder-shot { width: 100%; max-width: 720px; margin: 10px 0 6px; }
   gap: 6px;
 }
 .toc a { display: block; font-size: 14px; }
-.toc a.toc-ext-link { display: inline-flex; align-items: center; gap: 6px; }
-.ext-icon { display: inline-block; vertical-align: middle; flex-shrink: 0; opacity: 0.85; }
-.detailed-docs-cta {
-  margin: 22px 0 32px;
-  padding: 16px 20px;
-  border-radius: 10px;
-  background: linear-gradient(90deg, rgba(88, 166, 255, 0.14), rgba(63, 185, 80, 0.08));
-  border: 1px solid rgba(88, 166, 255, 0.32);
-}
-.detailed-docs-cta a { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
 .boundary {
   margin: 42px 0 32px;
   padding: 18px 22px;
@@ -184,12 +218,127 @@ img.folder-shot { width: 100%; max-width: 720px; margin: 10px 0 6px; }
   margin: 0;
   flex: 0 1 auto;
 }
+.filter-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.filter-input {
+  flex: 1 1 260px;
+  background: #121820;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  outline: none;
+}
+.filter-input:focus {
+  border-color: var(--accent);
+}
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.filter-btn {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.filter-btn:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+.filter-btn.active {
+  background: rgba(88, 166, 255, 0.18);
+  border-color: var(--accent);
+  color: #a5d6ff;
+}
+.download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(63, 185, 80, 0.16);
+  border: 1px solid rgba(63, 185, 80, 0.42);
+  color: #7ee787;
+  border-radius: 7px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.download-btn:hover {
+  background: rgba(63, 185, 80, 0.25);
+  text-decoration: none;
+}
+.filter-status {
+  font-size: 12.5px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.module-group {
+  margin: 14px 0 20px;
+}
+.module-group:first-child {
+  margin-top: 0;
+}
+.module-group h2 {
+  margin-top: 10px;
+}
+.scroll-panel {
+  max-height: min(680px, 68vh);
+  overflow-y: auto;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(15, 20, 26, 0.45);
+  scrollbar-width: thin;
+  scrollbar-color: #364556 #121820;
+}
+.scroll-panel::-webkit-scrollbar {
+  width: 9px;
+}
+.scroll-panel::-webkit-scrollbar-track {
+  background: #121820;
+  border-radius: 8px;
+}
+.scroll-panel::-webkit-scrollbar-thumb {
+  background: #364556;
+  border-radius: 8px;
+  border: 2px solid #121820;
+}
+.scroll-panel::-webkit-scrollbar-thumb:hover {
+  background: #4b5e74;
+}
 .grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 16px;
   grid-auto-flow: dense;
-  margin: 14px 0 26px;
+  margin: 12px 0 22px;
 }
 .card {
   background: var(--surface);
@@ -201,13 +350,81 @@ img.folder-shot { width: 100%; max-width: 720px; margin: 10px 0 6px; }
 .card.small { grid-column: span 2; }
 .card.medium { grid-column: span 3; }
 .card.large { grid-column: span 6; }
-.card h3 { margin: 0 0 8px; font-size: 15px; }
+.card h3 { margin: 0 0 8px; font-size: 15px; word-break: break-word; }
 .card img { margin: 0 0 10px; max-width: 100%; align-self: flex-start; }
 .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+.card p + p { margin-top: 6px; }
 .card ul { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--text); }
 .card li { margin: 4px 0; }
+.api-card {
+  border: 1px solid var(--border);
+}
+.api-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+.api-tag {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--surface-2);
+  color: var(--accent);
+}
+.tag-class { color: #7ee787; background: rgba(63, 185, 80, 0.14); }
+.tag-prop { color: #a5d6ff; background: rgba(88, 166, 255, 0.14); }
+.tag-method { color: #d2a8ff; background: rgba(188, 140, 255, 0.14); }
+.tag-delegate { color: #ffd480; background: rgba(240, 168, 48, 0.16); }
+.tag-type { color: #ffa657; background: rgba(255, 166, 87, 0.14); }
+.tag-arch { color: #79c0ff; background: rgba(121, 192, 255, 0.14); }
+.tag-dep { color: #7ee787; background: rgba(63, 185, 80, 0.14); }
+.api-owner {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-family: Consolas, "Cascadia Mono", monospace;
+}
+.api-meta {
+  font-size: 12.5px !important;
+  color: #c5d1df !important;
+  margin-bottom: 6px !important;
+}
 @media (max-width: 820px) {
   .grid .small, .grid .medium, .grid .large { grid-column: span 6; }
+}
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0 22px;
+}
+details.faq-item, details.changelog-dropdown {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+details.faq-item summary, details.changelog-dropdown summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #f4f8fc;
+  font-size: 15px;
+}
+details.faq-item p {
+  margin: 10px 0 2px;
+  color: #cdd8e5;
+  font-size: 14px;
+}
+details.changelog-dropdown {
+  margin: 14px 0 28px;
+}
+details.changelog-dropdown ul {
+  margin: 10px 0 4px;
 }
 .media-links {
   margin: 10px 0 20px;
@@ -289,7 +506,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
 </head>
 <body>
   <div class="wrap">
-    <nav class="site-breadcrumb" aria-label="Breadcrumb"><a href="../">&larr; Back to Products</a><span>&middot;</span><a href="detailed-docs/" target="_blank" rel="noopener noreferrer">Detailed Documentation &#8599;</a><span>&middot;</span><a href="https://discord.com/channels/1404270114395914301/1576331468744036492" target="_blank" rel="noopener noreferrer">Discord Support &#8599;</a><span>&middot;</span><a href="../../">Twikia Studios Home</a></nav>
+    <nav class="site-breadcrumb" aria-label="Breadcrumb"><a href="../">&larr; Back to Products</a><span>&middot;</span><a href="https://discord.com/channels/1404270114395914301/1576331468744036492" target="_blank" rel="noopener noreferrer">Discord Support &#8599;</a><span>&middot;</span><a href="../../">Twikia Studios Home</a></nav>
     <div class="title-row">
       <img class="brand-icon-lg" src="Docs/Images/twikia-studios-logo.png" alt="Twikia Studios" />
       <div>
@@ -297,54 +514,151 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
         <p class="byline">By <strong>Twikia Studios</strong> &middot; UE 5.5 - 5.8 &middot; &copy; 2026 Twikia Studios</p>
       </div>
     </div>
-    <p class="pitch">Blueprint and C++ friendly Android OS integration with options exposed cleanly in the Details panel, and everything tunable across C++, Blueprints, and Details panels. Ship persistent local notifications, app icon badges, cold/warm deep links, native share/alert/toast UI, and battery temperature alerts without JNI headaches.</p>
+    <p class="pitch">Blueprint and C++ friendly native Android notifications, deep links, OS dialogs, and battery telemetry tunable across C++, Blueprints, and the Details panel.</p>
+    <div class="callout-warn"><strong>Coming Soon:</strong> This plugin is coming soon to Fab. Documentation and APIs may receive final polish prior to release.</div>
 
     <div class="toc">
       <strong>Quick Navigation</strong>
       <div class="toc-list">
-        <a href="#setup">Setup</a><a href="#extras-callbacks">Extras A - OS Event Callbacks</a><a href="#extras-ui">Extras B - Native UI, Deep Links &amp; Android Intent Filter</a><a href="#extras-platforms">Extras C - Cross-Platform Iteration Safety</a><a href="#api-reference">Appendix - API Reference</a>
+        <a href="#demo">1. Immediate Console Test Map</a><a href="#setup">2. Installation &amp; Character Setup (Blueprint &amp; C++)</a><a href="#module-reference">3. Module Reference (OS Callbacks &amp; Native Controls)</a><a href="#troubleshooting">4. Troubleshooting FAQ &amp; Changelog</a><a href="#api-reference">5. API Reference &amp; Dependencies</a>
       </div>
     </div>
 
-    <h2 id="demo">Demo Console Commands &amp; Deep-Link Harness</h2>
-    <div class="demo-highlight"><strong>No setup needed:</strong> Open <code>CPP/MobileOSCoreDemo.uproject</code> on desktop or Android and run <code>mosc.*</code> console commands (with scheme <code>mobileoscoredemo://</code>). All functionality will work out of the box in the demo for testing.</div>
+    <h2 id="demo">1. Immediate Console Test Map</h2>
+    
+    <div class="demo-highlight"><strong>No setup needed:</strong> Open <code>/MobileOSCore/Examples/Maps/MobileOSCoreDemo</code> and press <strong>Play (PIE)</strong>. All functionality will work out of the box in the demo for testing.</div>
     
     
-    
-    <table><thead><tr><th>Console Command</th><th>Action</th></tr></thead><tbody><tr><td><code>mosc.perm / mosc.exact / mosc.settings</code></td><td>Check or request notification permissions and exact-alarm settings</td></tr><tr><td><code>mosc.schedule ... / mosc.cancel / mosc.cancelall</code></td><td>Schedule or cancel persistent local notifications with optional deep links</td></tr><tr><td><code>mosc.badge / mosc.clear</code></td><td>Update app launcher badges or clear active notifications</td></tr><tr><td><code>mosc.consume</code></td><td>Consume cached cold-start deep links and trigger your navigation event</td></tr><tr><td><code>mosc.alert / mosc.share / mosc.toast</code></td><td>Open native OS modal dialogs, share sheets, or toast banners</td></tr><tr><td><code>mosc.battery / mosc.thresholds</code></td><td>Read live battery charge/temperature telemetry or set thermal warning thresholds</td></tr></tbody></table>
+    <table><thead><tr><th>Console Command</th><th>Action</th></tr></thead><tbody><tr><td><code>mosc.notify / mosc.cancel</code></td><td>Schedule a reboot-persistent local notification or cancel active reminders</td></tr><tr><td><code>mosc.deeplink / mosc.badges</code></td><td>Simulate a cold/warm deep-link URI or clear launcher app badges</td></tr><tr><td><code>mosc.battery / mosc.thresholds</code></td><td>Read live battery charge/temperature telemetry or set thermal warning thresholds</td></tr></tbody></table>
     
 
-    <h2 id="setup">Setup</h2>
-    <div class="step"><h3>Step 1: Enable Plugin &amp; Resolve Mobile OSCore Subsystem</h3><p>Copy <code>MobileOSCore</code> into <code>Plugins/</code>, enable <strong>MobileOSCore</strong> (and <strong>AndroidPermission</strong>), set Android Min SDK <code>26+</code>, and fetch <strong>Mobile OSCore Subsystem</strong> in Blueprint.</p><div class="setup-visuals"><img src="Docs/Images/Nodes/node_get_mobile_os_subsystem.png" alt="Enable Plugin &amp; Resolve Mobile OSCore Subsystem" /></div></div><div class="step"><h3>Step 2: Request Runtime Notification Permissions</h3><p>Bind <strong>On Notification Permission Result</strong> and call <strong>Request Notification Permission</strong> before scheduling notifications.</p><div class="setup-visuals"><img src="Docs/Images/Nodes/node_trig_permissions.png" alt="Request Runtime Notification Permissions" /></div></div><div class="step"><h3>Step 3: Schedule Notifications &amp; Consume Deep Links</h3><p>Call <strong>Schedule Local Notification</strong> for delayed reminders and call <strong>Consume Cold Start Deep Link</strong> when your startup menu initializes.</p><div class="setup-visuals"><img src="Docs/Images/Nodes/node_trig_schedule_notification.png" alt="Schedule Notifications &amp; Consume Deep Links" /></div></div>
+    <h2 id="setup">2. Installation &amp; Character Setup (Blueprint &amp; C++)</h2>
+    <div class="two-col">
+      <div class="panel">
+        <h3>Option A: Fab Library</h3>
+        <ol><li>Open <strong>Epic Games Launcher &gt; Fab Library</strong> and click <strong>Install to Engine</strong> for your target UE version.</li><li>Enable <strong>MobileOSCore</strong> and <strong>AndroidPermission</strong> under <strong>Edit &gt; Plugins</strong>, then set Android Min SDK to <code>26+</code>.</li></ol>
+      </div>
+      <div class="panel">
+        <h3>Option B: Manual Project Install (Source / UE 5.5 - 5.8)</h3>
+        <ol><li>Copy <code>MobileOSCore</code> into <code>&lt;YourProject&gt;/Plugins/MobileOSCore/</code>.</li><li>Enable <strong>AndroidPermission</strong> under <strong>Edit &gt; Plugins</strong> and compile when prompted.</li></ol>
+      </div>
+    </div>
+    <div class="step"><h3>Step 1: Enable Plugin &amp; Resolve Mobile OSCore Subsystem</h3><p>Copy <code>MobileOSCore</code> into <code>Plugins/</code>, enable <strong>MobileOSCore</strong> (and <strong>AndroidPermission</strong>), set Android Min SDK <code>26+</code>, and fetch <strong>Mobile OSCore Subsystem</strong> in Blueprint.</p><div class="setup-visuals"><img src="Docs/Images/Nodes/node_get_mobile_os_subsystem.png" alt="Enable Plugin &amp; Resolve Mobile OSCore Subsystem" /></div></div><div class="step"><h3>Step 2: Request Runtime Notification Permissions</h3><p>Bind <strong>On Notification Permission Result</strong> and call <strong>Request Notification Permission</strong> before scheduling notifications.</p><div class="setup-visuals stacked"><img src="Docs/Images/Nodes/node_trig_permissions.png" alt="Request Runtime Notification Permissions" /></div></div><div class="step"><h3>Step 3: Schedule Notifications &amp; Consume Deep Links</h3><p>Call <strong>Schedule Local Notification</strong> for delayed reminders and call <strong>Consume Cold Start Deep Link</strong> when your startup menu initializes.</p><div class="setup-visuals"><img src="Docs/Images/Nodes/node_trig_schedule_notification.png" alt="Schedule Notifications &amp; Consume Deep Links" /></div></div>
+    
+        <div class="step" id="cpp-setup">
+      <h3>C++ Setup: Build.cs &amp; Header Include</h3>
+      <p>To use <strong>MobileOSCore</strong> from C++, add <code>MobileOSCore</code> to <code>PublicDependencyModuleNames</code> and fetch <code>UMobileOSCoreSubsystem</code>:</p>
+      <pre><code>PublicDependencyModuleNames.Add(&quot;MobileOSCore&quot;);</code></pre>
+      <pre><code>#include &quot;MobileOSCoreSubsystem.h&quot;
+UMobileOSCoreSubsystem* MobileOS = GetGameInstance()-&gt;GetSubsystem&lt;UMobileOSCoreSubsystem&gt;();</code></pre>
+    </div>
 
     <div class="boundary" id="end-setup">
       <h2>End of Setup</h2>
-      <p>Your mobile project now schedules reboot-safe reminders, handles deep links reliably from cold start, and reads thermal/battery state natively in Blueprint. Everything below explains native UI helpers, delegate hooks, and Android manifest setup.</p>
+      <p>Your mobile project now schedules reboot-safe reminders, handles deep links reliably from cold start, and reads thermal/battery state natively in Blueprint. Everything below explains native UI helpers, delegate hooks, Android manifest setup, and the full API reference.</p>
+    </div>
+    
+
+    <h2 id="module-reference">3. Module Reference (OS Callbacks &amp; Native Controls)</h2>
+    <div class="filter-bar">
+      <div class="filter-controls">
+        <input id="node-search" class="filter-input" type="search" placeholder="Search MobileOSCore nodes and callbacks..." aria-label="Filter MobileOSCore nodes" />
+        <div class="filter-pills" role="group" aria-label="Module category filter">
+          <button type="button" class="filter-btn node-filter-btn active" data-filter="all">All (7)</button><button type="button" class="filter-btn node-filter-btn" data-filter="callbacks">Callbacks (4)</button><button type="button" class="filter-btn node-filter-btn" data-filter="ui">Native UI &amp; Deep Links (3)</button>
+        </div>
+      </div>
+      <div class="filter-status">
+        <span id="filter-count">Showing 7 of 7 items</span>
+      </div>
     </div>
 
-    <h2 id="extras-callbacks">Extras A - OS Event Callbacks</h2>
+    <div class="scroll-panel" id="module-scroll">
+    <div class="module-group" data-group="callbacks">
+<h2 id="extras-callbacks">Extras A - OS Event Callbacks</h2>
 <div class="grid">
 <div class="card small"><h3>OnNotificationPermissionResult</h3><img src="Docs/Images/Nodes/node_cb_on_permission_result.png" alt="OnNotificationPermissionResult" /><p>Fires after permission prompt or settings flow completes.</p></div>
 <div class="card small"><h3>OnDeepLinkReceived</h3><img src="Docs/Images/Nodes/node_cb_on_deeplink_received.png" alt="OnDeepLinkReceived" /><p>Fires on cold-start consume, warm link, or notification tap.</p></div>
 <div class="card small"><h3>OnAlertButtonClicked</h3><img src="Docs/Images/Nodes/node_cb_on_alert_clicked.png" alt="OnAlertButtonClicked" /><p>Returns which native alert button index the player tapped.</p></div>
 <div class="card small"><h3>OnBatteryStateChanged</h3><img src="Docs/Images/Nodes/node_cb_on_battery_changed.png" alt="OnBatteryStateChanged" /><p>Broadcasts battery charge level, Celsius temp, and alerts.</p></div>
-</div><h2 id="extras-ui">Extras B - Native UI, Deep Links &amp; Android Intent Filter</h2>
+</div>
+</div><div class="module-group" data-group="ui">
+<h2 id="extras-ui">Extras B - Native UI, Deep Links &amp; Android Intent Filter</h2>
 <div class="grid">
 <div class="card small"><h3>ShowNativeAlertDialog / ShareSheet / Toast</h3><img src="Docs/Images/Nodes/node_trig_native_ui.png" alt="ShowNativeAlertDialog / ShareSheet / Toast" /><p>Invoke native Android UI dialogs, shares, and toasts safely.</p></div>
 <div class="card small"><h3>ConsumeColdStartDeepLink &amp; ParseURIQueryParameters</h3><img src="Docs/Images/Nodes/node_trig_deeplink_battery.png" alt="ConsumeColdStartDeepLink &amp; ParseURIQueryParameters" /><p>Decode deep-link parameters and inspect battery telemetry.</p></div>
 <div class="card small"><h3>Optional Custom URI Scheme (Project Settings)</h3><p>Add this intent filter inside <strong>Project Settings -&gt; Platforms -&gt; Android -&gt; Extra Activity Settings</strong> to route custom <code>mygame://</code> links directly into your app:</p><pre><code>ExtraActivitySettings=&quot;&lt;intent-filter&gt;\n&lt;action android:name=\&quot;android.intent.action.VIEW\&quot;/&gt;\n&lt;category android:name=\&quot;android.intent.category.DEFAULT\&quot;/&gt;\n&lt;category android:name=\&quot;android.intent.category.BROWSABLE\&quot;/&gt;\n&lt;data android:scheme=\&quot;mygame\&quot;/&gt;\n&lt;/intent-filter&gt;&quot;</code></pre></div>
-</div><h2 id="extras-platforms">Extras C - Cross-Platform Iteration Safety</h2>
-<table><thead><tr><th>Platform</th><th>Runtime Behavior</th></tr></thead><tbody><tr><td>Android</td><td>Executes all notification, badge, deep-link, native UI, and battery features with <code>16 KB</code> ELF alignment</td></tr><tr><td>Win64 / Editor / iOS</td><td>Provides safe no-op stubs so multi-platform PIE testing works without <code>#if PLATFORM_ANDROID</code> clutter</td></tr></tbody></table>
+</div>
+</div>
+    </div>
     
 
-    <h2 id="api-reference">Appendix - API Reference</h2>
-    <p class="caption">This table highlights the primary entry points. Additional properties, helper functions, Blueprint nodes, and native C++ APIs are available in Unreal Editor Details panels, Blueprint context menus, and the plugin C++ headers.</p>
-    <table><thead><tr><th>Name</th><th>Type</th><th>Inputs / Outputs</th><th>Functionality</th></tr></thead><tbody><tr><td><code>UMobileOSCoreSubsystem</code></td><td>Subsystem</td><td>GameInstance lifetime</td><td>Manages JNI calls safely across levels, queues cold-start links, and dispatches on GameThread</td></tr><tr><td><code>HasNotificationPermission</code> / <code>RequestPermission</code> / Exact Settings</td><td>Pure / Callable</td><td>Return: <code>bool</code><br />Out: <code>OnNotificationPermissionResult</code></td><td>Handles Android 13+ runtime prompts and Android 12+ exact alarm grace without Google Play policy risks</td></tr><tr><td><code>ScheduleLocalNotification</code> / <code>CancelLocalNotification</code> / <code>CancelAll</code></td><td>Callable</td><td>In: <code>NotificationId</code>, Title, URI<br />In: <code>DelaySeconds</code>, <code>BadgeCount</code></td><td>Persists alarms across device reboots and updates launcher icon badges cleanly</td></tr><tr><td><code>ClearAllNotificationsAndBadges</code></td><td>Callable</td><td>None</td><td>Clears drawer notifications and resets the app icon badge count back to zero</td></tr><tr><td><code>ConsumeColdStartDeepLink</code> &amp; <code>ParseURIQueryParameters</code></td><td>Callable / Pure</td><td>In: <code>URI</code><br />Out: <code>FMobileDeepLinkPayload</code><br />Return: <code>bool</code> / <code>TMap</code></td><td>Consumes launch URIs once and percent-decodes query parameters safely</td></tr><tr><td><code>ShowNativeAlertDialog</code> / <code>ShareSheet</code> / <code>Toast</code></td><td>Callable</td><td>In: Title, Message, Share text<br />Out: <code>OnAlertButtonClicked</code></td><td>Opens native OS modal alerts, system share sheets, and non-blocking toast messages</td></tr><tr><td><code>GetBatteryState</code> &amp; <code>SetBatteryAlertThresholds</code></td><td>Pure / Callable</td><td>In: Celsius &amp; % thresholds<br />Out: <code>FMobileBatteryState</code></td><td>Exposes live battery percentage, temperature, charge state, and overheat warning flags</td></tr><tr><td><code>OnNotificationPermissionResult</code> &amp; <code>OnExactAlarmPermissionResult</code></td><td>Events</td><td>Out: <code>bool bGranted</code></td><td>Reports permission dialog and OS settings outcomes directly to UI flows</td></tr><tr><td><code>OnDeepLinkReceived</code> / <code>OnAlertButtonClicked</code> / <code>OnBatteryStateChanged</code></td><td>Events</td><td>Out: Payload / ButtonIndex<br />Out: <code>FMobileBatteryState</code></td><td>React cleanly to notification taps, native dialog buttons, and thermal shifts</td></tr><tr><td><code>FMobileDeepLinkPayload</code> / <code>FMobileBatteryState</code> / <code>ChargeState</code></td><td>Structs / Enum</td><td>URI, QueryMap<br />Temp, Percent, Flags</td><td>Structured payloads ready to bind into UMG menus and dynamic quality scalers</td></tr></tbody></table>
+    <h2 id="troubleshooting">4. Troubleshooting FAQ</h2>
+    <p class="caption">Need help or want to report a bug? Ask directly in the <a href="https://discord.com/channels/1404270114395914301/1576331468744036492" target="_blank" rel="noopener noreferrer">Twikia Studios Discord Support Channel</a>.</p>
+    <div class="faq-list">
+      <details class="faq-item"><summary>Win64 Editor PIE testing behavior</summary><p>On Win64 Editor and non-mobile targets, all methods execute safe no-op stubs so multi-platform Blueprints compile and run cleanly in PIE without `#if PLATFORM_ANDROID` guards.</p></details>
+    </div>
 
-    <div class="detailed-docs-cta">
-      <strong>Need the complete method, property, delegate, and struct reference?</strong>
-      <p>Read the screenshot-free <a href="https://twikiastudios.com/products/mobileoscore/detailed-docs/" target="_blank" rel="noopener noreferrer">Detailed Documentation <svg class="ext-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2Zm6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1Z"/></svg></a> (also bundled offline in <code>DetailedDocs.html</code> next to this User Guide).</p>
-      <p>Need setup help or want to report a bug? Ask in the <a href="https://discord.com/channels/1404270114395914301/1576331468744036492" target="_blank" rel="noopener noreferrer">Twikia Studios Discord Support Channel <svg class="ext-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2Zm6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1Z"/></svg></a>.</p>
+    <details class="changelog-dropdown" id="changelog">
+      <summary>Changelog - v1.0.0</summary>
+      <ul><li>Initial release with reboot-persistent notifications, deep-link parsing, native dialogs/share/toasts, and battery telemetry.</li></ul>
+    </details>
+
+    <h2 id="api-reference">5. API Reference &amp; Dependencies</h2>
+    <div class="filter-bar">
+      <div class="filter-controls">
+        <input id="api-search" class="filter-input" type="search" placeholder="Search 39 API entries (classes, properties, methods, delegates, interfaces, dependencies)..." aria-label="Filter MobileOSCore API Reference" />
+        <a class="download-btn" href="Docs/DetailedDocs.md" download="MobileOSCore_v1.0.0_DetailedDocs.md">Download Detailed API (.md)</a>
+      </div>
+      <div class="filter-pills" role="group" aria-label="API category filter">
+        <button type="button" class="filter-btn api-filter-btn active" data-api-filter="all">All (39)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="dependencies">Dependencies (3)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="architecture">Architecture (2)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="classes">Classes (1)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="properties">Properties (8)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="methods">Methods (17)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="delegates">Delegates (5)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="types">Interfaces &amp; Types (3)</button>
+      </div>
+      <div class="filter-status">
+        <span id="api-filter-count">Showing 39 of 39 entries</span>
+      </div>
+    </div>
+
+    <div class="scroll-panel" id="api-scroll">
+      <div class="grid" id="api-grid">
+<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Plugin Dependency</span></div><h3>Required Engine Plugin: AndroidPermission</h3><p>Declared enabled alongside <code>MobileOSCore</code> for Android runtime permissions.</p></div>
+<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">UE Module Dependencies</span></div><h3>Runtime Module: MobileOSCore</h3><p><code>PublicDependencyModuleNames</code>: <code>Core</code>, <code>CoreUObject</code>, <code>Engine</code>.</p></div>
+<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Runtime Scope</span></div><h3>Target Platforms</h3><p>Android (`MinSDK >= 26`, `16 KB` ELF aligned) and Win64/iOS safe stubs.</p></div>
+<div class="card medium api-card" data-api-cat="architecture"><div class="api-card-head"><span class="api-tag tag-arch">Architecture</span></div><h3>Notifications, Badges &amp; Deep Links</h3><p>UMobileOSCoreSubsystem exposes reboot-persistent local notifications (with Android 13+ POST_NOTIFICATIONS and Android 12+ exact-alarm permission helpers), launcher icon badge clearing, and unified cold-start / warm deep-link URI capture and query-parameter decoding.</p></div>
+<div class="card medium api-card" data-api-cat="architecture"><div class="api-card-head"><span class="api-tag tag-arch">Architecture</span></div><h3>Native OS UI &amp; Battery Telemetry</h3><p>Trigger native modal alert dialogs (ShowNativeAlertDialog), OS share sheets (ShowNativeShareSheet), and native toasts (ShowNativeToast) directly from Blueprint or C++.</p><p>Monitor live battery percentage, temperature in Celsius, charging state (EMobileBatteryChargeState), overheat alerts, and low-battery alerts via GetBatteryState(), SetBatteryAlertThresholds(), and OnBatteryStateChanged.</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">MobileOSCoreSubsystem.h</span></div><h3><code>UMobileOSCoreSubsystem</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UGameInstanceSubsystem</code></p><p>GameInstanceSubsystem providing unified local notifications, launcher badges, cold/warm deep links, native OS alerts/share sheets/toasts, and battery telemetry for Android and iOS.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FMobileBatteryState</span></div><h3><code>BatteryPercent</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> MobileOSCore|Battery &middot; <strong>Default:</strong> <code>100.0f</code></p><p>Battery charge percentage from 0 to 100.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FMobileBatteryState</span></div><h3><code>TemperatureCelsius</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> MobileOSCore|Battery &middot; <strong>Default:</strong> <code>25.0f</code></p><p>Battery temperature in degrees Celsius.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FMobileBatteryState</span></div><h3><code>ChargeState</code></h3><p class="api-meta"><code>EMobileBatteryChargeState</code> &middot; <strong>Category:</strong> MobileOSCore|Battery &middot; <strong>Default:</strong> <code>EMobileBatteryChargeState::Unknown</code></p><p>Current charging state reported by the OS.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FMobileBatteryState</span></div><h3><code>bIsOverheating</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> MobileOSCore|Battery &middot; <strong>Default:</strong> <code>false</code></p><p>True when the OS reports overheating or temperature is at or above the overheat threshold.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FMobileBatteryState</span></div><h3><code>bIsLowBattery</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> MobileOSCore|Battery &middot; <strong>Default:</strong> <code>false</code></p><p>True when the charge percentage is at or below the low-battery threshold.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FMobileDeepLinkPayload</span></div><h3><code>RawURI</code></h3><p class="api-meta"><code>FString</code> &middot; <strong>Category:</strong> MobileOSCore|DeepLink &middot; <strong>Default:</strong> <code>-</code></p><p>Full raw URI or payload string.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FMobileDeepLinkPayload</span></div><h3><code>NotificationId</code></h3><p class="api-meta"><code>int32</code> &middot; <strong>Category:</strong> MobileOSCore|DeepLink &middot; <strong>Default:</strong> <code>-1</code></p><p>Notification id when launched from a local notification. -1 for an external URI.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FMobileDeepLinkPayload</span></div><h3><code>QueryParameters</code></h3><p class="api-meta"><code>TMap&lt;FString, FString&gt;</code> &middot; <strong>Category:</strong> MobileOSCore|DeepLink &middot; <strong>Default:</strong> <code>-</code></p><p>Parsed query parameters from the URI.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UMobileOSCoreSubsystem</span></div><h3><code>HasNotificationPermission</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: bool</p><p>Returns true when the app is currently permitted by the OS to post local notifications. User Guide: https://twikiastudios.com/products/mobileoscore/</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UMobileOSCoreSubsystem</span></div><h3><code>RequestNotificationPermission</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> None</p><p>Requests POST_NOTIFICATIONS on Android 13 and later, then broadcasts OnNotificationPermissionResult. User Guide: https://twikiastudios.com/products/mobileoscore/</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UMobileOSCoreSubsystem</span></div><h3><code>CanScheduleExactAlarms</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: bool</p><p>Returns true when exact alarms are allowed (Android 12 and later may return false until granted in system settings). User Guide: https://twikiastudios.com/products/mobileoscore/</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UMobileOSCoreSubsystem</span></div><h3><code>OpenExactAlarmPermissionSettings</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> None</p><p>Opens the OS system settings screen where the user can allow exact alarms for this app. User Guide: https://twikiastudios.com/products/mobileoscore/</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UMobileOSCoreSubsystem</span></div><h3><code>OpenAppSystemSettings</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> None</p><p>Opens this app&#x27;s page in the OS application settings. User Guide: https://twikiastudios.com/products/mobileoscore/</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UMobileOSCoreSubsystem</span></div><h3><code>ScheduleLocalNotification</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: int32 NotificationId<br />In: const FString&amp; Title<br />In: const FString&amp; Body<br />In: const FString&amp; DeepLinkURI<br />In: int64 DelaySeconds<br />In: int32 BadgeCount = 1<br />In: bool bRequireExact = true</p><p>Schedules a reboot-persistent local notification with optional deep-link URI and badge count. DelaySeconds is clamped at 0; Title and Body are limited to 512 characters. User Guide: https://twikiastudios.com/products/mobileoscore/</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UMobileOSCoreSubsystem</span></div><h3><code>CancelLocalNotification</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: int32 NotificationId</p><p>Cancels a single scheduled local notification by its NotificationId. User Guide: https://twikiastudios.com/products/mobileoscore/</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UMobileOSCoreSubsystem</span></div><h3><code>CancelAllLocalNotifications</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> None</p><p>Cancels every scheduled local notification registered by this app. User Guide: https://twikiastudios.com/products/mobileoscore/</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UMobileOSCoreSubsystem</span></div><h3><code>ClearAllNotificationsAndBadges</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> None</p><p>Clears all active notifications from the shade and resets the launcher icon badge count. User Guide: https://twikiastudios.com/products/mobileoscore/</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UMobileOSCoreSubsystem</span></div><h3><code>ConsumeColdStartDeepLink</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> Out: FMobileDeepLinkPayload&amp; OutPayload<br />Return: bool</p><p>Consumes and outputs the pending cold-start deep link or notification tap once, and broadcasts OnDeepLinkReceived. User Guide: https://twikiastudios.com/products/mobileoscore/</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UMobileOSCoreSubsystem</span></div><h3><code>ParseURIQueryParameters</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> In: const FString&amp; URI<br />Return: TMap&lt;FString, FString&gt;</p><p>Parses a URI query string into percent-decoded key-value pairs. User Guide: https://twikiastudios.com/products/mobileoscore/</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UMobileOSCoreSubsystem</span></div><h3><code>ShowNativeAlertDialog</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: const FString&amp; Title<br />In: const FString&amp; Message<br />In: const FString&amp; PositiveButtonText<br />In: const FString&amp; NegativeButtonText = TEXT(&quot;&quot;</p><p>Displays a native modal alert dialog. OnAlertButtonClicked receives 0 for positive, 1 for negative, and 2 for neutral. User Guide: https://twikiastudios.com/products/mobileoscore/</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UMobileOSCoreSubsystem</span></div><h3><code>ShowNativeShareSheet</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: const FString&amp; ShareText<br />In: const FString&amp; ShareSubject = TEXT(&quot;&quot;</p><p>Opens the native OS share sheet with the provided text, optional subject, and chooser title. User Guide: https://twikiastudios.com/products/mobileoscore/</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UMobileOSCoreSubsystem</span></div><h3><code>ShowNativeToast</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: const FString&amp; Message<br />In: bool bLongDuration = false</p><p>Displays a short native OS toast message. Set bLongDuration to true to keep it visible longer. User Guide: https://twikiastudios.com/products/mobileoscore/</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UMobileOSCoreSubsystem</span></div><h3><code>GetBatteryState</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: FMobileBatteryState</p><p>Returns the latest cached battery percentage, temperature in Celsius, charge state, and alert flags. User Guide: https://twikiastudios.com/products/mobileoscore/</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UMobileOSCoreSubsystem</span></div><h3><code>SetBatteryAlertThresholds</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: float OverheatCelsius = 42.0f<br />In: float LowBatteryPercent = 15.0f</p><p>Configures the Celsius and percent thresholds used to compute bIsOverheating and bIsLowBattery flags. User Guide: https://twikiastudios.com/products/mobileoscore/</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UMobileOSCoreSubsystem</span></div><h3><code>OnAndroidPermissionsGrantedCallback</code></h3><p class="api-meta"><strong>Specifiers:</strong> UFUNCTION<br /><strong>I/O:</strong> In: const TArray&lt;FString&gt;&amp; Permissions<br />In: const TArray&lt;bool&gt;&amp; GrantResults</p><p>Executes android permissions granted callback.</p></div>
+<div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">UMobileOSCoreSubsystem</span></div><h3><code>OnNotificationPermissionResult</code></h3><p class="api-meta"><strong>Params:</strong> <code>bool, bGranted</code></p><p>Broadcast after a notification permission request completes. User Guide: https://twikiastudios.com/products/mobileoscore/</p></div>
+<div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">UMobileOSCoreSubsystem</span></div><h3><code>OnExactAlarmPermissionResult</code></h3><p class="api-meta"><strong>Params:</strong> <code>bool, bGranted</code></p><p>Broadcast after returning from the exact-alarm settings page. User Guide: https://twikiastudios.com/products/mobileoscore/</p></div>
+<div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">UMobileOSCoreSubsystem</span></div><h3><code>OnDeepLinkReceived</code></h3><p class="api-meta"><strong>Params:</strong> <code>const FMobileDeepLinkPayload&amp;, DeepLinkPayload</code></p><p>Broadcast for a warm deep link, a notification tap, or a consumed cold-start link. User Guide: https://twikiastudios.com/products/mobileoscore/</p></div>
+<div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">UMobileOSCoreSubsystem</span></div><h3><code>OnAlertButtonClicked</code></h3><p class="api-meta"><strong>Params:</strong> <code>int32, ButtonIndex</code></p><p>Broadcast with the button index from the native alert dialog. User Guide: https://twikiastudios.com/products/mobileoscore/</p></div>
+<div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">UMobileOSCoreSubsystem</span></div><h3><code>OnBatteryStateChanged</code></h3><p class="api-meta"><strong>Params:</strong> <code>const FMobileBatteryState&amp;, BatteryState</code></p><p>Broadcast whenever the OS reports a battery change. User Guide: https://twikiastudios.com/products/mobileoscore/</p></div>
+<div class="card medium api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Struct</span><span class="api-owner">MobileOSCoreTypes.h</span></div><h3><code>FMobileBatteryState</code></h3><p>Snapshot of battery charge percentage, temperature in Celsius, charging state, and threshold alert flags.</p></div>
+<div class="card medium api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Struct</span><span class="api-owner">MobileOSCoreTypes.h</span></div><h3><code>FMobileDeepLinkPayload</code></h3><p>Decoded deep-link or notification-tap payload delivered on cold start or warm resume.</p></div>
+<div class="card medium api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Enum</span></div><h3><code>EMobileBatteryChargeState</code></h3><p class="api-meta"><strong>Values:</strong> <code>Unknown, Discharging, Charging, Full, NotCharging</code></p><p>Battery charging state reported by the native OS.</p></div>
+      </div>
     </div>
 
     <div class="footer">
@@ -379,6 +693,88 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
           box.setAttribute('aria-hidden', 'true');
         }
       });
+
+      // Module Reference Search & Filter
+      var searchInput = document.getElementById('node-search');
+      var filterCount = document.getElementById('filter-count');
+      var groups = Array.prototype.slice.call(document.querySelectorAll('.module-group'));
+      var nodeFilterBtns = Array.prototype.slice.call(document.querySelectorAll('.node-filter-btn[data-filter]'));
+      var activeNodeFilter = 'all';
+
+      function applyModuleFilter() {
+        var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        var total = 0;
+        var shown = 0;
+        groups.forEach(function (group) {
+          var groupKey = group.getAttribute('data-group');
+          var matchesCat = activeNodeFilter === 'all' || activeNodeFilter === groupKey;
+          var cards = Array.prototype.slice.call(group.querySelectorAll('.card'));
+          var groupShown = 0;
+          cards.forEach(function (card) {
+            total += 1;
+            var text = card.textContent.toLowerCase();
+            var match = matchesCat && (!q || text.indexOf(q) !== -1);
+            card.style.display = match ? '' : 'none';
+            if (match) {
+              shown += 1;
+              groupShown += 1;
+            }
+          });
+          group.style.display = groupShown > 0 ? '' : 'none';
+        });
+        if (filterCount) {
+          filterCount.textContent = 'Showing ' + shown + ' of ' + total + ' items';
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyModuleFilter);
+      }
+      nodeFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeNodeFilter = btn.getAttribute('data-filter') || 'all';
+          nodeFilterBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+          applyModuleFilter();
+        });
+      });
+      applyModuleFilter();
+
+      // API Reference Search & Filter
+      var apiSearch = document.getElementById('api-search');
+      var apiCount = document.getElementById('api-filter-count');
+      var apiCards = Array.prototype.slice.call(document.querySelectorAll('#api-grid .api-card'));
+      var apiFilterBtns = Array.prototype.slice.call(document.querySelectorAll('.api-filter-btn[data-api-filter]'));
+      var activeApiFilter = 'all';
+
+      function applyApiFilter() {
+        var q = apiSearch ? apiSearch.value.trim().toLowerCase() : '';
+        var total = apiCards.length;
+        var shown = 0;
+        apiCards.forEach(function (card) {
+          var cat = card.getAttribute('data-api-cat');
+          var matchesCat = activeApiFilter === 'all' || activeApiFilter === cat;
+          var match = matchesCat && (!q || card.textContent.toLowerCase().indexOf(q) !== -1);
+          card.style.display = match ? '' : 'none';
+          if (match) {
+            shown += 1;
+          }
+        });
+        if (apiCount) {
+          apiCount.textContent = 'Showing ' + shown + ' of ' + total + ' entries';
+        }
+      }
+
+      if (apiSearch) {
+        apiSearch.addEventListener('input', applyApiFilter);
+      }
+      apiFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeApiFilter = btn.getAttribute('data-api-filter') || 'all';
+          apiFilterBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+          applyApiFilter();
+        });
+      });
+      applyApiFilter();
     })();
   </script>
 </body>
