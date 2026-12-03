@@ -97,6 +97,19 @@ pre code {
   background: transparent;
   padding: 0;
   border-radius: 0;
+  color: #d4d4d4;
+}
+.tok-cmt { color: #6e7681; font-style: italic; }
+.tok-pp { color: #c586c0; }
+.tok-str { color: #ce9178; }
+.tok-kw { color: #569cd6; }
+.tok-type { color: #4ec9b0; }
+.tok-fn { color: #dcdcaa; }
+.tok-num { color: #b5cea8; }
+.demo-video-link {
+  margin: 4px 0 10px;
+  font-size: 14.5px;
+  font-weight: 500;
 }
 img {
   display: block;
@@ -525,6 +538,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
     </div>
 
     <h2 id="demo">1. Immediate First-Person Ramp Demo Map</h2>
+    
     <img class="hero" src="Docs/Images/thumb_demo.jpg" alt="Dash Demo" />
     <div class="demo-highlight"><strong>No setup needed:</strong> Open <code>/Dash/Examples/Maps/DashDemo</code> and press <strong>Play (PIE)</strong>. All functionality will work out of the box in the demo for testing.</div>
     <div class="folder-row"><img class="folder-shot" src="Docs/Images/demo_folder.png" alt="Content Browser: Blueprints" /><img class="folder-shot" src="Docs/Images/demo_map_folder.png" alt="Content Browser: Demo Map" /></div>
@@ -548,21 +562,21 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
         <div class="step" id="cpp-setup">
       <h3>C++ Setup: Build.cs &amp; Header Include</h3>
       <p>To use <strong>Dash</strong> directly from C++, add the runtime module (<code>DashRuntime</code>) in your project's <code>&lt;ProjectName&gt;.Build.cs</code> and include only the self-sustaining components you need:</p>
-      <pre><code>// &lt;ProjectName&gt;.Build.cs (plugin name is Dash; runtime C++ module name is DashRuntime)
-PublicDependencyModuleNames.Add(&quot;DashRuntime&quot;);</code></pre>
-      <pre><code>// In your ACharacter .h / .cpp
-#include &quot;Dash/AirDashComponent.h&quot;
-#include &quot;Dash/ForwardDashComponent.h&quot;
-#include &quot;Dash/BackDashComponent.h&quot;
-#include &quot;Dash/AirJumpComponent.h&quot;
-#include &quot;Dash/DashCameraFXComponent.h&quot;
+      <pre><code><span class="tok-cmt">// &lt;ProjectName&gt;.Build.cs (plugin name is Dash; runtime C++ module name is DashRuntime)</span>
+<span class="tok-type">PublicDependencyModuleNames</span>.<span class="tok-fn">Add</span>(<span class="tok-str">&quot;DashRuntime&quot;</span>);</code></pre>
+      <pre><code><span class="tok-cmt">// In your ACharacter .h / .cpp</span>
+<span class="tok-pp">#include</span> <span class="tok-str">&quot;Dash/AirDashComponent.h&quot;</span>
+<span class="tok-pp">#include</span> <span class="tok-str">&quot;Dash/ForwardDashComponent.h&quot;</span>
+<span class="tok-pp">#include</span> <span class="tok-str">&quot;Dash/BackDashComponent.h&quot;</span>
+<span class="tok-pp">#include</span> <span class="tok-str">&quot;Dash/AirJumpComponent.h&quot;</span>
+<span class="tok-pp">#include</span> <span class="tok-str">&quot;Dash/DashCameraFXComponent.h&quot;</span>
 
-// Attach only the components you want in your ACharacter constructor
-AirDash = CreateDefaultSubobject&lt;UAirDashComponent&gt;(TEXT(&quot;AirDash&quot;));
-ForwardDash = CreateDefaultSubobject&lt;UForwardDashComponent&gt;(TEXT(&quot;ForwardDash&quot;));
-BackDash = CreateDefaultSubobject&lt;UBackDashComponent&gt;(TEXT(&quot;BackDash&quot;));
-AirJump = CreateDefaultSubobject&lt;UAirJumpComponent&gt;(TEXT(&quot;AirJump&quot;));
-CameraFX = CreateDefaultSubobject&lt;UDashCameraFXComponent&gt;(TEXT(&quot;CameraFX&quot;));</code></pre>
+<span class="tok-cmt">// Attach only the components you want in your ACharacter constructor</span>
+<span class="tok-type">AirDash</span> = <span class="tok-type">CreateDefaultSubobject</span>&lt;<span class="tok-type">UAirDashComponent</span>&gt;(<span class="tok-fn">TEXT</span>(<span class="tok-str">&quot;AirDash&quot;</span>));
+<span class="tok-type">ForwardDash</span> = <span class="tok-type">CreateDefaultSubobject</span>&lt;<span class="tok-type">UForwardDashComponent</span>&gt;(<span class="tok-fn">TEXT</span>(<span class="tok-str">&quot;ForwardDash&quot;</span>));
+<span class="tok-type">BackDash</span> = <span class="tok-type">CreateDefaultSubobject</span>&lt;<span class="tok-type">UBackDashComponent</span>&gt;(<span class="tok-fn">TEXT</span>(<span class="tok-str">&quot;BackDash&quot;</span>));
+<span class="tok-type">AirJump</span> = <span class="tok-type">CreateDefaultSubobject</span>&lt;<span class="tok-type">UAirJumpComponent</span>&gt;(<span class="tok-fn">TEXT</span>(<span class="tok-str">&quot;AirJump&quot;</span>));
+<span class="tok-type">CameraFX</span> = <span class="tok-type">CreateDefaultSubobject</span>&lt;<span class="tok-type">UDashCameraFXComponent</span>&gt;(<span class="tok-fn">TEXT</span>(<span class="tok-str">&quot;CameraFX&quot;</span>));</code></pre>
     </div>
 
     <div class="boundary" id="end-setup">

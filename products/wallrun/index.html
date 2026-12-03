@@ -97,6 +97,19 @@ pre code {
   background: transparent;
   padding: 0;
   border-radius: 0;
+  color: #d4d4d4;
+}
+.tok-cmt { color: #6e7681; font-style: italic; }
+.tok-pp { color: #c586c0; }
+.tok-str { color: #ce9178; }
+.tok-kw { color: #569cd6; }
+.tok-type { color: #4ec9b0; }
+.tok-fn { color: #dcdcaa; }
+.tok-num { color: #b5cea8; }
+.demo-video-link {
+  margin: 4px 0 10px;
+  font-size: 14.5px;
+  font-weight: 500;
 }
 img {
   display: block;
@@ -515,6 +528,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
       </div>
     </div>
     <p class="pitch">Simple Wall Run System gives your character a tuned, tested wall-running foundation in minutes: catch walls, run them, and leap off in any steered direction with smooth camera FX. Customize every part of the feel and behavior, with nearly all aspects easily tunable in Blueprints &amp; C++.</p>
+    
 
     <div class="toc">
       <strong>Quick Navigation</strong>
@@ -524,6 +538,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
     </div>
 
     <h2 id="demo">1. Immediate First-Person Demo Map</h2>
+    <p class="demo-video-link"><a href="https://youtu.be/FDm-T4McdOU" target="_blank" rel="noopener noreferrer">Watch the showcase video on YouTube &rarr;</a></p>
     <img class="hero" src="Docs/Images/thumb_demo.jpg" alt="WallRun Demo" />
     <div class="demo-highlight"><strong>No setup needed:</strong> Open <code>/WallRun/Examples/Maps/WallRunDemo</code> and press <strong>Play (PIE)</strong>. All functionality will work out of the box in the demo for testing.</div>
     <div class="folder-row"><img class="folder-shot" src="Docs/Images/demo_folder.png" alt="Content Browser: Blueprints" /><img class="folder-shot" src="Docs/Images/demo_map_folder.png" alt="Content Browser: Demo Map" /></div>
@@ -547,15 +562,15 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
         <div class="step" id="cpp-setup">
       <h3>C++ Setup: Build.cs &amp; Header Include</h3>
       <p>To use <strong>WallRun</strong> directly from C++, add the runtime module (<code>WallRunRuntime</code>) in your project's <code>&lt;ProjectName&gt;.Build.cs</code> and include <code>UWallRunComponent</code> (plus optional <code>UWallRunCameraFXComponent</code>) in your character header/source:</p>
-      <pre><code>// &lt;ProjectName&gt;.Build.cs (plugin name is WallRun; runtime C++ module name is WallRunRuntime)
-PublicDependencyModuleNames.Add(&quot;WallRunRuntime&quot;);</code></pre>
-      <pre><code>// In your ACharacter .h / .cpp
-#include &quot;WallRun/WallRunComponent.h&quot;
-#include &quot;WallRun/WallRunCameraFXComponent.h&quot;
+      <pre><code><span class="tok-cmt">// &lt;ProjectName&gt;.Build.cs (plugin name is WallRun; runtime C++ module name is WallRunRuntime)</span>
+<span class="tok-type">PublicDependencyModuleNames</span>.<span class="tok-fn">Add</span>(<span class="tok-str">&quot;WallRunRuntime&quot;</span>);</code></pre>
+      <pre><code><span class="tok-cmt">// In your ACharacter .h / .cpp</span>
+<span class="tok-pp">#include</span> <span class="tok-str">&quot;WallRun/WallRunComponent.h&quot;</span>
+<span class="tok-pp">#include</span> <span class="tok-str">&quot;WallRun/WallRunCameraFXComponent.h&quot;</span>
 
-// Optional: attach in your ACharacter constructor
-WallRun = CreateDefaultSubobject&lt;UWallRunComponent&gt;(TEXT(&quot;WallRun&quot;));
-WallRunCameraFX = CreateDefaultSubobject&lt;UWallRunCameraFXComponent&gt;(TEXT(&quot;WallRunCameraFX&quot;));</code></pre>
+<span class="tok-cmt">// Optional: attach in your ACharacter constructor</span>
+<span class="tok-type">WallRun</span> = <span class="tok-type">CreateDefaultSubobject</span>&lt;<span class="tok-type">UWallRunComponent</span>&gt;(<span class="tok-fn">TEXT</span>(<span class="tok-str">&quot;WallRun&quot;</span>));
+<span class="tok-type">WallRunCameraFX</span> = <span class="tok-type">CreateDefaultSubobject</span>&lt;<span class="tok-type">UWallRunCameraFXComponent</span>&gt;(<span class="tok-fn">TEXT</span>(<span class="tok-str">&quot;WallRunCameraFX&quot;</span>));</code></pre>
     </div>
 
     <div class="boundary" id="end-setup">

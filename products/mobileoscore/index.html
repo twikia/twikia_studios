@@ -97,6 +97,19 @@ pre code {
   background: transparent;
   padding: 0;
   border-radius: 0;
+  color: #d4d4d4;
+}
+.tok-cmt { color: #6e7681; font-style: italic; }
+.tok-pp { color: #c586c0; }
+.tok-str { color: #ce9178; }
+.tok-kw { color: #569cd6; }
+.tok-type { color: #4ec9b0; }
+.tok-fn { color: #dcdcaa; }
+.tok-num { color: #b5cea8; }
+.demo-video-link {
+  margin: 4px 0 10px;
+  font-size: 14.5px;
+  font-weight: 500;
 }
 img {
   display: block;
@@ -526,6 +539,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
 
     <h2 id="demo">1. Immediate Console Test Map</h2>
     
+    
     <div class="demo-highlight"><strong>No setup needed:</strong> Open <code>/MobileOSCore/Examples/Maps/MobileOSCoreDemo</code> and press <strong>Play (PIE)</strong>. All functionality will work out of the box in the demo for testing.</div>
     
     
@@ -548,9 +562,9 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
         <div class="step" id="cpp-setup">
       <h3>C++ Setup: Build.cs &amp; Header Include</h3>
       <p>To use <strong>MobileOSCore</strong> from C++, add <code>MobileOSCore</code> to <code>PublicDependencyModuleNames</code> and fetch <code>UMobileOSCoreSubsystem</code>:</p>
-      <pre><code>PublicDependencyModuleNames.Add(&quot;MobileOSCore&quot;);</code></pre>
-      <pre><code>#include &quot;MobileOSCoreSubsystem.h&quot;
-UMobileOSCoreSubsystem* MobileOS = GetGameInstance()-&gt;GetSubsystem&lt;UMobileOSCoreSubsystem&gt;();</code></pre>
+      <pre><code><span class="tok-type">PublicDependencyModuleNames</span>.<span class="tok-fn">Add</span>(<span class="tok-str">&quot;MobileOSCore&quot;</span>);</code></pre>
+      <pre><code><span class="tok-pp">#include</span> <span class="tok-str">&quot;MobileOSCoreSubsystem.h&quot;</span>
+<span class="tok-type">UMobileOSCoreSubsystem</span>* <span class="tok-type">MobileOS</span> = <span class="tok-fn">GetGameInstance</span>()-&gt;<span class="tok-type">GetSubsystem</span>&lt;<span class="tok-type">UMobileOSCoreSubsystem</span>&gt;();</code></pre>
     </div>
 
     <div class="boundary" id="end-setup">
@@ -586,7 +600,7 @@ UMobileOSCoreSubsystem* MobileOS = GetGameInstance()-&gt;GetSubsystem&lt;UMobile
 <div class="grid">
 <div class="card small"><h3>ShowNativeAlertDialog / ShareSheet / Toast</h3><img src="Docs/Images/Nodes/node_trig_native_ui.png" alt="ShowNativeAlertDialog / ShareSheet / Toast" /><p>Invoke native Android UI dialogs, shares, and toasts safely.</p></div>
 <div class="card small"><h3>ConsumeColdStartDeepLink &amp; ParseURIQueryParameters</h3><img src="Docs/Images/Nodes/node_trig_deeplink_battery.png" alt="ConsumeColdStartDeepLink &amp; ParseURIQueryParameters" /><p>Decode deep-link parameters and inspect battery telemetry.</p></div>
-<div class="card small"><h3>Optional Custom URI Scheme (Project Settings)</h3><p>Add this intent filter inside <strong>Project Settings -&gt; Platforms -&gt; Android -&gt; Extra Activity Settings</strong> to route custom <code>mygame://</code> links directly into your app:</p><pre><code>ExtraActivitySettings=&quot;&lt;intent-filter&gt;\n&lt;action android:name=\&quot;android.intent.action.VIEW\&quot;/&gt;\n&lt;category android:name=\&quot;android.intent.category.DEFAULT\&quot;/&gt;\n&lt;category android:name=\&quot;android.intent.category.BROWSABLE\&quot;/&gt;\n&lt;data android:scheme=\&quot;mygame\&quot;/&gt;\n&lt;/intent-filter&gt;&quot;</code></pre></div>
+<div class="card small"><h3>Optional Custom URI Scheme (Project Settings)</h3><p>Add this intent filter inside <strong>Project Settings -&gt; Platforms -&gt; Android -&gt; Extra Activity Settings</strong> to route custom <code>mygame://</code> links directly into your app:</p><pre><code><span class="tok-type">ExtraActivitySettings</span>=<span class="tok-str">&quot;&lt;intent-filter&gt;\n&lt;action android:name=\&quot;android.intent.action.VIEW\&quot;/&gt;\n&lt;category android:name=\&quot;android.intent.category.DEFAULT\&quot;/&gt;\n&lt;category android:name=\&quot;android.intent.category.BROWSABLE\&quot;/&gt;\n&lt;data android:scheme=\&quot;mygame\&quot;/&gt;\n&lt;/intent-filter&gt;&quot;</span></code></pre></div>
 </div>
 </div>
     </div>

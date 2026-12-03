@@ -97,6 +97,19 @@ pre code {
   background: transparent;
   padding: 0;
   border-radius: 0;
+  color: #d4d4d4;
+}
+.tok-cmt { color: #6e7681; font-style: italic; }
+.tok-pp { color: #c586c0; }
+.tok-str { color: #ce9178; }
+.tok-kw { color: #569cd6; }
+.tok-type { color: #4ec9b0; }
+.tok-fn { color: #dcdcaa; }
+.tok-num { color: #b5cea8; }
+.demo-video-link {
+  margin: 4px 0 10px;
+  font-size: 14.5px;
+  font-weight: 500;
 }
 img {
   display: block;
@@ -525,6 +538,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
     </div>
 
     <h2 id="demo">1. Immediate Demo Map</h2>
+    
     <img class="hero" src="Docs/Images/demo_arena.png" alt="GeoLocation Demo" />
     <div class="demo-highlight"><strong>No setup needed:</strong> Open <code>/GeoLocation/Examples/GeoLocationDemo</code> and press <strong>Play (PIE)</strong>. All functionality will work out of the box in the demo for testing.</div>
     <img class="folder-shot" src="Docs/Images/demo_folder.png" alt="Content Browser: `GeoLocationDemo` and `BP_GeoLocationDemoMode`." />
@@ -548,9 +562,9 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
         <div class="step" id="cpp-setup">
       <h3>C++ Setup: Build.cs &amp; Header Include</h3>
       <p>To use <strong>GeoLocation</strong> from C++, add <code>GeoLocation</code> to <code>PublicDependencyModuleNames</code> in <code>&lt;ProjectName&gt;.Build.cs</code> and resolve <code>UGeoLocationSubsystem</code>:</p>
-      <pre><code>PublicDependencyModuleNames.Add(&quot;GeoLocation&quot;);</code></pre>
-      <pre><code>#include &quot;GeoLocationSubsystem.h&quot;
-UGeoLocationSubsystem* Geo = GetGameInstance()-&gt;GetSubsystem&lt;UGeoLocationSubsystem&gt;();</code></pre>
+      <pre><code><span class="tok-type">PublicDependencyModuleNames</span>.<span class="tok-fn">Add</span>(<span class="tok-str">&quot;GeoLocation&quot;</span>);</code></pre>
+      <pre><code><span class="tok-pp">#include</span> <span class="tok-str">&quot;GeoLocationSubsystem.h&quot;</span>
+<span class="tok-type">UGeoLocationSubsystem</span>* <span class="tok-type">Geo</span> = <span class="tok-fn">GetGameInstance</span>()-&gt;<span class="tok-type">GetSubsystem</span>&lt;<span class="tok-type">UGeoLocationSubsystem</span>&gt;();</code></pre>
     </div>
 
     <div class="boundary" id="end-setup">

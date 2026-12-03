@@ -97,6 +97,19 @@ pre code {
   background: transparent;
   padding: 0;
   border-radius: 0;
+  color: #d4d4d4;
+}
+.tok-cmt { color: #6e7681; font-style: italic; }
+.tok-pp { color: #c586c0; }
+.tok-str { color: #ce9178; }
+.tok-kw { color: #569cd6; }
+.tok-type { color: #4ec9b0; }
+.tok-fn { color: #dcdcaa; }
+.tok-num { color: #b5cea8; }
+.demo-video-link {
+  margin: 4px 0 10px;
+  font-size: 14.5px;
+  font-weight: 500;
 }
 img {
   display: block;
@@ -525,6 +538,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
     </div>
 
     <h2 id="demo">1. Immediate First-Person Demo Map</h2>
+    
     <img class="hero" src="Docs/Images/thumb_demo.jpg" alt="MovementSuite Demo" />
     <div class="demo-highlight"><strong>No setup needed:</strong> Open <code>/MovementSuite/Examples/Maps/MovementSuiteDemo</code> and press <strong>Play (PIE)</strong>. All functionality will work out of the box in the demo for testing.</div>
     <div class="folder-row"><img class="folder-shot" src="Docs/Images/demo_folder.png" alt="Content Browser: Blueprints" /><img class="folder-shot" src="Docs/Images/demo_map_folder.png" alt="Content Browser: Demo Map" /></div>
@@ -548,13 +562,13 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
         <div class="step" id="cpp-setup">
       <h3>C++ Setup: Build.cs &amp; Header Include</h3>
       <p>To use <strong>MovementSuite</strong> directly from C++, add the runtime module (<code>MovementSuiteRuntime</code>) in your project's <code>&lt;ProjectName&gt;.Build.cs</code> and include <code>UMovementSuiteComponent</code> in your character header/source:</p>
-      <pre><code>// &lt;ProjectName&gt;.Build.cs (plugin name is MovementSuite; runtime C++ module name is MovementSuiteRuntime)
-PublicDependencyModuleNames.Add(&quot;MovementSuiteRuntime&quot;);</code></pre>
-      <pre><code>// In your ACharacter .h / .cpp
-#include &quot;Movement/MovementSuiteComponent.h&quot;
+      <pre><code><span class="tok-cmt">// &lt;ProjectName&gt;.Build.cs (plugin name is MovementSuite; runtime C++ module name is MovementSuiteRuntime)</span>
+<span class="tok-type">PublicDependencyModuleNames</span>.<span class="tok-fn">Add</span>(<span class="tok-str">&quot;MovementSuiteRuntime&quot;</span>);</code></pre>
+      <pre><code><span class="tok-cmt">// In your ACharacter .h / .cpp</span>
+<span class="tok-pp">#include</span> <span class="tok-str">&quot;Movement/MovementSuiteComponent.h&quot;</span>
 
-// Optional: attach in your ACharacter constructor
-MovementSuite = CreateDefaultSubobject&lt;UMovementSuiteComponent&gt;(TEXT(&quot;MovementSuite&quot;));</code></pre>
+<span class="tok-cmt">// Optional: attach in your ACharacter constructor</span>
+<span class="tok-type">MovementSuite</span> = <span class="tok-type">CreateDefaultSubobject</span>&lt;<span class="tok-type">UMovementSuiteComponent</span>&gt;(<span class="tok-fn">TEXT</span>(<span class="tok-str">&quot;MovementSuite&quot;</span>));</code></pre>
     </div>
 
     <div class="boundary" id="end-setup">
