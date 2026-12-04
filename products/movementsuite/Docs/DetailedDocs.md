@@ -8,6 +8,13 @@ By **Twikia Studios** · UE 5.5 - 5.8 · Tested Platform: `Win64` · Single-Play
 - **Runtime Module:** `MovementSuiteRuntime` (`PublicDependencyModuleNames.Add("MovementSuiteRuntime");`)
 - **Runtime Module:** `MovementSuiteRuntime` (`Core`, `CoreUObject`, `Engine`, `InputCore`, `EnhancedInput`, `UMG`, `Slate`, `SlateCore`).
 
+## Nice to Knows
+
+- **2-Second Input Binding & RefreshInputBindings** (`UMovementSuiteComponent`): `UMovementSuiteComponent` retries Enhanced Input binding for up to 2 seconds after `BeginPlay` when a pawn is not yet locally possessed. For late possession or runtime module changes, call `RefreshInputBindings()`.
+- **Template IA_Jump Conflict** (`UMovementSuiteComponent`): Stock UE templates (`BP_FirstPersonCharacter` / `BP_ThirdPersonCharacter`) bind `IA_Jump` directly to `Jump`. Disconnect those template nodes so `UMovementSuiteComponent` owns context-aware Ground, Slide, Wall, and Air jumps.
+- **Custom Movement Module Registration** (`UMovementSuiteComponent`): You can plug your own `UActorComponent` into the suite priority state machine via `RegisterCustomMovementComponent()` and toggle modules at runtime with `SetMovementModuleEnabled()`.
+- **Additive Layered Camera Stack** (`UMovementCameraFXComponent`): Camera FX never overwrite your camera component directly. Use `PushCameraState` / `PopCameraState` and `FMovementCameraFXLayerSettings` to stack multiple 6-DOF offsets at independent blend speeds.
+
 ## 1. Architecture & Feature Breakdown
 
 ### Modular & All-In-One Architecture
@@ -108,10 +115,10 @@ Every component supports both direct Enhanced Input asset assignment in Details 
 | UMovementCameraFXComponent | SloshInterpSpeed | float | CameraFX | 4.0f | Configures slosh interp speed (cm/s) under CameraFX. |
 | UMovementCameraFXComponent | MaxWallTiltDegrees | float | CameraFX | 15.0f | Configures max wall tilt degrees (degrees) under CameraFX. |
 | UMovementCameraFXComponent | MaxGrappleTiltDegrees | float | CameraFX | 12.0f | Configures max grapple tilt degrees (degrees) under CameraFX. |
-| UMovementCameraFXComponent | SpringArm | TWeakObjectPtr<USpringArmComponent> | General | - | Configures spring arm under General. |
-| UMovementCameraFXComponent | Camera | TWeakObjectPtr<UCameraComponent> | General | - | Configures camera under General. |
-| UMovementCameraFXComponent | RegisteredModifier | TWeakObjectPtr<UMovementCameraModifier> | General | - | Configures registered modifier under General. |
-| UMovementCameraFXComponent | CameraManager | TWeakObjectPtr<APlayerCameraManager> | General | - | Configures camera manager under General. |
+| UMovementCameraFXComponent | SpringArm | TWeakObjectPtr<USpringArmComponent> | General | - | Configures spring arm. |
+| UMovementCameraFXComponent | Camera | TWeakObjectPtr<UCameraComponent> | General | - | Configures camera. |
+| UMovementCameraFXComponent | RegisteredModifier | TWeakObjectPtr<UMovementCameraModifier> | General | - | Configures registered modifier. |
+| UMovementCameraFXComponent | CameraManager | TWeakObjectPtr<APlayerCameraManager> | General | - | Configures camera manager. |
 | UMovementComboManagerComponent | bEnabled | bool | Combo | true | Enables or gates enabled behavior. |
 | UMovementComboManagerComponent | InitialComboTime | float | Combo | 2.0f | Configures initial combo time (seconds) under Combo. |
 | UMovementComboManagerComponent | MaxComboTime | float | Combo | 4.1f | Configures max combo time (seconds) under Combo. |
@@ -453,10 +460,6 @@ Every component supports both direct Enhanced Input asset assignment in Details 
 | UMovementSuiteComponent | GetBackDash | BlueprintPure | Return: UMovementAbilityBackDashComponent* | Evaluates and returns get back dash for Blueprint and C++ callers. |
 | UMovementSuiteComponent | GetForwardDash | BlueprintPure | Return: UMovementAbilityForwardDashComponent* | Evaluates and returns get forward dash for Blueprint and C++ callers. |
 | UMovementSuiteComponent | GetTimeSlow | BlueprintPure | Return: UMovementTimeSlowComponent* | Evaluates and returns get time slow for Blueprint and C++ callers. |
-| UMovementSuiteComponent | HandleCharacterMovementModeChanged | UFUNCTION | In: ACharacter* Character<br>In: EMovementMode PrevMovementMode<br>In: uint8 PreviousCustomMode | Executes handle character movement mode changed for the owning actor or component. |
-| UMovementSuiteComponent | HandleChildStateEntered | UFUNCTION | In: EMovementState State | Executes handle child state entered for the owning actor or component. |
-| UMovementSuiteComponent | HandleChildStateExited | UFUNCTION | In: EMovementState State | Executes handle child state exited for the owning actor or component. |
-| UMovementSuiteComponent | HandleChildStateFired | UFUNCTION | In: EMovementState State | Executes handle child state fired for the owning actor or component. |
 | UMovementTimeSlowComponent | TryEnterTimeSlow | BlueprintCallable | Return: bool | Attempts to activate time slow if remaining resource exceeds MaxTimeSlow * MinFractionToEnter. |
 | UMovementTimeSlowComponent | ExitTimeSlow | BlueprintCallable | None | Deactivates time slow and restores world & owner time dilation. |
 | UMovementTimeSlowComponent | ToggleTimeSlow | BlueprintCallable | Return: bool | Toggles time slow on or off based on current active state. |

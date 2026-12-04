@@ -4,9 +4,16 @@ By **Twikia Studios** · UE 5.5 - 5.8 · Tested Platform: `Win64` · Single-Play
 
 ## Dependencies & Module Setup
 
-- **Required Engine Plugin:** `EnhancedInput` (declared enabled in `SimpleFlyingEnemyCombat.uplugin`).
+- **Required Engine Plugins:** `EnhancedInput`, `Niagara`.
 - **Runtime Module:** `SimpleFlyingEnemyCombatRuntime` (`PublicDependencyModuleNames.Add("SimpleFlyingEnemyCombatRuntime");`)
-- **UE Module Dependencies:** `Core`, `CoreUObject`, `Engine`
+- **Runtime Module:** `SimpleFlyingEnemyCombatRuntime` (`Core`, `CoreUObject`, `Engine`, `InputCore`, `EnhancedInput`, `UMG`, `Niagara`, `GameplayTags`).
+
+## Nice to Knows
+
+- **Unreal Damage Fallback Bridge** (`UHealthComponent / ICombatTarget`): When `bUseUnrealDamageFallback` is enabled in `UCombatSettings` (or `bBindOwnerAnyDamage` is true on `UHealthComponent`), enemies automatically hurt any standard UE Character via `ApplyPointDamage` without implementing `ICombatTarget`.
+- **Default State Machine Map** (`AFlyingEnemyPawn`): In v1.1.0, archetypes populate a default `StateMachineMap` automatically if no `DA_Enemy_*` asset is assigned, while DataAssets (`UEnemyCombatDataAsset`, `UGunDataAsset`, `UEnemyDifficultyPreset`) override timings cleanly.
+- **Line-of-Sight Firing Gate** (`AFlyingEnemyPawn`): `bRequireLineOfSight` defaults to `true` in v1.1.0 so gunners and stalkers stop firing when geometry blocks `LineOfSightChannel` (`Visibility` by default).
+- **Dodge, Crit & Armor Resolution Order** (`UHealthComponent`): Incoming hits evaluate dodge chance first, then crit multipliers, armor mitigation, and finally health subtraction before firing `OnTookDamage` and `OnDied`.
 
 ## 1. Architecture & Feature Breakdown
 
@@ -68,8 +75,8 @@ Damage flows through `ICombatTarget` or `ApplyPointDamage` when fallback is enab
 | ABullet | TimeSpentDead | float | Combat\|Bullet | 0.05f | Configures time spent dead (seconds) under Combat\|Bullet. |
 | ABullet | ImpactOffset | float | Combat\|Bullet | 15.0f | Configures impact offset (cm) under Combat\|Bullet. |
 | ABullet | ExplosionImpulseStrength | float | Combat\|Bullet | 10000.0f | Configures explosion impulse strength (cm/s) under Combat\|Bullet. |
-| ABullet | ExplosionFalloff | EExplosionFalloff | Combat\|Bullet | EExplosionFalloff::None | Configures explosion falloff under Combat\|Bullet. |
-| ABullet | ExplosionMinFalloffScale | float | Combat\|Bullet | 0.25f | Configures explosion min falloff scale under Combat\|Bullet. |
+| ABullet | ExplosionFalloff | EExplosionFalloff | Combat\|Bullet | EExplosionFalloff::None | Configures explosion falloff. |
+| ABullet | ExplosionMinFalloffScale | float | Combat\|Bullet | 0.25f | Configures explosion min falloff scale. |
 | ABullet | MeshSpinRate | FRotator | Combat\|Bullet | FRotator::ZeroRotator | Configures mesh spin rate under Combat\|Bullet. |
 | ABullet | ImpactNiagaraEffect | TSoftObjectPtr<UNiagaraSystem> | Combat\|FX | - | Configures impact niagara effect under Combat\|FX. |
 | ABullet | ImpactExplosionNiagaraEffect | TSoftObjectPtr<UNiagaraSystem> | Combat\|FX | - | Configures impact explosion niagara effect under Combat\|FX. |
@@ -95,27 +102,27 @@ Damage flows through `ICombatTarget` or `ApplyPointDamage` when fallback is enab
 | UCombatSettings | bUseUnrealDamageFallback | bool | Damage | true | When true, damage sources call UGameplayStatics::ApplyPointDamage if the target lacks ICombatTarget but CanBeDamaged() is true. |
 | FFlyingStateToDuration | NextState | EFlyingEnemyState | State Machine | EFlyingEnemyState::None | Configures next state under State Machine. |
 | FFlyingStateToDuration | StateDuration | float | State Machine | 0.0f | Configures state duration (seconds) under State Machine. |
-| FFlyingArchetypeTuning | AttackRange | float | Tuning | KeepDefault | Configures attack range under Tuning. |
-| FFlyingArchetypeTuning | OrbitDistance | float | Tuning | KeepDefault | Configures orbit distance under Tuning. |
-| FFlyingArchetypeTuning | TransitionDistanceThreshold | float | Tuning | KeepDefault | Configures transition distance threshold under Tuning. |
-| FFlyingArchetypeTuning | MaxForwardWeight | float | Tuning | KeepDefault | Configures max forward weight under Tuning. |
-| FFlyingArchetypeTuning | GunLeadTime | float | Tuning | KeepDefault | Configures gun lead time under Tuning. |
-| FFlyingArchetypeTuning | PredictionTime | float | Tuning | KeepDefault | Configures prediction time under Tuning. |
-| FFlyingArchetypeTuning | RetreatSpeedMultiplier | float | Tuning | KeepDefault | Configures retreat speed multiplier under Tuning. |
-| FFlyingArchetypeTuning | RetreatTraceDistance | float | Tuning | KeepDefault | Configures retreat trace distance under Tuning. |
-| FFlyingArchetypeTuning | DashSpeed | float | Tuning | KeepDefault | Configures dash speed under Tuning. |
-| FFlyingArchetypeTuning | DashInterval | float | Tuning | KeepDefault | Configures dash interval under Tuning. |
-| FFlyingArchetypeTuning | OrbitSpeed | float | Tuning | KeepDefault | Configures orbit speed under Tuning. |
-| FFlyingArchetypeTuning | OrbitUpdateInterval | float | Tuning | KeepDefault | Configures orbit update interval under Tuning. |
-| FFlyingArchetypeTuning | OrbitTraceDistance | float | Tuning | KeepDefault | Configures orbit trace distance under Tuning. |
-| FFlyingArchetypeTuning | PowerUpDuration | float | Tuning | KeepDefault | Configures power up duration under Tuning. |
-| FFlyingArchetypeTuning | InitialRotationSpeed | float | Tuning | KeepDefault | Configures initial rotation speed under Tuning. |
-| FFlyingArchetypeTuning | FinalRotationSpeed | float | Tuning | KeepDefault | Configures final rotation speed under Tuning. |
-| FFlyingArchetypeTuning | AttackMoveSpeed | float | Tuning | KeepDefault | Configures attack move speed under Tuning. |
-| FFlyingArchetypeTuning | BeamUpdateInterval | float | Tuning | KeepDefault | Configures beam update interval under Tuning. |
-| FFlyingArchetypeTuning | MaxBeamLength | float | Tuning | KeepDefault | Configures max beam length under Tuning. |
-| FFlyingArchetypeTuning | BeamKnockback | float | Tuning | KeepDefault | Configures beam knockback under Tuning. |
-| FFlyingArchetypeTuning | AttackRotationSpeedRange | FVector2D | Tuning | FVector2D(KeepDefault, KeepDefault) | Configures attack rotation speed range under Tuning. |
+| FFlyingArchetypeTuning | AttackRange | float | Tuning | KeepDefault | Configures attack range. |
+| FFlyingArchetypeTuning | OrbitDistance | float | Tuning | KeepDefault | Configures orbit distance. |
+| FFlyingArchetypeTuning | TransitionDistanceThreshold | float | Tuning | KeepDefault | Configures transition distance threshold. |
+| FFlyingArchetypeTuning | MaxForwardWeight | float | Tuning | KeepDefault | Configures max forward weight. |
+| FFlyingArchetypeTuning | GunLeadTime | float | Tuning | KeepDefault | Configures gun lead time. |
+| FFlyingArchetypeTuning | PredictionTime | float | Tuning | KeepDefault | Configures prediction time. |
+| FFlyingArchetypeTuning | RetreatSpeedMultiplier | float | Tuning | KeepDefault | Configures retreat speed multiplier. |
+| FFlyingArchetypeTuning | RetreatTraceDistance | float | Tuning | KeepDefault | Configures retreat trace distance. |
+| FFlyingArchetypeTuning | DashSpeed | float | Tuning | KeepDefault | Configures dash speed. |
+| FFlyingArchetypeTuning | DashInterval | float | Tuning | KeepDefault | Configures dash interval. |
+| FFlyingArchetypeTuning | OrbitSpeed | float | Tuning | KeepDefault | Configures orbit speed. |
+| FFlyingArchetypeTuning | OrbitUpdateInterval | float | Tuning | KeepDefault | Configures orbit update interval. |
+| FFlyingArchetypeTuning | OrbitTraceDistance | float | Tuning | KeepDefault | Configures orbit trace distance. |
+| FFlyingArchetypeTuning | PowerUpDuration | float | Tuning | KeepDefault | Configures power up duration. |
+| FFlyingArchetypeTuning | InitialRotationSpeed | float | Tuning | KeepDefault | Configures initial rotation speed. |
+| FFlyingArchetypeTuning | FinalRotationSpeed | float | Tuning | KeepDefault | Configures final rotation speed. |
+| FFlyingArchetypeTuning | AttackMoveSpeed | float | Tuning | KeepDefault | Configures attack move speed. |
+| FFlyingArchetypeTuning | BeamUpdateInterval | float | Tuning | KeepDefault | Configures beam update interval. |
+| FFlyingArchetypeTuning | MaxBeamLength | float | Tuning | KeepDefault | Configures max beam length. |
+| FFlyingArchetypeTuning | BeamKnockback | float | Tuning | KeepDefault | Configures beam knockback. |
+| FFlyingArchetypeTuning | AttackRotationSpeedRange | FVector2D | Tuning | FVector2D(KeepDefault, KeepDefault) | Configures attack rotation speed range. |
 | FFlyingMovementConfig | MaxSpeed | float | Movement | 2000.0f | Configures max speed (cm/s) under Movement. |
 | FFlyingMovementConfig | Acceleration | float | Movement | 1000.0f | Configures acceleration (normalized/multiplier) under Movement. |
 | FFlyingMovementConfig | Deceleration | float | Movement | 1000.0f | Configures deceleration (normalized/multiplier) under Movement. |
@@ -166,14 +173,14 @@ Damage flows through `ICombatTarget` or `ApplyPointDamage` when fallback is enab
 | UEnemyCombatDataAsset | bUseGun | bool | Enemy | false | Enables or gates use gun behavior. |
 | UEnemyCombatDataAsset | GunAttributes | FGunAttributes | Enemy | - | Configures gun attributes under Enemy. |
 | UEnemyCombatDataAsset | MovementConfig | FFlyingMovementConfig | Enemy | - | Configures movement config under Enemy. |
-| UEnemyCombatDataAsset | ArchetypeTuning | FFlyingArchetypeTuning | Enemy\|Tuning | - | Configures archetype tuning under Enemy\|Tuning. |
+| UEnemyCombatDataAsset | ArchetypeTuning | FFlyingArchetypeTuning | Enemy\|Tuning | - | Configures archetype tuning. |
 | UEnemyCombatDataAsset | StateMachineMap | TMap<EFlyingEnemyState, FFlyingStateToDuration> | Enemy | - | Configures state machine map under Enemy. |
 | UEnemyCombatDataAsset | BeamDamage | float | Enemy\|Laser | 2.0f | Configures beam damage under Enemy\|Laser. |
 | UEnemyCombatDataAsset | BeamDamageCooldown | float | Enemy\|Laser | 0.5f | Configures beam damage cooldown (seconds) under Enemy\|Laser. |
-| UEnemyDifficultyPreset | HealthMultiplier | float | Difficulty | 1.0f | Configures health multiplier under Difficulty. |
-| UEnemyDifficultyPreset | DamageMultiplier | float | Difficulty | 1.0f | Configures damage multiplier under Difficulty. |
-| UEnemyDifficultyPreset | SpeedMultiplier | float | Difficulty | 1.0f | Configures speed multiplier under Difficulty. |
-| UEnemyDifficultyPreset | FireRateMultiplier | float | Difficulty | 1.0f | Configures fire rate multiplier under Difficulty. |
+| UEnemyDifficultyPreset | HealthMultiplier | float | Difficulty | 1.0f | Configures health multiplier. |
+| UEnemyDifficultyPreset | DamageMultiplier | float | Difficulty | 1.0f | Configures damage multiplier. |
+| UEnemyDifficultyPreset | SpeedMultiplier | float | Difficulty | 1.0f | Configures speed multiplier. |
+| UEnemyDifficultyPreset | FireRateMultiplier | float | Difficulty | 1.0f | Configures fire rate multiplier. |
 | FDamagePopupRecord | NumberText | FString | Combat\|UI | - | Configures number text under Combat\|UI. |
 | FDamagePopupRecord | CritText | FString | Combat\|UI | - | Configures crit text under Combat\|UI. |
 | FDamagePopupRecord | ResolvedColor | FLinearColor | Combat\|UI | FLinearColor::White | Configures resolved color under Combat\|UI. |
@@ -231,13 +238,13 @@ Damage flows through `ICombatTarget` or `ApplyPointDamage` when fallback is enab
 | UFlyingAirBaseLogic | AvoidanceImpulseStrength | float | Configs\|Avoidance | 1500.0f | Configures avoidance impulse strength (cm/s) under Configs\|Avoidance. |
 | UFlyingAirBaseLogic | MinVelocityForImpulse | float | Configs\|Avoidance | 200.0f | Configures min velocity for impulse (cm/s) under Configs\|Avoidance. |
 | UFlyingAirBaseLogic | AvoidanceInterval | float | Configs\|Avoidance | 0.5f | Configures avoidance interval (seconds) under Configs\|Avoidance. |
-| UFlyingAirBaseLogic | DesiredMoveDirection | FVector | Flying Enemies\|Navigation | FVector::ZeroVector | Configures desired move direction under Flying Enemies\|Navigation. |
-| UFlyingAirBaseLogic | DesiredRotation | FRotator | Flying Enemies\|Navigation | FRotator::ZeroRotator | Configures desired rotation under Flying Enemies\|Navigation. |
+| UFlyingAirBaseLogic | DesiredMoveDirection | FVector | Flying Enemies\|Navigation | FVector::ZeroVector | Configures desired move direction. |
+| UFlyingAirBaseLogic | DesiredRotation | FRotator | Flying Enemies\|Navigation | FRotator::ZeroRotator | Configures desired rotation. |
 | UFlyingAirBaseLogic | CachedMovementComponent | TObjectPtr<UFloatingPawnMovement> | General | - | Configures cached movement component. |
 | UFlyingBombBotLogic | InitialRotationSpeed | float | Configs | 0.4f | Configures initial rotation speed (cm/s) under Configs. |
 | UFlyingBombBotLogic | FinalRotationSpeed | float | Configs | 2.0f | Configures final rotation speed (cm/s) under Configs. |
 | UFlyingBombBotLogic | PowerUpDuration | float | Configs | 2.0f | Configures power up duration (seconds) under Configs. |
-| UFlyingEnemyBaseLogic | AttackTelegraphDuration | float | Flying Enemies\|Combat | 0.0f | Configures attack telegraph duration under Flying Enemies\|Combat. |
+| UFlyingEnemyBaseLogic | AttackTelegraphDuration | float | Flying Enemies\|Combat | 0.0f | Configures attack telegraph duration. |
 | UFlyingEnemyBaseLogic | bAutoAcquirePlayerTarget | bool | Flying Enemies\|Targeting | true | Enables or gates auto acquire player target behavior. |
 | UFlyingEnemyBaseLogic | FireRate | float | Flying Enemies\|Combat | 1.0f | Configures fire rate under Flying Enemies\|Combat. |
 | UFlyingEnemyBaseLogic | CachedTargetActor | TWeakObjectPtr<AActor> | General | - | Configures cached target actor. |
@@ -271,17 +278,17 @@ Damage flows through `ICombatTarget` or `ApplyPointDamage` when fallback is enab
 | UFlyingStalkerLogic | DashSpeed | float | Config | 6000.0f | Configures dash speed (cm/s) under Config. |
 | UFlyingStalkerLogic | OrbitUpdateInterval | float | Config | 0.5f | Configures orbit update interval (seconds) under Config. |
 | UFlyingStalkerLogic | OrbitSpeed | float | Config | 800.0f | Configures orbit speed (cm/s) under Config. |
-| FEnemyWaveEntry | EnemyClass | TSoftClassPtr<AFlyingEnemyPawn> | Wave | - | Configures enemy class under Wave. |
-| FEnemyWaveEntry | DataAsset | TSoftObjectPtr<UEnemyCombatDataAsset> | Wave | - | Configures data asset under Wave. |
-| FEnemyWaveEntry | Count | int32 | Wave | 1 | Configures count under Wave. |
-| FEnemyWave | Entries | TArray<FEnemyWaveEntry> | Wave | - | Configures entries under Wave. |
-| FEnemyWave | DelayBeforeWave | float | Wave | 0.0f | Configures delay before wave under Wave. |
-| AEnemyWaveSpawner | SpawnVolume | TObjectPtr<UBoxComponent> | Spawner | - | Configures spawn volume under Spawner. |
-| AEnemyWaveSpawner | Waves | TArray<FEnemyWave> | Spawner | - | Configures waves under Spawner. |
-| AEnemyWaveSpawner | SpawnInterval | float | Spawner | 0.25f | Configures spawn interval under Spawner. |
-| AEnemyWaveSpawner | MaxAlive | int32 | Spawner | 0 | Configures max alive under Spawner. |
-| AEnemyWaveSpawner | bAutoStart | bool | Spawner | true | Configures b auto start under Spawner. |
-| AEnemyWaveSpawner | bLoopWaves | bool | Spawner | false | Configures b loop waves under Spawner. |
+| FEnemyWaveEntry | EnemyClass | TSoftClassPtr<AFlyingEnemyPawn> | Wave | - | Configures enemy class. |
+| FEnemyWaveEntry | DataAsset | TSoftObjectPtr<UEnemyCombatDataAsset> | Wave | - | Configures data asset. |
+| FEnemyWaveEntry | Count | int32 | Wave | 1 | Configures count. |
+| FEnemyWave | Entries | TArray<FEnemyWaveEntry> | Wave | - | Configures entries. |
+| FEnemyWave | DelayBeforeWave | float | Wave | 0.0f | Configures delay before wave. |
+| AEnemyWaveSpawner | SpawnVolume | TObjectPtr<UBoxComponent> | Spawner | - | Configures spawn volume. |
+| AEnemyWaveSpawner | Waves | TArray<FEnemyWave> | Spawner | - | Configures waves. |
+| AEnemyWaveSpawner | SpawnInterval | float | Spawner | 0.25f | Configures spawn interval. |
+| AEnemyWaveSpawner | MaxAlive | int32 | Spawner | 0 | Configures max alive. |
+| AEnemyWaveSpawner | bAutoStart | bool | Spawner | true | Configures auto start. |
+| AEnemyWaveSpawner | bLoopWaves | bool | Spawner | false | Configures loop waves. |
 | AEnemyWaveSpawner | CurrentWaveIndex | int32 | General | -1 | Configures current wave index under General. |
 | AEnemyWaveSpawner | PendingSpawnsInWave | int32 | General | 0 | Configures pending spawns in wave under General. |
 | AEnemyWaveSpawner | EntryIndex | int32 | General | 0 | Configures entry index under General. |
@@ -309,19 +316,19 @@ Damage flows through `ICombatTarget` or `ApplyPointDamage` when fallback is enab
 | AFlyingEnemyPawn | bApplyDataAssetOnBeginPlay | bool | Enemy\|Archetype | true | Enables or gates apply data asset on begin play behavior. |
 | AFlyingEnemyPawn | EnemyScale | float | Enemy\|Archetype | 15.0f | Uniform actor scale applied in OnConstruction. |
 | AFlyingEnemyPawn | TeamTag | FName | Enemy\|Archetype | NAME_None | Actor tag added on BeginPlay for friendly-fire filtering. |
-| AFlyingEnemyPawn | ArchetypeTuning | FFlyingArchetypeTuning | Enemy\|Tuning | - | Configures archetype tuning under Enemy\|Tuning. |
-| AFlyingEnemyPawn | DifficultyPreset | TSoftObjectPtr<UEnemyDifficultyPreset> | Enemy\|Tuning | - | Configures difficulty preset under Enemy\|Tuning. |
-| AFlyingEnemyPawn | TargetActorTag | FName | Enemy\|Targeting | NAME_None | Configures target actor tag under Enemy\|Targeting. |
-| AFlyingEnemyPawn | bRequireLineOfSight | bool | Enemy\|Targeting | true | Configures b require line of sight under Enemy\|Targeting. |
-| AFlyingEnemyPawn | LineOfSightChannel | TEnumAsByte<ECollisionChannel> | Enemy\|Targeting | ECC_Visibility | Configures line of sight channel under Enemy\|Targeting. |
-| AFlyingEnemyPawn | LoseTargetDistance | float | Enemy\|Targeting | 0.0f | Configures lose target distance under Enemy\|Targeting. |
-| AFlyingEnemyPawn | TargetReacquireInterval | float | Enemy\|Targeting | 0.5f | Configures target reacquire interval under Enemy\|Targeting. |
-| AFlyingEnemyPawn | bDrawDebug | bool | Enemy\|Debug | false | Configures b draw debug under Enemy\|Debug. |
-| AFlyingEnemyPawn | AvoidanceTraceProfile | FName | Enemy\|Debug | TEXT("BlockAll") | Configures avoidance trace profile under Enemy\|Debug. |
-| AFlyingEnemyPawn | OpenSpaceTraceProfile | FName | Enemy\|Debug | TEXT("IgnoreOnlyPawn") | Configures open space trace profile under Enemy\|Debug. |
-| AFlyingEnemyPawn | OpenSpaceSweepRadius | float | Enemy\|Debug | 150.0f | Configures open space sweep radius under Enemy\|Debug. |
-| AFlyingEnemyPawn | bDestroyOnDeath | bool | Enemy\|Death | true | Configures b destroy on death under Enemy\|Death. |
-| AFlyingEnemyPawn | DeathLifeSpan | float | Enemy\|Death | 0.0f | Configures death life span under Enemy\|Death. |
+| AFlyingEnemyPawn | ArchetypeTuning | FFlyingArchetypeTuning | Enemy\|Tuning | - | Configures archetype tuning. |
+| AFlyingEnemyPawn | DifficultyPreset | TSoftObjectPtr<UEnemyDifficultyPreset> | Enemy\|Tuning | - | Configures difficulty preset. |
+| AFlyingEnemyPawn | TargetActorTag | FName | Enemy\|Targeting | NAME_None | Configures target actor tag. |
+| AFlyingEnemyPawn | bRequireLineOfSight | bool | Enemy\|Targeting | true | Configures require line of sight. |
+| AFlyingEnemyPawn | LineOfSightChannel | TEnumAsByte<ECollisionChannel> | Enemy\|Targeting | ECC_Visibility | Configures line of sight channel. |
+| AFlyingEnemyPawn | LoseTargetDistance | float | Enemy\|Targeting | 0.0f | Configures lose target distance. |
+| AFlyingEnemyPawn | TargetReacquireInterval | float | Enemy\|Targeting | 0.5f | Configures target reacquire interval. |
+| AFlyingEnemyPawn | bDrawDebug | bool | Enemy\|Debug | false | Configures draw debug. |
+| AFlyingEnemyPawn | AvoidanceTraceProfile | FName | Enemy\|Debug | TEXT("BlockAll") | Configures avoidance trace profile. |
+| AFlyingEnemyPawn | OpenSpaceTraceProfile | FName | Enemy\|Debug | TEXT("IgnoreOnlyPawn") | Configures open space trace profile. |
+| AFlyingEnemyPawn | OpenSpaceSweepRadius | float | Enemy\|Debug | 150.0f | Configures open space sweep radius. |
+| AFlyingEnemyPawn | bDestroyOnDeath | bool | Enemy\|Death | true | Configures destroy on death. |
+| AFlyingEnemyPawn | DeathLifeSpan | float | Enemy\|Death | 0.0f | Configures death life span. |
 | AFlyingEnemyPawn | bUseGun | bool | Enemy\|Weapon | false | Enables or gates use gun behavior. |
 | AFlyingEnemyPawn | bAlternateDualSpawners | bool | Enemy\|Weapon | false | Enables or gates alternate dual spawners behavior. |
 | AFlyingEnemyPawn | EnemyGunAttributes | FGunAttributes | Enemy\|Weapon | - | Configures enemy gun attributes under Enemy\|Weapon. |
@@ -480,8 +487,6 @@ Damage flows through `ICombatTarget` or `ApplyPointDamage` when fallback is enab
 | UCombatDemoOverlayWidget | BindToPlayerShell | BlueprintCallable | In: APlayerShell* InPlayerShell | Executes bind to player shell for the owning actor or component. |
 | UCombatDemoOverlayWidget | RefreshWeaponStatus | BlueprintCallable | In: FGameplayTag ActiveTag<br>In: const FString& PresetLabel | Executes refresh weapon status for the owning actor or component. |
 | UCombatDemoOverlayWidget | SetEnemyStatusLabel | BlueprintCallable | In: const FString& StatusText | Executes set enemy status label for the owning actor or component. |
-| UCombatDemoOverlayWidget | HandleGunStateChanged | UFUNCTION | In: FGameplayTag NewState | Executes handle gun state changed for the owning actor or component. |
-| UCombatDemoOverlayWidget | HandlePlayerDamage | UFUNCTION | In: float DamageTaken<br>In: float NewHealth<br>In: float MaxHealth | Executes handle player damage for the owning actor or component. |
 | UCombatSettings | GetCombatSettings | BlueprintPure | Return: const UCombatSettings* | Evaluates and returns get combat settings for Blueprint and C++ callers. |
 | UHealthDataAsset | GetHealthStats | BlueprintPure | Return: FHealthStats | Evaluates and returns get health stats for Blueprint and C++ callers. |
 | UHealthDataAsset | SetHealthStats | BlueprintCallable | In: const FHealthStats& InStats | Executes set health stats for the owning actor or component. |
@@ -520,7 +525,6 @@ Damage flows through `ICombatTarget` or `ApplyPointDamage` when fallback is enab
 | UDamagePopupComponent | GetFallbackWorldOffset | BlueprintPure | Return: FVector | Evaluates and returns get fallback world offset for Blueprint and C++ callers. |
 | UDamagePopupComponent | SetFallbackWorldOffset | BlueprintCallable | In: FVector InOffset | Executes set fallback world offset for the owning actor or component. |
 | UDamagePopupComponent | GetLastDispatchedPopup | BlueprintPure | Return: FTookDamagePopup | Evaluates and returns get last dispatched popup for Blueprint and C++ callers. |
-| UDamagePopupComponent | HandleHealthTookDamage | UFUNCTION | In: float DamageTaken<br>In: bool bDodged<br>In: bool bWasCrit<br>In: bool bHitArmor<br>In: float NewHealth<br>In: float MaxHealth | Executes handle health took damage for the owning actor or component. |
 | UDamageTextWidget | SetupPopupText | BlueprintCallable | In: const FText& InText<br>In: const FLinearColor& InColor<br>In: float InFontSize = 37.5f<br>In: bool bIsCrit = false<br>In: float InRenderAngle = 0.0f | Executes setup popup text for the owning actor or component. |
 | UDamageTextWidget | GetPopHitPlaybackSpeed | BlueprintPure | Return: float | Evaluates and returns get pop hit playback speed for Blueprint and C++ callers. |
 | UDamageTextWidget | SetPopHitPlaybackSpeed | BlueprintCallable | In: float InSpeed | Executes set pop hit playback speed for the owning actor or component. |
@@ -534,20 +538,19 @@ Damage flows through `ICombatTarget` or `ApplyPointDamage` when fallback is enab
 | UDamageTextWidget | GetLastDisplayedColor | BlueprintPure | Return: FLinearColor | Evaluates and returns get last displayed color for Blueprint and C++ callers. |
 | UDamageTextWidget | GetLastWasCrit | BlueprintPure | Return: bool | Evaluates and returns get last was crit for Blueprint and C++ callers. |
 | UFlyingAirBaseLogic | RandomRotation | BlueprintCallable | Return: FRotator | Executes random rotation for the owning actor or component. |
-| UFlyingAirBaseLogic | GetMoveTargetOverride | BlueprintCallable, BlueprintNativeEvent | Out: FVector& OutLocation<br>Return: bool | Executes move target override. |
-| UFlyingAirBaseLogic | SetMoveTargetOverride | BlueprintCallable | In: FVector Location | Executes move target override. |
-| UFlyingAirBaseLogic | ClearMoveTargetOverride | BlueprintCallable | None | Executes clear move target override. |
+| UFlyingAirBaseLogic | GetMoveTargetOverride | BlueprintCallable, BlueprintNativeEvent | Out: FVector& OutLocation<br>Return: bool | Get Move Target Override. |
+| UFlyingAirBaseLogic | SetMoveTargetOverride | BlueprintCallable | In: FVector Location | Set Move Target Override. |
+| UFlyingAirBaseLogic | ClearMoveTargetOverride | BlueprintCallable | None | Clear Move Target Override. |
 | UFlyingBombBotLogic | IsPoweringUp | BlueprintPure | Return: bool | Evaluates and returns is powering up for Blueprint and C++ callers. |
-| UFlyingEnemyBaseLogic | HandleNewStateEntered | UFUNCTION | In: EFlyingEnemyState NewState<br>In: float Duration | Executes handle new state entered for the owning actor or component. |
 | UFlyingEnemyBaseLogic | InitializeEnemyLogic | BlueprintCallable | None | Executes initialize enemy logic for the owning actor or component. |
 | UFlyingEnemyBaseLogic | InitializeFireStats | BlueprintCallable | In: float InFireRate | Executes initialize fire stats for the owning actor or component. |
 | UFlyingEnemyBaseLogic | SetTargetActor | BlueprintCallable | In: AActor* InTargetActor | Executes set target actor for the owning actor or component. |
 | UFlyingEnemyBaseLogic | GetTargetActor | BlueprintPure | Return: AActor* | Evaluates and returns get target actor for Blueprint and C++ callers. |
 | UFlyingEnemyBaseLogic | TryFire | BlueprintCallable | None | Executes try fire for the owning actor or component. |
-| UFlyingEnemyBaseLogic | HasLineOfSightToTarget | BlueprintPure | Return: bool | Executes has line of sight to target. |
-| UFlyingEnemyBaseLogic | BroadcastAttackTelegraph | BlueprintCallable | In: EFlyingAttackTelegraph Type<br>In: float Duration | Executes broadcast attack telegraph. |
-| UFlyingEnemyBaseLogic | RefreshTargetingFromOwnerPawn | BlueprintCallable | None | Executes refresh targeting from owner pawn. |
-| UFlyingEnemyBaseLogic | AcquireTargetNow | BlueprintCallable | Return: AActor* | Executes acquire target now. |
+| UFlyingEnemyBaseLogic | HasLineOfSightToTarget | BlueprintPure | Return: bool | Has Line Of Sight To Target. |
+| UFlyingEnemyBaseLogic | BroadcastAttackTelegraph | BlueprintCallable | In: EFlyingAttackTelegraph Type<br>In: float Duration | Broadcast Attack Telegraph. |
+| UFlyingEnemyBaseLogic | RefreshTargetingFromOwnerPawn | BlueprintCallable | None | Refresh Targeting From Owner Pawn. |
+| UFlyingEnemyBaseLogic | AcquireTargetNow | BlueprintCallable | Return: AActor* | Acquire Target Now. |
 | UFlyingEnemyBaseLogic | GetFireRate | BlueprintPure | Return: float | Evaluates and returns get fire rate for Blueprint and C++ callers. |
 | UFlyingEnemyBaseLogic | GetNextFireTime | BlueprintPure | Return: float | Evaluates and returns get next fire time for Blueprint and C++ callers. |
 | UFlyingEnemyFunctionLibrary | CalcOpenSpaceDirection | BlueprintCallable | In: const UObject* WorldContextObject<br>In: FVector StartLocation<br>In: bool bUseRandomInitialRot<br>In: float TraceDistance = 3000.0f<br>Return: FVector | Executes calc open space direction for the owning actor or component. |
@@ -556,14 +559,12 @@ Damage flows through `ICombatTarget` or `ApplyPointDamage` when fallback is enab
 | UFlyingEnemyStateMachine | EnterState | BlueprintCallable | In: EFlyingEnemyState InNextState | Executes enter state for the owning actor or component. |
 | UFlyingEnemyStateMachine | BreakState | BlueprintCallable | In: EFlyingEnemyState NewState | Executes break state for the owning actor or component. |
 | UFlyingEnemyStateMachine | GetCurrentState | BlueprintPure | Return: EFlyingEnemyState | Evaluates and returns get current state for Blueprint and C++ callers. |
-| UFlyingEnemyStateMachine | GetDefaultStateMap | BlueprintPure | In: EFlyingEnemyArchetype Archetype<br>Return: TMap<EFlyingEnemyState, FFlyingStateToDuration> | Executes default state map. |
-| UFlyingEnemyStateMachine | GoToNextQueuedState | UFUNCTION | None | Executes go to next queued state for the owning actor or component. |
+| UFlyingEnemyStateMachine | GetDefaultStateMap | BlueprintPure | In: EFlyingEnemyArchetype Archetype<br>Return: TMap<EFlyingEnemyState, FFlyingStateToDuration> | Get Default State Map. |
 | UFlyingLaserBallBotLogic | InitLaserBeams | BlueprintCallable | In: const TMap<USceneComponent*, USceneComponent*>& InBeamsToEndpoints | Executes init laser beams for the owning actor or component. |
 | UFlyingLaserBallBotLogic | UpdateBeams | BlueprintCallable | None | Executes update beams for the owning actor or component. |
 | UFlyingLaserBallBotLogic | TraceSingleBeam | BlueprintCallable | In: FVector BeamLookAtVector<br>In: FVector BeamStart<br>Out: FVector& OutEndLocation<br>Out: float& OutBeamLength | Executes trace single beam for the owning actor or component. |
-| AEnemyWaveSpawner | StartWaves | BlueprintCallable | None | Executes start waves. |
-| AEnemyWaveSpawner | StopWaves | BlueprintCallable | None | Executes stop waves. |
-| AEnemyWaveSpawner | OnSpawnedEnemyDied | UFUNCTION | In: AFlyingEnemyPawn* DeadEnemy | Executes spawned enemy died. |
+| AEnemyWaveSpawner | StartWaves | BlueprintCallable | None | Start Waves. |
+| AEnemyWaveSpawner | StopWaves | BlueprintCallable | None | Stop Waves. |
 | AFlyingEnemyPawn | InitializeFromDataAsset | BlueprintCallable | In: UEnemyCombatDataAsset* InDataAsset | Applies DataAsset settings (scale, health, melee, gun, movement, states) immediately. |
 | AFlyingEnemyPawn | ConfigureCollisionProfiles | BlueprintCallable | None | Configures collision channels on root, regular hitbox, crit hitbox, and attack hitbox. |
 | AFlyingEnemyPawn | EnsureLogicComponentForArchetype | BlueprintCallable | Return: UFlyingEnemyBaseLogic* | Spawns or locates the flying logic component matching Archetype. |
@@ -577,12 +578,6 @@ Damage flows through `ICombatTarget` or `ApplyPointDamage` when fallback is enab
 | AFlyingEnemyPawn | GetBulletSpawnerComponent | BlueprintPure | Return: UBulletSpawnerComponent* | Evaluates and returns get bullet spawner component for Blueprint and C++ callers. |
 | AFlyingEnemyPawn | GetFloatingMovement | BlueprintPure | Return: UFloatingPawnMovement* | Evaluates and returns get floating movement for Blueprint and C++ callers. |
 | AFlyingEnemyPawn | GetStateMachine | BlueprintPure | Return: UFlyingEnemyStateMachine* | Evaluates and returns get state machine for Blueprint and C++ callers. |
-| AFlyingEnemyPawn | HandleHealthDied | UFUNCTION | None | Executes handle health died for the owning actor or component. |
-| AFlyingEnemyPawn | HandleHealthTookDamage | UFUNCTION | In: float DamageTaken<br>In: bool bDodged<br>In: bool bWasCrit<br>In: bool bHitArmor<br>In: float NewHealth<br>In: float MaxHealth | Executes handle health took damage. |
-| AFlyingEnemyPawn | HandleStateMachineEntered | UFUNCTION | In: EFlyingEnemyState NewState<br>In: float Duration | Executes handle state machine entered. |
-| AFlyingEnemyPawn | HandleUnrealAnyDamage | UFUNCTION | In: AActor* DamagedActor<br>In: float Damage<br>In: const UDamageType* DamageType<br>In: AController* InstigatorController<br>In: AActor* DamageCauser | Executes handle unreal any damage. |
-| AFlyingEnemyPawn | HandleMeleeHitForBombBot | UFUNCTION | In: AActor* HitActor<br>In: float DamageApplied | Executes handle melee hit for bomb bot for the owning actor or component. |
-| AFlyingEnemyPawn | HandleLaserBeamUpdated | UFUNCTION | In: USceneComponent* BeamComp<br>In: FVector BeamStart<br>In: FVector BeamEnd<br>In: float ScaledLength | Executes handle laser beam updated for the owning actor or component. |
 | AGun | Shoot | BlueprintCallable | None | Executes shoot for the owning actor or component. |
 | AGun | PlaySwapInSound | BlueprintCallable | None | Executes play swap in sound for the owning actor or component. |
 | AGun | ApplyRecoilAlpha | BlueprintCallable | In: float NormalizedTime | Executes apply recoil alpha for the owning actor or component. |
@@ -672,9 +667,6 @@ Damage flows through `ICombatTarget` or `ApplyPointDamage` when fallback is enab
 | UHealthBarWidget | GetCachedHealth | BlueprintPure | Return: float | Evaluates and returns get cached health for Blueprint and C++ callers. |
 | UHealthBarWidget | GetCachedMaxHealth | BlueprintPure | Return: float | Evaluates and returns get cached max health for Blueprint and C++ callers. |
 | UHealthBarWidget | GetCurrentFillColor | BlueprintPure | Return: FLinearColor | Evaluates and returns get current fill color for Blueprint and C++ callers. |
-| UHealthBarWidget | HandleHealthChanged | UFUNCTION | In: float NewHealth<br>In: float MaxHealth | Executes handle health changed for the owning actor or component. |
-| UHealthBarWidget | HandleInitUI | UFUNCTION | In: float NewHealth<br>In: float MaxHealth | Executes handle init ui for the owning actor or component. |
-| UHealthBarWidget | HandleHealed | UFUNCTION | In: float NewHealth<br>In: float MaxHealth<br>In: bool bDidHeal | Executes handle healed for the owning actor or component. |
 | UHealthComponent | Initialize | BlueprintCallable | In: const FHealthStats& InHealthStats | Executes initialize for the owning actor or component. |
 | UHealthComponent | InitializeFromDefaults | BlueprintCallable | None | Executes initialize from defaults for the owning actor or component. |
 | UHealthComponent | ComponentTakeDamage | BlueprintCallable | In: float Damage<br>In: float Knockback<br>In: bool bWasCrit<br>Return: float | Executes component take damage for the owning actor or component. |
@@ -717,7 +709,6 @@ Damage flows through `ICombatTarget` or `ApplyPointDamage` when fallback is enab
 | UHealthComponent | SetAutoInitializeOnBeginPlay | BlueprintCallable | In: bool bInAuto | Executes set auto initialize on begin play for the owning actor or component. |
 | UHealthComponent | GetSaveVersion | BlueprintPure | Return: int32 | Evaluates and returns get save version for Blueprint and C++ callers. |
 | UHealthComponent | SetSaveVersion | BlueprintCallable | In: int32 InVersion | Executes set save version for the owning actor or component. |
-| UHealthComponent | HandleOwnerUnrealDamage | UFUNCTION | In: AActor* DamagedActor<br>In: float Damage<br>In: const UDamageType* DamageType<br>In: AController* InstigatorController<br>In: AActor* DamageCauser | Executes handle owner unreal damage. |
 | UHitFlashComponent | SetupDynamicMaterials | BlueprintCallable | In: UMeshComponent* InMesh = nullptr<br>Return: int32 | Executes setup dynamic materials for the owning actor or component. |
 | UHitFlashComponent | BindToHealthComponent | BlueprintCallable | In: UHealthComponent* InHealthComponent | Executes bind to health component for the owning actor or component. |
 | UHitFlashComponent | TriggerHitFlash | BlueprintCallable | None | Executes trigger hit flash for the owning actor or component. |
@@ -735,7 +726,6 @@ Damage flows through `ICombatTarget` or `ApplyPointDamage` when fallback is enab
 | UHitFlashComponent | SetHitGlowColor | BlueprintCallable | In: FLinearColor InColor | Executes set hit glow color for the owning actor or component. |
 | UHitFlashComponent | GetLastHitTime | BlueprintPure | Return: float | Evaluates and returns get last hit time for Blueprint and C++ callers. |
 | UHitFlashComponent | GetDynamicMaterialCount | BlueprintPure | Return: int32 | Evaluates and returns get dynamic material count for Blueprint and C++ callers. |
-| UHitFlashComponent | HandleHealthTookDamage | UFUNCTION | In: float DamageTaken<br>In: bool bDodged<br>In: bool bWasCrit<br>In: bool bHitArmor<br>In: float NewHealth<br>In: float MaxHealth | Executes handle health took damage for the owning actor or component. |
 | UMeleeComponent | Initialize | BlueprintCallable | In: const FMeleeAttributes& InAttributes | Executes initialize for the owning actor or component. |
 | UMeleeComponent | BindHitbox | BlueprintCallable | In: UPrimitiveComponent* InHitbox | Executes bind hitbox for the owning actor or component. |
 | UMeleeComponent | TryAttackActor | BlueprintCallable | In: AActor* Target<br>Return: bool | Executes try attack actor for the owning actor or component. |
@@ -755,7 +745,6 @@ Damage flows through `ICombatTarget` or `ApplyPointDamage` when fallback is enab
 | UMeleeComponent | GetExplodeOwnerOnHit | BlueprintPure | Return: bool | Evaluates and returns get explode owner on hit for Blueprint and C++ callers. |
 | UMeleeComponent | SetExplodeOwnerOnHit | BlueprintCallable | In: bool bInExplode | Executes set explode owner on hit for the owning actor or component. |
 | UMeleeComponent | IsOnCooldown | BlueprintPure | Return: bool | Evaluates and returns is on cooldown for Blueprint and C++ callers. |
-| UMeleeComponent | HandleHitboxEndOverlap | UFUNCTION | In: UPrimitiveComponent* OverlappedComponent<br>In: AActor* OtherActor<br>In: UPrimitiveComponent* OtherComp<br>In: int32 OtherBodyIndex | Executes handle hitbox end overlap for the owning actor or component. |
 | APlayerShell | StartFiring | BlueprintCallable | None | Executes start firing for the owning actor or component. |
 | APlayerShell | StopFiring | BlueprintCallable | None | Executes stop firing for the owning actor or component. |
 | APlayerShell | FireSingleShot | BlueprintCallable | Return: bool | Executes fire single shot for the owning actor or component. |
@@ -775,8 +764,6 @@ Damage flows through `ICombatTarget` or `ApplyPointDamage` when fallback is enab
 | APlayerShell | GetPlayerHealthBarWidget | BlueprintPure | Return: UHealthBarWidget* | Evaluates and returns get player health bar widget for Blueprint and C++ callers. |
 | APlayerShell | GetTeamTag | BlueprintPure | Return: FName | Evaluates and returns get team tag for Blueprint and C++ callers. |
 | APlayerShell | SetTeamTag | BlueprintCallable | In: FName InTeamTag | Executes set team tag for the owning actor or component. |
-| APlayerShell | HandlePlayerHealthDied | UFUNCTION | None | Executes handle player health died for the owning actor or component. |
-| APlayerShell | HandleUnrealAnyDamage | UFUNCTION | In: AActor* DamagedActor<br>In: float Damage<br>In: const UDamageType* DamageType<br>In: AController* InstigatorController<br>In: AActor* DamageCauser | Executes handle unreal any damage. |
 | UShootInputComponent | BindShootInput | BlueprintCallable | In: UInputComponent* InInputComponent<br>In: UGunComponent* InGunComponent | Executes bind shoot input for the owning actor or component. |
 | UShootInputComponent | EnsureMappingContextAdded | BlueprintCallable | None | Executes ensure mapping context added for the owning actor or component. |
 | UShootInputComponent | GetCombatMappingContext | BlueprintPure | Return: UInputMappingContext* | Evaluates and returns get combat mapping context for Blueprint and C++ callers. |
@@ -800,14 +787,14 @@ Damage flows through `ICombatTarget` or `ApplyPointDamage` when fallback is enab
 | UFlyingBombBotLogic | OnPowerUpComplete | void | Multicast event delegate OnPowerUpComplete broadcast when power up complete occurs. |
 | UFlyingEnemyStateMachine | OnStateEntered | EFlyingEnemyState, NewState, float, Duration | Multicast event delegate OnStateEntered broadcast when state entered occurs. |
 | UFlyingLaserBallBotLogic | OnBeamUpdated | USceneComponent*, BeamComponent, FVector, BeamStart, FVector, BeamEnd, float, ScaledLength | Multicast event delegate OnBeamUpdated broadcast when beam updated occurs. |
-| AEnemyWaveSpawner | OnWaveStarted | int32, WaveIndex | Multicast event delegate OnWaveStarted. |
-| AEnemyWaveSpawner | OnWaveCleared | int32, WaveIndex | Multicast event delegate OnWaveCleared. |
-| AEnemyWaveSpawner | OnAllWavesCleared | void | Multicast event delegate OnAllWavesCleared. |
-| AEnemyWaveSpawner | OnEnemySpawned | AFlyingEnemyPawn*, SpawnedEnemy | Multicast event delegate OnEnemySpawned. |
+| AEnemyWaveSpawner | OnWaveStarted | int32, WaveIndex | Configures on wave started. |
+| AEnemyWaveSpawner | OnWaveCleared | int32, WaveIndex | Configures on wave cleared. |
+| AEnemyWaveSpawner | OnAllWavesCleared | void | Configures on all waves cleared. |
+| AEnemyWaveSpawner | OnEnemySpawned | AFlyingEnemyPawn*, SpawnedEnemy | Configures on enemy spawned. |
 | AFlyingEnemyPawn | OnEnemyDied | AFlyingEnemyPawn*, DeadEnemy | Multicast event delegate OnEnemyDied broadcast when enemy died occurs. |
-| AFlyingEnemyPawn | OnEnemyDamaged | float, Damage, bool, bWasCrit, bool, bDodged | Multicast event delegate OnEnemyDamaged. |
-| AFlyingEnemyPawn | OnStateChanged | EFlyingEnemyState, NewState, float, Duration | Multicast event delegate OnStateChanged. |
-| AFlyingEnemyPawn | OnAttackTelegraph | EFlyingAttackTelegraph, Type, float, Duration | Multicast event delegate OnAttackTelegraph. |
+| AFlyingEnemyPawn | OnEnemyDamaged | float, Damage, bool, bWasCrit, bool, bDodged | Configures on enemy damaged. |
+| AFlyingEnemyPawn | OnStateChanged | EFlyingEnemyState, NewState, float, Duration | Configures on state changed. |
+| AFlyingEnemyPawn | OnAttackTelegraph | EFlyingAttackTelegraph, Type, float, Duration | Configures on attack telegraph. |
 | AGun | OnRecoilFinished | void | Multicast event delegate OnRecoilFinished broadcast when recoil finished occurs. |
 | UGunComponent | OnPlayerShot | void | Multicast event delegate OnPlayerShot broadcast when player shot occurs. |
 | UGunComponent | OnGunStateChanged | FGameplayTag, NewState | Multicast event delegate OnGunStateChanged broadcast when gun state changed occurs. |
@@ -846,8 +833,8 @@ Damage flows through `ICombatTarget` or `ApplyPointDamage` when fallback is enab
 | FMeleeAttributes | CombatTypes.h | Enemy contact melee damage profile. |
 | FTookDamagePopup | CombatTypes.h | Payload sent to UDamageHUDWidget / IDamageDisplay when a target takes damage. |
 | FDamagePopupRecord | DamageHUDWidget.h | Recorded popup layout values exposed for Blueprint inspection and headless automation tests. |
-| FEnemyWaveEntry | EnemyWaveSpawner.h | Data structure FEnemyWaveEntry storing configuration and runtime state. |
-| FEnemyWave | EnemyWaveSpawner.h | Data structure FEnemyWave storing configuration and runtime state. |
+| FEnemyWaveEntry | EnemyWaveSpawner.h | Enemy Wave Entry. |
+| FEnemyWave | EnemyWaveSpawner.h | Enemy Wave. |
 | FFlyingThrusterAttachment | FlyingEnemyPawn.h | Relative thruster attachment configuration used by Persistor and BombBot presets. |
 
 ## Enums
@@ -857,5 +844,5 @@ Damage flows through `ICombatTarget` or `ApplyPointDamage` when fallback is enab
 | EDamageOutcome | Applied, Dodged, Ignored | Outcome returned by UHealthComponent::ApplyDamageDetailed. |
 | EFlyingEnemyArchetype | Custom, Persistor, BombBot, MachineGunner, NailGunner, Stalker, LaserBallBot | Built-in flying enemy archetype options matching the 6 stylized enemy behaviors. |
 | EFlyingEnemyState | None, Attacking, CharginUpAttack, Positioning, Retreating, Idle, Wandering, Intercepting, Stunned | Behavioral states driven by UFlyingEnemyStateMachine. |
-| EExplosionFalloff | None, Linear | Enumeration EExplosionFalloff defining modes and states. |
-| EFlyingAttackTelegraph | GunnerWindUp, LaserCharge, BombPowerUp | Enumeration EFlyingAttackTelegraph defining modes and states. |
+| EExplosionFalloff | None, Linear | Explosion Falloff. |
+| EFlyingAttackTelegraph | GunnerWindUp, LaserCharge, BombPowerUp | Flying Attack Telegraph. |

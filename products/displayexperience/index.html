@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NP45SB32"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DisplayExperience v1.0.0 - User Guide</title>
+  <style>
+:root {
+  --bg: #0f141a;
+  --surface: #161d26;
+  --surface-2: #1c2530;
+  --border: #2a3542;
+  --text: #e7edf4;
+  --muted: #9aa7b8;
+  --accent: #58a6ff;
+  --green: #3fb950;
+  --amber: #f0a830;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.62 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 36px 24px 72px;
+}
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.title-row h1 { font-size: 34px; margin: 0 0 4px; letter-spacing: -0.02em; }
+.byline { font-size: 13px; color: var(--muted); margin: 0; }
+.byline strong { color: var(--text); }
+img.brand-icon-lg {
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+img.brand-icon-sm {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.pitch { font-size: 17px; color: var(--muted); margin: 0 0 22px; }
+h2 {
+  font-size: 22px;
+  margin: 40px 0 14px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+h3 { font-size: 17px; margin: 18px 0 6px; color: #f4f8fc; }
+p { margin: 8px 0 12px; }
+ul, ol { margin: 8px 0 14px; padding-left: 22px; }
+li { margin: 5px 0; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code {
+  background: rgba(110, 118, 129, 0.22);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: 13px;
+  color: #f0f6fc;
+}
+pre {
+  background: #121820;
+  border: 1px solid var(--border);
+  padding: 14px 16px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 13px;
+  margin: 10px 0 16px;
+}
+pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  color: #d4d4d4;
+}
+.tok-cmt { color: #6e7681; font-style: italic; }
+.tok-pp { color: #c586c0; }
+.tok-str { color: #ce9178; }
+.tok-kw { color: #569cd6; }
+.tok-type { color: #4ec9b0; }
+.tok-fn { color: #dcdcaa; }
+.tok-num { color: #b5cea8; }
+.demo-video-link {
+  margin: 4px 0 10px;
+  font-size: 14.5px;
+  font-weight: 500;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 8px 0 12px;
+}
+img.hero { width: 100%; margin: 14px 0 10px; }
+img.folder-shot { width: 100%; max-width: 720px; margin: 10px 0 6px; }
+.folder-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 10px 0 14px;
+}
+.folder-row img.folder-shot {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+}
+@media (max-width: 820px) {
+  .folder-row { grid-template-columns: 1fr; }
+}
+.demo-highlight {
+  margin: 12px 0 16px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, rgba(63, 185, 80, 0.16), rgba(88, 166, 255, 0.12));
+  border: 1px solid rgba(63, 185, 80, 0.38);
+  color: var(--text);
+}
+.demo-highlight strong { color: #7ee787; }
+.callout-warn {
+  margin: 14px 0 18px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: rgba(240, 168, 48, 0.12);
+  border: 1px solid rgba(240, 168, 48, 0.38);
+  color: var(--text);
+}
+.callout-warn strong { color: #ffd480; }
+.callout-info {
+  margin: 14px 0 18px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: rgba(88, 166, 255, 0.10);
+  border: 1px solid rgba(88, 166, 255, 0.32);
+  color: var(--text);
+}
+.callout-info strong { color: #a5d6ff; }
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 14px 0 24px;
+}
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.panel h3 {
+  margin-top: 0;
+  font-size: 16px;
+}
+.panel ol, .panel ul {
+  margin-bottom: 0;
+}
+@media (max-width: 820px) {
+  .two-col { grid-template-columns: 1fr; }
+}
+.caption {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 18px;
+}
+.toc {
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 18px 0 28px;
+}
+.toc strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.toc a { display: block; font-size: 14px; }
+.boundary {
+  margin: 42px 0 32px;
+  padding: 18px 22px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, rgba(240, 168, 48, 0.16), rgba(88, 166, 255, 0.08));
+}
+.boundary h2 { border: 0; margin: 0 0 6px; padding: 0; color: #ffd480; }
+.boundary p { margin: 0; color: var(--text); }
+.step { margin: 22px 0 30px; }
+.setup-visuals {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.setup-visuals.stacked {
+  flex-direction: column;
+}
+.setup-visuals > img {
+  margin: 0;
+  flex: 0 1 auto;
+}
+.filter-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.filter-input {
+  flex: 1 1 260px;
+  background: #121820;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  outline: none;
+}
+.filter-input:focus {
+  border-color: var(--accent);
+}
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.filter-btn {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.filter-btn:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+.filter-btn.active {
+  background: rgba(88, 166, 255, 0.18);
+  border-color: var(--accent);
+  color: #a5d6ff;
+}
+.download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(63, 185, 80, 0.16);
+  border: 1px solid rgba(63, 185, 80, 0.42);
+  color: #7ee787;
+  border-radius: 7px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.download-btn:hover {
+  background: rgba(63, 185, 80, 0.25);
+  text-decoration: none;
+}
+.filter-status {
+  font-size: 12.5px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.module-group {
+  margin: 14px 0 20px;
+}
+.module-group:first-child {
+  margin-top: 0;
+}
+.module-group h2 {
+  margin-top: 10px;
+}
+.scroll-panel {
+  max-height: min(680px, 68vh);
+  overflow-y: auto;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(15, 20, 26, 0.45);
+  scrollbar-width: thin;
+  scrollbar-color: #364556 #121820;
+}
+.scroll-panel::-webkit-scrollbar {
+  width: 9px;
+}
+.scroll-panel::-webkit-scrollbar-track {
+  background: #121820;
+  border-radius: 8px;
+}
+.scroll-panel::-webkit-scrollbar-thumb {
+  background: #364556;
+  border-radius: 8px;
+  border: 2px solid #121820;
+}
+.scroll-panel::-webkit-scrollbar-thumb:hover {
+  background: #4b5e74;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  grid-auto-flow: dense;
+  margin: 12px 0 22px;
+}
+.card {
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+}
+.card.small { grid-column: span 2; }
+.card.medium { grid-column: span 3; }
+.card.large { grid-column: span 6; }
+.card h3 { margin: 0 0 8px; font-size: 15px; word-break: break-word; }
+.card img { margin: 0 0 10px; max-width: 100%; align-self: flex-start; }
+.card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+.card p + p { margin-top: 6px; }
+.card ul { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--text); }
+.card li { margin: 4px 0; }
+.api-card {
+  border: 1px solid var(--border);
+}
+.api-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+.api-tag {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--surface-2);
+  color: var(--accent);
+}
+.tag-class { color: #7ee787; background: rgba(63, 185, 80, 0.14); }
+.tag-prop { color: #a5d6ff; background: rgba(88, 166, 255, 0.14); }
+.tag-method { color: #d2a8ff; background: rgba(188, 140, 255, 0.14); }
+.tag-delegate { color: #ffd480; background: rgba(240, 168, 48, 0.16); }
+.tag-type { color: #ffa657; background: rgba(255, 166, 87, 0.14); }
+.tag-arch { color: #79c0ff; background: rgba(121, 192, 255, 0.14); }
+.tag-dep { color: #7ee787; background: rgba(63, 185, 80, 0.14); }
+.api-owner {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-family: Consolas, "Cascadia Mono", monospace;
+}
+.api-meta {
+  font-size: 12.5px !important;
+  color: #c5d1df !important;
+  margin-bottom: 6px !important;
+}
+@media (max-width: 820px) {
+  .grid .small, .grid .medium, .grid .large { grid-column: span 6; }
+}
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0 22px;
+}
+details.faq-item, details.changelog-dropdown {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+details.faq-item summary, details.changelog-dropdown summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #f4f8fc;
+  font-size: 15px;
+}
+details.faq-item p {
+  margin: 10px 0 2px;
+  color: #cdd8e5;
+  font-size: 14px;
+}
+details.changelog-dropdown {
+  margin: 14px 0 28px;
+}
+details.changelog-dropdown ul {
+  margin: 10px 0 4px;
+}
+.media-links {
+  margin: 10px 0 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 24px;
+  background: var(--surface);
+  border-radius: 8px;
+  overflow: hidden;
+}
+th, td {
+  padding: 10px 14px;
+  text-align: left;
+  vertical-align: top;
+  font-size: 14px;
+  border-bottom: 1px solid var(--border);
+}
+th { background: var(--surface-2); color: #fff; }
+tr:last-child td { border-bottom: 0; }
+.footer {
+  margin-top: 48px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+img:not(.brand-icon-lg):not(.brand-icon-sm) {
+  cursor: zoom-in;
+  transition: opacity 0.15s ease;
+}
+img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
+  opacity: 0.92;
+}
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(8, 11, 15, 0.88);
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  cursor: zoom-out;
+}
+.lightbox.open {
+  display: flex;
+}
+.lightbox img {
+  max-width: 94vw;
+  max-height: 92vh;
+  width: auto;
+  height: auto;
+  margin: 0;
+  border-radius: 10px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.65);
+  cursor: default;
+}
+.site-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+.site-breadcrumb a {
+  color: var(--accent);
+}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="site-breadcrumb" aria-label="Breadcrumb"><a href="../">&larr; Back to Products</a><span>&middot;</span><a href="https://discord.com/channels/1404270114395914301/1576331468744036492" target="_blank" rel="noopener noreferrer">Discord Support &#8599;</a><span>&middot;</span><a href="../../">Twikia Studios Home</a></nav>
+    <div class="title-row">
+      <img class="brand-icon-lg" src="Docs/Images/twikia-studios-logo.png" alt="Twikia Studios" />
+      <div>
+        <h1>DisplayExperience (v1.0.0) - User Guide</h1>
+        <p class="byline">By <strong>Twikia Studios</strong> &middot; UE 5.5 - 5.8 &middot; &copy; 2026 Twikia Studios</p>
+      </div>
+    </div>
+    <p class="pitch">Blueprint and C++ friendly drop-in CommonUI Display Settings, First-Run Calibration Wizard, Staged Pending Apply/Revert with 15-second Confirmation, Color Vision Profiles, and Safe Zone Editor for Unreal Engine 5.5-5.8.</p>
+    
+
+    <div class="toc">
+      <strong>Quick Navigation</strong>
+      <div class="toc-list">
+        <a href="#demo">1. Immediate Demo Map</a><a href="#setup">2. Installation &amp; Character Setup (Blueprint &amp; C++)</a><a href="#module-reference">3. DisplayExperience Blueprint Nodes &amp; Callbacks</a><a href="#troubleshooting">4. Troubleshooting FAQ &amp; Changelog</a><a href="#api-reference">5. API Reference &amp; Dependencies</a>
+      </div>
+    </div>
+
+    <h2 id="demo">1. Immediate Demo Map</h2>
+    
+    <img class="hero" src="Docs/Images/demo_arena.png" alt="DisplayExperience Demo" />
+    <div class="demo-highlight"><strong>No setup needed:</strong> Open <code>/DisplayExperience/Examples/Maps/DisplayExperienceDemo</code> and press <strong>Play (PIE)</strong>. All functionality will work out of the box in the demo for testing. Press <strong>M</strong> to open Display Settings or <strong>F1</strong> to launch the Calibration Wizard.</div>
+    <div class="folder-row"><img class="folder-shot" src="Docs/Images/demo_folder.png" alt="Content Browser: Blueprints" /><img class="folder-shot" src="Docs/Images/demo_map_folder.png" alt="Content Browser: Demo Map" /></div>
+    <div class="callout-warn"><strong>Can't find the folder?</strong> In the Content Browser, click <strong>Settings</strong> (gear icon) and enable <strong>Show Plugin Content</strong> so the <code>DisplayExperience</code> folder appears.</div>
+    <table><thead><tr><th>Input</th><th>Action</th></tr></thead><tbody><tr><td><code>WASD / Mouse</code></td><td>Move and look around the demo scene</td></tr><tr><td><code>SpaceBar</code></td><td>Jump</td></tr><tr><td><code>M</code></td><td>Open or close the Display Settings screen (video, quality, safe zone, color vision, profiles)</td></tr><tr><td><code>F1</code></td><td>Launch the interactive First-Run Calibration Wizard (brightness, black level, safe zone)</td></tr></tbody></table>
+    
+
+    <h2 id="setup">2. Installation &amp; Character Setup (Blueprint &amp; C++)</h2>
+    <div class="two-col">
+      <div class="panel">
+        <h3>Option A: Fab Library</h3>
+        <ol><li>Open <strong>Epic Games Launcher &gt; Fab Library</strong> and click <strong>Install to Engine</strong> for your target UE version.</li><li>Enable <strong>DisplayExperience</strong>, <strong>CommonUI</strong>, and <strong>EnhancedInput</strong> under <strong>Edit &gt; Plugins</strong>, and set <code>GameUserSettingsClassName</code> + <code>GameViewportClientClassName</code> in <code>DefaultEngine.ini</code>.</li><li>Restart Unreal Editor when prompted.</li></ol>
+      </div>
+      <div class="panel">
+        <h3>Option B: Manual Project Install (Source / UE 5.5 - 5.8)</h3>
+        <ol><li>Copy <code>DisplayExperience</code> into <code>&lt;YourProject&gt;/Plugins/DisplayExperience/</code>.</li><li>Confirm <strong>CommonUI</strong> and <strong>EnhancedInput</strong> are enabled under <strong>Edit &gt; Plugins</strong>.</li><li>Set <code>GameUserSettingsClassName=/Script/DisplayExperience.DisplayUserSettings</code> and <code>GameViewportClientClassName=/Script/CommonUI.CommonGameViewportClient</code> in <code>Config/DefaultEngine.ini</code>.</li></ol>
+      </div>
+    </div>
+    <div class="step"><h3>Step 1: Configure DefaultEngine.ini &amp; Add DisplayHotkeyComponent</h3><p>Set <code>GameUserSettingsClassName=/Script/DisplayExperience.DisplayUserSettings</code> and <code>GameViewportClientClassName=/Script/CommonUI.CommonGameViewportClient</code> in <code>DefaultEngine.ini</code>, then add <strong>DisplayHotkey</strong> (<code>UDisplayHotkeyComponent</code>) to your Character and assign <code>OpenSettingsAction</code> and <code>OpenWizardAction</code>.</p><div class="setup-visuals"><img src="Docs/Images/Nodes/node_add_display_hotkey.png" alt="Configure DefaultEngine.ini &amp; Add DisplayHotkeyComponent" /><img src="Docs/Images/Nodes/details_display_hotkey.png" alt="Configure DefaultEngine.ini &amp; Add DisplayHotkeyComponent Details" /></div></div><div class="step"><h3>Step 2: Wire First-Run Wizard &amp; Settings Flows</h3><p>Call <code>MaybeOpenWizard()</code> on startup (or <code>OpenSettings()</code> / <code>OpenWizard()</code> from your pause menu) on <code>UDisplayExperienceSubsystem</code>.</p><div class="setup-visuals"><img src="Docs/Images/Nodes/node_wire_open_wizard_settings.png" alt="Wire First-Run Wizard &amp; Settings Flows" /></div></div><div class="step"><h3>Step 3: Stage, Apply &amp; Confirm Video Mode Changes</h3><p>Stage changes with <code>SetPendingValue()</code>, apply with <code>ApplyPending()</code>, and wire <code>OnVideoConfirmRequired</code> to a countdown prompt calling <code>ConfirmVideoModeChanges()</code> or <code>RevertVideoModeChanges()</code>.</p><div class="setup-visuals stacked"><img src="Docs/Images/Nodes/node_wire_pending_apply_confirm.png" alt="Stage, Apply &amp; Confirm Video Mode Changes" /></div></div>
+    <table><thead><tr><th>Input Action</th><th>Value Type</th><th>Behavior</th></tr></thead><tbody><tr><td><code>OpenSettingsAction</code> (<code>M</code>)</td><td>Digital (bool)</td><td>Opens the CommonUI Display Settings screen via <code>UDisplayExperienceSubsystem::OpenSettings()</code>.</td></tr><tr><td><code>OpenWizardAction</code> (<code>F1</code>)</td><td>Digital (bool)</td><td>Forces open the Calibration Wizard via <code>UDisplayExperienceSubsystem::OpenWizard(true)</code>.</td></tr></tbody></table>
+        <div class="step" id="cpp-setup">
+      <h3>C++ Setup: Build.cs &amp; Header Include</h3>
+      <p>Add <code>DisplayExperience</code> and <code>DisplayExperienceUI</code> to your Build.cs and fetch <code>UDisplayExperienceSubsystem</code> from any <code>ULocalPlayer</code>:</p>
+      <pre><code><span class="tok-type">PublicDependencyModuleNames</span>.<span class="tok-fn">AddRange</span>(<span class="tok-kw">new</span> string[] { <span class="tok-str">&quot;DisplayExperience&quot;</span>, <span class="tok-str">&quot;DisplayExperienceUI&quot;</span> });</code></pre>
+      <pre><code><span class="tok-pp">#include</span> <span class="tok-str">&quot;DisplayExperienceSubsystem.h&quot;</span>
+<span class="tok-pp">#include</span> <span class="tok-str">&quot;DisplayHotkeyComponent.h&quot;</span></code></pre>
+    </div>
+
+    <div class="boundary" id="end-setup">
+      <h2>End of Setup</h2>
+      <p>Display Settings, Calibration Wizard, staged Apply/Confirm, and Color Vision profiles are ready in Blueprint and C++.</p>
+    </div>
+    
+
+    <h2 id="module-reference">3. DisplayExperience Blueprint Nodes &amp; Callbacks</h2>
+    <div class="filter-bar">
+      <div class="filter-controls">
+        <input id="node-search" class="filter-input" type="search" placeholder="Search DisplayExperience nodes, delegates, and profiles..." aria-label="Filter DisplayExperience nodes" />
+        <div class="filter-pills" role="group" aria-label="Module category filter">
+          <button type="button" class="filter-btn node-filter-btn active" data-filter="all">All (23)</button><button type="button" class="filter-btn node-filter-btn" data-filter="nodes">Wired Graphs (1)</button><button type="button" class="filter-btn node-filter-btn" data-filter="nodes">Nodes (15)</button><button type="button" class="filter-btn node-filter-btn" data-filter="callbacks">Callbacks (7)</button>
+        </div>
+      </div>
+      <div class="filter-status">
+        <span id="filter-count">Showing 23 of 23 items</span>
+      </div>
+    </div>
+
+    <div class="scroll-panel" id="module-scroll">
+    <div class="module-group" data-group="nodes">
+<h2 id="extras-wired">Wired Graphs</h2>
+<div class="grid">
+<div class="card large"><h3>Load Named Profile &amp; Set Color Vision</h3><img src="Docs/Images/Nodes/node_wire_profiles_colorblind.png" alt="Load Named Profile &amp; Set Color Vision" /><p>Applies saved display profiles and updates deuteranopia/protanopia/tritanopia accessibility filters.</p></div>
+</div>
+</div><div class="module-group" data-group="nodes">
+<h2 id="extras-nodes">Subsystem Nodes &amp; Queries</h2>
+<div class="grid">
+<div class="card small"><h3>OpenWizard &amp; MaybeOpenWizard</h3><img src="Docs/Images/Nodes/node_trig_open_wizard.png" alt="OpenWizard &amp; MaybeOpenWizard" /><p>Opens the Calibration Wizard directly or only on first run.</p></div>
+<div class="card small"><h3>OpenSettings</h3><img src="Docs/Images/Nodes/node_trig_open_settings.png" alt="OpenSettings" /><p>Pushes the CommonUI Display Settings menu onto the player UI stack.</p></div>
+<div class="card small"><h3>OpenBrightnessCalibration</h3><img src="Docs/Images/Nodes/node_trig_open_brightness_cal.png" alt="OpenBrightnessCalibration" /><p>Opens the standalone gamma/brightness calibration widget.</p></div>
+<div class="card small"><h3>OpenBlackLevelCalibration</h3><img src="Docs/Images/Nodes/node_trig_open_black_level_cal.png" alt="OpenBlackLevelCalibration" /><p>Opens the black-level calibration widget.</p></div>
+<div class="card small"><h3>OpenSafeZoneEditor</h3><img src="Docs/Images/Nodes/node_trig_open_safe_zone.png" alt="OpenSafeZoneEditor" /><p>Opens the interactive TV/monitor safe-zone margin editor.</p></div>
+<div class="card small"><h3>CloseAllScreens</h3><img src="Docs/Images/Nodes/node_trig_close_all_screens.png" alt="CloseAllScreens" /><p>Dismisses all active DisplayExperience CommonUI screens.</p></div>
+<div class="card small"><h3>SetPendingValue &amp; ApplyPending</h3><img src="Docs/Images/Nodes/node_trig_set_pending_value.png" alt="SetPendingValue &amp; ApplyPending" /><p>Stages a typed setting edit and commits pending edits to <code>UDisplayUserSettings</code>.</p></div>
+<div class="card small"><h3>CancelPending &amp; ResetToDefaults</h3><img src="Docs/Images/Nodes/node_trig_cancel_pending.png" alt="CancelPending &amp; ResetToDefaults" /><p>Discards unapplied edits or restores factory display defaults.</p></div>
+<div class="card small"><h3>ConfirmVideoModeChanges &amp; RevertVideoModeChanges</h3><img src="Docs/Images/Nodes/node_trig_confirm_video_mode.png" alt="ConfirmVideoModeChanges &amp; RevertVideoModeChanges" /><p>Locks in resolution/fullscreen changes or reverts cleanly.</p></div>
+<div class="card small"><h3>RunRecommendedBenchmark</h3><img src="Docs/Images/Nodes/node_trig_run_benchmark.png" alt="RunRecommendedBenchmark" /><p>Runs UE hardware benchmark and stages recommended scalability tiers.</p></div>
+<div class="card small"><h3>SaveProfileAs &amp; LoadProfile</h3><img src="Docs/Images/Nodes/node_trig_save_load_profile.png" alt="SaveProfileAs &amp; LoadProfile" /><p>Persists and restores named multi-setting display profiles.</p></div>
+<div class="card small"><h3>SetColorVision</h3><img src="Docs/Images/Nodes/node_trig_set_color_vision.png" alt="SetColorVision" /><p>Applies colorblind deficiency type and severity.</p></div>
+<div class="card small"><h3>GetSettingValue</h3><img src="Docs/Images/Nodes/node_pure_get_setting_value.png" alt="GetSettingValue" /><p>Reads the current or pending value for any display setting key.</p></div>
+<div class="card small"><h3>GetCapabilities</h3><img src="Docs/Images/Nodes/node_pure_get_capabilities.png" alt="GetCapabilities" /><p>Queries GPU, HDR, VSync, and supported fullscreen/resolution capabilities.</p></div>
+<div class="card small"><h3>IsDisplayExperienceConfigured</h3><img src="Docs/Images/Nodes/node_pure_is_configured.png" alt="IsDisplayExperienceConfigured" /><p>Returns true once the project&#x27;s <code>DefaultEngine.ini</code> and user settings are initialized.</p></div>
+</div>
+</div><div class="module-group" data-group="callbacks">
+<h2 id="extras-callbacks">Subsystem Delegates</h2>
+<div class="grid">
+<div class="card small"><h3>OnSettingChanged</h3><img src="Docs/Images/Nodes/node_cb_on_setting_changed.png" alt="OnSettingChanged" /><p>Broadcast whenever a display setting changes value.</p></div>
+<div class="card small"><h3>OnPrefsLoaded</h3><img src="Docs/Images/Nodes/node_cb_on_prefs_loaded.png" alt="OnPrefsLoaded" /><p>Broadcast when persisted display preferences finish loading.</p></div>
+<div class="card small"><h3>OnVideoConfirmRequired</h3><img src="Docs/Images/Nodes/node_cb_on_video_confirm_required.png" alt="OnVideoConfirmRequired" /><p>Broadcast when resolution/window mode changes require user confirmation.</p></div>
+<div class="card small"><h3>OnVideoConfirmTick</h3><img src="Docs/Images/Nodes/node_cb_on_video_confirm_tick.png" alt="OnVideoConfirmTick" /><p>Broadcast each second during the video-mode confirmation countdown.</p></div>
+<div class="card small"><h3>OnVideoConfirmEnded</h3><img src="Docs/Images/Nodes/node_cb_on_video_confirm_ended.png" alt="OnVideoConfirmEnded" /><p>Broadcast when video-mode confirmation succeeds or auto-reverts.</p></div>
+<div class="card small"><h3>OnProfileLoadNeedsConfirm</h3><img src="Docs/Images/Nodes/node_cb_on_profile_load_needs_confirm.png" alt="OnProfileLoadNeedsConfirm" /><p>Broadcast when loading a profile changes display mode and needs confirmation.</p></div>
+<div class="card small"><h3>OnWizardCompleted</h3><img src="Docs/Images/Nodes/node_cb_on_wizard_completed.png" alt="OnWizardCompleted" /><p>Broadcast when the player finishes or skips the Calibration Wizard.</p></div>
+</div>
+</div>
+    </div>
+    
+
+    <h2 id="troubleshooting">4. Troubleshooting FAQ</h2>
+    <p class="caption">Need help or want to report a bug? Ask directly in the <a href="https://discord.com/channels/1404270114395914301/1576331468744036492" target="_blank" rel="noopener noreferrer">Twikia Studios Discord Support Channel</a>.</p>
+    <div class="faq-list">
+      <details class="faq-item"><summary>CommonUI screens do not appear when calling OpenSettings or OpenWizard</summary><p>Ensure <strong>CommonUI</strong> is enabled and <code>Config/DefaultEngine.ini</code> sets <code>GameUserSettingsClassName=/Script/DisplayExperience.DisplayUserSettings</code> and <code>GameViewportClientClassName=/Script/CommonUI.CommonGameViewportClient</code>.</p></details>
+      <details class="faq-item"><summary>Resolution change reverts after 15 seconds</summary><p>Call <code>ConfirmVideoModeChanges()</code> when the player clicks Keep Changes inside your confirmation prompt (listening to <code>OnVideoConfirmRequired</code> and <code>OnVideoConfirmTick</code>).</p></details>
+    </div>
+
+    <details class="changelog-dropdown" id="changelog">
+      <summary>Changelog - v1.0.0</summary>
+      <ul><li>Initial release with CommonUI Display Settings, Calibration Wizard, staged Apply/Revert/Confirm, Color Vision accessibility, Safe Zone editor, and named profiles.</li><li>Includes <code>UDisplayHotkeyComponent</code>, <code>DisplayExperienceEditor</code> validation/tools, and full automation test coverage.</li></ul>
+    </details>
+
+    <h2 id="api-reference">5. API Reference &amp; Dependencies</h2>
+    <div class="filter-bar">
+      <div class="filter-controls">
+        <input id="api-search" class="filter-input" type="search" placeholder="Search 318 API entries (classes, properties, methods, delegates, interfaces, dependencies)..." aria-label="Filter DisplayExperience API Reference" />
+        <a class="download-btn" href="Docs/DetailedDocs.md" download="DisplayExperience_v1.0.0_DetailedDocs.md">Download Detailed API (.md)</a>
+      </div>
+      <div class="filter-pills" role="group" aria-label="API category filter">
+        <button type="button" class="filter-btn api-filter-btn active" data-api-filter="all">All (318)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="dependencies">Dependencies (3)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="nice-to-knows">Nice to Knows (4)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="architecture">Architecture (2)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="classes">Classes (24)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="properties">Properties (211)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="methods">Methods (45)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="delegates">Delegates (7)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="types">Interfaces &amp; Types (22)</button>
+      </div>
+      <div class="filter-status">
+        <span id="api-filter-count">Showing 318 of 318 entries</span>
+      </div>
+    </div>
+
+    <div class="scroll-panel" id="api-scroll">
+      <div class="grid" id="api-grid">
+<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Plugin Dependency</span></div><h3>Required Engine Plugins: CommonUI, EnhancedInput</h3><p>Declared enabled in <code>DisplayExperience.uplugin</code>.</p></div>
+<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">UE Module Dependencies</span></div><h3>Modules: DisplayExperience, DisplayExperienceUI, DisplayExperienceEditor</h3><p>Runtime modules <code>DisplayExperience</code> and <code>DisplayExperienceUI</code> plus Editor module <code>DisplayExperienceEditor</code>.</p></div>
+<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Runtime Scope</span></div><h3>Target Platforms &amp; INI Config</h3><p>Supports <code>Win64</code> and <code>Mac</code>; requires <code>GameUserSettingsClassName</code> and <code>CommonGameViewportClient</code> in <code>DefaultEngine.ini</code>.</p></div>
+<div class="card medium api-card" data-api-cat="nice-to-knows"><div class="api-card-head"><span class="api-tag tag-arch">Nice to Know</span><span class="api-owner">DefaultEngine.ini</span></div><h3>Required GameUserSettings &amp; CommonGameViewportClient</h3><p>DisplayExperience requires <code>GameUserSettingsClassName=/Script/DisplayExperience.DisplayUserSettings</code> and <code>GameViewportClientClassName=/Script/CommonUI.CommonGameViewportClient</code> in <code>Config/DefaultEngine.ini</code> so CommonUI routing and persistent display preferences initialize cleanly.</p></div>
+<div class="card medium api-card" data-api-cat="nice-to-knows"><div class="api-card-head"><span class="api-tag tag-arch">Nice to Know</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3>15-Second Video Mode Auto-Revert</h3><p>Changing resolution or fullscreen mode starts a 15-second safety timer (<code>OnVideoConfirmRequired</code> / <code>OnVideoConfirmTick</code>). Call <code>ConfirmVideoModeChanges()</code> from your confirmation modal or the mode automatically reverts.</p></div>
+<div class="card medium api-card" data-api-cat="nice-to-knows"><div class="api-card-head"><span class="api-tag tag-arch">Nice to Know</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3>MaybeOpenWizard vs OpenWizard(true)</h3><p>Call <code>MaybeOpenWizard()</code> on game startup to show the Calibration Wizard only on a player's first launch; pass <code>bForce=true</code> to <code>OpenWizard</code> from settings menus to re-run calibration anytime.</p></div>
+<div class="card medium api-card" data-api-cat="nice-to-knows"><div class="api-card-head"><span class="api-tag tag-arch">Nice to Know</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3>Staged Pending Settings &amp; Named Profiles</h3><p>UI sliders call <code>SetPendingValue()</code> without immediately mutating disk/INI state until <code>ApplyPending()</code> runs, and named profiles let players switch between Performance, Quality, or custom presets.</p></div>
+<div class="card medium api-card" data-api-cat="architecture"><div class="api-card-head"><span class="api-tag tag-arch">Architecture</span></div><h3>LocalPlayer Subsystem &amp; Staged Transactions</h3><p>UDisplayExperienceSubsystem is a ULocalPlayerSubsystem backed by UDisplayUserSettings (UGameUserSettings subclass). Edits are staged via SetPendingValue() and committed atomically through ApplyPending() or discarded with CancelPending().</p><p>Video mode changes (resolution, window mode, HDR) trigger a 15-second confirmation countdown (OnVideoConfirmRequired, OnVideoConfirmTick, OnVideoConfirmEnded) that auto-reverts if unconfirmed.</p></div>
+<div class="card medium api-card" data-api-cat="architecture"><div class="api-card-head"><span class="api-tag tag-arch">Architecture</span></div><h3>CommonUI Screens &amp; Calibration Wizard</h3><p>DisplayExperienceUI provides modular CommonUI widgets for Display Settings, Calibration Wizard, Brightness/Black-Level calibration, Safe Zone editing, and Profile management.</p><p>UDisplayHotkeyComponent provides optional Enhanced Input bindings (OpenSettingsAction, OpenWizardAction) so projects can test and ship immediately.</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">DisplayCameraModifier.h</span></div><h3><code>UDisplayCameraModifier</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UCameraModifier</code></p><p>Plugin-owned camera modifier applying black-level floor lift (and serving as the 1.1 color-looks hook).</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">DisplayExperienceBlueprintLibrary.h</span></div><h3><code>UDisplayExperienceBlueprintLibrary</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UBlueprintFunctionLibrary</code></p><p>Blueprint convenience helpers for accessing Display Experience subsystems and settings.</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">DisplayExperienceSettings.h</span></div><h3><code>UDisplayExperienceSettings</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UDeveloperSettings</code></p><p>Project Settings for the Display Experience plugin (Edit -&gt; Project Settings -&gt; Plugins -&gt; Display Experience).</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">DisplayExperienceSubsystem.h</span></div><h3><code>UDisplayExperienceSubsystem</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public ULocalPlayerSubsystem</code></p><p>LocalPlayer subsystem owning Display Experience state, split persistence, calibration, profiles, and UI orchestration.</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">DisplayHotkeyComponent.h</span></div><h3><code>UDisplayHotkeyComponent</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UActorComponent</code></p><p>Actor component bound on a player Character to open Display Settings or the Setup Wizard via Enhanced Input actions. Movement, Look, and Jump remain on the Character Blueprint.</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">DisplayPlayerPrefs.h</span></div><h3><code>UDisplayPlayerPrefs</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public ULocalPlayerSaveGame</code></p><p>Portable player-level display preferences and custom profiles stored in a ULocalPlayerSaveGame slot. Machine-specific settings (resolution, monitor, scalability) are intentionally excluded.</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">DisplayProfileDefinition.h</span></div><h3><code>UDisplayProfileDefinition</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UPrimaryDataAsset</code></p><p>Designer-authored built-in profile template (e.g., Laptop, Desktop, Quality, Cinematic).</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">DisplaySettingDefinition.h</span></div><h3><code>UDisplaySettingDefinition</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UPrimaryDataAsset</code></p><p>Designer-authored custom display setting definition appended to the Display Settings registry.</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">DisplayUpscaler.h</span></div><h3><code>UDisplayUpscalerDefinition</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UDataAsset</code></p><p>Data asset describing an optional vendor upscaler (DLSS, FSR, XeSS) detected at runtime without hard dependencies.</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">DisplayUserSettings.h</span></div><h3><code>UDisplayUserSettings</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UGameUserSettings</code></p><p>Machine-local display and graphics settings persisted to GameUserSettings.ini. Player preferences (looks, colorblind, FOV, profiles) are intentionally excluded and stored in UDisplayPlayerPrefs.</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">DisplayBlackLevelCalibration.h</span></div><h3><code>UDisplayBlackLevelCalibration</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UDisplayScreenBase</code></p><p>Black-level calibration screen with a transparent central aperture revealing the live post-processed 3D scene.</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">DisplayBrightnessCalibration.h</span></div><h3><code>UDisplayBrightnessCalibration</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UDisplayScreenBase</code></p><p>Full-screen SDR Brightness / Gamma calibration screen with a 24-step gray wedge and near-black mark. Adjust via slider, mouse wheel, Left/Right keys, or Gamepad Right Stick Y (Left Stick remains UI navigation).</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">DisplayDialogs.h</span></div><h3><code>UDisplayConfirmVideoDialog</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UDisplayScreenBase</code></p><p>15-second video mode confirmation dialog (default focus = Revert; Back/Esc = Revert).</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">DisplayDialogs.h</span></div><h3><code>UDisplayProfileLoadDialog</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UDisplayScreenBase</code></p><p>Profile load clamp confirmation dialog (&quot;Apply, adjusted for this PC&quot;, &quot;Player settings only&quot;, &quot;Cancel&quot;).</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">DisplayDialogs.h</span></div><h3><code>UDisplayPendingChangesDialog</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UDisplayScreenBase</code></p><p>Unsaved changes prompt when leaving the Settings screen with pending edits (&quot;Apply&quot;, &quot;Discard&quot;, &quot;Cancel&quot;).</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">DisplaySafeZoneEditor.h</span></div><h3><code>UDisplaySafeZoneEditor</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UDisplayScreenBase</code></p><p>UI Margin / Safe Zone and UI Scale editor with live SSafeZone::SetGlobalSafeZoneScale preview.</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">DisplayScreenBase.h</span></div><h3><code>UDisplayScreenBase</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UCommonActivatableWidget</code></p><p>Base CommonActivatableWidget for all Display Experience screens with theme application and menu input routing.</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">DisplayScreenHost.h</span></div><h3><code>UDisplayScreenHost</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UCommonUserWidget</code></p><p>Viewport host widget managing the CommonActivatableWidgetStack and UI scale wrapper for Display Experience screens.</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">DisplaySettingRows.h</span></div><h3><code>UDisplaySettingRowWidget</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UCommonUserWidget</code></p><p>Base row widget for Settings lists (clean, borderless, single-row layout with dirty and impact indicators).</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">DisplaySettingsScreen.h</span></div><h3><code>UDisplaySettingsScreen</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UDisplayScreenBase</code></p><p>Main Display Settings screen with Display, Graphics, Accessibility, and Profiles tabs, minimalist borderless styling, single focused-row description bar, and Apply/Cancel/Reset.</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">DisplayTheme.h</span></div><h3><code>UDisplayTheme</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UPrimaryDataAsset</code></p><p>Single theme data asset controlling colors, CommonUI styles, and typography across all Display Experience screens.</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">DisplayWizardConfig.h</span></div><h3><code>UDisplayWizardConfig</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UPrimaryDataAsset</code></p><p>Data asset defining the ordered steps of the Display Experience first-run setup wizard.</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">DisplayWizardScreen.h</span></div><h3><code>UDisplayWizardScreen</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UDisplayScreenBase</code></p><p>First-run setup wizard screen driving hardware detection, optional benchmark, profile pick, calibration, and accessibility.</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">DisplayWizardStepBase.h</span></div><h3><code>UDisplayWizardStepBase</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UCommonUserWidget</code></p><p>Base widget for custom wizard steps; built-in steps are driven cleanly by UDisplayWizardScreen.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayCameraModifier</span></div><h3><code>BlackLevelOffset</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> DisplayExperience|Calibration &middot; <strong>Default:</strong> <code>0.0f</code></p><p>Linear black-level floor offset (0.0 - 0.04).</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayExperienceSettings</span></div><h3><code>DefaultTheme</code></h3><p class="api-meta"><code>FSoftObjectPath</code> &middot; <strong>Category:</strong> Theme &middot; <strong>Default:</strong> <code>-</code></p><p>Default UI theme data asset applied to all Display Experience screens.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayExperienceSettings</span></div><h3><code>HighContrastTheme</code></h3><p class="api-meta"><code>FSoftObjectPath</code> &middot; <strong>Category:</strong> Theme &middot; <strong>Default:</strong> <code>-</code></p><p>High-contrast theme data asset swapped in when the High Contrast toggle is enabled.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayExperienceSettings</span></div><h3><code>WizardConfig</code></h3><p class="api-meta"><code>FSoftObjectPath</code> &middot; <strong>Category:</strong> Wizard &middot; <strong>Default:</strong> <code>-</code></p><p>Ordered wizard step configuration data asset.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayExperienceSettings</span></div><h3><code>ProfileTemplates</code></h3><p class="api-meta"><code>TArray&lt;TSoftObjectPtr&lt;UDisplayProfileDefinition&gt;&gt;</code> &middot; <strong>Category:</strong> Profiles &middot; <strong>Default:</strong> <code>-</code></p><p>Built-in profile templates (Laptop, Desktop, Quality, Cinematic).</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayExperienceSettings</span></div><h3><code>UpscalerDefinitions</code></h3><p class="api-meta"><code>TArray&lt;TSoftObjectPtr&lt;UDisplayUpscalerDefinition&gt;&gt;</code> &middot; <strong>Category:</strong> Upscalers &middot; <strong>Default:</strong> <code>-</code></p><p>Upscaler soft-detection definitions (DLSS, FSR, XeSS).</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayExperienceSettings</span></div><h3><code>CustomSettings</code></h3><p class="api-meta"><code>TArray&lt;TSoftObjectPtr&lt;UDisplaySettingDefinition&gt;&gt;</code> &middot; <strong>Category:</strong> Settings &middot; <strong>Default:</strong> <code>-</code></p><p>Custom project-defined settings appended to the Display Settings registry.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayExperienceSettings</span></div><h3><code>HiddenSettingIds</code></h3><p class="api-meta"><code>TArray&lt;FName&gt;</code> &middot; <strong>Category:</strong> Settings &middot; <strong>Default:</strong> <code>-</code></p><p>Built-in setting IDs hidden from the UI without modifying widgets.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayExperienceSettings</span></div><h3><code>LockedSettingIds</code></h3><p class="api-meta"><code>TArray&lt;FName&gt;</code> &middot; <strong>Category:</strong> Settings &middot; <strong>Default:</strong> <code>-</code></p><p>Built-in setting IDs shown as locked/read-only.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayExperienceSettings</span></div><h3><code>bAutoOpenWizardOnFirstMap</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> Wizard &middot; <strong>Default:</strong> <code>true</code></p><p>Automatically opens the first-run wizard when entering a map if setup is incomplete.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayExperienceSettings</span></div><h3><code>WizardExcludedMaps</code></h3><p class="api-meta"><code>TArray&lt;FString&gt;</code> &middot; <strong>Category:</strong> Wizard &middot; <strong>Default:</strong> <code>-</code></p><p>Map names (or partial paths) where the wizard should not auto-open (e.g., Splash/Boot maps).</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayExperienceSettings</span></div><h3><code>ConfirmTimeoutSeconds</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Behavior &middot; <strong>Default:</strong> <code>15.0f</code></p><p>Seconds before an unconfirmed video mode change reverts automatically (5 to 30 seconds).</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayExperienceSettings</span></div><h3><code>bPauseGameWhileOpen</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> Behavior &middot; <strong>Default:</strong> <code>true</code></p><p>Pauses the game world while Display Experience screens are open.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayExperienceSettings</span></div><h3><code>bDriveFOVViaCameraManager</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> Behavior &middot; <strong>Default:</strong> <code>true</code></p><p>Falls back to APlayerCameraManager::SetFOV when the pawn/camera does not implement IDisplayCameraSettings.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayExperienceSettings</span></div><h3><code>bExposeSimulateInShipping</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> Accessibility &middot; <strong>Default:</strong> <code>false</code></p><p>Allows the developer/QA Colorblind Simulate (&quot;Preview for testing&quot;) mode in Shipping builds.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayExperienceSettings</span></div><h3><code>bApplyUIScaleGlobally</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> Behavior &middot; <strong>Default:</strong> <code>true</code></p><p>Applies UI scale globally via SlateApplication outside the editor.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayExperienceSettings</span></div><h3><code>bEnableBlackLevelCalibration</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> Calibration &middot; <strong>Default:</strong> <code>true</code></p><p>Enables the black-level calibration step and setting. Disable if your menus do not render over a 3D scene.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayExperienceSettings</span></div><h3><code>ScreenHostClass</code></h3><p class="api-meta"><code>TSoftClassPtr&lt;UUserWidget&gt;</code> &middot; <strong>Category:</strong> UI Classes &middot; <strong>Default:</strong> <code>-</code></p><p>Optional Widget Blueprint class overrides for shipped UI screens.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayExperienceSettings</span></div><h3><code>WizardScreenClass</code></h3><p class="api-meta"><code>TSoftClassPtr&lt;UUserWidget&gt;</code> &middot; <strong>Category:</strong> UI Classes &middot; <strong>Default:</strong> <code>-</code></p><p>Configures wizard screen class.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayExperienceSettings</span></div><h3><code>SettingsScreenClass</code></h3><p class="api-meta"><code>TSoftClassPtr&lt;UUserWidget&gt;</code> &middot; <strong>Category:</strong> UI Classes &middot; <strong>Default:</strong> <code>-</code></p><p>Configures settings screen class.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayExperienceSettings</span></div><h3><code>BrightnessCalibrationClass</code></h3><p class="api-meta"><code>TSoftClassPtr&lt;UUserWidget&gt;</code> &middot; <strong>Category:</strong> UI Classes &middot; <strong>Default:</strong> <code>-</code></p><p>Configures brightness calibration class.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayExperienceSettings</span></div><h3><code>BlackLevelCalibrationClass</code></h3><p class="api-meta"><code>TSoftClassPtr&lt;UUserWidget&gt;</code> &middot; <strong>Category:</strong> UI Classes &middot; <strong>Default:</strong> <code>-</code></p><p>Configures black level calibration class.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayExperienceSettings</span></div><h3><code>SafeZoneEditorClass</code></h3><p class="api-meta"><code>TSoftClassPtr&lt;UUserWidget&gt;</code> &middot; <strong>Category:</strong> UI Classes &middot; <strong>Default:</strong> <code>-</code></p><p>Configures safe zone editor class.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayExperienceSettings</span></div><h3><code>ConfirmVideoDialogClass</code></h3><p class="api-meta"><code>TSoftClassPtr&lt;UUserWidget&gt;</code> &middot; <strong>Category:</strong> UI Classes &middot; <strong>Default:</strong> <code>-</code></p><p>Configures confirm video dialog class.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayExperienceSettings</span></div><h3><code>ProfileLoadDialogClass</code></h3><p class="api-meta"><code>TSoftClassPtr&lt;UUserWidget&gt;</code> &middot; <strong>Category:</strong> UI Classes &middot; <strong>Default:</strong> <code>-</code></p><p>Configures profile load dialog class.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayExperienceSettings</span></div><h3><code>PendingChangesDialogClass</code></h3><p class="api-meta"><code>TSoftClassPtr&lt;UUserWidget&gt;</code> &middot; <strong>Category:</strong> UI Classes &middot; <strong>Default:</strong> <code>-</code></p><p>Configures pending changes dialog class.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayWizardLaunchPlan</span></div><h3><code>bShouldOpen</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> DisplayExperience|Wizard &middot; <strong>Default:</strong> <code>false</code></p><p>Configures should open.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayWizardLaunchPlan</span></div><h3><code>bIncludeMachineSteps</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> DisplayExperience|Wizard &middot; <strong>Default:</strong> <code>false</code></p><p>Configures include machine steps.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayWizardLaunchPlan</span></div><h3><code>bIncludePlayerSteps</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> DisplayExperience|Wizard &middot; <strong>Default:</strong> <code>false</code></p><p>Configures include player steps.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayWizardLaunchPlan</span></div><h3><code>bCanResume</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> DisplayExperience|Wizard &middot; <strong>Default:</strong> <code>false</code></p><p>Configures can resume.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayWizardLaunchPlan</span></div><h3><code>ResumeStepId</code></h3><p class="api-meta"><code>FName</code> &middot; <strong>Category:</strong> DisplayExperience|Wizard &middot; <strong>Default:</strong> <code>NAME_None</code></p><p>Configures resume step id.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>PlayerPrefs</code></h3><p class="api-meta"><code>TObjectPtr&lt;UDisplayPlayerPrefs&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures player prefs under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>ActiveCameraModifier</code></h3><p class="api-meta"><code>TObjectPtr&lt;UDisplayCameraModifier&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures active camera modifier under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayHotkeyComponent</span></div><h3><code>OpenSettingsAction</code></h3><p class="api-meta"><code>TObjectPtr&lt;UInputAction&gt;</code> &middot; <strong>Category:</strong> DisplayExperience|Input &middot; <strong>Default:</strong> <code>-</code></p><p>Input action assigned in Details to open the Display Settings menu.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayHotkeyComponent</span></div><h3><code>OpenWizardAction</code></h3><p class="api-meta"><code>TObjectPtr&lt;UInputAction&gt;</code> &middot; <strong>Category:</strong> DisplayExperience|Input &middot; <strong>Default:</strong> <code>-</code></p><p>Input action assigned in Details to open the Display Setup Wizard.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayPlayerPrefs</span></div><h3><code>FieldOfView</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> DisplayExperience|Player &middot; <strong>Default:</strong> <code>90.0f</code></p><p>Player-preferred field of view in degrees (60 - 120).</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayPlayerPrefs</span></div><h3><code>UIScale</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> DisplayExperience|Player &middot; <strong>Default:</strong> <code>1.0f</code></p><p>Player-preferred UI scale (0.75 - 1.5).</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayPlayerPrefs</span></div><h3><code>TextScale</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> DisplayExperience|Player &middot; <strong>Default:</strong> <code>1.0f</code></p><p>Player-preferred text scale multiplier (0.85 - 1.35).</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayPlayerPrefs</span></div><h3><code>bHighContrast</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> DisplayExperience|Accessibility &middot; <strong>Default:</strong> <code>false</code></p><p>Enables the high-contrast UI theme variant.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayPlayerPrefs</span></div><h3><code>ColorVisionMode</code></h3><p class="api-meta"><code>EDisplayColorVisionMode</code> &middot; <strong>Category:</strong> DisplayExperience|Accessibility &middot; <strong>Default:</strong> <code>EDisplayColorVisionMode::Off</code></p><p>Color vision deficiency filter mode.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayPlayerPrefs</span></div><h3><code>ColorVisionSeverity</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> DisplayExperience|Accessibility &middot; <strong>Default:</strong> <code>1.0f</code></p><p>Color vision filter severity (0.0 - 1.0).</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayPlayerPrefs</span></div><h3><code>ColorVisionAssist</code></h3><p class="api-meta"><code>EDisplayColorVisionAssist</code> &middot; <strong>Category:</strong> DisplayExperience|Accessibility &middot; <strong>Default:</strong> <code>EDisplayColorVisionAssist::Correct</code></p><p>Selects Correct vs Simulate (&quot;Preview for testing&quot;) color vision mode.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayPlayerPrefs</span></div><h3><code>bMotionBlurEnabled</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> DisplayExperience|Comfort &middot; <strong>Default:</strong> <code>true</code></p><p>Comfort preference for motion blur.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayPlayerPrefs</span></div><h3><code>bFilmGrainEnabled</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> DisplayExperience|Comfort &middot; <strong>Default:</strong> <code>true</code></p><p>Comfort preference for film grain.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayPlayerPrefs</span></div><h3><code>bChromaticAberrationEnabled</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> DisplayExperience|Comfort &middot; <strong>Default:</strong> <code>true</code></p><p>Comfort preference for chromatic aberration.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayPlayerPrefs</span></div><h3><code>bBloomEnabled</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> DisplayExperience|Comfort &middot; <strong>Default:</strong> <code>true</code></p><p>Comfort preference for bloom.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayPlayerPrefs</span></div><h3><code>bSetupCompletePlayer</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> DisplayExperience|Wizard &middot; <strong>Default:</strong> <code>false</code></p><p>True once this player has completed the accessibility/wizard onboarding.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayPlayerPrefs</span></div><h3><code>LastWizardStepId</code></h3><p class="api-meta"><code>FName</code> &middot; <strong>Category:</strong> DisplayExperience|Wizard &middot; <strong>Default:</strong> <code>NAME_None</code></p><p>Last wizard step reached so interrupted sessions can resume cleanly.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayPlayerPrefs</span></div><h3><code>ActiveProfileId</code></h3><p class="api-meta"><code>FName</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>TEXT(&quot;Auto&quot;)</code></p><p>Currently active profile identifier.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayPlayerPrefs</span></div><h3><code>CustomProfiles</code></h3><p class="api-meta"><code>TArray&lt;FDisplayProfileSnapshot&gt;</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>-</code></p><p>Player-created custom display profiles.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayPlayerPrefs</span></div><h3><code>Revision</code></h3><p class="api-meta"><code>int32</code> &middot; <strong>Category:</strong> DisplayExperience|Sync &middot; <strong>Default:</strong> <code>0</code></p><p>Monotonic save revision for future 1.1 cloud sync.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayPlayerPrefs</span></div><h3><code>LastModifiedUtc</code></h3><p class="api-meta"><code>FDateTime</code> &middot; <strong>Category:</strong> DisplayExperience|Sync &middot; <strong>Default:</strong> <code>-</code></p><p>UTC timestamp of last save for future 1.1 cloud sync.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayProfileDefinition</span></div><h3><code>ProfileId</code></h3><p class="api-meta"><code>FName</code> &middot; <strong>Category:</strong> Profile &middot; <strong>Default:</strong> <code>NAME_None</code></p><p>Unique profile identifier (e.g., Laptop, Desktop, Quality, Cinematic).</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayProfileDefinition</span></div><h3><code>DisplayName</code></h3><p class="api-meta"><code>FText</code> &middot; <strong>Category:</strong> Profile &middot; <strong>Default:</strong> <code>-</code></p><p>Display name shown in the wizard and Profiles tab.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayProfileDefinition</span></div><h3><code>MachineSlice</code></h3><p class="api-meta"><code>FDisplayProfileMachineSlice</code> &middot; <strong>Category:</strong> Profile &middot; <strong>Default:</strong> <code>-</code></p><p>Machine graphics defaults for this template (leave PreferredResolution at 0,0 to keep current).</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayProfileDefinition</span></div><h3><code>PlayerSlice</code></h3><p class="api-meta"><code>FDisplayProfilePlayerSlice</code> &middot; <strong>Category:</strong> Profile &middot; <strong>Default:</strong> <code>-</code></p><p>Player preference defaults for this template.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayProfileSnapshot</span></div><h3><code>ProfileId</code></h3><p class="api-meta"><code>FName</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>NAME_None</code></p><p>Unique profile identifier.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayProfileSnapshot</span></div><h3><code>DisplayName</code></h3><p class="api-meta"><code>FText</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>-</code></p><p>Player-facing profile name.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayProfileSnapshot</span></div><h3><code>SchemaVersion</code></h3><p class="api-meta"><code>int32</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>1</code></p><p>Snapshot schema version for forward-compatible migrations.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayProfileSnapshot</span></div><h3><code>bBuiltIn</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>false</code></p><p>True for built-in template profiles; false for user-saved profiles.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayProfileSnapshot</span></div><h3><code>MachineSlice</code></h3><p class="api-meta"><code>FDisplayProfileMachineSlice</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>-</code></p><p>Machine-facing graphics slice (clamped on load if hardware differs).</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayProfileSnapshot</span></div><h3><code>PlayerSlice</code></h3><p class="api-meta"><code>FDisplayProfilePlayerSlice</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>-</code></p><p>Player-facing preference slice (portable across machines).</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayProfileSnapshot</span></div><h3><code>SourceHardware</code></h3><p class="api-meta"><code>FDisplayHardwareFingerprint</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>-</code></p><p>Hardware fingerprint captured when this profile was saved.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayHardwareFingerprint</span></div><h3><code>GPUBrand</code></h3><p class="api-meta"><code>FString</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>-</code></p><p>Primary GPU brand string.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayHardwareFingerprint</span></div><h3><code>CPUBrand</code></h3><p class="api-meta"><code>FString</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>-</code></p><p>CPU brand string.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayHardwareFingerprint</span></div><h3><code>DesktopWidth</code></h3><p class="api-meta"><code>int32</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>0</code></p><p>Desktop width at capture time.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayHardwareFingerprint</span></div><h3><code>DesktopHeight</code></h3><p class="api-meta"><code>int32</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>0</code></p><p>Desktop height at capture time.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayHardwareFingerprint</span></div><h3><code>RecommendedOverallLevel</code></h3><p class="api-meta"><code>int32</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>-1</code></p><p>Recommended overall scalability level (0-4, or -1 if unknown).</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayProfileMachineSlice</span></div><h3><code>PreferredResolution</code></h3><p class="api-meta"><code>FIntPoint</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>FIntPoint::ZeroValue</code></p><p>Preferred resolution (0,0 means keep current machine resolution).</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayProfileMachineSlice</span></div><h3><code>PreferredWindowMode</code></h3><p class="api-meta"><code>TEnumAsByte&lt;EWindowMode::Type&gt;</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>EWindowMode::WindowedFullscreen</code></p><p>Preferred window mode.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayProfileMachineSlice</span></div><h3><code>OverallQuality</code></h3><p class="api-meta"><code>int32</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>2</code></p><p>Overall scalability level (0-4, or -1 for Custom).</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayProfileMachineSlice</span></div><h3><code>GroupQualityLevels</code></h3><p class="api-meta"><code>TMap&lt;FName, int32&gt;</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>-</code></p><p>Individual scalability group overrides (used when OverallQuality == -1).</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayProfileMachineSlice</span></div><h3><code>bVSync</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>true</code></p><p>VSync enabled state.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayProfileMachineSlice</span></div><h3><code>FrameCap</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>0.0f</code></p><p>Frame rate cap (0 = unlimited).</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayProfileMachineSlice</span></div><h3><code>RenderScaleNormalized</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>1.0f</code></p><p>Normalized render resolution scale (0.5 - 1.0).</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayProfileMachineSlice</span></div><h3><code>bDynamicRes</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>false</code></p><p>Dynamic resolution toggle.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayProfileMachineSlice</span></div><h3><code>AAMethod</code></h3><p class="api-meta"><code>EDisplayAAMethod</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>EDisplayAAMethod::TSR</code></p><p>Anti-aliasing method.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayProfilePlayerSlice</span></div><h3><code>FieldOfView</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>90.0f</code></p><p>Configures field of view.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayProfilePlayerSlice</span></div><h3><code>UIScale</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>1.0f</code></p><p>Configures iscale.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayProfilePlayerSlice</span></div><h3><code>TextScale</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>1.0f</code></p><p>Configures text scale.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayProfilePlayerSlice</span></div><h3><code>bHighContrast</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>false</code></p><p>Configures high contrast.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayProfilePlayerSlice</span></div><h3><code>ColorVisionMode</code></h3><p class="api-meta"><code>EDisplayColorVisionMode</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>EDisplayColorVisionMode::Off</code></p><p>Configures color vision mode.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayProfilePlayerSlice</span></div><h3><code>ColorVisionSeverity</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>1.0f</code></p><p>Configures color vision severity.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayProfilePlayerSlice</span></div><h3><code>ColorVisionAssist</code></h3><p class="api-meta"><code>EDisplayColorVisionAssist</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>EDisplayColorVisionAssist::Correct</code></p><p>Configures color vision assist.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayProfilePlayerSlice</span></div><h3><code>bMotionBlurEnabled</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>true</code></p><p>Configures motion blur enabled.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayProfilePlayerSlice</span></div><h3><code>bFilmGrainEnabled</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>true</code></p><p>Configures film grain enabled.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayProfilePlayerSlice</span></div><h3><code>bChromaticAberrationEnabled</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>true</code></p><p>Configures chromatic aberration enabled.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayProfilePlayerSlice</span></div><h3><code>bBloomEnabled</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>true</code></p><p>Configures bloom enabled.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayMachineCapabilities</span></div><h3><code>DesktopResolution</code></h3><p class="api-meta"><code>FIntPoint</code> &middot; <strong>Category:</strong> DisplayExperience|Capabilities &middot; <strong>Default:</strong> <code>FIntPoint(1920, 1080)</code></p><p>Configures desktop resolution.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayMachineCapabilities</span></div><h3><code>SupportedResolutions</code></h3><p class="api-meta"><code>TArray&lt;FIntPoint&gt;</code> &middot; <strong>Category:</strong> DisplayExperience|Capabilities &middot; <strong>Default:</strong> <code>-</code></p><p>Configures supported resolutions.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayMachineCapabilities</span></div><h3><code>bSupportsExclusiveFullscreen</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> DisplayExperience|Capabilities &middot; <strong>Default:</strong> <code>true</code></p><p>Configures supports exclusive fullscreen.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayMachineCapabilities</span></div><h3><code>MonitorCount</code></h3><p class="api-meta"><code>int32</code> &middot; <strong>Category:</strong> DisplayExperience|Capabilities &middot; <strong>Default:</strong> <code>1</code></p><p>Configures monitor count.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayMachineCapabilities</span></div><h3><code>RecommendedOverallLevel</code></h3><p class="api-meta"><code>int32</code> &middot; <strong>Category:</strong> DisplayExperience|Capabilities &middot; <strong>Default:</strong> <code>-1</code></p><p>Configures recommended overall level.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayMachineCapabilities</span></div><h3><code>bSupportsHDR</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> DisplayExperience|Capabilities &middot; <strong>Default:</strong> <code>false</code></p><p>Configures supports hdr.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayMachineCapabilities</span></div><h3><code>Fingerprint</code></h3><p class="api-meta"><code>FDisplayHardwareFingerprint</code> &middot; <strong>Category:</strong> DisplayExperience|Capabilities &middot; <strong>Default:</strong> <code>-</code></p><p>Configures fingerprint.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayClampNote</span></div><h3><code>SettingId</code></h3><p class="api-meta"><code>FName</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>NAME_None</code></p><p>Configures setting id.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayClampNote</span></div><h3><code>Reason</code></h3><p class="api-meta"><code>FText</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>-</code></p><p>Configures reason.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayClampNote</span></div><h3><code>OriginalValue</code></h3><p class="api-meta"><code>FString</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>-</code></p><p>Configures original value.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayClampNote</span></div><h3><code>ClampedValue</code></h3><p class="api-meta"><code>FString</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>-</code></p><p>Configures clamped value.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayProfileLoadPlan</span></div><h3><code>ResolvedMachineSlice</code></h3><p class="api-meta"><code>FDisplayProfileMachineSlice</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>-</code></p><p>Configures resolved machine slice.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayProfileLoadPlan</span></div><h3><code>ResolvedPlayerSlice</code></h3><p class="api-meta"><code>FDisplayProfilePlayerSlice</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>-</code></p><p>Configures resolved player slice.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayProfileLoadPlan</span></div><h3><code>ClampNotes</code></h3><p class="api-meta"><code>TArray&lt;FDisplayClampNote&gt;</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>-</code></p><p>Configures clamp notes.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayProfileLoadPlan</span></div><h3><code>bHardwareDiffers</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>false</code></p><p>Configures hardware differs.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayProfileLoadPlan</span></div><h3><code>bWasClamped</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>false</code></p><p>Configures was clamped.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayProfileLoadPlan</span></div><h3><code>bRequiresConfirmation</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>false</code></p><p>Configures requires confirmation.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayProfileLoadPlan</span></div><h3><code>bApplyMachineSlice</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>true</code></p><p>Configures apply machine slice.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplaySettingDefinition</span></div><h3><code>Descriptor</code></h3><p class="api-meta"><code>FDisplaySettingDescriptor</code> &middot; <strong>Category:</strong> Setting &middot; <strong>Default:</strong> <code>-</code></p><p>Descriptor for this custom setting row.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplaySettingDefinition</span></div><h3><code>TargetCVar</code></h3><p class="api-meta"><code>FString</code> &middot; <strong>Category:</strong> Setting &middot; <strong>Default:</strong> <code>-</code></p><p>Optional console variable updated when this setting is applied.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplaySettingValue</span></div><h3><code>ValueType</code></h3><p class="api-meta"><code>EDisplaySettingType</code> &middot; <strong>Category:</strong> DisplayExperience &middot; <strong>Default:</strong> <code>EDisplaySettingType::Bool</code></p><p>Active value type stored in this container.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplaySettingValue</span></div><h3><code>BoolValue</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> DisplayExperience &middot; <strong>Default:</strong> <code>false</code></p><p>Boolean payload when ValueType is Bool.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplaySettingValue</span></div><h3><code>IntValue</code></h3><p class="api-meta"><code>int32</code> &middot; <strong>Category:</strong> DisplayExperience &middot; <strong>Default:</strong> <code>0</code></p><p>Integer payload when ValueType is Int.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplaySettingValue</span></div><h3><code>FloatValue</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> DisplayExperience &middot; <strong>Default:</strong> <code>0.0f</code></p><p>Float payload when ValueType is Float.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplaySettingValue</span></div><h3><code>NameValue</code></h3><p class="api-meta"><code>FName</code> &middot; <strong>Category:</strong> DisplayExperience &middot; <strong>Default:</strong> <code>NAME_None</code></p><p>Name payload when ValueType is OptionList.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplaySettingDescriptor</span></div><h3><code>SettingId</code></h3><p class="api-meta"><code>FName</code> &middot; <strong>Category:</strong> DisplayExperience &middot; <strong>Default:</strong> <code>NAME_None</code></p><p>Unique setting identifier.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplaySettingDescriptor</span></div><h3><code>DisplayName</code></h3><p class="api-meta"><code>FText</code> &middot; <strong>Category:</strong> DisplayExperience &middot; <strong>Default:</strong> <code>-</code></p><p>Localized display label.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplaySettingDescriptor</span></div><h3><code>Description</code></h3><p class="api-meta"><code>FText</code> &middot; <strong>Category:</strong> DisplayExperience &middot; <strong>Default:</strong> <code>-</code></p><p>Minimal focused-row description shown in the detail bar.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplaySettingDescriptor</span></div><h3><code>Tab</code></h3><p class="api-meta"><code>EDisplaySettingsTab</code> &middot; <strong>Category:</strong> DisplayExperience &middot; <strong>Default:</strong> <code>EDisplaySettingsTab::Display</code></p><p>Tab this setting belongs to.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplaySettingDescriptor</span></div><h3><code>Persistence</code></h3><p class="api-meta"><code>EDisplayPersistence</code> &middot; <strong>Category:</strong> DisplayExperience &middot; <strong>Default:</strong> <code>EDisplayPersistence::Machine</code></p><p>Storage target (Machine INI vs Player SaveGame).</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplaySettingDescriptor</span></div><h3><code>ApplyKind</code></h3><p class="api-meta"><code>EDisplayApplyKind</code> &middot; <strong>Category:</strong> DisplayExperience &middot; <strong>Default:</strong> <code>EDisplayApplyKind::OnApply</code></p><p>Apply timing behavior.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplaySettingDescriptor</span></div><h3><code>PerfImpact</code></h3><p class="api-meta"><code>EDisplayPerfImpact</code> &middot; <strong>Category:</strong> DisplayExperience &middot; <strong>Default:</strong> <code>EDisplayPerfImpact::None</code></p><p>Performance impact badge shown on heavy graphics rows.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplaySettingDescriptor</span></div><h3><code>ValueType</code></h3><p class="api-meta"><code>EDisplaySettingType</code> &middot; <strong>Category:</strong> DisplayExperience &middot; <strong>Default:</strong> <code>EDisplaySettingType::Bool</code></p><p>Control widget type.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplaySettingDescriptor</span></div><h3><code>DefaultValue</code></h3><p class="api-meta"><code>FDisplaySettingValue</code> &middot; <strong>Category:</strong> DisplayExperience &middot; <strong>Default:</strong> <code>-</code></p><p>Default value used by Reset to Defaults.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplaySettingDescriptor</span></div><h3><code>MinValue</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> DisplayExperience &middot; <strong>Default:</strong> <code>0.0f</code></p><p>Minimum numeric value for Float/Int sliders.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplaySettingDescriptor</span></div><h3><code>MaxValue</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> DisplayExperience &middot; <strong>Default:</strong> <code>1.0f</code></p><p>Maximum numeric value for Float/Int sliders.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplaySettingDescriptor</span></div><h3><code>StepSize</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> DisplayExperience &middot; <strong>Default:</strong> <code>0.05f</code></p><p>Step increment for sliders.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplaySettingDescriptor</span></div><h3><code>OptionIds</code></h3><p class="api-meta"><code>TArray&lt;FName&gt;</code> &middot; <strong>Category:</strong> DisplayExperience &middot; <strong>Default:</strong> <code>-</code></p><p>Option identifiers for OptionList rows.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplaySettingDescriptor</span></div><h3><code>OptionLabels</code></h3><p class="api-meta"><code>TArray&lt;FText&gt;</code> &middot; <strong>Category:</strong> DisplayExperience &middot; <strong>Default:</strong> <code>-</code></p><p>Option display labels matching OptionIds.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplaySettingDescriptor</span></div><h3><code>bRequiresRestart</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> DisplayExperience &middot; <strong>Default:</strong> <code>false</code></p><p>Whether changing this setting requires a restart.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplaySettingDescriptor</span></div><h3><code>bLocked</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> DisplayExperience &middot; <strong>Default:</strong> <code>false</code></p><p>Whether the row is locked (read-only) by project configuration.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplaySettingDescriptor</span></div><h3><code>bVisible</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> DisplayExperience &middot; <strong>Default:</strong> <code>true</code></p><p>Whether the row is visible in the UI.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayUpscalerDefinition</span></div><h3><code>UpscalerId</code></h3><p class="api-meta"><code>FName</code> &middot; <strong>Category:</strong> Upscaler &middot; <strong>Default:</strong> <code>NAME_None</code></p><p>Unique upscaler ID (e.g., DLSS, FSR, XeSS).</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayUpscalerDefinition</span></div><h3><code>DisplayName</code></h3><p class="api-meta"><code>FText</code> &middot; <strong>Category:</strong> Upscaler &middot; <strong>Default:</strong> <code>-</code></p><p>Display name shown in the Graphics tab.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayUpscalerDefinition</span></div><h3><code>PluginNameCandidates</code></h3><p class="api-meta"><code>TArray&lt;FString&gt;</code> &middot; <strong>Category:</strong> Upscaler &middot; <strong>Default:</strong> <code>-</code></p><p>Candidate plugin names checked via IPluginManager::FindEnabledPlugin.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayUpscalerDefinition</span></div><h3><code>EnableCVar</code></h3><p class="api-meta"><code>FString</code> &middot; <strong>Category:</strong> Upscaler &middot; <strong>Default:</strong> <code>-</code></p><p>Primary console variable that enables/disables this upscaler.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayUpscalerDefinition</span></div><h3><code>QualityCVar</code></h3><p class="api-meta"><code>FString</code> &middot; <strong>Category:</strong> Upscaler &middot; <strong>Default:</strong> <code>-</code></p><p>Quality preset console variable (optional).</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayUpscalerDefinition</span></div><h3><code>QualityLabels</code></h3><p class="api-meta"><code>TArray&lt;FText&gt;</code> &middot; <strong>Category:</strong> Upscaler &middot; <strong>Default:</strong> <code>-</code></p><p>Labels for each upscaler quality level.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayUpscalerDefinition</span></div><h3><code>QualityCVarValues</code></h3><p class="api-meta"><code>TArray&lt;int32&gt;</code> &middot; <strong>Category:</strong> Upscaler &middot; <strong>Default:</strong> <code>-</code></p><p>Integer CVar values corresponding to QualityLabels.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayUserSettings</span></div><h3><code>DisplayGamma</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> DisplayExperience|Calibration &middot; <strong>Default:</strong> <code>2.2f</code></p><p>Persisted display gamma applied to GEngine-&gt;DisplayGamma (1.0 - 3.0, default 2.2).</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayUserSettings</span></div><h3><code>BlackLevel</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> DisplayExperience|Calibration &middot; <strong>Default:</strong> <code>0.0f</code></p><p>Persisted black-level floor offset applied via UDisplayCameraModifier (0.0 - 0.04).</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayUserSettings</span></div><h3><code>UIMargin</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> DisplayExperience|Calibration &middot; <strong>Default:</strong> <code>1.0f</code></p><p>Persisted global safe-zone / UI margin scale (0.8 - 1.0).</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayUserSettings</span></div><h3><code>AAMethod</code></h3><p class="api-meta"><code>int32</code> &middot; <strong>Category:</strong> DisplayExperience|Graphics &middot; <strong>Default:</strong> <code>4</code></p><p>Anti-aliasing method value applied to r.AntiAliasingMethod (0=None, 1=FXAA, 2=TAA, 4=TSR).</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayUserSettings</span></div><h3><code>UpscalerId</code></h3><p class="api-meta"><code>FName</code> &middot; <strong>Category:</strong> DisplayExperience|Graphics &middot; <strong>Default:</strong> <code>NAME_None</code></p><p>Active vendor upscaler identifier (None if disabled or unavailable).</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayUserSettings</span></div><h3><code>UpscalerQuality</code></h3><p class="api-meta"><code>int32</code> &middot; <strong>Category:</strong> DisplayExperience|Graphics &middot; <strong>Default:</strong> <code>1</code></p><p>Active vendor upscaler quality preset index.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayUserSettings</span></div><h3><code>SavedDisplayIndex</code></h3><p class="api-meta"><code>int32</code> &middot; <strong>Category:</strong> DisplayExperience|Display &middot; <strong>Default:</strong> <code>0</code></p><p>Saved monitor index for UE 5.5-5.7 compatibility fallback.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayUserSettings</span></div><h3><code>LastConfirmedDisplayIndex</code></h3><p class="api-meta"><code>int32</code> &middot; <strong>Category:</strong> DisplayExperience|Display &middot; <strong>Default:</strong> <code>0</code></p><p>Last confirmed monitor index for UE 5.5-5.7 revert fallback.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayUserSettings</span></div><h3><code>bSetupCompleteMachine</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> DisplayExperience|Wizard &middot; <strong>Default:</strong> <code>false</code></p><p>True once the first-run wizard has completed machine calibration on this device.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayUserSettings</span></div><h3><code>LastBenchmarkOverallLevel</code></h3><p class="api-meta"><code>int32</code> &middot; <strong>Category:</strong> DisplayExperience|Wizard &middot; <strong>Default:</strong> <code>-1</code></p><p>Cached overall scalability recommendation from the last hardware benchmark (-1 if not run).</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayUserSettings</span></div><h3><code>HardwareFingerprint</code></h3><p class="api-meta"><code>FString</code> &middot; <strong>Category:</strong> DisplayExperience|Profiles &middot; <strong>Default:</strong> <code>-</code></p><p>Hardware fingerprint string of this machine for profile clamping comparisons.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayUserSettings</span></div><h3><code>SettingsSchemaVersion</code></h3><p class="api-meta"><code>int32</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>1</code></p><p>Internal schema version for machine config migrations.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayBlackLevelCalibration</span></div><h3><code>BlackLevelSlider</code></h3><p class="api-meta"><code>TObjectPtr&lt;USlider&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures black level slider under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayBlackLevelCalibration</span></div><h3><code>ValueText</code></h3><p class="api-meta"><code>TObjectPtr&lt;UCommonTextBlock&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures value text under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayBlackLevelCalibration</span></div><h3><code>DoneButton</code></h3><p class="api-meta"><code>TObjectPtr&lt;UCommonButtonBase&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures done button under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayBlackLevelCalibration</span></div><h3><code>BackButton</code></h3><p class="api-meta"><code>TObjectPtr&lt;UCommonButtonBase&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures back button under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayBrightnessCalibration</span></div><h3><code>GammaSlider</code></h3><p class="api-meta"><code>TObjectPtr&lt;USlider&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures gamma slider under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayBrightnessCalibration</span></div><h3><code>ValueText</code></h3><p class="api-meta"><code>TObjectPtr&lt;UCommonTextBlock&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures value text under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayBrightnessCalibration</span></div><h3><code>DoneButton</code></h3><p class="api-meta"><code>TObjectPtr&lt;UCommonButtonBase&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures done button under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayBrightnessCalibration</span></div><h3><code>BackButton</code></h3><p class="api-meta"><code>TObjectPtr&lt;UCommonButtonBase&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures back button under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayConfirmVideoDialog</span></div><h3><code>CountdownText</code></h3><p class="api-meta"><code>TObjectPtr&lt;UCommonTextBlock&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures countdown text under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayConfirmVideoDialog</span></div><h3><code>KeepButton</code></h3><p class="api-meta"><code>TObjectPtr&lt;UCommonButtonBase&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures keep button under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayConfirmVideoDialog</span></div><h3><code>RevertButton</code></h3><p class="api-meta"><code>TObjectPtr&lt;UCommonButtonBase&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures revert button under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayProfileLoadDialog</span></div><h3><code>SummaryText</code></h3><p class="api-meta"><code>TObjectPtr&lt;UCommonTextBlock&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures summary text under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayProfileLoadDialog</span></div><h3><code>NotesBox</code></h3><p class="api-meta"><code>TObjectPtr&lt;UVerticalBox&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures notes box under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplaySafeZoneEditor</span></div><h3><code>MarginSlider</code></h3><p class="api-meta"><code>TObjectPtr&lt;USlider&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures margin slider under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplaySafeZoneEditor</span></div><h3><code>ScaleSlider</code></h3><p class="api-meta"><code>TObjectPtr&lt;USlider&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures scale slider under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplaySafeZoneEditor</span></div><h3><code>ValueText</code></h3><p class="api-meta"><code>TObjectPtr&lt;UCommonTextBlock&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures value text under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplaySafeZoneEditor</span></div><h3><code>DoneButton</code></h3><p class="api-meta"><code>TObjectPtr&lt;UCommonButtonBase&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures done button under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplaySafeZoneEditor</span></div><h3><code>BackButton</code></h3><p class="api-meta"><code>TObjectPtr&lt;UCommonButtonBase&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures back button under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayScreenBase</span></div><h3><code>PageBackgroundBorder</code></h3><p class="api-meta"><code>TObjectPtr&lt;UBorder&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures page background border.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayScreenHost</span></div><h3><code>UIScaleRoot</code></h3><p class="api-meta"><code>TObjectPtr&lt;UScaleBox&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures iscale root.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayScreenHost</span></div><h3><code>ScreenStack</code></h3><p class="api-meta"><code>TObjectPtr&lt;UCommonActivatableWidgetStack&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures screen stack.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplaySettingRowWidget</span></div><h3><code>LabelText</code></h3><p class="api-meta"><code>TObjectPtr&lt;UCommonTextBlock&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures label text under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplaySettingRowWidget</span></div><h3><code>ValueText</code></h3><p class="api-meta"><code>TObjectPtr&lt;UCommonTextBlock&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures value text under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplaySettingRowWidget</span></div><h3><code>BadgeText</code></h3><p class="api-meta"><code>TObjectPtr&lt;UCommonTextBlock&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures badge text under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplaySettingRowWidget</span></div><h3><code>BoolCheck</code></h3><p class="api-meta"><code>TObjectPtr&lt;UCheckBox&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures bool check under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplaySettingRowWidget</span></div><h3><code>FloatSlider</code></h3><p class="api-meta"><code>TObjectPtr&lt;USlider&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures float slider under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplaySettingRowWidget</span></div><h3><code>CycleOrActionBtn</code></h3><p class="api-meta"><code>TObjectPtr&lt;UCommonButtonBase&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures cycle or action btn under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplaySettingsScreen</span></div><h3><code>RowsContainer</code></h3><p class="api-meta"><code>TObjectPtr&lt;UVerticalBox&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures rows container under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplaySettingsScreen</span></div><h3><code>FocusedDescriptionText</code></h3><p class="api-meta"><code>TObjectPtr&lt;UCommonTextBlock&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures focused description text under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplaySettingsScreen</span></div><h3><code>ConfigWarningText</code></h3><p class="api-meta"><code>TObjectPtr&lt;UCommonTextBlock&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures config warning text under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplaySettingsScreen</span></div><h3><code>SpawnedRows</code></h3><p class="api-meta"><code>TArray&lt;TObjectPtr&lt;UDisplaySettingRowWidget&gt;&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures spawned rows under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayTheme</span></div><h3><code>TitleTextStyle</code></h3><p class="api-meta"><code>TSubclassOf&lt;UCommonTextStyle&gt;</code> &middot; <strong>Category:</strong> Styles &middot; <strong>Default:</strong> <code>-</code></p><p>Configures title text style.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayTheme</span></div><h3><code>BodyTextStyle</code></h3><p class="api-meta"><code>TSubclassOf&lt;UCommonTextStyle&gt;</code> &middot; <strong>Category:</strong> Styles &middot; <strong>Default:</strong> <code>-</code></p><p>Configures body text style.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayTheme</span></div><h3><code>CaptionTextStyle</code></h3><p class="api-meta"><code>TSubclassOf&lt;UCommonTextStyle&gt;</code> &middot; <strong>Category:</strong> Styles &middot; <strong>Default:</strong> <code>-</code></p><p>Configures caption text style.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayTheme</span></div><h3><code>ButtonTextStyle</code></h3><p class="api-meta"><code>TSubclassOf&lt;UCommonTextStyle&gt;</code> &middot; <strong>Category:</strong> Styles &middot; <strong>Default:</strong> <code>-</code></p><p>Configures button text style.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayTheme</span></div><h3><code>PrimaryButtonStyle</code></h3><p class="api-meta"><code>TSubclassOf&lt;UCommonButtonStyle&gt;</code> &middot; <strong>Category:</strong> Styles &middot; <strong>Default:</strong> <code>-</code></p><p>Configures primary button style.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayTheme</span></div><h3><code>SecondaryButtonStyle</code></h3><p class="api-meta"><code>TSubclassOf&lt;UCommonButtonStyle&gt;</code> &middot; <strong>Category:</strong> Styles &middot; <strong>Default:</strong> <code>-</code></p><p>Configures secondary button style.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayTheme</span></div><h3><code>DangerButtonStyle</code></h3><p class="api-meta"><code>TSubclassOf&lt;UCommonButtonStyle&gt;</code> &middot; <strong>Category:</strong> Styles &middot; <strong>Default:</strong> <code>-</code></p><p>Configures danger button style.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayTheme</span></div><h3><code>PanelBorderStyle</code></h3><p class="api-meta"><code>TSubclassOf&lt;UCommonBorderStyle&gt;</code> &middot; <strong>Category:</strong> Styles &middot; <strong>Default:</strong> <code>-</code></p><p>Configures panel border style under Styles.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayTheme</span></div><h3><code>PageColor</code></h3><p class="api-meta"><code>FLinearColor</code> &middot; <strong>Category:</strong> Palette &middot; <strong>Default:</strong> <code>FLinearColor(0.05f, 0.06f, 0.08f, 1.0f)</code></p><p>Solid background color of menu pages (minimalist, non-busy).</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayTheme</span></div><h3><code>SurfaceColor</code></h3><p class="api-meta"><code>FLinearColor</code> &middot; <strong>Category:</strong> Palette &middot; <strong>Default:</strong> <code>FLinearColor(0.09f, 0.11f, 0.14f, 1.0f)</code></p><p>Configures surface color.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayTheme</span></div><h3><code>TextPrimaryColor</code></h3><p class="api-meta"><code>FLinearColor</code> &middot; <strong>Category:</strong> Palette &middot; <strong>Default:</strong> <code>FLinearColor(0.93f, 0.95f, 0.98f, 1.0f)</code></p><p>Configures text primary color.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayTheme</span></div><h3><code>TextSecondaryColor</code></h3><p class="api-meta"><code>FLinearColor</code> &middot; <strong>Category:</strong> Palette &middot; <strong>Default:</strong> <code>FLinearColor(0.68f, 0.73f, 0.80f, 1.0f)</code></p><p>Configures text secondary color.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayTheme</span></div><h3><code>AccentColor</code></h3><p class="api-meta"><code>FLinearColor</code> &middot; <strong>Category:</strong> Palette &middot; <strong>Default:</strong> <code>FLinearColor(0.18f, 0.56f, 0.95f, 1.0f)</code></p><p>Configures accent color.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayTheme</span></div><h3><code>DangerColor</code></h3><p class="api-meta"><code>FLinearColor</code> &middot; <strong>Category:</strong> Palette &middot; <strong>Default:</strong> <code>FLinearColor(0.86f, 0.24f, 0.24f, 1.0f)</code></p><p>Configures danger color.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayTheme</span></div><h3><code>FocusColor</code></h3><p class="api-meta"><code>FLinearColor</code> &middot; <strong>Category:</strong> Palette &middot; <strong>Default:</strong> <code>FLinearColor(0.32f, 0.72f, 1.0f, 1.0f)</code></p><p>Configures focus color.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayTheme</span></div><h3><code>CalibrationBackdropColor</code></h3><p class="api-meta"><code>FLinearColor</code> &middot; <strong>Category:</strong> Palette &middot; <strong>Default:</strong> <code>FLinearColor(0.0f, 0.0f, 0.0f, 1.0f)</code></p><p>Configures calibration backdrop color.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayTheme</span></div><h3><code>FontScale</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Typography &middot; <strong>Default:</strong> <code>1.0f</code></p><p>Configures font scale.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayWizardStepEntry</span></div><h3><code>StepId</code></h3><p class="api-meta"><code>FName</code> &middot; <strong>Category:</strong> Wizard &middot; <strong>Default:</strong> <code>NAME_None</code></p><p>Configures step id.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayWizardStepEntry</span></div><h3><code>StepTitle</code></h3><p class="api-meta"><code>FText</code> &middot; <strong>Category:</strong> Wizard &middot; <strong>Default:</strong> <code>-</code></p><p>Configures step title.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayWizardStepEntry</span></div><h3><code>InstructionLine</code></h3><p class="api-meta"><code>FText</code> &middot; <strong>Category:</strong> Wizard &middot; <strong>Default:</strong> <code>-</code></p><p>Configures instruction line.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayWizardStepEntry</span></div><h3><code>StepWidgetClass</code></h3><p class="api-meta"><code>TSoftClassPtr&lt;UDisplayWizardStepBase&gt;</code> &middot; <strong>Category:</strong> Wizard &middot; <strong>Default:</strong> <code>-</code></p><p>Configures step widget class.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayWizardStepEntry</span></div><h3><code>bEnabled</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> Wizard &middot; <strong>Default:</strong> <code>true</code></p><p>Configures enabled.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayWizardStepEntry</span></div><h3><code>bMachineStep</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> Wizard &middot; <strong>Default:</strong> <code>true</code></p><p>Configures machine step.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">FDisplayWizardStepEntry</span></div><h3><code>bPlayerStep</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> Wizard &middot; <strong>Default:</strong> <code>false</code></p><p>Configures player step.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayWizardConfig</span></div><h3><code>Steps</code></h3><p class="api-meta"><code>TArray&lt;FDisplayWizardStepEntry&gt;</code> &middot; <strong>Category:</strong> Wizard &middot; <strong>Default:</strong> <code>-</code></p><p>Configures steps.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayWizardScreen</span></div><h3><code>StepTitleText</code></h3><p class="api-meta"><code>TObjectPtr&lt;UCommonTextBlock&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures step title text under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayWizardScreen</span></div><h3><code>StepInstructionText</code></h3><p class="api-meta"><code>TObjectPtr&lt;UCommonTextBlock&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures step instruction text under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayWizardScreen</span></div><h3><code>StepBodyBox</code></h3><p class="api-meta"><code>TObjectPtr&lt;UVerticalBox&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures step body box under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayWizardScreen</span></div><h3><code>BackButton</code></h3><p class="api-meta"><code>TObjectPtr&lt;UCommonButtonBase&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures back button under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayWizardScreen</span></div><h3><code>SkipButton</code></h3><p class="api-meta"><code>TObjectPtr&lt;UCommonButtonBase&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures skip button under General.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDisplayWizardScreen</span></div><h3><code>NextButton</code></h3><p class="api-meta"><code>TObjectPtr&lt;UCommonButtonBase&gt;</code> &middot; <strong>Category:</strong> General &middot; <strong>Default:</strong> <code>-</code></p><p>Configures next button under General.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayExperienceBlueprintLibrary</span></div><h3><code>GetDisplayExperienceSubsystem</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> In: const UObject* WorldContextObject<br />Return: UDisplayExperienceSubsystem*</p><p>Returns the local player&#x27;s UDisplayExperienceSubsystem.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayExperienceBlueprintLibrary</span></div><h3><code>GetDisplayUserSettings</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: UDisplayUserSettings*</p><p>Returns the active UDisplayUserSettings instance.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayExperienceBlueprintLibrary</span></div><h3><code>IsDisplayExperienceConfigured</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> In: const UObject* WorldContextObject<br />Return: bool</p><p>Returns true if GameUserSettingsClassName and CommonGameViewportClient are properly configured.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>DetermineWizardPlan</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> In: bool bMachineComplete<br />In: bool bPlayerComplete<br />In: FName LastStepId<br />In: bool bForceFull = false<br />Return: FDisplayWizardLaunchPlan</p><p>Pure wizard launch decision matrix (tested in automation).</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>OpenWizard</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: bool bForceFull = true</p><p>Opens the first-run wizard (full flow).</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>MaybeOpenWizard</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> Return: bool</p><p>Opens the wizard only if machine or player setup is incomplete.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>OpenSettings</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: EDisplaySettingsTab InitialTab = EDisplaySettingsTab::Display</p><p>Opens the Display Settings menu on the requested tab.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>OpenBrightnessCalibration</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> None</p><p>Opens the full-screen Brightness / Gamma calibration editor.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>OpenBlackLevelCalibration</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> None</p><p>Opens the full-screen Black Level calibration editor (when enabled).</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>OpenSafeZoneEditor</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> None</p><p>Opens the full-screen UI Margin / Safe Zone calibration editor.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>CloseAllScreens</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> None</p><p>Closes all open Display Experience screens and restores pause state.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>IsSetupComplete</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: bool</p><p>Returns true when both machine and player setup flags are complete.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>CompleteWizard</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> None</p><p>Marks the wizard completed or skipped and persists both flags.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>RecordWizardStep</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: FName StepId</p><p>Saves the last reached wizard step so an interrupted session can resume.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>GetDescriptorsForTab</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: EDisplaySettingsTab Tab<br />Return: TArray&lt;FDisplaySettingDescriptor&gt;</p><p>Returns all setting descriptors for the specified tab.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>GetSettingValue</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> In: FName SettingId<br />Return: FDisplaySettingValue</p><p>Reads the effective (pending or committed) value of a setting.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>SetPendingValue</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: FName SettingId<br />In: FDisplaySettingValue NewValue</p><p>Stages a pending setting value (live-previews calibration and colorblind settings).</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>HasPendingChanges</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: bool</p><p>Returns true if any uncommitted changes exist.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>IsSettingDirty</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> In: FName SettingId<br />Return: bool</p><p>Returns true if a specific setting has uncommitted changes.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>ApplyPending</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> None</p><p>Applies all pending changes, triggering the 15s confirm prompt if video mode changed.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>CancelPending</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> None</p><p>Discards all pending changes and restores live-previewed values to committed state.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>ResetToDefaults</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: bool bSingleTabOnly<br />In: EDisplaySettingsTab Tab = EDisplaySettingsTab::Display</p><p>Resets settings to defaults (either for one tab or globally) and applies immediately.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>ConfirmVideoModeChanges</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> None</p><p>Confirms pending video mode changes and saves them to GameUserSettings.ini.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>RevertVideoModeChanges</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> None</p><p>Reverts unconfirmed video mode changes to last confirmed resolution/mode/monitor.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>RunRecommendedBenchmark</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> Return: int32</p><p>Runs the hardware benchmark (or fallback in PIE) and stages recommended scalability.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>SaveProfileAs</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: const FString&amp; ProfileName<br />Return: FName</p><p>Saves current machine + player settings as a named custom profile.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>GetAvailableProfiles</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> Return: TArray&lt;FDisplayProfileSnapshot&gt;</p><p>Returns all available profiles (Auto, built-in templates, and player custom profiles).</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>LoadProfile</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: FName ProfileId<br />In: EDisplayProfileLoadPolicy Policy = EDisplayProfileLoadPolicy::ClampedWithPrompt<br />Return: FDisplayProfileLoadPlan</p><p>Resolves a profile against current hardware and stages it (or triggers confirmation prompt).</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>ConfirmProfileLoad</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: FName ProfileId<br />In: EDisplayProfileLoadPolicy ChosenPolicy</p><p>Commits a previously prompted profile load with the player&#x27;s chosen policy.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>DeleteProfile</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: FName ProfileId<br />Return: bool</p><p>Deletes a custom profile by ID.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>RenameProfile</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: FName ProfileId<br />In: const FString&amp; NewName<br />Return: bool</p><p>Renames a custom profile by ID.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>SetColorVision</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: EDisplayColorVisionMode Mode<br />In: float Severity<br />In: EDisplayColorVisionAssist Assist</p><p>Applies color vision mode, severity, and assist mode immediately.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>GetPlayerPrefs</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: UDisplayPlayerPrefs*</p><p>Returns the loaded player preferences save object.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>GetCapabilities</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: const FDisplayMachineCapabilities&amp;</p><p>Returns detected machine capabilities.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>IsConfiguredProperly</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: bool</p><p>Returns true when GameUserSettingsClassName and CommonGameViewportClient are configured properly.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayUserSettings</span></div><h3><code>GetDisplayUserSettings</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: UDisplayUserSettings*</p><p>Returns the active UDisplayUserSettings instance when configured as GameUserSettingsClassName.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayUserSettings</span></div><h3><code>SetLandscapeQualityCompat</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: int32 Value</p><p>Cross-version wrapper for LandscapeQuality across UE 5.5-5.8.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayUserSettings</span></div><h3><code>GetLandscapeQualityCompat</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: int32</p><p>Cross-version getter for LandscapeQuality across UE 5.5-5.8.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayUserSettings</span></div><h3><code>SetTargetMonitorIndexCompat</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: int32 MonitorIndex<br />In: const FString&amp; MonitorId</p><p>Cross-version wrapper for setting the target monitor index.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayUserSettings</span></div><h3><code>GetTargetMonitorIndexCompat</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: int32</p><p>Cross-version getter for the target monitor index.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayUserSettings</span></div><h3><code>GetLastConfirmedMonitorIndexCompat</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: int32</p><p>Cross-version getter for the last confirmed monitor index.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayScreenBase</span></div><h3><code>InitializeScreen</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: UDisplayExperienceSubsystem* InSubsystem</p><p>Initialize Screen.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayScreenBase</span></div><h3><code>ApplyTheme</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: const UDisplayTheme* Theme</p><p>Apply Theme.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayScreenBase</span></div><h3><code>GetDisplaySubsystem</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: UDisplayExperienceSubsystem*</p><p>Get Display Subsystem.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDisplayWizardStepBase</span></div><h3><code>OnStepActivated</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintNativeEvent<br /><strong>I/O:</strong> In: UDisplayExperienceSubsystem* Subsystem<br />In: const FDisplayWizardStepEntry&amp; StepConfig</p><p>On Step Activated.</p></div>
+<div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>OnSettingChanged</code></h3><p class="api-meta"><strong>Params:</strong> <code>FName, SettingId, FDisplaySettingValue, NewValue</code></p><p>Configures on setting changed.</p></div>
+<div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>OnPrefsLoaded</code></h3><p class="api-meta"><strong>Params:</strong> <code>UDisplayPlayerPrefs*, Prefs</code></p><p>Configures on prefs loaded.</p></div>
+<div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>OnVideoConfirmRequired</code></h3><p class="api-meta"><strong>Params:</strong> <code>float, TimeoutSeconds</code></p><p>Configures on video confirm required.</p></div>
+<div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>OnVideoConfirmTick</code></h3><p class="api-meta"><strong>Params:</strong> <code>float, RemainingSeconds</code></p><p>Configures on video confirm tick.</p></div>
+<div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>OnVideoConfirmEnded</code></h3><p class="api-meta"><strong>Params:</strong> <code>bool, bConfirmed</code></p><p>Configures on video confirm ended.</p></div>
+<div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>OnProfileLoadNeedsConfirm</code></h3><p class="api-meta"><strong>Params:</strong> <code>FName, ProfileId, FDisplayProfileLoadPlan, LoadPlan</code></p><p>Configures on profile load needs confirm.</p></div>
+<div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3><code>OnWizardCompleted</code></h3><p class="api-meta"><strong>Params:</strong> <code>void</code></p><p>Configures on wizard completed.</p></div>
+<div class="card small api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Interface</span><span class="api-owner">IDisplayCameraSettings</span></div><h3><code>ApplyFieldOfView</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable, BlueprintNativeEvent<br /><strong>I/O:</strong> In: float NewFOV</p><p>Applies the player&#x27;s preferred field of view in degrees.</p></div>
+<div class="card medium api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Struct</span><span class="api-owner">DisplayExperienceSubsystem.h</span></div><h3><code>FDisplayWizardLaunchPlan</code></h3><p>Pure decision result describing which wizard steps should run based on machine and player setup flags.</p></div>
+<div class="card medium api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Struct</span><span class="api-owner">DisplayProfileSnapshot.h</span></div><h3><code>FDisplayProfileSnapshot</code></h3><p>Built-in or custom display profile snapshot that separates machine graphics from player preferences.</p></div>
+<div class="card medium api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Struct</span><span class="api-owner">DisplayProfileTypes.h</span></div><h3><code>FDisplayHardwareFingerprint</code></h3><p>Hardware fingerprint recorded when saving a profile so cross-machine loads can detect hardware changes.</p></div>
+<div class="card medium api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Struct</span><span class="api-owner">DisplayProfileTypes.h</span></div><h3><code>FDisplayProfileMachineSlice</code></h3><p>Machine-side graphics slice stored inside a profile snapshot (clamped on load if hardware differs).</p></div>
+<div class="card medium api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Struct</span><span class="api-owner">DisplayProfileTypes.h</span></div><h3><code>FDisplayProfilePlayerSlice</code></h3><p>Player-side preference slice stored inside a profile snapshot (portable across machines).</p></div>
+<div class="card medium api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Struct</span><span class="api-owner">DisplayProfileTypes.h</span></div><h3><code>FDisplayMachineCapabilities</code></h3><p>Detected capabilities of the current machine used to validate and clamp incoming profiles.</p></div>
+<div class="card medium api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Struct</span><span class="api-owner">DisplayProfileTypes.h</span></div><h3><code>FDisplayClampNote</code></h3><p>Human-readable note describing a single setting that was clamped during profile resolution.</p></div>
+<div class="card medium api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Struct</span><span class="api-owner">DisplayProfileTypes.h</span></div><h3><code>FDisplayProfileLoadPlan</code></h3><p>Resolved profile load plan detailing clamped values and whether player confirmation is required.</p></div>
+<div class="card medium api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Struct</span><span class="api-owner">DisplaySettingTypes.h</span></div><h3><code>FDisplaySettingValue</code></h3><p>Tagged value container for reading, staging, and applying any display setting.</p></div>
+<div class="card medium api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Struct</span><span class="api-owner">DisplaySettingTypes.h</span></div><h3><code>FDisplaySettingDescriptor</code></h3><p>Metadata describing a single setting row in the Display Settings UI.</p></div>
+<div class="card medium api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Struct</span><span class="api-owner">DisplayWizardConfig.h</span></div><h3><code>FDisplayWizardStepEntry</code></h3><p>Single ordered step entry in the first-run setup wizard.</p></div>
+<div class="card medium api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Enum</span></div><h3><code>EDisplayProfileLoadPolicy</code></h3><p class="api-meta"><strong>Values:</strong> <code>/**, /**, leaving, /**</code></p><p>Policy controlling how a profile is applied when hardware differs or clamping occurs.</p></div>
+<div class="card medium api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Enum</span></div><h3><code>EDisplayPersistence</code></h3><p class="api-meta"><strong>Values:</strong> <code>/**, /**</code></p><p>Determines whether a setting belongs to machine-local hardware configuration or portable player preferences.</p></div>
+<div class="card medium api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Enum</span></div><h3><code>EDisplayApplyKind</code></h3><p class="api-meta"><strong>Values:</strong> <code>Immediate, OnApply, VideoModeConfirm, LivePreview</code></p><p>Controls when a pending setting change takes effect.</p></div>
+<div class="card medium api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Enum</span></div><h3><code>EDisplayPerfImpact</code></h3><p class="api-meta"><strong>Values:</strong> <code>None, Low, Medium, High</code></p><p>Performance impact indicator displayed on graphics setting rows.</p></div>
+<div class="card medium api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Enum</span></div><h3><code>EDisplaySettingType</code></h3><p class="api-meta"><strong>Values:</strong> <code>Bool, Int, Float, OptionList, Action</code></p><p>Value data type represented by a setting row.</p></div>
+<div class="card medium api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Enum</span></div><h3><code>EDisplayColorVisionMode</code></h3><p class="api-meta"><strong>Values:</strong> <code>Off, Deuteranopia, Protanopia, Tritanopia</code></p><p>Color vision deficiency mode mapped to Unreal&#x27;s built-in color vision accessibility filter.</p></div>
+<div class="card medium api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Enum</span></div><h3><code>EDisplayColorVisionAssist</code></h3><p class="api-meta"><strong>Values:</strong> <code>/**, /**</code></p><p>Selects whether the color vision filter corrects for the player or previews the deficiency for testing.</p></div>
+<div class="card medium api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Enum</span></div><h3><code>EDisplayAAMethod</code></h3><p class="api-meta"><strong>Values:</strong> <code>None, FXAA, TAA, TSR</code></p><p>Built-in anti-aliasing method options.</p></div>
+<div class="card medium api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Enum</span></div><h3><code>EDisplaySettingsTab</code></h3><p class="api-meta"><strong>Values:</strong> <code>Display, Graphics, Accessibility, Profiles</code></p><p>Tabs available in the Display Settings screen.</p></div>
+<div class="card medium api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Enum</span></div><h3><code>EDisplayVideoConfirmStatus</code></h3><p class="api-meta"><strong>Values:</strong> <code>Idle, Counting, Confirmed, Reverted</code></p><p>State of the 15-second video mode confirmation timer.</p></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span class="footer-brand"><img class="brand-icon-sm" src="Docs/Images/twikia-studios-logo.png" alt="Twikia Studios" /><span>DisplayExperience v1.0.0 - Twikia Studios</span></span>
+      <span><a href="https://twikiastudios.com/products/displayexperience/">https://twikiastudios.com/products/displayexperience/</a> &middot; &copy; 2026 Twikia Studios. All rights reserved.</span>
+    </div>
+  </div>
+  <div class="lightbox" id="img-lightbox" aria-hidden="true">
+    <img id="img-lightbox-target" src="" alt="" />
+  </div>
+  <script>
+    (function () {
+      var box = document.getElementById('img-lightbox');
+      var target = document.getElementById('img-lightbox-target');
+      document.querySelectorAll('img:not(.brand-icon-lg):not(.brand-icon-sm)').forEach(function (img) {
+        img.addEventListener('click', function () {
+          target.src = img.src;
+          target.alt = img.alt || '';
+          box.classList.add('open');
+          box.setAttribute('aria-hidden', 'false');
+        });
+      });
+      box.addEventListener('click', function (e) {
+        if (e.target === box) {
+          box.classList.remove('open');
+          box.setAttribute('aria-hidden', 'true');
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && box.classList.contains('open')) {
+          box.classList.remove('open');
+          box.setAttribute('aria-hidden', 'true');
+        }
+      });
+
+      // Module Reference Search & Filter
+      var searchInput = document.getElementById('node-search');
+      var filterCount = document.getElementById('filter-count');
+      var groups = Array.prototype.slice.call(document.querySelectorAll('.module-group'));
+      var nodeFilterBtns = Array.prototype.slice.call(document.querySelectorAll('.node-filter-btn[data-filter]'));
+      var activeNodeFilter = 'all';
+
+      function applyModuleFilter() {
+        var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        var total = 0;
+        var shown = 0;
+        groups.forEach(function (group) {
+          var groupKey = group.getAttribute('data-group');
+          var matchesCat = activeNodeFilter === 'all' || activeNodeFilter === groupKey;
+          var cards = Array.prototype.slice.call(group.querySelectorAll('.card'));
+          var groupShown = 0;
+          cards.forEach(function (card) {
+            total += 1;
+            var text = card.textContent.toLowerCase();
+            var match = matchesCat && (!q || text.indexOf(q) !== -1);
+            card.style.display = match ? '' : 'none';
+            if (match) {
+              shown += 1;
+              groupShown += 1;
+            }
+          });
+          group.style.display = groupShown > 0 ? '' : 'none';
+        });
+        if (filterCount) {
+          filterCount.textContent = 'Showing ' + shown + ' of ' + total + ' items';
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyModuleFilter);
+      }
+      nodeFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeNodeFilter = btn.getAttribute('data-filter') || 'all';
+          nodeFilterBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+          applyModuleFilter();
+        });
+      });
+      applyModuleFilter();
+
+      // API Reference Search & Filter
+      var apiSearch = document.getElementById('api-search');
+      var apiCount = document.getElementById('api-filter-count');
+      var apiCards = Array.prototype.slice.call(document.querySelectorAll('#api-grid .api-card'));
+      var apiFilterBtns = Array.prototype.slice.call(document.querySelectorAll('.api-filter-btn[data-api-filter]'));
+      var activeApiFilter = 'all';
+
+      function applyApiFilter() {
+        var q = apiSearch ? apiSearch.value.trim().toLowerCase() : '';
+        var total = apiCards.length;
+        var shown = 0;
+        apiCards.forEach(function (card) {
+          var cat = card.getAttribute('data-api-cat');
+          var matchesCat = activeApiFilter === 'all' || activeApiFilter === cat;
+          var match = matchesCat && (!q || card.textContent.toLowerCase().indexOf(q) !== -1);
+          card.style.display = match ? '' : 'none';
+          if (match) {
+            shown += 1;
+          }
+        });
+        if (apiCount) {
+          apiCount.textContent = 'Showing ' + shown + ' of ' + total + ' entries';
+        }
+      }
+
+      if (apiSearch) {
+        apiSearch.addEventListener('input', applyApiFilter);
+      }
+      apiFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeApiFilter = btn.getAttribute('data-api-filter') || 'all';
+          apiFilterBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+          applyApiFilter();
+        });
+      });
+      applyApiFilter();
+    })();
+  </script>
+</body>
+</html>

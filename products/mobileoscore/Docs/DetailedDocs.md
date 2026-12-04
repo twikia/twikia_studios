@@ -1,12 +1,19 @@
 # Mobile OS Core (v1.0.0) - Detailed API Reference
 
-By **Twikia Studios** · UE 5.5 - 5.8 · Tested Platform: `Win64` · Single-Player Only (Not Network Replicated)
+By **Twikia Studios** · UE 5.5 - 5.8 · Platforms: `Android`, `IOS`, `Win64` (Editor/Desktop Safe Stubs)
 
 ## Dependencies & Module Setup
 
-- **Required Engine Plugin:** `AndroidPermission`.
+- **Required Engine Plugin:** `AndroidPermission` (Android builds).
 - **Runtime Module:** `MobileOSCoreRuntime` (`PublicDependencyModuleNames.Add("MobileOSCoreRuntime");`)
-- **Runtime Module:** `MobileOSCore` (`Core`, `CoreUObject`, `Engine`).
+- **Runtime Module:** `MobileOSCore` (`Core`, `CoreUObject`, `Engine`; Private on Android: `Launch`, `ApplicationCore`, `AndroidPermission`).
+
+## Nice to Knows
+
+- **Android 13+ Notifications & 12+ Exact Alarms** (`UMobileOSCoreSubsystem`): `RequestNotificationPermission()` handles Android 13+ `POST_NOTIFICATIONS`, while `CanScheduleExactAlarms()` / `OpenExactAlarmPermissionSettings()` handle Android 12+ exact alarms separately with automatic inexact fallback.
+- **Cold-Start Deep Link Consumption** (`UMobileOSCoreSubsystem`): Cold-start launch URIs are buffered before your UI opens and returned once by `ConsumeColdStartDeepLink()` (or broadcast via `OnDeepLinkReceived`), so call it after your HUD/menu binds its listener.
+- **Safe Desktop & PIE Stubs + mosc.* Commands** (`UMobileOSCoreSubsystem`): Every Blueprint node and C++ method runs safe no-op stubs on Win64/Editor without needing `#if PLATFORM_ANDROID` guards, and `MobileOSCoreDemo` exposes `mosc.*` console commands to exercise every flow.
+- **Thermal & Low-Battery Alert Thresholds** (`UMobileOSCoreSubsystem`): Use `SetBatteryAlertThresholds()` to configure Celsius overheat and low-battery warning thresholds without polling Tick in Blueprints.
 
 ## 1. Architecture & Feature Breakdown
 
@@ -43,33 +50,32 @@ Monitor live battery percentage, temperature in Celsius, charging state (EMobile
 
 | Owner | Method | Specifiers | Inputs / Outputs | Functionality |
 | --- | --- | --- | --- | --- |
-| UMobileOSCoreSubsystem | HasNotificationPermission | BlueprintPure | Return: bool | Returns true when the app is currently permitted by the OS to post local notifications. User Guide: https://twikiastudios.com/products/mobileoscore/ |
-| UMobileOSCoreSubsystem | RequestNotificationPermission | BlueprintCallable | None | Requests POST_NOTIFICATIONS on Android 13 and later, then broadcasts OnNotificationPermissionResult. User Guide: https://twikiastudios.com/products/mobileoscore/ |
-| UMobileOSCoreSubsystem | CanScheduleExactAlarms | BlueprintPure | Return: bool | Returns true when exact alarms are allowed (Android 12 and later may return false until granted in system settings). User Guide: https://twikiastudios.com/products/mobileoscore/ |
-| UMobileOSCoreSubsystem | OpenExactAlarmPermissionSettings | BlueprintCallable | None | Opens the OS system settings screen where the user can allow exact alarms for this app. User Guide: https://twikiastudios.com/products/mobileoscore/ |
-| UMobileOSCoreSubsystem | OpenAppSystemSettings | BlueprintCallable | None | Opens this app's page in the OS application settings. User Guide: https://twikiastudios.com/products/mobileoscore/ |
-| UMobileOSCoreSubsystem | ScheduleLocalNotification | BlueprintCallable | In: int32 NotificationId<br>In: const FString& Title<br>In: const FString& Body<br>In: const FString& DeepLinkURI<br>In: int64 DelaySeconds<br>In: int32 BadgeCount = 1<br>In: bool bRequireExact = true | Schedules a reboot-persistent local notification with optional deep-link URI and badge count. DelaySeconds is clamped at 0; Title and Body are limited to 512 characters. User Guide: https://twikiastudios.com/products/mobileoscore/ |
-| UMobileOSCoreSubsystem | CancelLocalNotification | BlueprintCallable | In: int32 NotificationId | Cancels a single scheduled local notification by its NotificationId. User Guide: https://twikiastudios.com/products/mobileoscore/ |
-| UMobileOSCoreSubsystem | CancelAllLocalNotifications | BlueprintCallable | None | Cancels every scheduled local notification registered by this app. User Guide: https://twikiastudios.com/products/mobileoscore/ |
-| UMobileOSCoreSubsystem | ClearAllNotificationsAndBadges | BlueprintCallable | None | Clears all active notifications from the shade and resets the launcher icon badge count. User Guide: https://twikiastudios.com/products/mobileoscore/ |
-| UMobileOSCoreSubsystem | ConsumeColdStartDeepLink | BlueprintCallable | Out: FMobileDeepLinkPayload& OutPayload<br>Return: bool | Consumes and outputs the pending cold-start deep link or notification tap once, and broadcasts OnDeepLinkReceived. User Guide: https://twikiastudios.com/products/mobileoscore/ |
-| UMobileOSCoreSubsystem | ParseURIQueryParameters | BlueprintPure | In: const FString& URI<br>Return: TMap<FString, FString> | Parses a URI query string into percent-decoded key-value pairs. User Guide: https://twikiastudios.com/products/mobileoscore/ |
-| UMobileOSCoreSubsystem | ShowNativeAlertDialog | BlueprintCallable | In: const FString& Title<br>In: const FString& Message<br>In: const FString& PositiveButtonText<br>In: const FString& NegativeButtonText = TEXT("" | Displays a native modal alert dialog. OnAlertButtonClicked receives 0 for positive, 1 for negative, and 2 for neutral. User Guide: https://twikiastudios.com/products/mobileoscore/ |
-| UMobileOSCoreSubsystem | ShowNativeShareSheet | BlueprintCallable | In: const FString& ShareText<br>In: const FString& ShareSubject = TEXT("" | Opens the native OS share sheet with the provided text, optional subject, and chooser title. User Guide: https://twikiastudios.com/products/mobileoscore/ |
-| UMobileOSCoreSubsystem | ShowNativeToast | BlueprintCallable | In: const FString& Message<br>In: bool bLongDuration = false | Displays a short native OS toast message. Set bLongDuration to true to keep it visible longer. User Guide: https://twikiastudios.com/products/mobileoscore/ |
-| UMobileOSCoreSubsystem | GetBatteryState | BlueprintPure | Return: FMobileBatteryState | Returns the latest cached battery percentage, temperature in Celsius, charge state, and alert flags. User Guide: https://twikiastudios.com/products/mobileoscore/ |
-| UMobileOSCoreSubsystem | SetBatteryAlertThresholds | BlueprintCallable | In: float OverheatCelsius = 42.0f<br>In: float LowBatteryPercent = 15.0f | Configures the Celsius and percent thresholds used to compute bIsOverheating and bIsLowBattery flags. User Guide: https://twikiastudios.com/products/mobileoscore/ |
-| UMobileOSCoreSubsystem | OnAndroidPermissionsGrantedCallback | UFUNCTION | In: const TArray<FString>& Permissions<br>In: const TArray<bool>& GrantResults | Executes android permissions granted callback. |
+| UMobileOSCoreSubsystem | HasNotificationPermission | BlueprintPure | Return: bool | Returns true when the app is currently permitted by the OS to post local notifications. |
+| UMobileOSCoreSubsystem | RequestNotificationPermission | BlueprintCallable | None | Requests POST_NOTIFICATIONS on Android 13 and later, then broadcasts OnNotificationPermissionResult. |
+| UMobileOSCoreSubsystem | CanScheduleExactAlarms | BlueprintPure | Return: bool | Returns true when exact alarms are allowed (Android 12 and later may return false until granted in system settings). |
+| UMobileOSCoreSubsystem | OpenExactAlarmPermissionSettings | BlueprintCallable | None | Opens the OS system settings screen where the user can allow exact alarms for this app. |
+| UMobileOSCoreSubsystem | OpenAppSystemSettings | BlueprintCallable | None | Opens this app's page in the OS application settings. |
+| UMobileOSCoreSubsystem | ScheduleLocalNotification | BlueprintCallable | In: int32 NotificationId<br>In: const FString& Title<br>In: const FString& Body<br>In: const FString& DeepLinkURI<br>In: int64 DelaySeconds<br>In: int32 BadgeCount = 1<br>In: bool bRequireExact = true | Schedules a reboot-persistent local notification with optional deep-link URI and badge count. DelaySeconds is clamped at 0; Title and Body are limited to 512 characters. |
+| UMobileOSCoreSubsystem | CancelLocalNotification | BlueprintCallable | In: int32 NotificationId | Cancels a single scheduled local notification by its NotificationId. |
+| UMobileOSCoreSubsystem | CancelAllLocalNotifications | BlueprintCallable | None | Cancels every scheduled local notification registered by this app. |
+| UMobileOSCoreSubsystem | ClearAllNotificationsAndBadges | BlueprintCallable | None | Clears all active notifications from the shade and resets the launcher icon badge count. |
+| UMobileOSCoreSubsystem | ConsumeColdStartDeepLink | BlueprintCallable | Out: FMobileDeepLinkPayload& OutPayload<br>Return: bool | Consumes and outputs the pending cold-start deep link or notification tap once, and broadcasts OnDeepLinkReceived. |
+| UMobileOSCoreSubsystem | ParseURIQueryParameters | BlueprintPure | In: const FString& URI<br>Return: TMap<FString, FString> | Parses a URI query string into percent-decoded key-value pairs. |
+| UMobileOSCoreSubsystem | ShowNativeAlertDialog | BlueprintCallable | In: const FString& Title<br>In: const FString& Message<br>In: const FString& PositiveButtonText<br>In: const FString& NegativeButtonText = TEXT("" | Displays a native modal alert dialog. OnAlertButtonClicked receives 0 for positive, 1 for negative, and 2 for neutral. |
+| UMobileOSCoreSubsystem | ShowNativeShareSheet | BlueprintCallable | In: const FString& ShareText<br>In: const FString& ShareSubject = TEXT("" | Opens the native OS share sheet with the provided text, optional subject, and chooser title. |
+| UMobileOSCoreSubsystem | ShowNativeToast | BlueprintCallable | In: const FString& Message<br>In: bool bLongDuration = false | Displays a short native OS toast message. Set bLongDuration to true to keep it visible longer. |
+| UMobileOSCoreSubsystem | GetBatteryState | BlueprintPure | Return: FMobileBatteryState | Returns the latest cached battery percentage, temperature in Celsius, charge state, and alert flags. |
+| UMobileOSCoreSubsystem | SetBatteryAlertThresholds | BlueprintCallable | In: float OverheatCelsius = 42.0f<br>In: float LowBatteryPercent = 15.0f | Configures the Celsius and percent thresholds used to compute bIsOverheating and bIsLowBattery flags. |
 
 ## 5. Complete Event Delegates & Callbacks
 
 | Owner | Delegate | Signature / Parameters | Description |
 | --- | --- | --- | --- |
-| UMobileOSCoreSubsystem | OnNotificationPermissionResult | bool, bGranted | Broadcast after a notification permission request completes. User Guide: https://twikiastudios.com/products/mobileoscore/ |
-| UMobileOSCoreSubsystem | OnExactAlarmPermissionResult | bool, bGranted | Broadcast after returning from the exact-alarm settings page. User Guide: https://twikiastudios.com/products/mobileoscore/ |
-| UMobileOSCoreSubsystem | OnDeepLinkReceived | const FMobileDeepLinkPayload&, DeepLinkPayload | Broadcast for a warm deep link, a notification tap, or a consumed cold-start link. User Guide: https://twikiastudios.com/products/mobileoscore/ |
-| UMobileOSCoreSubsystem | OnAlertButtonClicked | int32, ButtonIndex | Broadcast with the button index from the native alert dialog. User Guide: https://twikiastudios.com/products/mobileoscore/ |
-| UMobileOSCoreSubsystem | OnBatteryStateChanged | const FMobileBatteryState&, BatteryState | Broadcast whenever the OS reports a battery change. User Guide: https://twikiastudios.com/products/mobileoscore/ |
+| UMobileOSCoreSubsystem | OnNotificationPermissionResult | bool, bGranted | Broadcast after a notification permission request completes. |
+| UMobileOSCoreSubsystem | OnExactAlarmPermissionResult | bool, bGranted | Broadcast after returning from the exact-alarm settings page. |
+| UMobileOSCoreSubsystem | OnDeepLinkReceived | const FMobileDeepLinkPayload&, DeepLinkPayload | Broadcast for a warm deep link, a notification tap, or a consumed cold-start link. |
+| UMobileOSCoreSubsystem | OnAlertButtonClicked | int32, ButtonIndex | Broadcast with the button index from the native alert dialog. |
+| UMobileOSCoreSubsystem | OnBatteryStateChanged | const FMobileBatteryState&, BatteryState | Broadcast whenever the OS reports a battery change. |
 
 ## Structs
 
