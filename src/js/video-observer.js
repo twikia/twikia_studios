@@ -30,67 +30,6 @@ function disableCaptions(player) {
     } catch (e) {}
 }
 
-function createYouTubePlayer(iframe) {
-    if (youtubePlayers[iframe.id]) return;
-
-    // Ensure lazy-loaded iframes start loading before attaching YT.Player handshake
-    if (iframe.hasAttribute('loading')) {
-        iframe.removeAttribute('loading');
-    }
-
-    const src = iframe.src || '';
-    const hasControlsDisabled = src.includes('controls=0');
-    const state = {
-        ready: false,
-        firstPlayAt: 0,
-        clearedInitialPlay: false
-    };
-    youtubePlayerStates[iframe.id] = state;
-
-    const player = new YT.Player(iframe.id, {
-        events: {
-            'onReady': function (event) {
-                state.ready = true;
-                if (src.includes('mute=1') && typeof event.target.mute === 'function') {
-                    event.target.mute();
-                }
-                disableCaptions(event.target);
-                if (typeof event.target.setLoop === 'function') {
-                    event.target.setLoop(true);
-                }
-                if (visibleYouTubeIframes.has(iframe.id) && typeof event.target.playVideo === 'function') {
-                    event.target.playVideo();
-                }
-            },
-            'onApiChange': function (event) {
-                // Keep captions off at all times on non-interactive videos, and during startup on interactive ones
-                if (hasControlsDisabled || !state.firstPlayAt || (Date.now() - state.firstPlayAt) < 3000) {
-                    disableCaptions(event.target);
-                }
-            },
-            'onStateChange': function (event) {
-                if (event.data === YT.PlayerState.BUFFERING) {
-                    if (hasControlsDisabled || !state.clearedInitialPlay) {
-                        disableCaptions(event.target);
-                    }
-                } else if (event.data === YT.PlayerState.PLAYING) {
-                    if (!state.firstPlayAt) {
-                        state.firstPlayAt = Date.now();
-                    }
-                    if (hasControlsDisabled || !state.clearedInitialPlay) {
-                        state.clearedInitialPlay = true;
-                        disableCaptions(event.target);
-                    }
-                } else if (event.data === YT.PlayerState.ENDED) {
-                    event.target.playVideo();
-                }
-            }
-        }
-    });
-
-    youtubePlayers[iframe.id] = player;
-}
-
 window.onYouTubeIframeAPIReady = function () {
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', initializeYouTubePlayers, { once: true });
@@ -101,21 +40,102 @@ window.onYouTubeIframeAPIReady = function () {
 
 function initializeYouTubePlayers() {
     const youtubeIframes = document.querySelectorAll('iframe[src*="youtube.com"]');
+    const origin = window.location.origin;
+    const hasHttpOrigin = origin && origin.startsWith('http');
 
-    const preloadObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                createYouTubePlayer(entry.target);
-                preloadObserver.unobserve(entry.target);
+    youtubeIframes.forEach((iframe, index) => {
+        if (!iframe.id) {
+            iframe.id = `youtube-player-${index}`;
+        }
+
+        if (iframe.hasAttribute('loading')) {
+            iframe.removeAttribute('loading');
+        }
+
+        let src = iframe.src || '';
+        let updateSrc = false;
+
+        if (!src.includes('enablejsapi=1')) {
+            src += (src.includes('?') ? '&' : '?') + 'enablejsapi=1';
+            updateSrc = true;
+        }
+
+        if (hasHttpOrigin && !src.includes('origin=')) {
+            src += (src.includes('?') ? '&' : '?') + 'origin=' + encodeURIComponent(origin);
+            updateSrc = true;
+        }
+
+        if (updateSrc) {
+            iframe.src = src;
+        }
+
+        const hasControlsDisabled = src.includes('controls=0');
+        const state = {
+            ready: false,
+            firstPlayAt: 0,
+            clearedInitialPlay: false
+        };
+        youtubePlayerStates[iframe.id] = state;
+
+        const player = new YT.Player(iframe.id, {
+            events: {
+                'onReady': function (event) {
+                    state.ready = true;
+                    if (src.includes('mute=1')) {
+                        if (typeof event.target.setVolume === 'function') {
+                            event.target.setVolume(100);
+                        }
+                        if (typeof event.target.mute === 'function') {
+                            event.target.mute();
+                        }
+                    }
+                    disableCaptions(event.target);
+                    if (typeof event.target.setLoop === 'function') {
+                        event.target.setLoop(true);
+                    }
+                    if (visibleYouTubeIframes.has(iframe.id) && typeof event.target.playVideo === 'function') {
+                        event.target.playVideo();
+                    }
+                },
+                'onApiChange': function (event) {
+                    if (hasControlsDisabled || !state.firstPlayAt || (Date.now() - state.firstPlayAt) < 3000) {
+                        disableCaptions(event.target);
+                    }
+                },
+                'onStateChange': function (event) {
+                    if (event.data === YT.PlayerState.BUFFERING) {
+                        if (hasControlsDisabled || !state.clearedInitialPlay) {
+                            disableCaptions(event.target);
+                        }
+                    } else if (event.data === YT.PlayerState.PLAYING) {
+                        if (!state.firstPlayAt) {
+                            state.firstPlayAt = Date.now();
+                        }
+                        if (hasControlsDisabled || !state.clearedInitialPlay) {
+                            state.clearedInitialPlay = true;
+                            disableCaptions(event.target);
+                        }
+                    } else if (event.data === YT.PlayerState.ENDED) {
+                        event.target.playVideo();
+                    }
+                }
             }
         });
-    }, {
-        root: null,
-        rootMargin: '600px 0px',
-        threshold: 0
+
+        youtubePlayers[iframe.id] = player;
     });
 
-    const visibilityObserver = new IntersectionObserver((entries) => {
+    observeYouTubePlayers();
+}
+
+function observeYouTubePlayers() {
+    const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.45
+    };
+
+    const handleYouTubeIntersection = (entries) => {
         entries.forEach(entry => {
             const iframe = entry.target;
             const player = youtubePlayers[iframe.id];
@@ -123,9 +143,7 @@ function initializeYouTubePlayers() {
 
             if (entry.isIntersecting) {
                 visibleYouTubeIframes.add(iframe.id);
-                if (!player) {
-                    createYouTubePlayer(iframe);
-                } else if (state && state.ready && typeof player.playVideo === 'function') {
+                if (player && state && state.ready && typeof player.playVideo === 'function') {
                     player.playVideo();
                 }
             } else {
@@ -135,24 +153,15 @@ function initializeYouTubePlayers() {
                 }
             }
         });
-    }, {
-        root: null,
-        rootMargin: '0px',
-        threshold: 0.45
-    });
+    };
 
-    youtubeIframes.forEach((iframe, index) => {
-        if (!iframe.id) {
-            iframe.id = `youtube-player-${index}`;
+    const youtubeObserver = new IntersectionObserver(handleYouTubeIntersection, observerOptions);
+
+    Object.keys(youtubePlayers).forEach(playerId => {
+        const iframe = document.getElementById(playerId);
+        if (iframe) {
+            youtubeObserver.observe(iframe);
         }
-
-        if (!iframe.hasAttribute('loading')) {
-            createYouTubePlayer(iframe);
-        } else {
-            preloadObserver.observe(iframe);
-        }
-
-        visibilityObserver.observe(iframe);
     });
 }
 
