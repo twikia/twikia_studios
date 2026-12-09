@@ -805,6 +805,12 @@
     letter-spacing: -0.02em;
 }
 
+.videos .container {
+    width: 100%;
+    max-width: 1360px;
+    padding: 0 16px;
+}
+
 .videos-content {
     max-width: 1200px;
     margin: 0 auto;
@@ -823,6 +829,7 @@
 
 /* Video section layout classes */
 .videos-top {
+    width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -845,7 +852,7 @@
 
 .video-wrapper {
     width: 100%;
-    max-width: 1000px;
+    max-width: 1320px;
     aspect-ratio: 16 / 9;
     position: relative;
 }
@@ -857,7 +864,6 @@
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
     background: #000;
     display: block;
-    pointer-events: none;
 }
 
 .video-iframe-center {
@@ -869,7 +875,6 @@
     /* Increased from default */
     height: 600px;
     /* Increased from default */
-    pointer-events: none;
 }
 
 .videos-middle {
@@ -1490,7 +1495,6 @@
     }
 
     .socials .container,
-    .videos .container,
     .play .container,
     .contact .container {
         width: 100%;
@@ -1499,6 +1503,12 @@
         /* Remove max-width constraints */
         padding: 0 20px;
         /* Keep container padding */
+    }
+
+    .videos .container {
+        width: 100%;
+        max-width: none;
+        padding: 0 10px;
     }
 
     .about .container {
@@ -1563,7 +1573,7 @@
 
     .videos .video-wrapper {
         width: 100%;
-        max-width: 800px;
+        max-width: 100%;
         display: flex;
         justify-content: center;
     }
