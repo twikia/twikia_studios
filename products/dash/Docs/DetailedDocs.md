@@ -1,6 +1,6 @@
 # Dash (v1.2.1) - Detailed API Reference
 
-By **Twikia Studios** · UE 5.5 - 5.8 · Tested Platform: `Win64` · Single-Player Only (Not Network Replicated)
+By **Twikia Studios** · UE 5.5 - 5.8 · Tested Platforms: `Win64`, `Mac`, `IOS`, `Linux`, `Android` (UE 5.8) · Single-Player Only (Not Network Replicated)
 
 ## Dependencies & Module Setup
 
@@ -10,7 +10,7 @@ By **Twikia Studios** · UE 5.5 - 5.8 · Tested Platform: `Win64` · Single-Play
 
 ## Nice to Knows
 
-- **2-Second Enhanced Input Binding Window** (`UDashBaseComponent`): All Dash components retry Enhanced Input binding for up to 2 seconds after `BeginPlay` if the pawn is not yet locally possessed. For delayed possession, call `RetryInputBinding()` or wire `TryAirDash`, `TryForwardDash`, and `TryBackDash` directly.
+- **2-Second Enhanced Input Binding Window** (`UDashBaseComponent`): All Dash components retry Enhanced Input binding for up to 2 seconds after `BeginPlay` if the pawn is not yet locally possessed. For delayed possession, ensure possession completes within the 2-second window or wire `TryAirDash`, `TryForwardDash`, `TryBackDash`, and `TryJump` directly from your controller/character.
 - **Ground Dodge & Velocity Override** (`UAirDashComponent`): Set `bAllowOnGround = true` in Details to turn `UAirDashComponent` into an 8-way ground dodge. `bOverrideVelocity` (default `true`) snaps horizontal velocity onto the dash vector instead of fighting existing momentum.
 - **Dash I-Frames & Direction Overrides** (`UDashBaseComponent`): Enable `bInvulnerableDuringDash` and query `IsInvulnerable()` in your damage handler to grant dash i-frames cleanly. Always pair `SetMoveInputOverride` / `SetViewDirectionOverride` with `ClearMoveInputOverride()` / `ClearViewDirectionOverride()` when AI or custom controllers release control.
 - **Knockback Filtering & Optional Damage** (`UForwardDashComponent`): Use `bKnockbackPawnsOnly`, `KnockbackIgnoreTag`, and `KnockbackIgnoreClasses` to prevent pushing allies or destructible props, and bind `OnForwardDashHit` for impact audio/VFX or `KnockbackDamage`.
@@ -22,11 +22,11 @@ By **Twikia Studios** · UE 5.5 - 5.8 · Tested Platform: `Win64` · Single-Play
 
 Dash is built from five standalone, self-sustaining UActorComponents with zero central manager and no MovementSuite selector: UAirDashComponent (airborne directional burst with landing-reset cap), UForwardDashComponent (ground/air forward dash with optional Pawn and PhysicsBody knockback overlap), UBackDashComponent (ground/air inverse-view evade), UAirJumpComponent (ground jump plus tunable double/multi-jump), and UDashCameraFXComponent (additive camera FX).
 
-UAirDashComponent, UForwardDashComponent, and UBackDashComponent share UDashBaseComponent for cooldown timers, deferred Enhanced Input registration (FDashInputBinding), direction resolution, and Camera FX dispatch. Assign InputAction in Details for zero-graph dash binding, or leave InputAction unset and call TryAirDash / TryForwardDash / TryBackDash directly; UAirJumpComponent is wired through your Character's IA_Jump event to TryJump and StopJump.
+UAirDashComponent, UForwardDashComponent, and UBackDashComponent share UDashBaseComponent for cooldown timers, deferred Enhanced Input registration (FDashInputBinding), direction resolution, and Camera FX dispatch. Assign InputAction in Details for zero-graph dash binding, or leave InputAction unset and call TryAirDash / TryForwardDash / TryBackDash directly; UAirJumpComponent supports the same optional InputAction / InputMappingContext auto-binding or direct Character IA_Jump calls to TryJump and StopJump.
 
 ### Additive Camera FX & Contracts
 
-UDashCameraFXComponent registers a transient UDashCameraModifier on the player's APlayerCameraManager so built-in AirDash, ForwardDash, and BackDash layers plus custom SetCameraFXLayer offsets blend smoothly in FOV, camera-local location, rotation, and spring-arm length without mutating the CameraComponent.
+UDashCameraFXComponent registers a transient UDashCameraModifier on the player's APlayerCameraManager so built-in AirDash, ForwardDash, BackDash, and AirJump layers plus custom SetCameraFXLayer offsets blend smoothly in FOV, camera-local location, rotation, and spring-arm length without mutating the CameraComponent.
 
 Custom pawns, vehicles, and AI can implement IDashCharacterContract (GetDashMoveInput, GetDashViewDirection) and IDashListener (OnDashStarted, OnDashEnded), or call SetMoveInputOverride / SetViewDirectionOverride without subclassing.
 
@@ -100,8 +100,6 @@ Custom pawns, vehicles, and AI can implement IDashCharacterContract (GetDashMove
 | UDashCameraFXComponent | bEnabled | bool | Dash\|CameraFX | true | Enables or disables additive camera modifier application (default true). |
 | UDashCameraFXComponent | TargetSpringArm | FComponentReference | Dash\|CameraFX | - | Optional SpringArm picker used for view-target resolution; leave empty to auto-discover the first SpringArm on the owner. |
 | UDashCameraFXComponent | TargetCamera | FComponentReference | Dash\|CameraFX | - | Optional Camera picker used for view-target matching and FOV readback; leave empty to auto-discover on BeginPlay. |
-| UDashCameraFXComponent | SpringArm | TWeakObjectPtr<USpringArmComponent> | General | - | Configures spring arm. |
-| UDashCameraFXComponent | Camera | TWeakObjectPtr<UCameraComponent> | General | - | Configures camera. |
 | UForwardDashComponent | DashStrength | float | Dash\|ForwardDash | 2200.0f | Launch speed in cm/s applied along the resolved view direction (default 2200 cm/s). |
 | UForwardDashComponent | DampStrength | float | Dash\|ForwardDash | 0.3f | Existing velocity retention multiplier applied immediately before launching (0.0 = clear momentum, 1.0 = keep full momentum, default 0.3). |
 | UForwardDashComponent | ConeRadius | float | Dash\|ForwardDash | 250.0f | Sphere overlap radius in cm centered at Location + Dir * (ConeReach * 0.5) for forward knockback (default 250 cm). |
@@ -192,12 +190,12 @@ Custom pawns, vehicles, and AI can implement IDashCharacterContract (GetDashMove
 
 ## Blueprint & C++ Interfaces
 
-| Interface | Method | Specifiers | Inputs / Outputs | Functionality |
-| --- | --- | --- | --- | --- |
-| IDashCharacterContract | GetDashMoveInput | BlueprintCallable, BlueprintNativeEvent | Return: FVector2D | Horizontal move input (X = right, Y = forward) used by AirDash when no CharacterMovement input vector is active. |
-| IDashCharacterContract | GetDashViewDirection | BlueprintCallable, BlueprintNativeEvent | Return: FVector | World view direction used by ForwardDash and BackDash; zero falls back to Controller control rotation or actor forward. |
-| IDashListener | OnDashStarted | BlueprintCallable, BlueprintNativeEvent | In: FName DashId | Called when a dash or air jump starts (DashId is AirDash, ForwardDash, BackDash, AirJump, or a custom DashId). |
-| IDashListener | OnDashEnded | BlueprintCallable, BlueprintNativeEvent | In: FName DashId | Called when a dash or air jump finishes (DashId is AirDash, ForwardDash, BackDash, AirJump, or a custom DashId). |
+| Interface | Header | Method | Specifiers | Inputs / Outputs | Functionality |
+| --- | --- | --- | --- | --- | --- |
+| IDashCharacterContract | DashContract.h | GetDashMoveInput | BlueprintCallable, BlueprintNativeEvent | Return: FVector2D | Horizontal move input (X = right, Y = forward) used by AirDash when no CharacterMovement input vector is active. |
+| IDashCharacterContract | DashContract.h | GetDashViewDirection | BlueprintCallable, BlueprintNativeEvent | Return: FVector | World view direction used by ForwardDash and BackDash; zero falls back to Controller control rotation or actor forward. |
+| IDashListener | DashContract.h | OnDashStarted | BlueprintCallable, BlueprintNativeEvent | In: FName DashId | Called when a dash or air jump starts (DashId is AirDash, ForwardDash, BackDash, AirJump, or a custom DashId). |
+| IDashListener | DashContract.h | OnDashEnded | BlueprintCallable, BlueprintNativeEvent | In: FName DashId | Called when a dash or air jump finishes (DashId is AirDash, ForwardDash, BackDash, AirJump, or a custom DashId). |
 
 ## Structs
 
