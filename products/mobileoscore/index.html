@@ -10,7 +10,7 @@
   </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mobile OS Core - User Guide</title>
+  <title>MobileOSCore v1.1.0 - User Guide</title>
   <style>
 :root {
   --bg: #0f141a;
@@ -523,11 +523,11 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
     <div class="title-row">
       <img class="brand-icon-lg" src="Docs/Images/twikia-studios-logo.png" alt="Twikia Studios" />
       <div>
-        <h1>Mobile OS Core - User Guide</h1>
-        <p class="byline">By <strong>Twikia Studios</strong> &middot; UE Plugin &middot; &copy; 2026 Twikia Studios</p>
+        <h1>MobileOSCore (v1.1.0) - User Guide</h1>
+        <p class="byline">By <strong>Twikia Studios</strong> &middot; UE 5.5 - 5.8 &middot; &copy; 2026 Twikia Studios</p>
       </div>
     </div>
-    <p class="pitch">Unreal Engine plugin for native mobile OS features: notifications, launcher badges, deep links, share sheets, and battery telemetry. For Android/iOS projects that need platform APIs from Blueprints or C++.</p>
+    <p class="pitch">Blueprint and C++ friendly native Android notifications, deep links, OS dialogs, and battery telemetry tunable across C++, Blueprints, and the Details panel.</p>
     
 
     <div class="toc">
@@ -648,8 +648,8 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
       <div class="grid" id="api-grid">
 <div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Plugin Dependency</span></div><h3>Required Engine Plugin: AndroidPermission</h3><p>Declared enabled alongside <code>MobileOSCore</code> for Android runtime permissions.</p></div>
 <div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">UE Module Dependencies</span></div><h3>Runtime Module: MobileOSCore</h3><p><code>PublicDependencyModuleNames</code>: <code>Core</code>, <code>CoreUObject</code>, <code>Engine</code> (Private on Android: <code>Launch</code>, <code>ApplicationCore</code>, <code>AndroidPermission</code>).</p></div>
-<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Runtime Scope</span></div><h3>Development Platforms</h3><p>Windows editor development (<code>Win64</code>).</p></div>
-<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Runtime Scope</span></div><h3>Target Platforms &amp; Safe Stubs</h3><p>Intended shipped runtime: Android (<code>MinSDK &gt;= 26</code>, <code>16 KB</code> ELF aligned). Win64 Editor and iOS use non-crashing safe stubs so Blueprints compile in PIE without platform guards.</p></div>
+<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Runtime Scope</span></div><h3>Development Platforms</h3><p>Windows and Mac editor development (<code>Win64</code>, <code>Mac</code>; iOS packaging verified from Mac).</p></div>
+<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Runtime Scope</span></div><h3>Target Platforms &amp; PIE Stubs</h3><p>Shipped Fab targets: iOS and Android (<code>IOS</code>, <code>Android</code>; Android <code>MinSDK &gt;= 26</code>, <code>16 KB</code> ELF aligned). <code>Win64</code> safe stubs support editor PIE iteration (not Fab Target platforms).</p></div>
 <div class="card medium api-card" data-api-cat="nice-to-knows"><div class="api-card-head"><span class="api-tag tag-arch">Nice to Know</span><span class="api-owner">UMobileOSCoreSubsystem</span></div><h3>Android 13+ Notifications &amp; 12+ Exact Alarms</h3><p><code>RequestNotificationPermission()</code> handles Android 13+ <code>POST_NOTIFICATIONS</code>, while <code>CanScheduleExactAlarms()</code> / <code>OpenExactAlarmPermissionSettings()</code> handle Android 12+ exact alarms separately with automatic inexact fallback.</p></div>
 <div class="card medium api-card" data-api-cat="nice-to-knows"><div class="api-card-head"><span class="api-tag tag-arch">Nice to Know</span><span class="api-owner">UMobileOSCoreSubsystem</span></div><h3>Cold-Start Deep Link Consumption</h3><p>Cold-start launch URIs are buffered before your UI opens and returned once by <code>ConsumeColdStartDeepLink()</code> (or broadcast via <code>OnDeepLinkReceived</code>), so call it after your HUD/menu binds its listener.</p></div>
 <div class="card medium api-card" data-api-cat="nice-to-knows"><div class="api-card-head"><span class="api-tag tag-arch">Nice to Know</span><span class="api-owner">UMobileOSCoreSubsystem</span></div><h3>Safe Desktop &amp; PIE Stubs + mosc.* Commands</h3><p>Every Blueprint node and C++ method runs safe no-op stubs on Win64/Editor without needing <code>#if PLATFORM_ANDROID</code> guards, and <code>MobileOSCoreDemo</code> exposes <code>mosc.*</code> console commands to exercise every flow.</p></div>

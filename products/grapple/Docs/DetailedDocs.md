@@ -1,6 +1,6 @@
 # Grapple (v1.6.1) - Detailed API Reference
 
-By **Twikia Studios** · UE 5.5 - 5.8 · Development & Target: Windows, Mac, Linux · Single-Player Only (Not Network Replicated)
+By **Twikia Studios** · UE 5.5 - 5.8 · Development: Windows, Mac, Linux · Target: Windows, Mac, Linux, iOS, Android · Single-Player Only (Not Network Replicated)
 
 ## Dependencies & Module Setup
 

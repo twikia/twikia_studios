@@ -10,7 +10,7 @@
   </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wall Run - User Guide</title>
+  <title>WallRun v1.6.2 - User Guide</title>
   <style>
 :root {
   --bg: #0f141a;
@@ -523,11 +523,11 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
     <div class="title-row">
       <img class="brand-icon-lg" src="Docs/Images/twikia-studios-logo.png" alt="Twikia Studios" />
       <div>
-        <h1>Wall Run - User Guide</h1>
-        <p class="byline">By <strong>Twikia Studios</strong> &middot; UE Game system &middot; &copy; 2026 Twikia Studios</p>
+        <h1>WallRun (v1.6.2) - User Guide</h1>
+        <p class="byline">By <strong>Twikia Studios</strong> &middot; UE 5.5 - 5.8 &middot; &copy; 2026 Twikia Studios</p>
       </div>
     </div>
-    <p class="pitch">First-person wall running for Unreal Engine parkour characters. Attach to walls, leap off directionally, and use camera tilt/FOV feedback. Tunable in Blueprints and C++.</p>
+    <p class="pitch">Simple Wall Run System gives your character a tuned, tested wall-running foundation in minutes: catch walls, run them, and leap off in any steered direction with smooth camera FX. Customize every part of the feel and behavior, with nearly all aspects easily tunable in Blueprints &amp; C++.</p>
     
 
     <div class="toc">
@@ -668,7 +668,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
 <div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Plugin Dependency</span></div><h3>Required Engine Plugin: EnhancedInput</h3><p>Declared enabled in <code>WallRun.uplugin</code>. No Niagara or third-party plugins are required.</p></div>
 <div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">UE Module Dependencies</span></div><h3>Runtime Module: WallRunRuntime</h3><p><code>PublicDependencyModuleNames</code>: <code>Core</code>, <code>CoreUObject</code>, <code>Engine</code>, <code>InputCore</code>, <code>EnhancedInput</code>, <code>UMG</code>, <code>Slate</code>, <code>SlateCore</code>.</p></div>
 <div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Runtime Scope</span></div><h3>Development Platforms</h3><p>Windows, Mac, and Linux editor development (<code>Win64</code>, <code>Mac</code>, <code>Linux</code>).</p></div>
-<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Runtime Scope</span></div><h3>Target Platforms &amp; Replication</h3><p>Windows, Mac, and Linux (<code>PlatformAllowList: ["Win64", "Mac", "Linux"]</code>). Single-player only (not network replicated; binds on <code>IsLocalController()</code>).</p></div>
+<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Runtime Scope</span></div><h3>Target Platforms &amp; Replication</h3><p>Windows, Mac, Linux, iOS, and Android (<code>PlatformAllowList: ["Win64", "Mac", "IOS", "Linux", "Android"]</code>). Single-player only (not network replicated; binds on <code>IsLocalController()</code>).</p></div>
 <div class="card medium api-card" data-api-cat="nice-to-knows"><div class="api-card-head"><span class="api-tag tag-arch">Nice to Know</span><span class="api-owner">UWallRunComponent</span></div><h3>2-Second Input Binding Window</h3><p><code>UWallRunComponent</code> retries Enhanced Input binding for up to 2 seconds after <code>BeginPlay</code> when a pawn is not yet locally possessed, then stops and fires <code>OnInputBindingTimedOut</code>. For delayed possession (&gt; 2s after <code>BeginPlay</code>), call <code>RetryInputBinding()</code> from <code>OnPossessed</code> or your possession handler to start a fresh 2-second bind window.</p></div>
 <div class="card medium api-card" data-api-cat="architecture"><div class="api-card-head"><span class="api-tag tag-arch">Architecture</span></div><h3>Architecture &amp; Core Systems</h3><p>WallRun provides UWallRunComponent for wall detection, along-wall velocity projection, corner-angle transitions, vertical velocity dampening, cooldown management, and directional wall jumps, paired with UWallRunCameraFXComponent for smooth camera roll tilt and FOV widening.</p><p>Entry supports two modes: automatic airborne wall detection (bAutoDetectWalls = true) or hold-to-wall-run via IA_WallRun. Wall jumping can be triggered automatically via IA_WallJump or manually through TryWallJump(). When assigning IA_WallRun or IA_WallJump on the component, InputMappingContext is optional if your character or PlayerController already registers an Enhanced Input Mapping Context containing those actions.</p></div>
 <div class="card medium api-card" data-api-cat="architecture"><div class="api-card-head"><span class="api-tag tag-arch">Architecture</span></div><h3>Wall Jump Launch Math &amp; Contracts</h3><p>ComputeWallJumpVelocity blends WallPushOffForce along the wall normal, WallUpForce vertically, and ForwardMaintainFactor along the player&#x27;s directional input, scaled proportionally to the character&#x27;s JumpZVelocity relative to JumpHeight. Optional inward/outward push scaling and inward velocity stripping prevent awkward wall-clipping or weak hops.</p><p>Implement IWallRunCharacterContract (custom 2D movement input and wall-jump eligibility) or IWallRunListener (wall-run enter, exit, and launch callbacks) by including #include &quot;WallRun/WallRunContract.h&quot;.</p></div>

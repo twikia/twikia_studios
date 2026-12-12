@@ -1,6 +1,6 @@
 # Mobile OS Core (v1.1.0) - Detailed API Reference
 
-By **Twikia Studios** · UE 5.5 - 5.8 · Development: Windows · Target: Android (intended runtime) with Win64/iOS Editor safe stubs
+By **Twikia Studios** · UE 5.5 - 5.8 · Development: Windows, Mac · Target: iOS, Android · Mobile Retention & Native OS UX
 
 ## Dependencies & Module Setup
 

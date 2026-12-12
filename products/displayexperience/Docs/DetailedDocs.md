@@ -1,6 +1,6 @@
 # DisplayExperience (v1.0.1) - Detailed API Reference
 
-By **Twikia Studios** · UE 5.5 - 5.8 · Development & Target: Windows, Mac, Linux · Local Settings & CommonUI Subsystem
+By **Twikia Studios** · UE 5.5 - 5.8 · Development: Windows, Mac, Linux · Target: Windows, Mac, Linux, iOS, Android · Local Settings & CommonUI Subsystem
 
 ## Dependencies & Module Setup
 

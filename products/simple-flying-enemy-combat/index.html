@@ -10,7 +10,7 @@
   </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Flying Enemy Combat - User Guide</title>
+  <title>SimpleFlyingEnemyCombat v1.1.2 - User Guide</title>
   <style>
 :root {
   --bg: #0f141a;
@@ -523,11 +523,11 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
     <div class="title-row">
       <img class="brand-icon-lg" src="Docs/Images/twikia-studios-logo.png" alt="Twikia Studios" />
       <div>
-        <h1>Flying Enemy Combat - User Guide</h1>
-        <p class="byline">By <strong>Twikia Studios</strong> &middot; UE Game system &middot; &copy; 2026 Twikia Studios</p>
+        <h1>SimpleFlyingEnemyCombat (v1.1.2) - User Guide</h1>
+        <p class="byline">By <strong>Twikia Studios</strong> &middot; UE 5.5 - 5.8 &middot; &copy; 2026 Twikia Studios</p>
       </div>
     </div>
-    <p class="pitch">Flying enemy AI pack for Unreal Engine combat prototypes. Six archetypes with projectiles, hit-flash, health bars, and damage popups. Works through standard Unreal damage or the combat interface.</p>
+    <p class="pitch">Simple Flying Enemy Combat ships six stylized flying enemy archetypes plus a full damage, gun, and health Blueprint and C++ stack that works with any character through Unreal standard damage or the combat interface.</p>
     
 
     <div class="toc">
@@ -663,7 +663,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
 <div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Plugin Dependency</span></div><h3>Required Engine Plugins: EnhancedInput, Niagara</h3><p>Declared enabled in <code>SimpleFlyingEnemyCombat.uplugin</code>.</p></div>
 <div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">UE Module Dependencies</span></div><h3>Runtime Module: SimpleFlyingEnemyCombatRuntime</h3><p><code>PublicDependencyModuleNames</code>: <code>Core</code>, <code>CoreUObject</code>, <code>Engine</code>, <code>InputCore</code>, <code>EnhancedInput</code>, <code>UMG</code>, <code>Niagara</code>, <code>GameplayTags</code>.</p></div>
 <div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Runtime Scope</span></div><h3>Development Platforms</h3><p>Windows, Mac, and Linux editor development (<code>Win64</code>, <code>Mac</code>, <code>Linux</code>).</p></div>
-<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Runtime Scope</span></div><h3>Target Platforms &amp; Replication</h3><p>Windows, Mac, and Linux (<code>PlatformAllowList: ["Win64", "Mac", "Linux"]</code>). Win64 and Linux automation passed; Mac packaging and headless editor smoke passed; Mac gameplay automation has not run. Single-player only.</p></div>
+<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Runtime Scope</span></div><h3>Target Platforms &amp; Replication</h3><p>Windows, Mac, Linux, iOS, and Android (<code>PlatformAllowList: ["Win64", "Mac", "IOS", "Linux", "Android"]</code>). Single-player only (not network replicated).</p></div>
 <div class="card medium api-card" data-api-cat="nice-to-knows"><div class="api-card-head"><span class="api-tag tag-arch">Nice to Know</span><span class="api-owner">UHealthComponent / ICombatTarget</span></div><h3>Unreal Damage Fallback Bridge</h3><p>When <code>bUseUnrealDamageFallback</code> is enabled in <code>UCombatSettings</code> (or <code>bBindOwnerAnyDamage</code> is true on <code>UHealthComponent</code>), enemies automatically hurt any standard UE Character via <code>ApplyPointDamage</code> without implementing <code>ICombatTarget</code>.</p></div>
 <div class="card medium api-card" data-api-cat="nice-to-knows"><div class="api-card-head"><span class="api-tag tag-arch">Nice to Know</span><span class="api-owner">AFlyingEnemyPawn</span></div><h3>Default State Machine Map</h3><p>In v1.1.0, archetypes populate a default <code>StateMachineMap</code> automatically if no <code>DA_Enemy_*</code> asset is assigned, while DataAssets (<code>UEnemyCombatDataAsset</code>, <code>UGunDataAsset</code>, <code>UEnemyDifficultyPreset</code>) override timings cleanly.</p></div>
 <div class="card medium api-card" data-api-cat="nice-to-knows"><div class="api-card-head"><span class="api-tag tag-arch">Nice to Know</span><span class="api-owner">AFlyingEnemyPawn</span></div><h3>Line-of-Sight Firing Gate</h3><p><code>bRequireLineOfSight</code> defaults to <code>true</code> in v1.1.0 so gunners and stalkers stop firing when geometry blocks <code>LineOfSightChannel</code> (<code>Visibility</code> by default).</p></div>

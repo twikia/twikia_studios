@@ -10,7 +10,7 @@
   </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GeoLocation - User Guide</title>
+  <title>GeoLocation v1.2.0 - User Guide</title>
   <style>
 :root {
   --bg: #0f141a;
@@ -523,11 +523,11 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
     <div class="title-row">
       <img class="brand-icon-lg" src="Docs/Images/twikia-studios-logo.png" alt="Twikia Studios" />
       <div>
-        <h1>GeoLocation - User Guide</h1>
-        <p class="byline">By <strong>Twikia Studios</strong> &middot; UE Plugin &middot; &copy; 2026 Twikia Studios</p>
+        <h1>GeoLocation (v1.2.0) - User Guide</h1>
+        <p class="byline">By <strong>Twikia Studios</strong> &middot; UE 5.5 - 5.8 &middot; &copy; 2026 Twikia Studios</p>
       </div>
     </div>
-    <p class="pitch">Unreal Engine plugin for mobile GPS tracking and circular geofencing. Background location updates and advisory spoof-risk scoring for Android/iOS location-based apps and games.</p>
+    <p class="pitch">Blueprint and C++ friendly real-world GPS tracking and geofencing with every setting tunable across C++, Blueprints, and the Details panel.</p>
     <div class="callout-warn"><strong>Coming Soon:</strong> This plugin is coming soon to Fab. Documentation and APIs may receive final polish prior to release.</div>
 
     <div class="toc">
@@ -642,7 +642,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
 <div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Plugin Dependency</span></div><h3>Required Engine Plugins: AndroidPermission</h3><p>Declared in <code>GeoLocation.uplugin</code> (Android builds) alongside native iOS <code>CoreLocation</code> linkage.</p></div>
 <div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">UE Module Dependencies</span></div><h3>Runtime Module: GeoLocationRuntime</h3><p><code>PublicDependencyModuleNames</code>: <code>Core</code>, <code>CoreUObject</code>, <code>Engine</code>, <code>GameplayTags</code> (Private: <code>Json</code>, <code>JsonUtilities</code>).</p></div>
 <div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Runtime Scope</span></div><h3>Development Platforms</h3><p>Windows and Mac editor development (<code>Win64</code>, <code>Mac</code>; iOS packaging verified from Mac).</p></div>
-<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Runtime Scope</span></div><h3>Target Platforms &amp; Simulation</h3><p>Shipped mobile runtimes: <code>Android</code> and <code>IOS</code>. Windows desktop PIE simulation via <code>SimulateFix</code> (not a shipped desktop product target).</p></div>
+<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Runtime Scope</span></div><h3>Target Platforms &amp; PIE Simulation</h3><p>Shipped Fab targets: iOS and Android (<code>IOS</code>, <code>Android</code>). <code>Win64</code> remains in <code>PlatformAllowList</code> for editor PIE <code>SimulateFix</code> only (not a Fab Target platform).</p></div>
 <div class="card medium api-card" data-api-cat="nice-to-knows"><div class="api-card-head"><span class="api-tag tag-arch">Nice to Know</span><span class="api-owner">UGeoLocationLibrary</span></div><h3>Desktop PIE Simulation via SimulateFix</h3><p>You do not need an Android or iOS device to test gameplay logic. Call <code>SimulateFix</code> in PIE or use <code>GeoLocationDemo</code> to inject synthetic WGS-84 coordinates and trigger geofences immediately on Win64.</p></div>
 <div class="card medium api-card" data-api-cat="nice-to-knows"><div class="api-card-head"><span class="api-tag tag-arch">Nice to Know</span><span class="api-owner">UGeoLocationSubsystem</span></div><h3>Android Permissions vs iOS Usage Strings</h3><p>Android 13+ requires runtime notification and location prompts (handled by <code>AndroidPermission</code>), whereas iOS requires <code>NSLocationWhenInUseUsageDescription</code> / <code>NSLocationAlwaysAndWhenInUseUsageDescription</code> in Project Settings.</p></div>
 <div class="card medium api-card" data-api-cat="nice-to-knows"><div class="api-card-head"><span class="api-tag tag-arch">Nice to Know</span><span class="api-owner">GeoMath::Assess</span></div><h3>Advisory Spoof-Risk Scoring</h3><p><code>FGeoRisk</code> computes an advisory <code>0..100</code> score and Gameplay Tags from speed, accuracy, mock-provider, and root signals so your game server or policy layer makes the final decision.</p></div>

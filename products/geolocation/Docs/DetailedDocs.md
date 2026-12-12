@@ -1,6 +1,6 @@
 # GeoLocation (v1.2.0) - Detailed API Reference
 
-By **Twikia Studios** · UE 5.5 - 5.8 · Development: Windows, Mac · Target: Windows (PIE simulation), Android, iOS · Single-Player / Client-Side
+By **Twikia Studios** · UE 5.5 - 5.8 · Development: Windows, Mac · Target: iOS, Android · Single-Player / Client-Side
 
 ## Dependencies & Module Setup
 
