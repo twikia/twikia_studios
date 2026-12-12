@@ -10,7 +10,7 @@
   </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MobileOSCore v1.0.0 - User Guide</title>
+  <title>MobileOSCore v1.1.0 - User Guide</title>
   <style>
 :root {
   --bg: #0f141a;
@@ -523,7 +523,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
     <div class="title-row">
       <img class="brand-icon-lg" src="Docs/Images/twikia-studios-logo.png" alt="Twikia Studios" />
       <div>
-        <h1>MobileOSCore (v1.0.0) - User Guide</h1>
+        <h1>MobileOSCore (v1.1.0) - User Guide</h1>
         <p class="byline">By <strong>Twikia Studios</strong> &middot; UE 5.5 - 5.8 &middot; &copy; 2026 Twikia Studios</p>
       </div>
     </div>
@@ -543,7 +543,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
     <div class="demo-highlight"><strong>No setup needed:</strong> Open <code>/MobileOSCore/Examples/Maps/MobileOSCoreDemo</code> and press <strong>Play (PIE)</strong>. All functionality will work out of the box in the demo for testing.</div>
     
     
-    <table><thead><tr><th>Console Command</th><th>Action</th></tr></thead><tbody><tr><td><code>mosc.perm / mosc.exact / mosc.settings</code></td><td>Request notification permissions, check exact-alarm capability, or open Android app/alarm settings</td></tr><tr><td><code>mosc.schedule / mosc.cancel / mosc.clear / mosc.badge</code></td><td>Schedule a local notification, cancel by ID/all, or clear notifications and launcher badges</td></tr><tr><td><code>mosc.consume / mosc.toast / mosc.alert / mosc.share</code></td><td>Consume cold-start deep link or trigger native Android toast, alert dialog, and share sheet</td></tr><tr><td><code>mosc.battery / mosc.thresholds</code></td><td>Read live battery charge/temperature telemetry or configure thermal/low-battery warning thresholds</td></tr></tbody></table>
+    <table><thead><tr><th>Console Command</th><th>Action</th></tr></thead><tbody><tr><td><code>mosc.perm / mosc.exact / mosc.settings</code></td><td>Request notification permissions, check exact-alarm capability, or open Android app/alarm settings</td></tr><tr><td><code>mosc.schedule / mosc.cancel / mosc.clear / mosc.badge</code></td><td>Schedule a local notification, cancel by ID/all, or clear notifications and launcher badges</td></tr><tr><td><code>mosc.consume / mosc.toast / mosc.alert / mosc.share</code></td><td>Consume cold-start deep link or trigger native Android toast, alert dialog, and share sheet</td></tr><tr><td><code>mosc.battery / mosc.thresholds</code></td><td>Read live battery charge/temperature telemetry or configure battery temperature and low-battery warning thresholds</td></tr></tbody></table>
     
 
     <h2 id="setup">2. Installation &amp; Character Setup (Blueprint &amp; C++)</h2>
@@ -569,7 +569,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
 
     <div class="boundary" id="end-setup">
       <h2>End of Setup</h2>
-      <p>Your mobile project now schedules reboot-safe reminders, handles deep links reliably from cold start, and reads thermal/battery state natively in Blueprint. Everything below explains native UI helpers, delegate hooks, Android manifest setup, and the full API reference.</p>
+      <p>Your mobile project now schedules reboot-safe reminders, handles deep links reliably from cold start, and reads battery temperature and charge natively in Blueprint. Everything below explains native UI helpers, delegate hooks, Android manifest setup, and the full API reference.</p>
     </div>
     
 
@@ -613,16 +613,20 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
 <div class="card small"><h3>ShowNativeAlertDialog / ShareSheet / Toast</h3><img src="Docs/Images/Nodes/node_trig_native_ui.png" alt="ShowNativeAlertDialog / ShareSheet / Toast" /><p>Invoke native Android UI dialogs, shares, and toasts safely.</p></div>
 <div class="card small"><h3>ConsumeColdStartDeepLink &amp; ParseURIQueryParameters</h3><img src="Docs/Images/Nodes/node_trig_deeplink_battery.png" alt="ConsumeColdStartDeepLink &amp; ParseURIQueryParameters" /><p>Decode deep-link parameters and inspect battery telemetry.</p></div>
 <div class="card small"><h3>Demo Console Commands (mosc.*)</h3><p>In <code>MobileOSCoreDemo</code>, test every subsystem flow directly from the UE console: <code>mosc.perm</code>, <code>mosc.exact</code>, <code>mosc.settings</code>, <code>mosc.schedule</code>, <code>mosc.cancel</code>, <code>mosc.cancelall</code>, <code>mosc.clear</code>, <code>mosc.badge</code>, <code>mosc.consume</code>, <code>mosc.toast</code>, <code>mosc.alert</code>, <code>mosc.share</code>, <code>mosc.battery</code>, <code>mosc.thresholds</code>.</p></div>
-<div class="card small"><h3>Optional Custom URI Scheme (Project Settings)</h3><p>Add this intent filter inside <strong>Project Settings -&gt; Platforms -&gt; Android -&gt; Extra Activity Settings</strong> to route custom <code>mygame://</code> links directly into your app:</p><pre><code><span class="tok-type">ExtraActivitySettings</span>=<span class="tok-str">&quot;&lt;intent-filter&gt;\n&lt;action android:name=\&quot;android.intent.action.VIEW\&quot;/&gt;\n&lt;category android:name=\&quot;android.intent.category.DEFAULT\&quot;/&gt;\n&lt;category android:name=\&quot;android.intent.category.BROWSABLE\&quot;/&gt;\n&lt;data android:scheme=\&quot;mygame\&quot;/&gt;\n&lt;/intent-filter&gt;&quot;</span></code></pre></div>
+<div class="card small"><h3>Optional Custom URI Scheme (Project Settings)</h3><p>Add this intent filter inside <strong>Project Settings -&gt; Platforms -&gt; Android -&gt; Extra Activity Settings</strong> to route custom <code>mygame://</code> links directly into your app:</p><pre><code><span class="tok-type">ExtraActivitySettings</span>=<span class="tok-str">&quot;&lt;intent-filter&gt;\n&lt;action android:name=&#39;android.intent.action.VIEW&#39;/&gt;\n&lt;category android:name=&#39;android.intent.category.DEFAULT&#39;/&gt;\n&lt;category android:name=&#39;android.intent.category.BROWSABLE&#39;/&gt;\n&lt;data android:scheme=&#39;mygame&#39;/&gt;\n&lt;/intent-filter&gt;&quot;</span></code></pre></div>
 </div>
 </div>
     </div>
     
 
     <h2 id="troubleshooting">4. Troubleshooting FAQ</h2>
+    <h3>Android notification permissions and exact alarms</h3>
+    <p>Request notification permission on Android 13 and later when the player enables reminders. Continue without notifications if they decline and offer a way to open the app's settings.</p>
+    <p>Schedule Local Notification uses inexact timing by default. For a time-critical reminder, enable <strong>Edit &gt; Project Settings &gt; Plugins &gt; Mobile OS Core &gt; Enable Exact Alarms</strong>, rebuild the Android package, and set <strong>Require Exact</strong> on the notification. Check <strong>Can Schedule Exact Alarms</strong> before opening Android's special alarm settings. When access is unavailable or revoked, delivery falls back to inexact timing.</p>
+    <p>Complete Data safety for the whole app and its SDKs. Verify the target API in Play Console and 16 KB compatibility for your final package. <a href="https://developer.android.com/develop/ui/views/notifications/notification-permission">Notification permission</a> · <a href="https://developer.android.com/develop/background-work/services/alarms">Exact alarms</a> · <a href="https://developer.android.com/guide/practices/page-sizes">16 KB page sizes</a></p>
     <p class="caption">Need help or want to report a bug? Ask directly in the <a href="https://discord.com/channels/1404270114395914301/1576331468744036492" target="_blank" rel="noopener noreferrer">Twikia Studios Discord Support Channel</a>.</p>
     <div class="faq-list">
-      <details class="faq-item"><summary>Win64 Editor PIE testing behavior</summary><p>On Win64 Editor and non-mobile targets, all methods execute safe no-op stubs so multi-platform Blueprints compile and run cleanly in PIE without <code>\1</code> guards.</p></details>
+      <details class="faq-item"><summary>Win64 Editor PIE testing behavior</summary><p>On Win64 Editor and non-mobile targets, all methods execute safe no-op stubs so multi-platform Blueprints compile and run cleanly in PIE without <code>PLATFORM_ANDROID</code> guards.</p></details>
     </div>
 
     <details class="changelog-dropdown" id="changelog">
@@ -648,7 +652,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
       <div class="grid" id="api-grid">
 <div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Plugin Dependency</span></div><h3>Required Engine Plugin: AndroidPermission</h3><p>Declared enabled alongside <code>MobileOSCore</code> for Android runtime permissions.</p></div>
 <div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">UE Module Dependencies</span></div><h3>Runtime Module: MobileOSCore</h3><p><code>PublicDependencyModuleNames</code>: <code>Core</code>, <code>CoreUObject</code>, <code>Engine</code> (Private on Android: <code>Launch</code>, <code>ApplicationCore</code>, <code>AndroidPermission</code>).</p></div>
-<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Runtime Scope</span></div><h3>Target Platforms &amp; Safe Stubs</h3><p>Android (<code>MinSDK &gt;= 26</code>, <code>16 KB</code> ELF aligned) plus non-crashing Win64/iOS safe stubs.</p></div>
+<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Runtime Scope</span></div><h3>Target Platforms &amp; Safe Stubs</h3><p>Android provides the native features. Windows PIE provides non-native stubs and deep-link parsing for development.</p></div>
 <div class="card medium api-card" data-api-cat="nice-to-knows"><div class="api-card-head"><span class="api-tag tag-arch">Nice to Know</span><span class="api-owner">UMobileOSCoreSubsystem</span></div><h3>Android 13+ Notifications &amp; 12+ Exact Alarms</h3><p><code>RequestNotificationPermission()</code> handles Android 13+ <code>POST_NOTIFICATIONS</code>, while <code>CanScheduleExactAlarms()</code> / <code>OpenExactAlarmPermissionSettings()</code> handle Android 12+ exact alarms separately with automatic inexact fallback.</p></div>
 <div class="card medium api-card" data-api-cat="nice-to-knows"><div class="api-card-head"><span class="api-tag tag-arch">Nice to Know</span><span class="api-owner">UMobileOSCoreSubsystem</span></div><h3>Cold-Start Deep Link Consumption</h3><p>Cold-start launch URIs are buffered before your UI opens and returned once by <code>ConsumeColdStartDeepLink()</code> (or broadcast via <code>OnDeepLinkReceived</code>), so call it after your HUD/menu binds its listener.</p></div>
 <div class="card medium api-card" data-api-cat="nice-to-knows"><div class="api-card-head"><span class="api-tag tag-arch">Nice to Know</span><span class="api-owner">UMobileOSCoreSubsystem</span></div><h3>Safe Desktop &amp; PIE Stubs + mosc.* Commands</h3><p>Every Blueprint node and C++ method runs safe no-op stubs on Win64/Editor without needing <code>#if PLATFORM_ANDROID</code> guards, and <code>MobileOSCoreDemo</code> exposes <code>mosc.*</code> console commands to exercise every flow.</p></div>
@@ -669,7 +673,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
 <div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UMobileOSCoreSubsystem</span></div><h3><code>CanScheduleExactAlarms</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintPure<br /><strong>I/O:</strong> Return: bool</p><p>Returns true when exact alarms are allowed (Android 12 and later may return false until granted in system settings).</p></div>
 <div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UMobileOSCoreSubsystem</span></div><h3><code>OpenExactAlarmPermissionSettings</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> None</p><p>Opens the OS system settings screen where the user can allow exact alarms for this app.</p></div>
 <div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UMobileOSCoreSubsystem</span></div><h3><code>OpenAppSystemSettings</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> None</p><p>Opens this app&#x27;s page in the OS application settings.</p></div>
-<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UMobileOSCoreSubsystem</span></div><h3><code>ScheduleLocalNotification</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: int32 NotificationId<br />In: const FString&amp; Title<br />In: const FString&amp; Body<br />In: const FString&amp; DeepLinkURI<br />In: int64 DelaySeconds<br />In: int32 BadgeCount = 1<br />In: bool bRequireExact = true</p><p>Schedules a reboot-persistent local notification with optional deep-link URI and badge count. DelaySeconds is clamped at 0; Title and Body are limited to 512 characters.</p></div>
+<div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UMobileOSCoreSubsystem</span></div><h3><code>ScheduleLocalNotification</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: int32 NotificationId<br />In: const FString&amp; Title<br />In: const FString&amp; Body<br />In: const FString&amp; DeepLinkURI<br />In: int64 DelaySeconds<br />In: int32 BadgeCount = 1<br />In: bool bRequireExact = false</p><p>Schedules a reboot-persistent local notification with optional deep-link URI and badge count. DelaySeconds is clamped at 0; Title and Body are limited to 512 characters.</p></div>
 <div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UMobileOSCoreSubsystem</span></div><h3><code>CancelLocalNotification</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> In: int32 NotificationId</p><p>Cancels a single scheduled local notification by its NotificationId.</p></div>
 <div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UMobileOSCoreSubsystem</span></div><h3><code>CancelAllLocalNotifications</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> None</p><p>Cancels every scheduled local notification registered by this app.</p></div>
 <div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UMobileOSCoreSubsystem</span></div><h3><code>ClearAllNotificationsAndBadges</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> None</p><p>Clears all active notifications from the shade and resets the launcher icon badge count.</p></div>
@@ -692,7 +696,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
     </div>
 
     <div class="footer">
-      <span class="footer-brand"><img class="brand-icon-sm" src="Docs/Images/twikia-studios-logo.png" alt="Twikia Studios" /><span>MobileOSCore v1.0.0 - Twikia Studios</span></span>
+      <span class="footer-brand"><img class="brand-icon-sm" src="Docs/Images/twikia-studios-logo.png" alt="Twikia Studios" /><span>MobileOSCore v1.1.0 - Twikia Studios</span></span>
       <span><a href="https://twikiastudios.com/products/mobileoscore/">https://twikiastudios.com/products/mobileoscore/</a> &middot; &copy; 2026 Twikia Studios. All rights reserved.</span>
     </div>
   </div>

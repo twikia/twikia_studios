@@ -10,7 +10,7 @@
   </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SimpleFlyingEnemyCombat v1.1.0 - User Guide</title>
+  <title>SimpleFlyingEnemyCombat v1.1.2 - User Guide</title>
   <style>
 :root {
   --bg: #0f141a;
@@ -523,7 +523,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
     <div class="title-row">
       <img class="brand-icon-lg" src="Docs/Images/twikia-studios-logo.png" alt="Twikia Studios" />
       <div>
-        <h1>SimpleFlyingEnemyCombat (v1.1.0) - User Guide</h1>
+        <h1>SimpleFlyingEnemyCombat (v1.1.2) - User Guide</h1>
         <p class="byline">By <strong>Twikia Studios</strong> &middot; UE 5.5 - 5.8 &middot; &copy; 2026 Twikia Studios</p>
       </div>
     </div>
@@ -578,7 +578,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
     <div class="grid"><div class="card medium"><h3>Archetype Tuning</h3><img src="Docs/Images/Nodes/enemy_state_machine_details.png" alt="Archetype Tuning" /><p>Use <code>FFlyingArchetypeTuning</code> on the pawn or data asset (-1 keeps defaults).</p></div><div class="card medium"><h3>Targeting and Line of Sight</h3><img src="Docs/Images/Nodes/enemy_stalker_details.png" alt="Targeting and Line of Sight" /><p>Set <strong>Target Actor Tag</strong>, <strong>Require Line of Sight</strong>, and trace channel on the pawn.</p></div><div class="card medium"><h3>Nav Move Override</h3><img src="Docs/Images/Nodes/wire_weapon_fire_and_cycle.png" alt="Nav Move Override" /><p>Call <code>SetMoveTargetOverride</code> on <code>UFlyingAirBaseLogic</code> for custom patrol paths.</p></div><div class="card small"><h3>Damage and State Events</h3><img src="Docs/Images/Nodes/extras_event_took_damage.png" alt="Damage and State Events" /><p>Bind <code>OnEnemyDamaged</code>, <code>OnStateChanged</code>, <code>OnAttackTelegraph</code>, and <code>OnDied</code>.</p></div></div>
     <h3 id="collision-rules">Collision and Trace Channels</h3>
     
-    <table><thead><tr><th>System</th><th>Trace Channel / Query</th><th>Requirements &amp; Level Setup Rules</th></tr></thead><tbody><tr><td>Projectile hits</td><td><code>\1</code> in combat settings</td><td>Enemies and player bullets use the configured object channel with team tags.</td></tr><tr><td>Line of sight</td><td><code>\1</code> on the pawn (Visibility default)</td><td>Gunners and stalkers stop firing when a blocking hit interrupts the trace.</td></tr><tr><td>Explosion overlap</td><td><code>\1</code></td><td>Explosive bullets use per-actor dispatch (not radial damage) for team awareness.</td></tr></tbody></table>
+    <table><thead><tr><th>System</th><th>Trace Channel / Query</th><th>Requirements &amp; Level Setup Rules</th></tr></thead><tbody><tr><td>Projectile hits</td><td><code>ProjectileObjectChannel</code> in combat settings</td><td>Enemies and player bullets use the configured object channel with team tags.</td></tr><tr><td>Line of sight</td><td><code>LineOfSightChannel</code> on the pawn (Visibility default)</td><td>Gunners and stalkers stop firing when a blocking hit interrupts the trace.</td></tr><tr><td>Explosion overlap</td><td><code>ExplosionTraceProfileName</code></td><td>Explosive bullets use per-actor dispatch (not radial damage) for team awareness.</td></tr></tbody></table>
 
     <h3 id="camera-setup">Custom Character (No Plugin Camera FX)</h3>
     
@@ -631,17 +631,20 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
     
 
     <h2 id="troubleshooting">5. Troubleshooting FAQ</h2>
+    <h3>Using your own character</h3><p>A stock character possessed by player zero can be acquired without a tag. Use Team.Player or set Target Actor Tag to select another pawn. Standard Unreal damage is enabled by default. For GAS, implement ICombatTarget as the bridge to a Gameplay Effect or forward TakeDamage in your character.</p>
+    <h3>Flight and obstacle avoidance</h3><p>Flight uses steering and obstacle sweeps. It fits arenas and open or semi-open spaces. Indoor mazes require a separate 3D navigation solution. When Use Avoidance is enabled, a slowed flyer probes 800 cm ahead by default every 0.5 seconds while its speed is at or below 200 cm/s. The probe uses the configured Avoidance Trace Profile (BlockAll by default). Increase trace distance for large obstacles, and tune the interval and speed threshold to control when the recovery impulse runs.</p>
+    <p>The Blueprint state list displays <strong>Charging Up Attack</strong>. Intercepting and Stunned are reserved for custom logic in this release.</p>
     <p class="caption">Need help or want to report a bug? Ask directly in the <a href="https://discord.com/channels/1404270114395914301/1576331468744036492" target="_blank" rel="noopener noreferrer">Twikia Studios Discord Support Channel</a>.</p>
     <div class="faq-list">
       <details class="faq-item"><summary>Enemies not hurting my custom character</summary><p>Enable <code>bUseUnrealDamageFallback</code> in combat settings or add <code>UHealthComponent</code> with <code>bBindOwnerAnyDamage</code>.</p></details>
-      <details class="faq-item"><summary>Enemy never attacks without a data asset</summary><p>Archetypes now fill a default <code>StateMachineMap</code> when empty. You can still assign shipped <code>\1</code> assets for tuned timings.</p></details>
+      <details class="faq-item"><summary>Enemy never attacks without a data asset</summary><p>Archetypes now fill a default <code>StateMachineMap</code> when empty. You can still assign shipped <code>state-map data assets</code> assets for tuned timings.</p></details>
       <details class="faq-item"><summary>Gunners not firing through walls</summary><p>v1.1.0 defaults <code>bRequireLineOfSight</code> to true. Disable it per pawn or clear blocking geometry on the LOS channel.</p></details>
       <details class="faq-item"><summary>Show Plugin Content</summary><p>Open Content Browser Settings and enable Show Plugin Content.</p></details>
     </div>
 
     <details class="changelog-dropdown" id="changelog">
       <summary>Changelog - v1.1.0</summary>
-      <ul><li>Unreal damage fallback bridge, default state maps, targeting, and line of sight.</li><li><code>\1</code>, <code>\1</code>, archetype tuning struct, and expanded automation tests.</li><li>User guide regenerated on the WallRun template (single-player, Windows).</li></ul>
+      <ul><li>Unreal damage fallback bridge, default state maps, targeting, and line of sight.</li><li><code>AEnemyWaveSpawner</code>, <code>UEnemyDifficultyPreset</code>, archetype tuning struct, and expanded automation tests.</li><li>User guide regenerated on the WallRun template (single-player).</li></ul>
     </details>
 
     <h2 id="api-reference">6. API Reference &amp; Dependencies</h2>
@@ -662,7 +665,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
       <div class="grid" id="api-grid">
 <div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Plugin Dependency</span></div><h3>Required Engine Plugins: EnhancedInput, Niagara</h3><p>Declared enabled in <code>SimpleFlyingEnemyCombat.uplugin</code>.</p></div>
 <div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">UE Module Dependencies</span></div><h3>Runtime Module: SimpleFlyingEnemyCombatRuntime</h3><p><code>PublicDependencyModuleNames</code>: <code>Core</code>, <code>CoreUObject</code>, <code>Engine</code>, <code>InputCore</code>, <code>EnhancedInput</code>, <code>UMG</code>, <code>Niagara</code>, <code>GameplayTags</code>.</p></div>
-<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Runtime Scope</span></div><h3>Target Platform &amp; Replication</h3><p>Tested platform: <code>Win64</code> (<code>PlatformAllowList: ["Win64"]</code>). Single-player only.</p></div>
+<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Runtime Scope</span></div><h3>Target Platform &amp; Replication</h3><p>Win64 and Linux automation passed. Mac packaging and headless editor smoke passed; Mac gameplay automation has not run. Single-player only.</p></div>
 <div class="card medium api-card" data-api-cat="nice-to-knows"><div class="api-card-head"><span class="api-tag tag-arch">Nice to Know</span><span class="api-owner">UHealthComponent / ICombatTarget</span></div><h3>Unreal Damage Fallback Bridge</h3><p>When <code>bUseUnrealDamageFallback</code> is enabled in <code>UCombatSettings</code> (or <code>bBindOwnerAnyDamage</code> is true on <code>UHealthComponent</code>), enemies automatically hurt any standard UE Character via <code>ApplyPointDamage</code> without implementing <code>ICombatTarget</code>.</p></div>
 <div class="card medium api-card" data-api-cat="nice-to-knows"><div class="api-card-head"><span class="api-tag tag-arch">Nice to Know</span><span class="api-owner">AFlyingEnemyPawn</span></div><h3>Default State Machine Map</h3><p>In v1.1.0, archetypes populate a default <code>StateMachineMap</code> automatically if no <code>DA_Enemy_*</code> asset is assigned, while DataAssets (<code>UEnemyCombatDataAsset</code>, <code>UGunDataAsset</code>, <code>UEnemyDifficultyPreset</code>) override timings cleanly.</p></div>
 <div class="card medium api-card" data-api-cat="nice-to-knows"><div class="api-card-head"><span class="api-tag tag-arch">Nice to Know</span><span class="api-owner">AFlyingEnemyPawn</span></div><h3>Line-of-Sight Firing Gate</h3><p><code>bRequireLineOfSight</code> defaults to <code>true</code> in v1.1.0 so gunners and stalkers stop firing when geometry blocks <code>LineOfSightChannel</code> (<code>Visibility</code> by default).</p></div>
@@ -1461,7 +1464,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
     </div>
 
     <div class="footer">
-      <span class="footer-brand"><img class="brand-icon-sm" src="Docs/Images/twikia-studios-logo.png" alt="Twikia Studios" /><span>SimpleFlyingEnemyCombat v1.1.0 - Twikia Studios</span></span>
+      <span class="footer-brand"><img class="brand-icon-sm" src="Docs/Images/twikia-studios-logo.png" alt="Twikia Studios" /><span>SimpleFlyingEnemyCombat v1.1.2 - Twikia Studios</span></span>
       <span><a href="https://twikiastudios.com/products/simple-flying-enemy-combat/">https://twikiastudios.com/products/simple-flying-enemy-combat/</a> &middot; &copy; 2026 Twikia Studios. All rights reserved.</span>
     </div>
   </div>

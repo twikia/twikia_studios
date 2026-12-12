@@ -10,7 +10,7 @@
   </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GeoLocation v1.1.0 - User Guide</title>
+  <title>GeoLocation v1.2.0 - User Guide</title>
   <style>
 :root {
   --bg: #0f141a;
@@ -523,7 +523,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
     <div class="title-row">
       <img class="brand-icon-lg" src="Docs/Images/twikia-studios-logo.png" alt="Twikia Studios" />
       <div>
-        <h1>GeoLocation (v1.1.0) - User Guide</h1>
+        <h1>GeoLocation (v1.2.0) - User Guide</h1>
         <p class="byline">By <strong>Twikia Studios</strong> &middot; UE 5.5 - 5.8 &middot; &copy; 2026 Twikia Studios</p>
       </div>
     </div>
@@ -561,8 +561,8 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
     
         <div class="step" id="cpp-setup">
       <h3>C++ Setup: Build.cs &amp; Header Include</h3>
-      <p>To use <strong>GeoLocation</strong> from C++, add <code>GeoLocation</code> to <code>PublicDependencyModuleNames</code> in <code>&lt;ProjectName&gt;.Build.cs</code> and resolve <code>UGeoLocationSubsystem</code>:</p>
-      <pre><code><span class="tok-type">PublicDependencyModuleNames</span>.<span class="tok-fn">Add</span>(<span class="tok-str">&quot;GeoLocation&quot;</span>);</code></pre>
+      <p>To use <strong>GeoLocation</strong> from C++, add <code>GeoLocationRuntime</code> to <code>PublicDependencyModuleNames</code> in <code>&lt;ProjectName&gt;.Build.cs</code> and resolve <code>UGeoLocationSubsystem</code>:</p>
+      <pre><code><span class="tok-type">PublicDependencyModuleNames</span>.<span class="tok-fn">Add</span>(<span class="tok-str">&quot;GeoLocationRuntime&quot;</span>);</code></pre>
       <pre><code><span class="tok-pp">#include</span> <span class="tok-str">&quot;GeoLocationSubsystem.h&quot;</span>
 <span class="tok-type">UGeoLocationSubsystem</span>* <span class="tok-type">Geo</span> = <span class="tok-fn">GetGameInstance</span>()-&gt;<span class="tok-type">GetSubsystem</span>&lt;<span class="tok-type">UGeoLocationSubsystem</span>&gt;();</code></pre>
     </div>
@@ -573,6 +573,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
     </div>
     
 
+    <p>Use <strong>Make Geo Fence</strong> to build a circular fence with Enter, Exit, or Dwell flags. Radius is in meters and dwell is in milliseconds. <strong>Risk Config</strong> controls the advisory score and reason tags delivered with each fix.</p>
     <h2 id="module-reference">3. Module Reference (Blueprint Nodes &amp; Callbacks)</h2>
     <div class="filter-bar">
       <div class="filter-controls">
@@ -613,6 +614,10 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
     
 
     <h2 id="troubleshooting">4. Troubleshooting FAQ</h2>
+    <h3>Google Play background location and foreground service</h3>
+    <p>Show a prominent in-app disclosure before permission prompts. Explain which features use location in the background and give users a way to stop tracking. In Play Console, declare background location and the location foreground service type as appropriate. Record the feature, the permission flow, and its start and stop controls in your review video. <a href="https://support.google.com/googleplay/android-developer/answer/9799150">Background location review</a> · <a href="https://support.google.com/googleplay/android-developer/answer/13392821">Foreground service declaration</a></p>
+    <p>Example declaration to adapt for your feature. “Users start trail tracking in the app. Location updates continue with the screen off until the user taps Stop in the app or on the ongoing notification.” Check the current <a href="https://support.google.com/googleplay/android-developer/answer/11926878">target API requirement</a> for the complete app.</p>
+    <p>Complete Data safety for the whole app. Review both approximate and precise location and include what the app or its SDKs transmit. Play Integrity evaluates app and device signals and cannot authenticate coordinates. <a href="https://support.google.com/googleplay/android-developer/answer/10787469">Data safety requirements</a></p>
     <p class="caption">Need help or want to report a bug? Ask directly in the <a href="https://discord.com/channels/1404270114395914301/1576331468744036492" target="_blank" rel="noopener noreferrer">Twikia Studios Discord Support Channel</a>.</p>
     <div class="faq-list">
       <details class="faq-item"><summary>Testing GPS and Geofences in Desktop PIE</summary><p>Use <code>SimulateFix</code> or the buttons in <code>GeoLocationDemo</code> to inject synthetic WGS-84 coordinates and test geofences directly on Win64 without a mobile device.</p></details>
@@ -639,14 +644,14 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
 
     <div class="scroll-panel" id="api-scroll">
       <div class="grid" id="api-grid">
-<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Plugin Dependency</span></div><h3>Required Engine Plugins: AndroidPermission</h3><p>Declared in <code>GeoLocation.uplugin</code> (Android builds) alongside native iOS <code>CoreLocation</code> linkage.</p></div>
+<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Plugin Dependency</span></div><h3>Required Engine Plugins: AndroidPermission</h3><p>Declared in <code>GeoLocation.uplugin</code> for Android builds.</p></div>
 <div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">UE Module Dependencies</span></div><h3>Runtime Module: GeoLocationRuntime</h3><p><code>PublicDependencyModuleNames</code>: <code>Core</code>, <code>CoreUObject</code>, <code>Engine</code>, <code>GameplayTags</code> (Private: <code>Json</code>, <code>JsonUtilities</code>).</p></div>
-<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Runtime Scope</span></div><h3>Target Platforms &amp; Simulation</h3><p>Supports <code>Android</code>, <code>IOS</code>, and <code>Win64</code> desktop PIE simulation via <code>SimulateFix</code>.</p></div>
+<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Runtime Scope</span></div><h3>Target Platforms &amp; Simulation</h3><p>Android provides native location. Use <code>SimulateFix</code> for Windows editor testing.</p></div>
 <div class="card medium api-card" data-api-cat="nice-to-knows"><div class="api-card-head"><span class="api-tag tag-arch">Nice to Know</span><span class="api-owner">UGeoLocationLibrary</span></div><h3>Desktop PIE Simulation via SimulateFix</h3><p>You do not need an Android or iOS device to test gameplay logic. Call <code>SimulateFix</code> in PIE or use <code>GeoLocationDemo</code> to inject synthetic WGS-84 coordinates and trigger geofences immediately on Win64.</p></div>
-<div class="card medium api-card" data-api-cat="nice-to-knows"><div class="api-card-head"><span class="api-tag tag-arch">Nice to Know</span><span class="api-owner">UGeoLocationSubsystem</span></div><h3>Android Permissions vs iOS Usage Strings</h3><p>Android 13+ requires runtime notification and location prompts (handled by <code>AndroidPermission</code>), whereas iOS requires <code>NSLocationWhenInUseUsageDescription</code> / <code>NSLocationAlwaysAndWhenInUseUsageDescription</code> in Project Settings.</p></div>
+<div class="card medium api-card" data-api-cat="nice-to-knows"><div class="api-card-head"><span class="api-tag tag-arch">Nice to Know</span><span class="api-owner">UGeoLocationSubsystem</span></div><h3>Android permissions</h3><p>Android 13 and later may require notification permission as well as location permission.</p></div>
 <div class="card medium api-card" data-api-cat="nice-to-knows"><div class="api-card-head"><span class="api-tag tag-arch">Nice to Know</span><span class="api-owner">GeoMath::Assess</span></div><h3>Advisory Spoof-Risk Scoring</h3><p><code>FGeoRisk</code> computes an advisory <code>0..100</code> score and Gameplay Tags from speed, accuracy, mock-provider, and root signals so your game server or policy layer makes the final decision.</p></div>
 <div class="card medium api-card" data-api-cat="nice-to-knows"><div class="api-card-head"><span class="api-tag tag-arch">Nice to Know</span><span class="api-owner">UGeoLocationSubsystem</span></div><h3>GameInstance Lifetime Across Level Loads</h3><p>Because <code>UGeoLocationSubsystem</code> is a <code>UGameInstanceSubsystem</code>, active tracking and registered geofences persist seamlessly across seamless travel and map loads.</p></div>
-<div class="card medium api-card" data-api-cat="architecture"><div class="api-card-head"><span class="api-tag tag-arch">Architecture</span></div><h3>Subsystem, Async Requests &amp; Listener</h3><p>UGeoLocationSubsystem is a UGameInstanceSubsystem implementing IGeoLocationAccess for unified permission requests, continuous GPS/network location tracking, circular geofence registration, and Play Integrity checks across Android, iOS (experimental), and Win64 editor stubs.</p><p>Use UGeoLocationAsync::RequestLocationOperation in Blueprints for latent request-completion flows, or attach UGeoLocationListener to any actor to receive OnLocation, OnGeofence, and OnError broadcasts automatically.</p></div>
+<div class="card medium api-card" data-api-cat="architecture"><div class="api-card-head"><span class="api-tag tag-arch">Architecture</span></div><h3>Subsystem, Async Requests &amp; Listener</h3><p>UGeoLocationSubsystem is a UGameInstanceSubsystem implementing IGeoLocationAccess for unified permission requests, continuous GPS/network location tracking, circular geofence registration, and Play Integrity checks on Android, with simulated fixes available in the Windows editor.</p><p>Use UGeoLocationAsync::RequestLocationOperation in Blueprints for latent request-completion flows, or attach UGeoLocationListener to any actor to receive OnLocation, OnGeofence, and OnError broadcasts automatically.</p></div>
 <div class="card medium api-card" data-api-cat="architecture"><div class="api-card-head"><span class="api-tag tag-arch">Architecture</span></div><h3>Spoof-Risk Scoring &amp; Math</h3><p>GeoMath::Assess evaluates each incoming FGeoFix against FGeoRiskConfig thresholds (MaximumSpeed, MaximumAccuracy, MockWeight, RootWeight, SpeedWeight) and outputs an FGeoRisk score plus FGameplayTagContainer reasons.</p><p>UGeoLocationLibrary::SimulateFix allows development-only synthetic fix injection directly in PIE without a physical mobile device.</p></div>
 <div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">GeoLocationAsync.h</span></div><h3><code>UGeoLocationAsync</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UBlueprintAsyncActionBase</code></p><p>Latent Blueprint async node that submits an FGeoRequest to UGeoLocationSubsystem and fires Completed when finished.</p></div>
 <div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">GeoLocationLibrary.h</span></div><h3><code>UGeoLocationLibrary</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UBlueprintFunctionLibrary</code></p><p>Blueprint function library providing version queries, GeoLocation service lookup, and development-only fix simulation.</p></div>
@@ -742,7 +747,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
     </div>
 
     <div class="footer">
-      <span class="footer-brand"><img class="brand-icon-sm" src="Docs/Images/twikia-studios-logo.png" alt="Twikia Studios" /><span>GeoLocation v1.1.0 - Twikia Studios</span></span>
+      <span class="footer-brand"><img class="brand-icon-sm" src="Docs/Images/twikia-studios-logo.png" alt="Twikia Studios" /><span>GeoLocation v1.2.0 - Twikia Studios</span></span>
       <span><a href="https://twikiastudios.com/products/geolocation/">https://twikiastudios.com/products/geolocation/</a> &middot; &copy; 2026 Twikia Studios. All rights reserved.</span>
     </div>
   </div>
@@ -857,5 +862,6 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
       applyApiFilter();
     })();
   </script>
+<h3>Tracking modes and Android migration</h3><p>New tracking configurations default to Foreground Only. Android updates pause when the activity is not visible and resume when it returns. To retain the former background-service behavior, enable Project Settings &gt; Plugins &gt; GeoLocation &gt; Enable Background Location, rebuild, and select Background Service. A package without that setting returns <code>EnableBackgroundLocationInProjectSettingsAndRebuild</code>. Enable Geofencing and rebuild to register Android geofences. Background location and geofencing require appropriate permission and Play declarations. On iOS, enable the corresponding background location or geofencing setting and rebuild; background-service mode also requires Always authorization. Foreground-only mode does not enable background updates. Validate iOS behavior on Apple hardware before release.</p>
 </body>
 </html>

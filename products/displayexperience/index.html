@@ -10,7 +10,7 @@
   </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DisplayExperience v1.0.0 - User Guide</title>
+  <title>DisplayExperience v1.0.1 - User Guide</title>
   <style>
 :root {
   --bg: #0f141a;
@@ -523,7 +523,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
     <div class="title-row">
       <img class="brand-icon-lg" src="Docs/Images/twikia-studios-logo.png" alt="Twikia Studios" />
       <div>
-        <h1>DisplayExperience (v1.0.0) - User Guide</h1>
+        <h1>DisplayExperience (v1.0.1) - User Guide</h1>
         <p class="byline">By <strong>Twikia Studios</strong> &middot; UE 5.5 - 5.8 &middot; &copy; 2026 Twikia Studios</p>
       </div>
     </div>
@@ -626,6 +626,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
     </div>
     
 
+    <p>Test resolution and window mode changes in Standalone or a packaged build. UE 5.8 shows the monitor picker when multiple displays are detected. The screens are designed for local single-player use and pause gameplay by default. You can change the pause setting in Display Experience project settings.</p>
     <h2 id="troubleshooting">4. Troubleshooting FAQ</h2>
     <p class="caption">Need help or want to report a bug? Ask directly in the <a href="https://discord.com/channels/1404270114395914301/1576331468744036492" target="_blank" rel="noopener noreferrer">Twikia Studios Discord Support Channel</a>.</p>
     <div class="faq-list">
@@ -661,7 +662,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
 <div class="card medium api-card" data-api-cat="nice-to-knows"><div class="api-card-head"><span class="api-tag tag-arch">Nice to Know</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3>15-Second Video Mode Auto-Revert</h3><p>Changing resolution or fullscreen mode starts a 15-second safety timer (<code>OnVideoConfirmRequired</code> / <code>OnVideoConfirmTick</code>). Call <code>ConfirmVideoModeChanges()</code> from your confirmation modal or the mode automatically reverts.</p></div>
 <div class="card medium api-card" data-api-cat="nice-to-knows"><div class="api-card-head"><span class="api-tag tag-arch">Nice to Know</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3>MaybeOpenWizard vs OpenWizard(true)</h3><p>Call <code>MaybeOpenWizard()</code> on game startup to show the Calibration Wizard only on a player's first launch; pass <code>bForce=true</code> to <code>OpenWizard</code> from settings menus to re-run calibration anytime.</p></div>
 <div class="card medium api-card" data-api-cat="nice-to-knows"><div class="api-card-head"><span class="api-tag tag-arch">Nice to Know</span><span class="api-owner">UDisplayExperienceSubsystem</span></div><h3>Staged Pending Settings &amp; Named Profiles</h3><p>UI sliders call <code>SetPendingValue()</code> without immediately mutating disk/INI state until <code>ApplyPending()</code> runs, and named profiles let players switch between Performance, Quality, or custom presets.</p></div>
-<div class="card medium api-card" data-api-cat="architecture"><div class="api-card-head"><span class="api-tag tag-arch">Architecture</span></div><h3>LocalPlayer Subsystem &amp; Staged Transactions</h3><p>UDisplayExperienceSubsystem is a ULocalPlayerSubsystem backed by UDisplayUserSettings (UGameUserSettings subclass). Edits are staged via SetPendingValue() and committed atomically through ApplyPending() or discarded with CancelPending().</p><p>Video mode changes (resolution, window mode, HDR) trigger a 15-second confirmation countdown (OnVideoConfirmRequired, OnVideoConfirmTick, OnVideoConfirmEnded) that auto-reverts if unconfirmed.</p></div>
+<div class="card medium api-card" data-api-cat="architecture"><div class="api-card-head"><span class="api-tag tag-arch">Architecture</span></div><h3>LocalPlayer Subsystem &amp; Staged Transactions</h3><p>UDisplayExperienceSubsystem is a ULocalPlayerSubsystem backed by UDisplayUserSettings (UGameUserSettings subclass). Edits are staged via SetPendingValue() and committed atomically through ApplyPending() or discarded with CancelPending().</p><p>Video mode changes (resolution and window mode) trigger a 15-second confirmation countdown (OnVideoConfirmRequired, OnVideoConfirmTick, OnVideoConfirmEnded) that auto-reverts if unconfirmed.</p></div>
 <div class="card medium api-card" data-api-cat="architecture"><div class="api-card-head"><span class="api-tag tag-arch">Architecture</span></div><h3>CommonUI Screens &amp; Calibration Wizard</h3><p>DisplayExperienceUI provides modular CommonUI widgets for Display Settings, Calibration Wizard, Brightness/Black-Level calibration, Safe Zone editing, and Profile management.</p><p>UDisplayHotkeyComponent provides optional Enhanced Input bindings (OpenSettingsAction, OpenWizardAction) so projects can test and ship immediately.</p></div>
 <div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">DisplayCameraModifier.h</span></div><h3><code>UDisplayCameraModifier</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UCameraModifier</code></p><p>Plugin-owned camera modifier applying black-level floor lift (and serving as the 1.1 color-looks hook).</p></div>
 <div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">DisplayExperienceBlueprintLibrary.h</span></div><h3><code>UDisplayExperienceBlueprintLibrary</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UBlueprintFunctionLibrary</code></p><p>Blueprint convenience helpers for accessing Display Experience subsystems and settings.</p></div>
@@ -976,7 +977,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
     </div>
 
     <div class="footer">
-      <span class="footer-brand"><img class="brand-icon-sm" src="Docs/Images/twikia-studios-logo.png" alt="Twikia Studios" /><span>DisplayExperience v1.0.0 - Twikia Studios</span></span>
+      <span class="footer-brand"><img class="brand-icon-sm" src="Docs/Images/twikia-studios-logo.png" alt="Twikia Studios" /><span>DisplayExperience v1.0.1 - Twikia Studios</span></span>
       <span><a href="https://twikiastudios.com/products/displayexperience/">https://twikiastudios.com/products/displayexperience/</a> &middot; &copy; 2026 Twikia Studios. All rights reserved.</span>
     </div>
   </div>

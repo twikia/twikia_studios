@@ -1,12 +1,13 @@
-# GitTree (v1.1.0) - Detailed API Reference
+# GitTree (v1.1.1) - Detailed API Reference
 
-By **Twikia Studios** · UE 5.5 - 5.8 · Editor-Only Plugin · Platforms: `Win64`, `Mac`, `Linux` · Requires `git 2.25+`
+By **Twikia Studios** · UE 5.5 - 5.8 · Editor-Only Plugin · Verified editor platforms: Windows, Mac, and Linux · Requires `git 2.25+`
 
 ## Dependencies & Module Setup
 
-- **Required Engine Plugin:** `EnhancedInput` (declared enabled in `GitTree.uplugin`).
-- **Runtime Module:** `GitTreeRuntime` (`PublicDependencyModuleNames.Add("GitTreeRuntime");`)
-- **UE Module Dependencies:** `Core`, `CoreUObject`, `Engine`
+- **External tools:** Git 2.25 or later. Install Git LFS to work with asset locks.
+- **GitTreeCore:** Core, CoreUObject, DirectoryWatcher, Projects, and Json.
+- **GitTreeUEBridge:** Core, CoreUObject, GitTreeCore, Engine, UnrealEd, AssetTools, AssetDefinition, AssetRegistry, Kismet, KismetCompiler, BlueprintGraph, SourceControl, Slate, SlateCore, DeveloperSettings, and Json.
+- **GitTreeUI:** Core, CoreUObject, ApplicationCore, Engine, Slate, SlateCore, InputCore, EditorStyle, ToolMenus, WorkspaceMenuStructure, ContentBrowser, AssetTools, UnrealEd, GitTreeCore, and GitTreeUEBridge.
 
 ## Nice to Knows
 
@@ -19,7 +20,7 @@ By **Twikia Studios** · UE 5.5 - 5.8 · Editor-Only Plugin · Platforms: `Win64
 
 ### Three-Module Editor Separation
 
-GitTreeCore handles non-blocking async git CLI execution (FGitProcessRunner), repository state/graph parsing (FGitRepository), and commit DAG lane layout (FGitGraphLayout) with zero Unreal Editor dependencies.
+GitTreeCore handles non-blocking async git CLI execution (FGitProcessRunner), repository state/graph parsing (FGitRepository), and commit DAG lane layout (FGitLaneAssigner) with zero Unreal Editor dependencies.
 
 GitTreeUEBridge bridges Unreal Editor workflows: native Blueprint diffs (FGitTreeDiffService), safe pull/abort guards (FGitTreeSafetyHarness), OFPA actor name resolution, asset timelines (FGitTreeAssetTimeline), and Blueprint Cherry-Picking / Snapshot Scrubbing.
 
@@ -46,13 +47,26 @@ GitTreeUI registers the GitTreeWorkspace nomad tab (SGitTreeMainWidget), Bluepri
 | UGitTreeSettings | AutoFetchSeconds | int32 | Git | 0 | Interval in seconds between automatic git fetch runs while GitTree is loaded. Set to 0 to disable. Range 0 to 3600. |
 | UGitTreeSettings | NetworkTimeoutSeconds | int32 | Git | 1800 | Maximum seconds a network git command (pull, push, fetch, lfs lock/unlock) may run before it is stopped. Range 60 to 86400. |
 
-## 4. Complete Methods & Functions Reference
+## 4. FGitRepository C++ API
 
-_None defined in this module._
+Access the editor module's repository or create an instance with `MakeShared<FGitRepository>()` and pair `Initialize()` with `Shutdown()`. Use the editor game thread for calls and callbacks. The cache may refresh between calls, so copy values you need to retain.
 
-## 5. Complete Event Delegates & Callbacks
+| Task | Methods |
+| --- | --- |
+| Repository selection and configuration | `GetDiscoveredRepos`, `GetActiveRepo`, `SelectRepo`, `ApplyConfig`, `IsGitAvailable`, `GetGitExecutable`, `GetGitVersionString` |
+| Cached state and history | `GetStatus`, `GetCommits`, `HasMoreCommits`, `LoadNextCommitPage`, `GetWorktrees`, `GetIncomingCommits`, `GetOutgoingCommits`, `GetBinaryConflictPaths`, `GetInProgressOperation`, `RefreshAll` |
+| Read-only Git queries | `FetchCommitFiles`, `FetchUnifiedDiff`, `ExtractBlobToMemory`, `RunReadOnlySync`, `IsHeadPushed` |
+| Index and commit operations | `StageFiles`, `UnstageFiles`, `DiscardFiles`, `Commit`, `UndoLastCommit` |
+| Network and revision operations | `Fetch`, `Pull`, `Push`, `Sync`, `CancelNetworkOperation`, `SwitchBranchOrCheckout`, `CherryPickCommit`, `StashPop`, `AbortInProgressOperation` |
+| LFS operations | `SetLfsPollingActive`, `GetLfsLockCache`, `GetEffectiveLocalUserName`, `LfsLock`, `LfsUnlock` |
 
-_None defined in this module._
+Use `FGitTreeSafetyHarness` for editor actions that modify files potentially open in Unreal. The repository queues raw Git operations and reports completion through callbacks. Use the asynchronous queries for UI work.
+
+## 5. Repository events
+
+- `OnUpdated()` signals a repository cache refresh.
+- `OnError()` delivers an error message.
+- `OnNetworkOperationChanged()` provides the running state and label. Read `IsNetworkOperationRunning()` and `GetNetworkOperationLabel()` for the current state.
 
 
 ## Pure C++ Editor Architecture (GitTreeCore / GitTreeUEBridge / GitTreeUI)
@@ -61,7 +75,7 @@ _None defined in this module._
 | --- | --- | --- |
 | `FGitRepository` | `GitTreeCore` | Repository discovery, status, staging, commits, branches, worktrees, LFS locks, and graph queries |
 | `FGitProcessRunner` | `GitTreeCore` | Non-blocking async `git` CLI runner with cancelation and timeout support |
-| `FGitGraphLayout` | `GitTreeCore` | Commit DAG lane assignment and branch edge layout |
+| `FGitLaneAssigner` | `GitTreeCore` | Commit DAG lane assignment and branch edge layout |
 | `FGitTreeDiffService` | `GitTreeUEBridge` | Unreal native Blueprint/asset diff launcher against commits and snapshots |
 | `FGitTreeSafetyHarness` | `GitTreeUEBridge` | Pre-pull fetch, binary conflict detection, and safe package reload/blank map swap |
 | `FBlueprintCherryPicker` | `GitTreeUEBridge` | Selective Blueprint variable/function/macro cherry-picking from historical commits |

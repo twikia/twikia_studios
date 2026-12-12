@@ -1,17 +1,17 @@
-# GeoLocation (v1.1.0) - Detailed API Reference
+# GeoLocation (v1.2.0) - Detailed API Reference
 
 By **Twikia Studios** · UE 5.5 - 5.8 · Platforms: `Android`, `IOS`, `Win64` (Desktop Simulation) · Single-Player / Client-Side
 
 ## Dependencies & Module Setup
 
-- **Required Engine Plugin:** `AndroidPermission` (Android) and `CoreLocation` framework (iOS).
+- **Required Engine Plugin:** `AndroidPermission` (Android).
 - **Runtime Module:** `GeoLocationRuntime` (`PublicDependencyModuleNames.Add("GeoLocationRuntime");`)
 - **Runtime Module:** `GeoLocationRuntime` (`Core`, `CoreUObject`, `Engine`, `GameplayTags`; Private: `Json`, `JsonUtilities`).
 
 ## Nice to Knows
 
 - **Desktop PIE Simulation via SimulateFix** (`UGeoLocationLibrary`): You do not need an Android or iOS device to test gameplay logic. Call `SimulateFix` in PIE or use `GeoLocationDemo` to inject synthetic WGS-84 coordinates and trigger geofences immediately on Win64.
-- **Android Permissions vs iOS Usage Strings** (`UGeoLocationSubsystem`): Android 13+ requires runtime notification and location prompts (handled by `AndroidPermission`), whereas iOS requires `NSLocationWhenInUseUsageDescription` / `NSLocationAlwaysAndWhenInUseUsageDescription` in Project Settings.
+- **Android permissions** (`UGeoLocationSubsystem`): Android 13 and later may require notification permission as well as location permission. The mobile runtime is currently implemented for Android.
 - **Advisory Spoof-Risk Scoring** (`GeoMath::Assess`): `FGeoRisk` computes an advisory `0..100` score and Gameplay Tags from speed, accuracy, mock-provider, and root signals so your game server or policy layer makes the final decision.
 - **GameInstance Lifetime Across Level Loads** (`UGeoLocationSubsystem`): Because `UGeoLocationSubsystem` is a `UGameInstanceSubsystem`, active tracking and registered geofences persist seamlessly across seamless travel and map loads.
 
@@ -19,7 +19,7 @@ By **Twikia Studios** · UE 5.5 - 5.8 · Platforms: `Android`, `IOS`, `Win64` (D
 
 ### Subsystem, Async Requests & Listener
 
-UGeoLocationSubsystem is a UGameInstanceSubsystem implementing IGeoLocationAccess for unified permission requests, continuous GPS/network location tracking, circular geofence registration, and Play Integrity checks across Android, iOS (experimental), and Win64 editor stubs.
+UGeoLocationSubsystem is a UGameInstanceSubsystem implementing IGeoLocationAccess for unified permission requests, continuous GPS/network location tracking, circular geofence registration, and Play Integrity checks on Android, with simulated fixes available in the Windows editor.
 
 Use UGeoLocationAsync::RequestLocationOperation in Blueprints for latent request-completion flows, or attach UGeoLocationListener to any actor to receive OnLocation, OnGeofence, and OnError broadcasts automatically.
 
@@ -153,3 +153,7 @@ UGeoLocationLibrary::SimulateFix allows development-only synthetic fix injection
 | Enum | Values | Description |
 | --- | --- | --- |
 | EGeoOperation | Status, ForegroundPermission, BackgroundPermission, NotificationPermission, Start, Stop, Register, Remove, Clear, Drain, ClearRecovery, Integrity | Operation type dispatched through IGeoLocationAccess::Submit or UGeoLocationAsync::RequestLocationOperation. |
+
+### Geofence builder and risk scoring
+
+`MakeGeoFence(Id, Latitude, Longitude, Radius, Transitions, DwellMilliseconds)` uses the native transition mask and defaults to Enter and Exit. Combine `EGeoTransition` flags before submitting a fence. `GeoMath::Assess(Fix, Previous, RiskConfig)` uses the same configuration and diagnostic tags as the subsystem. The older overload taking only maximum speed continues to report mock and speed reasons.

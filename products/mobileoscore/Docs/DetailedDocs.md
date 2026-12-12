@@ -1,6 +1,6 @@
-# Mobile OS Core (v1.0.0) - Detailed API Reference
+# Mobile OS Core (v1.1.0) - Detailed API Reference
 
-By **Twikia Studios** · UE 5.5 - 5.8 · Platforms: `Android`, `IOS`, `Win64` (Editor/Desktop Safe Stubs)
+By **Twikia Studios** · UE 5.5 - 5.8 · Android runtime · Windows editor development stubs
 
 ## Dependencies & Module Setup
 
@@ -55,7 +55,7 @@ Monitor live battery percentage, temperature in Celsius, charging state (EMobile
 | UMobileOSCoreSubsystem | CanScheduleExactAlarms | BlueprintPure | Return: bool | Returns true when exact alarms are allowed (Android 12 and later may return false until granted in system settings). |
 | UMobileOSCoreSubsystem | OpenExactAlarmPermissionSettings | BlueprintCallable | None | Opens the OS system settings screen where the user can allow exact alarms for this app. |
 | UMobileOSCoreSubsystem | OpenAppSystemSettings | BlueprintCallable | None | Opens this app's page in the OS application settings. |
-| UMobileOSCoreSubsystem | ScheduleLocalNotification | BlueprintCallable | In: int32 NotificationId<br>In: const FString& Title<br>In: const FString& Body<br>In: const FString& DeepLinkURI<br>In: int64 DelaySeconds<br>In: int32 BadgeCount = 1<br>In: bool bRequireExact = true | Schedules a reboot-persistent local notification with optional deep-link URI and badge count. DelaySeconds is clamped at 0; Title and Body are limited to 512 characters. |
+| UMobileOSCoreSubsystem | ScheduleLocalNotification | BlueprintCallable | In: int32 NotificationId<br>In: const FString& Title<br>In: const FString& Body<br>In: const FString& DeepLinkURI<br>In: int64 DelaySeconds<br>In: int32 BadgeCount = 1<br>In: bool bRequireExact = false | Schedules a reboot-persistent local notification with optional deep-link URI and badge count. DelaySeconds is clamped at 0; Title and Body are limited to 512 characters. |
 | UMobileOSCoreSubsystem | CancelLocalNotification | BlueprintCallable | In: int32 NotificationId | Cancels a single scheduled local notification by its NotificationId. |
 | UMobileOSCoreSubsystem | CancelAllLocalNotifications | BlueprintCallable | None | Cancels every scheduled local notification registered by this app. |
 | UMobileOSCoreSubsystem | ClearAllNotificationsAndBadges | BlueprintCallable | None | Clears all active notifications from the shade and resets the launcher icon badge count. |
@@ -89,3 +89,7 @@ Monitor live battery percentage, temperature in Celsius, charging state (EMobile
 | Enum | Values | Description |
 | --- | --- | --- |
 | EMobileBatteryChargeState | Unknown, Discharging, Charging, Full, NotCharging | Battery charging state reported by the native OS. |
+
+### Android packaging option
+
+Enable **Project Settings > Plugins > Mobile OS Core > Enable Exact Alarms** to declare Android special alarm access. Rebuild the package after changing the setting. `CanScheduleExactAlarms()` is false when the build opted out or Android denied access.

@@ -1,11 +1,11 @@
-# DisplayExperience (v1.0.0) - Detailed API Reference
+# DisplayExperience (v1.0.1) - Detailed API Reference
 
 By **Twikia Studios** · UE 5.5 - 5.8 · Platforms: `Win64`, `Mac` · Local Settings & CommonUI Subsystem
 
 ## Dependencies & Module Setup
 
 - **Required Engine Plugins:** `CommonUI`, `EnhancedInput`.
-- **Runtime Module:** `DisplayExperienceRuntime` (`PublicDependencyModuleNames.Add("DisplayExperienceRuntime");`)
+- **Runtime Module:** `DisplayExperience` (`PublicDependencyModuleNames.Add("DisplayExperience");`)
 - **UE Module Dependencies:** `Core`, `CoreUObject`, `Engine`
 
 ## Nice to Knows
@@ -21,7 +21,7 @@ By **Twikia Studios** · UE 5.5 - 5.8 · Platforms: `Win64`, `Mac` · Local Sett
 
 UDisplayExperienceSubsystem is a ULocalPlayerSubsystem backed by UDisplayUserSettings (UGameUserSettings subclass). Edits are staged via SetPendingValue() and committed atomically through ApplyPending() or discarded with CancelPending().
 
-Video mode changes (resolution, window mode, HDR) trigger a 15-second confirmation countdown (OnVideoConfirmRequired, OnVideoConfirmTick, OnVideoConfirmEnded) that auto-reverts if unconfirmed.
+Video mode changes (resolution and window mode) trigger a 15-second confirmation countdown (OnVideoConfirmRequired, OnVideoConfirmTick, OnVideoConfirmEnded) that auto-reverts if unconfirmed.
 
 ### CommonUI Screens & Calibration Wizard
 

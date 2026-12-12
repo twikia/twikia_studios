@@ -1,6 +1,8 @@
-# Simple Flying Enemy Combat (v1.1.0) - Detailed API Reference
+# Simple Flying Enemy Combat (v1.1.2) - Detailed API Reference
 
-By **Twikia Studios** · UE 5.5 - 5.8 · Tested Platform: `Win64` · Single-Player Only (Not Network Replicated)
+By **Twikia Studios** · UE 5.5 - 5.8 · Verified platforms: `Win64`, `Mac`, `Linux` · Single-Player Only (Not Network Replicated)
+
+Mac verification covers packaging and headless editor smoke, not gameplay automation. Win64 and Linux passed gameplay automation.
 
 ## Dependencies & Module Setup
 

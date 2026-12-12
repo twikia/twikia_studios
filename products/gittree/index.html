@@ -10,7 +10,7 @@
   </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GitTree v1.1.0 - User Guide</title>
+  <title>GitTree v1.1.1 - User Guide</title>
   <style>
 :root {
   --bg: #0f141a;
@@ -523,7 +523,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
     <div class="title-row">
       <img class="brand-icon-lg" src="Docs/Images/twikia-studios-logo.png" alt="Twikia Studios" />
       <div>
-        <h1>GitTree (v1.1.0) - User Guide</h1>
+        <h1>GitTree (v1.1.1) - User Guide</h1>
         <p class="byline">By <strong>Twikia Studios</strong> &middot; UE 5.5 - 5.8 &middot; &copy; 2026 Twikia Studios</p>
       </div>
     </div>
@@ -533,20 +533,20 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
     <div class="toc">
       <strong>Quick Navigation</strong>
       <div class="toc-list">
-        <a href="#demo">1. Opening the Git Source Control Tree</a><a href="#setup">2. Installation &amp; Character Setup (Blueprint &amp; C++)</a><a href="#module-reference">3. GitTree Editor Panels &amp; C++ Architecture</a><a href="#troubleshooting">4. Troubleshooting FAQ &amp; Changelog</a><a href="#api-reference">5. API Reference &amp; Dependencies</a>
+        <a href="#demo">1. Opening the Git Source Control Tree</a><a href="#setup">2. Installation and Editor Setup</a><a href="#module-reference">3. GitTree Editor Panels &amp; C++ Architecture</a><a href="#troubleshooting">4. Troubleshooting FAQ &amp; Changelog</a><a href="#api-reference">5. API Reference &amp; Dependencies</a>
       </div>
     </div>
 
     <h2 id="demo">1. Opening the Git Source Control Tree</h2>
     
     <img class="hero" src="Docs/Images/demo_arena.png" alt="GitTree Demo" />
-    <div class="demo-highlight"><strong>Quick start:</strong> Enable <strong>GitTree</strong>, restart Unreal Editor, and open <strong>Tools &gt; Miscellaneous &gt; Git Source Control Tree</strong> (also under <strong>Window &gt; Developer Tools &gt; Git Source Control Tree</strong>). All functionality will work out of the box in the demo for testing. Requires <code>git</code> 2.25+ on <code>PATH</code>.</div>
+    <div class="demo-highlight"><strong>Quick start:</strong> Enable <strong>GitTree</strong>, restart Unreal Editor, and open <strong>Tools &gt; Miscellaneous &gt; Git Source Control Tree</strong> (also under <strong>Window &gt; Developer Tools &gt; Git Source Control Tree</strong>). Open a project in a Git working tree with Git 2.25 or later on <code>PATH</code>. Install Git LFS to use asset locks.</div>
     <img class="folder-shot" src="Docs/Images/demo_folder.png" alt="GitTree" />
     <div class="callout-warn"><strong>Menu item missing?</strong> Confirm <strong>GitTree</strong> is enabled under <strong>Edit &gt; Plugins</strong> and restart Unreal Editor.</div>
     <table><thead><tr><th>UI Area</th><th>Action</th></tr></thead><tbody><tr><td><code>Repo / Worktree Dropdown</code></td><td>Switch between detected Git repositories or compare against another worktree</td></tr><tr><td><code>Fetch / Pull / Push + Auto-Fetch</code></td><td>Run non-blocking async Git network operations with cancel and configurable timeouts</td></tr><tr><td><code>Changes / OFPA / LFS Panel</code></td><td>Inspect modified files with World Partition OFPA Actor labels resolved and LFS lock/unlock actions</td></tr><tr><td><code>Source Control Graph &amp; Diff</code></td><td>Browse commit DAG history, inspect changed files per commit, and launch native Unreal Blueprint diffs</td></tr></tbody></table>
     
 
-    <h2 id="setup">2. Installation &amp; Character Setup (Blueprint &amp; C++)</h2>
+    <h2 id="setup">2. Installation and Editor Setup</h2>
     <div class="two-col">
       <div class="panel">
         <h3>Option A: Fab Library</h3>
@@ -598,6 +598,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
     </div>
     
 
+    <p>GitTree works alongside Epic Git, PB UEGitPlugin, Team Git, and Anchorpoint. It can also run standalone in Unreal Editor.</p>
     <h2 id="troubleshooting">4. Troubleshooting FAQ</h2>
     <p class="caption">Need help or want to report a bug? Ask directly in the <a href="https://discord.com/channels/1404270114395914301/1576331468744036492" target="_blank" rel="noopener noreferrer">Twikia Studios Discord Support Channel</a>.</p>
     <div class="faq-list">
@@ -628,7 +629,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
       <div class="grid" id="api-grid">
 <div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">External Tooling</span></div><h3>Required CLI: git 2.25+ (Optional: git-lfs)</h3><p>Requires <code>git</code> 2.25+ on your system <code>PATH</code> (and <code>git-lfs</code> if your repo tracks LFS files). Zero required UE engine plugins.</p></div>
 <div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">UE Module Dependencies</span></div><h3>Editor Modules: GitTreeCore, GitTreeUEBridge, GitTreeUI</h3><p>Three Editor modules (<code>GitTreeCore</code>, <code>GitTreeUEBridge</code>, <code>GitTreeUI</code>). Never packaged into game runtime builds.</p></div>
-<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Runtime Scope</span></div><h3>Supported Editor Platforms</h3><p><code>PlatformAllowList</code>: <code>Win64</code>, <code>Mac</code>, <code>Linux</code> (Mac/Linux unverified by author).</p></div>
+<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Runtime Scope</span></div><h3>Supported Editor Platforms</h3><p>Verified editor platforms are Windows, Mac, and Linux.</p></div>
 <div class="card medium api-card" data-api-cat="nice-to-knows"><div class="api-card-head"><span class="api-tag tag-arch">Nice to Know</span><span class="api-owner">FGitProcessRunner</span></div><h3>Non-Blocking Async Git CLI</h3><p>All status, graph, fetch, pull, and push commands run asynchronously off the game thread via <code>FGitProcessRunner</code> with cancelation and configurable network timeouts so Unreal Editor stays responsive.</p></div>
 <div class="card medium api-card" data-api-cat="nice-to-knows"><div class="api-card-head"><span class="api-tag tag-arch">Nice to Know</span><span class="api-owner">GitTreeUEBridge</span></div><h3>OFPA World Partition Actor Resolution</h3><p>World Partition <code>__ExternalActors__</code> paths are automatically mapped to human-readable Actor labels in the Changes and Commit Files panels.</p></div>
 <div class="card medium api-card" data-api-cat="nice-to-knows"><div class="api-card-head"><span class="api-tag tag-arch">Nice to Know</span><span class="api-owner">FGitTreeSafetyHarness</span></div><h3>Pull &amp; Binary Conflict Safety</h3><p>Pulls fetch first, inspect incoming binary asset conflicts (<code>.uasset</code>/<code>.umap</code>), avoid forced level saves, and can swap to a blank map before modifying loaded packages.</p></div>
@@ -656,7 +657,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
     </div>
 
     <div class="footer">
-      <span class="footer-brand"><img class="brand-icon-sm" src="Docs/Images/twikia-studios-logo.png" alt="Twikia Studios" /><span>GitTree v1.1.0 - Twikia Studios</span></span>
+      <span class="footer-brand"><img class="brand-icon-sm" src="Docs/Images/twikia-studios-logo.png" alt="Twikia Studios" /><span>GitTree v1.1.1 - Twikia Studios</span></span>
       <span><a href="https://twikiastudios.com/products/gittree/">https://twikiastudios.com/products/gittree/</a> &middot; &copy; 2026 Twikia Studios. All rights reserved.</span>
     </div>
   </div>
