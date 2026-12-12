@@ -229,9 +229,13 @@ a.plugin-card-cover-link {
     margin-top: 2px;
     font-family: var(--font-body);
     font-size: 0.8rem;
-    line-height: 1.5;
+    line-height: 1.45;
     color: rgba(240, 242, 255, 0.78);
     pointer-events: none;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
 }
 
 /* Two action buttons on each card, layered above the body cover link */
