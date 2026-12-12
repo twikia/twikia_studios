@@ -1,6 +1,6 @@
 # WallRun (v1.6.2) - Detailed API Reference
 
-By **Twikia Studios** · UE 5.5 - 5.8 · Tested Platform: `Win64` · Single-Player Only (Not Network Replicated)
+By **Twikia Studios** · UE 5.5 - 5.8 · Development & Target: Windows, Mac, Linux · Single-Player Only (Not Network Replicated)
 
 ## Dependencies & Module Setup
 

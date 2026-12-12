@@ -1,6 +1,6 @@
 # MovementSuite (v1.5.0) - Detailed API Reference
 
-By **Twikia Studios** · UE 5.5 - 5.8 · Tested Platform: `Win64` · Single-Player Only (Not Network Replicated)
+By **Twikia Studios** · UE 5.5 - 5.8 · Development & Target: Windows · Single-Player Only (Not Network Replicated)
 
 ## Dependencies & Module Setup
 
@@ -99,33 +99,24 @@ Every component supports both direct Enhanced Input asset assignment in Details 
 | UMovementBaseComponent | InputAction | TObjectPtr<UInputAction> | Movement\|Input | nullptr | Optional Enhanced Input action that drives this module (bound by Suite or standalone). |
 | UMovementBaseComponent | InputMappingContext | TObjectPtr<UInputMappingContext> | Movement\|Input | nullptr | Optional Enhanced Input mapping context automatically added while InputAction is set. |
 | UMovementBaseComponent | InputMappingPriority | int32 | Movement\|Input | 1 | Priority used when auto-registering InputMappingContext. |
-| UMovementBaseComponent | ComboManager | TObjectPtr<UMovementComboManagerComponent> | General | nullptr | Configures combo manager. |
-| UMovementBaseComponent | CameraFX | TObjectPtr<UMovementCameraFXComponent> | General | nullptr | Configures camera fx. |
-| UMovementBaseComponent | SuiteCoordinator | TWeakObjectPtr<UMovementSuiteComponent> | General | - | Configures suite coordinator. |
 | FMovementCameraFXOffset | FOVDegrees | float | CameraFX | 0.0f | Additive field of view in degrees on top of the camera's current FOV. |
 | FMovementCameraFXOffset | LocationOffset | FVector | CameraFX | FVector::ZeroVector | Camera-local location offset in cm (X forward, Y right, Z up). |
 | FMovementCameraFXOffset | RotationOffset | FRotator | CameraFX | FRotator::ZeroRotator | Camera-local rotation offset in degrees (Roll tilts about view forward). |
 | FMovementCameraFXOffset | SpringArmLengthOffset | float | CameraFX | 0.0f | Positive spring-arm length offset in cm (pulls the camera back along view forward). |
 | FMovementCameraFXLayerSettings | Offset | FMovementCameraFXOffset | CameraFX | - | Additive offset this layer blends toward. |
 | FMovementCameraFXLayerSettings | BlendSpeed | float | CameraFX | 8.0f | Interpolation speed used when blending this layer's current offset toward Offset. |
-| UMovementCameraModifier | Source | TWeakObjectPtr<UMovementCameraFXComponent> | General | - | Weak link to the Movement Camera FX component supplying offsets. |
 | UMovementCameraFXComponent | bEnabled | bool | CameraFX | true | Enables or gates enabled behavior. |
 | UMovementCameraFXComponent | BaseFOV | float | CameraFX | 90.0f | Reference FOV in degrees that movement profiles were authored against; profile FOV deltas add on top of the live camera FOV. |
 | UMovementCameraFXComponent | MinSmoothSpeed | float | CameraFX | 4.0f | Configures min smooth speed (cm/s) under CameraFX. |
 | UMovementCameraFXComponent | SloshInterpSpeed | float | CameraFX | 4.0f | Configures slosh interp speed (cm/s) under CameraFX. |
 | UMovementCameraFXComponent | MaxWallTiltDegrees | float | CameraFX | 15.0f | Configures max wall tilt degrees (degrees) under CameraFX. |
 | UMovementCameraFXComponent | MaxGrappleTiltDegrees | float | CameraFX | 12.0f | Configures max grapple tilt degrees (degrees) under CameraFX. |
-| UMovementCameraFXComponent | SpringArm | TWeakObjectPtr<USpringArmComponent> | General | - | Configures spring arm. |
-| UMovementCameraFXComponent | Camera | TWeakObjectPtr<UCameraComponent> | General | - | Configures camera. |
-| UMovementCameraFXComponent | RegisteredModifier | TWeakObjectPtr<UMovementCameraModifier> | General | - | Configures registered modifier. |
-| UMovementCameraFXComponent | CameraManager | TWeakObjectPtr<APlayerCameraManager> | General | - | Configures camera manager. |
 | UMovementComboManagerComponent | bEnabled | bool | Combo | true | Enables or gates enabled behavior. |
 | UMovementComboManagerComponent | InitialComboTime | float | Combo | 2.0f | Configures initial combo time (seconds) under Combo. |
 | UMovementComboManagerComponent | MaxComboTime | float | Combo | 4.1f | Configures max combo time (seconds) under Combo. |
 | UMovementComboManagerComponent | ComboSteepness | float | Combo | 0.03f | Configures combo steepness under Combo. |
 | UMovementComboManagerComponent | BaseComboScale | float | Combo | 0.6f | Configures base combo scale (normalized/multiplier) under Combo. |
 | UMovementComboManagerComponent | MaxHistoryLength | int32 | Combo | 5 | Configures max history length (cm) under Combo. |
-| UMovementComboManagerComponent | SuiteCoordinator | TWeakObjectPtr<UMovementSuiteComponent> | General | - | Configures suite coordinator. |
 | AMovementGrappleSplineActor | Sphere | TObjectPtr<USphereComponent> | Grapple\|Spline | - | Configures sphere under Grapple\|Spline. |
 | AMovementGrappleSplineActor | SplineMesh | TObjectPtr<USplineMeshComponent> | Grapple\|Spline | - | Configures spline mesh under Grapple\|Spline. |
 | AMovementGrappleSplineActor | HookMesh | TObjectPtr<UStaticMeshComponent> | Grapple\|Spline | - | Configures hook mesh under Grapple\|Spline. |
@@ -149,8 +140,6 @@ Every component supports both direct Enhanced Input asset assignment in Details 
 | UMovementStateGrappleComponent | StopDistance | float | Movement\|Grapple | 250.0f | Configures stop distance (cm) under Movement\|Grapple. |
 | UMovementStateGrappleComponent | GrappleDuration | float | Movement\|Grapple | 2.0f | Maximum grapple hold duration in seconds before auto-detach (DFP BASE_GRAPPLE_DURATION = 2.0s). |
 | UMovementStateGrappleComponent | SplineRelativeOffset | FVector | Movement\|Grapple\|Visuals | FVector(-60.0f, -22.0f, 10.0f) | Relative offset of the grapple spline origin when auto-spawned on the character (DFP (-60, -22, 10)). |
-| UMovementStateGrappleComponent | SplineActor | TObjectPtr<AMovementGrappleSplineActor> | General | nullptr | Configures spline actor. |
-| UMovementStateGrappleComponent | SplineChildActorComp | TWeakObjectPtr<UChildActorComponent> | General | - | Configures spline child actor comp. |
 | UMovementStateSlideComponent | InitialBoost | float | Movement\|Slide | 800.0f | Configures initial boost under Movement\|Slide. |
 | UMovementStateSlideComponent | MinSlideSpeed | float | Movement\|Slide | 700.0f | Configures min slide speed (cm/s) under Movement\|Slide. |
 | UMovementStateSlideComponent | TurnSpeed | float | Movement\|Slide | 1.5f | Configures turn speed (cm/s) under Movement\|Slide. |
@@ -189,21 +178,6 @@ Every component supports both direct Enhanced Input asset assignment in Details 
 | UMovementSuiteComponent | bEnableBackDash | bool | MovementSuite\|Modules | true | Enables or gates enable back dash behavior. |
 | UMovementSuiteComponent | bEnableForwardDash | bool | MovementSuite\|Modules | true | Enables or gates enable forward dash behavior. |
 | UMovementSuiteComponent | bEnableTimeSlow | bool | MovementSuite\|Modules | true | Enables or gates enable time slow behavior. |
-| UMovementSuiteComponent | ActiveModule | TWeakObjectPtr<UActorComponent> | General | - | Configures active module. |
-| UMovementSuiteComponent | CameraFX | TObjectPtr<UMovementCameraFXComponent> | General | nullptr | Configures camera fx. |
-| UMovementSuiteComponent | ComboManager | TObjectPtr<UMovementComboManagerComponent> | General | nullptr | Configures combo manager. |
-| UMovementSuiteComponent | SprintState | TObjectPtr<UMovementStateSprintComponent> | General | nullptr | Configures sprint state. |
-| UMovementSuiteComponent | SlideState | TObjectPtr<UMovementStateSlideComponent> | General | nullptr | Configures slide state. |
-| UMovementSuiteComponent | WallRunState | TObjectPtr<UMovementStateWallRunComponent> | General | nullptr | Configures wall run state. |
-| UMovementSuiteComponent | GrappleState | TObjectPtr<UMovementStateGrappleComponent> | General | nullptr | Configures grapple state. |
-| UMovementSuiteComponent | DiveState | TObjectPtr<UMovementStateDiveComponent> | General | nullptr | Configures dive state. |
-| UMovementSuiteComponent | FastFlyState | TObjectPtr<UMovementStateFastFlyingComponent> | General | nullptr | Configures fast fly state. |
-| UMovementSuiteComponent | JumpAbility | TObjectPtr<UMovementAbilityJumpComponent> | General | nullptr | Configures jump ability. |
-| UMovementSuiteComponent | JetpackAbility | TObjectPtr<UMovementAbilityJetpackComponent> | General | nullptr | Configures jetpack ability. |
-| UMovementSuiteComponent | AirDashAbility | TObjectPtr<UMovementAbilityAirDashComponent> | General | nullptr | Configures air dash ability. |
-| UMovementSuiteComponent | BackDashAbility | TObjectPtr<UMovementAbilityBackDashComponent> | General | nullptr | Configures back dash ability. |
-| UMovementSuiteComponent | ForwardDashAbility | TObjectPtr<UMovementAbilityForwardDashComponent> | General | nullptr | Configures forward dash ability. |
-| UMovementSuiteComponent | TimeSlowAbility | TObjectPtr<UMovementTimeSlowComponent> | General | nullptr | Configures time slow ability (seconds). |
 | UMovementTimeSlowComponent | TimeDilation | float | Movement\|TimeSlow | 0.2f | Configures time dilation (seconds) under Movement\|TimeSlow. |
 | UMovementTimeSlowComponent | PlayerTimeBoost | float | Movement\|TimeSlow | 5.0f | DFP CustomTimeDilation applied to the player owner while time slow is active (5.0 offsets 0.2 world dilation). |
 | UMovementTimeSlowComponent | MaxTimeSlow | float | Movement\|TimeSlow | 8.0f | Configures max time slow (seconds) under Movement\|TimeSlow. |
@@ -503,29 +477,29 @@ Every component supports both direct Enhanced Input asset assignment in Details 
 
 ## Blueprint & C++ Interfaces
 
-| Interface | Method | Specifiers | Inputs / Outputs | Functionality |
-| --- | --- | --- | --- | --- |
-| IMovementCharacterContract | GetMovementInput2D | BlueprintCallable, BlueprintNativeEvent | Return: FVector2D | Evaluates and returns get movement input2 d for Blueprint and C++ callers. |
-| IMovementCharacterContract | GetMovementViewOrigin | BlueprintCallable, BlueprintNativeEvent | Return: FVector | Evaluates and returns get movement view origin for Blueprint and C++ callers. |
-| IMovementCharacterContract | GetMovementViewDirection | BlueprintCallable, BlueprintNativeEvent | Return: FVector | Evaluates and returns get movement view direction for Blueprint and C++ callers. |
-| IMovementListener | OnMovementStateEntered | BlueprintCallable, BlueprintNativeEvent | In: EMovementState NewState | Executes movement state entered for the owning actor or component. |
-| IMovementListener | OnMovementStateExited | BlueprintCallable, BlueprintNativeEvent | In: EMovementState ExitedState | Executes movement state exited for the owning actor or component. |
-| IMovementListener | OnMovementComboUpdated | BlueprintCallable, BlueprintNativeEvent | In: int32 NewCombo<br>In: float ComboTimeLeft<br>In: float MaxComboTime<br>In: float DecayRate | Executes movement combo updated for the owning actor or component. |
-| IMovementModuleInterface | GetModuleMovementState | BlueprintCallable, BlueprintNativeEvent | Return: EMovementState | Evaluates and returns get module movement state for Blueprint and C++ callers. |
-| IMovementModuleInterface | GetModuleCustomId | BlueprintCallable, BlueprintNativeEvent | Return: FName | Evaluates and returns get module custom id for Blueprint and C++ callers. |
-| IMovementModuleInterface | IsExclusiveMovementState | BlueprintCallable, BlueprintNativeEvent | Return: bool | Evaluates and returns is exclusive movement state for Blueprint and C++ callers. |
-| IMovementModuleInterface | IsModuleActive | BlueprintCallable, BlueprintNativeEvent | Return: bool | Evaluates and returns is module active for Blueprint and C++ callers. |
-| IMovementModuleInterface | IsModuleOnCooldown | BlueprintCallable, BlueprintNativeEvent | Return: bool | Evaluates and returns is module on cooldown for Blueprint and C++ callers. |
-| IMovementModuleInterface | IsAllowedToEnterModule | BlueprintCallable, BlueprintNativeEvent | Return: bool | Evaluates and returns is allowed to enter module for Blueprint and C++ callers. |
-| IMovementModuleInterface | EnterMovementModule | BlueprintCallable, BlueprintNativeEvent | Return: bool | Executes enter movement module for the owning actor or component. |
-| IMovementModuleInterface | ExitMovementModule | BlueprintCallable, BlueprintNativeEvent | In: bool bStartCooldown | Executes exit movement module for the owning actor or component. |
-| IMovementModuleInterface | StepMovementModule | BlueprintCallable, BlueprintNativeEvent | In: float DeltaTime | Executes step movement module for the owning actor or component. |
-| IMovementModuleInterface | OnModuleInputStarted | BlueprintCallable, BlueprintNativeEvent | None | Executes module input started for the owning actor or component. |
-| IMovementModuleInterface | OnModuleInputTriggered | BlueprintCallable, BlueprintNativeEvent | None | Executes module input triggered for the owning actor or component. |
-| IMovementModuleInterface | OnModuleInputCompleted | BlueprintCallable, BlueprintNativeEvent | None | Executes module input completed for the owning actor or component. |
-| IMovementModuleInterface | GetModuleSettings | BlueprintCallable, BlueprintNativeEvent | Return: FMovementModuleSettings | Evaluates and returns get module settings for Blueprint and C++ callers. |
-| IMovementModuleInterface | ApplyModuleSettings | BlueprintCallable, BlueprintNativeEvent | In: const FMovementModuleSettings& Settings | Executes apply module settings for the owning actor or component. |
-| IMovementModuleInterface | GetModuleResourceState | BlueprintCallable, BlueprintNativeEvent | Out: float& OutCurrent<br>Out: float& OutMax<br>Return: bool | Evaluates and returns get module resource state for Blueprint and C++ callers. |
+| Interface | Header | Method | Specifiers | Inputs / Outputs | Functionality |
+| --- | --- | --- | --- | --- | --- |
+| IMovementCharacterContract | MovementContract.h | GetMovementInput2D | BlueprintCallable, BlueprintNativeEvent | Return: FVector2D | Evaluates and returns get movement input2 d for Blueprint and C++ callers. |
+| IMovementCharacterContract | MovementContract.h | GetMovementViewOrigin | BlueprintCallable, BlueprintNativeEvent | Return: FVector | Evaluates and returns get movement view origin for Blueprint and C++ callers. |
+| IMovementCharacterContract | MovementContract.h | GetMovementViewDirection | BlueprintCallable, BlueprintNativeEvent | Return: FVector | Evaluates and returns get movement view direction for Blueprint and C++ callers. |
+| IMovementListener | MovementContract.h | OnMovementStateEntered | BlueprintCallable, BlueprintNativeEvent | In: EMovementState NewState | Executes movement state entered for the owning actor or component. |
+| IMovementListener | MovementContract.h | OnMovementStateExited | BlueprintCallable, BlueprintNativeEvent | In: EMovementState ExitedState | Executes movement state exited for the owning actor or component. |
+| IMovementListener | MovementContract.h | OnMovementComboUpdated | BlueprintCallable, BlueprintNativeEvent | In: int32 NewCombo<br>In: float ComboTimeLeft<br>In: float MaxComboTime<br>In: float DecayRate | Executes movement combo updated for the owning actor or component. |
+| IMovementModuleInterface | MovementContract.h | GetModuleMovementState | BlueprintCallable, BlueprintNativeEvent | Return: EMovementState | Evaluates and returns get module movement state for Blueprint and C++ callers. |
+| IMovementModuleInterface | MovementContract.h | GetModuleCustomId | BlueprintCallable, BlueprintNativeEvent | Return: FName | Evaluates and returns get module custom id for Blueprint and C++ callers. |
+| IMovementModuleInterface | MovementContract.h | IsExclusiveMovementState | BlueprintCallable, BlueprintNativeEvent | Return: bool | Evaluates and returns is exclusive movement state for Blueprint and C++ callers. |
+| IMovementModuleInterface | MovementContract.h | IsModuleActive | BlueprintCallable, BlueprintNativeEvent | Return: bool | Evaluates and returns is module active for Blueprint and C++ callers. |
+| IMovementModuleInterface | MovementContract.h | IsModuleOnCooldown | BlueprintCallable, BlueprintNativeEvent | Return: bool | Evaluates and returns is module on cooldown for Blueprint and C++ callers. |
+| IMovementModuleInterface | MovementContract.h | IsAllowedToEnterModule | BlueprintCallable, BlueprintNativeEvent | Return: bool | Evaluates and returns is allowed to enter module for Blueprint and C++ callers. |
+| IMovementModuleInterface | MovementContract.h | EnterMovementModule | BlueprintCallable, BlueprintNativeEvent | Return: bool | Executes enter movement module for the owning actor or component. |
+| IMovementModuleInterface | MovementContract.h | ExitMovementModule | BlueprintCallable, BlueprintNativeEvent | In: bool bStartCooldown | Executes exit movement module for the owning actor or component. |
+| IMovementModuleInterface | MovementContract.h | StepMovementModule | BlueprintCallable, BlueprintNativeEvent | In: float DeltaTime | Executes step movement module for the owning actor or component. |
+| IMovementModuleInterface | MovementContract.h | OnModuleInputStarted | BlueprintCallable, BlueprintNativeEvent | None | Executes module input started for the owning actor or component. |
+| IMovementModuleInterface | MovementContract.h | OnModuleInputTriggered | BlueprintCallable, BlueprintNativeEvent | None | Executes module input triggered for the owning actor or component. |
+| IMovementModuleInterface | MovementContract.h | OnModuleInputCompleted | BlueprintCallable, BlueprintNativeEvent | None | Executes module input completed for the owning actor or component. |
+| IMovementModuleInterface | MovementContract.h | GetModuleSettings | BlueprintCallable, BlueprintNativeEvent | Return: FMovementModuleSettings | Evaluates and returns get module settings for Blueprint and C++ callers. |
+| IMovementModuleInterface | MovementContract.h | ApplyModuleSettings | BlueprintCallable, BlueprintNativeEvent | In: const FMovementModuleSettings& Settings | Executes apply module settings for the owning actor or component. |
+| IMovementModuleInterface | MovementContract.h | GetModuleResourceState | BlueprintCallable, BlueprintNativeEvent | Out: float& OutCurrent<br>Out: float& OutMax<br>Return: bool | Evaluates and returns get module resource state for Blueprint and C++ callers. |
 
 ## Structs
 

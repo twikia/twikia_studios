@@ -1,6 +1,6 @@
 # Mobile OS Core (v1.1.0) - Detailed API Reference
 
-By **Twikia Studios** · UE 5.5 - 5.8 · Android runtime · Windows editor development stubs
+By **Twikia Studios** · UE 5.5 - 5.8 · Development: Windows · Target: Android (intended runtime) with Win64/iOS Editor safe stubs
 
 ## Dependencies & Module Setup
 
@@ -31,12 +31,14 @@ Monitor live battery percentage, temperature in Celsius, charging state (EMobile
 
 | Class | Inherits From | Header | Description |
 | --- | --- | --- | --- |
+| UMobileOSCoreSettings | public UDeveloperSettings | MobileOSCoreSettings.h | Controls Mobile OS Core's Android packaging options. |
 | UMobileOSCoreSubsystem | public UGameInstanceSubsystem | MobileOSCoreSubsystem.h | GameInstanceSubsystem providing unified local notifications, launcher badges, cold/warm deep links, native OS alerts/share sheets/toasts, and battery telemetry for Android and iOS. |
 
 ## 3. Complete Details Panel Configuration & Properties
 
 | Owner | Property | Type | Category | Default | Description |
 | --- | --- | --- | --- | --- | --- |
+| UMobileOSCoreSettings | bEnableExactAlarms | bool | Android | false | Adds Android's exact-alarm permission to new packages. Enable this only for time-critical reminders. |
 | FMobileBatteryState | BatteryPercent | float | MobileOSCore\|Battery | 100.0f | Battery charge percentage from 0 to 100. |
 | FMobileBatteryState | TemperatureCelsius | float | MobileOSCore\|Battery | 25.0f | Battery temperature in degrees Celsius. |
 | FMobileBatteryState | ChargeState | EMobileBatteryChargeState | MobileOSCore\|Battery | EMobileBatteryChargeState::Unknown | Current charging state reported by the OS. |
@@ -89,7 +91,3 @@ Monitor live battery percentage, temperature in Celsius, charging state (EMobile
 | Enum | Values | Description |
 | --- | --- | --- |
 | EMobileBatteryChargeState | Unknown, Discharging, Charging, Full, NotCharging | Battery charging state reported by the native OS. |
-
-### Android packaging option
-
-Enable **Project Settings > Plugins > Mobile OS Core > Enable Exact Alarms** to declare Android special alarm access. Rebuild the package after changing the setting. `CanScheduleExactAlarms()` is false when the build opted out or Android denied access.

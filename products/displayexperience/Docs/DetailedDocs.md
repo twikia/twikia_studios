@@ -1,11 +1,11 @@
 # DisplayExperience (v1.0.1) - Detailed API Reference
 
-By **Twikia Studios** · UE 5.5 - 5.8 · Platforms: `Win64`, `Mac` · Local Settings & CommonUI Subsystem
+By **Twikia Studios** · UE 5.5 - 5.8 · Development & Target: Windows, Mac, Linux · Local Settings & CommonUI Subsystem
 
 ## Dependencies & Module Setup
 
 - **Required Engine Plugins:** `CommonUI`, `EnhancedInput`.
-- **Runtime Module:** `DisplayExperience` (`PublicDependencyModuleNames.Add("DisplayExperience");`)
+- **Runtime Module:** `DisplayExperienceRuntime` (`PublicDependencyModuleNames.Add("DisplayExperienceRuntime");`)
 - **UE Module Dependencies:** `Core`, `CoreUObject`, `Engine`
 
 ## Nice to Knows
@@ -21,7 +21,7 @@ By **Twikia Studios** · UE 5.5 - 5.8 · Platforms: `Win64`, `Mac` · Local Sett
 
 UDisplayExperienceSubsystem is a ULocalPlayerSubsystem backed by UDisplayUserSettings (UGameUserSettings subclass). Edits are staged via SetPendingValue() and committed atomically through ApplyPending() or discarded with CancelPending().
 
-Video mode changes (resolution and window mode) trigger a 15-second confirmation countdown (OnVideoConfirmRequired, OnVideoConfirmTick, OnVideoConfirmEnded) that auto-reverts if unconfirmed.
+Video mode changes (resolution, window mode, HDR) trigger a 15-second confirmation countdown (OnVideoConfirmRequired, OnVideoConfirmTick, OnVideoConfirmEnded) that auto-reverts if unconfirmed.
 
 ### CommonUI Screens & Calibration Wizard
 
@@ -93,8 +93,6 @@ UDisplayHotkeyComponent provides optional Enhanced Input bindings (OpenSettingsA
 | FDisplayWizardLaunchPlan | bIncludePlayerSteps | bool | DisplayExperience\|Wizard | false | Configures include player steps. |
 | FDisplayWizardLaunchPlan | bCanResume | bool | DisplayExperience\|Wizard | false | Configures can resume. |
 | FDisplayWizardLaunchPlan | ResumeStepId | FName | DisplayExperience\|Wizard | NAME_None | Configures resume step id. |
-| UDisplayExperienceSubsystem | PlayerPrefs | TObjectPtr<UDisplayPlayerPrefs> | General | - | Configures player prefs under General. |
-| UDisplayExperienceSubsystem | ActiveCameraModifier | TObjectPtr<UDisplayCameraModifier> | General | - | Configures active camera modifier under General. |
 | UDisplayHotkeyComponent | OpenSettingsAction | TObjectPtr<UInputAction> | DisplayExperience\|Input | - | Input action assigned in Details to open the Display Settings menu. |
 | UDisplayHotkeyComponent | OpenWizardAction | TObjectPtr<UInputAction> | DisplayExperience\|Input | - | Input action assigned in Details to open the Display Setup Wizard. |
 | UDisplayPlayerPrefs | FieldOfView | float | DisplayExperience\|Player | 90.0f | Player-preferred field of view in degrees (60 - 120). |
@@ -152,7 +150,7 @@ UDisplayHotkeyComponent provides optional Enhanced Input bindings (OpenSettingsA
 | FDisplayProfilePlayerSlice | bBloomEnabled | bool | DisplayExperience\|Profiles | true | Configures bloom enabled. |
 | FDisplayMachineCapabilities | DesktopResolution | FIntPoint | DisplayExperience\|Capabilities | FIntPoint(1920, 1080) | Configures desktop resolution. |
 | FDisplayMachineCapabilities | SupportedResolutions | TArray<FIntPoint> | DisplayExperience\|Capabilities | - | Configures supported resolutions. |
-| FDisplayMachineCapabilities | bSupportsExclusiveFullscreen | bool | DisplayExperience\|Capabilities | true | Configures supports exclusive fullscreen. |
+| FDisplayMachineCapabilities | bSupportsExclusiveFullscreen | bool | DisplayExperience\|Capabilities | false | Configures supports exclusive fullscreen. |
 | FDisplayMachineCapabilities | MonitorCount | int32 | DisplayExperience\|Capabilities | 1 | Configures monitor count. |
 | FDisplayMachineCapabilities | RecommendedOverallLevel | int32 | DisplayExperience\|Capabilities | -1 | Configures recommended overall level. |
 | FDisplayMachineCapabilities | bSupportsHDR | bool | DisplayExperience\|Capabilities | false | Configures supports hdr. |
@@ -210,38 +208,6 @@ UDisplayHotkeyComponent provides optional Enhanced Input bindings (OpenSettingsA
 | UDisplayUserSettings | bSetupCompleteMachine | bool | DisplayExperience\|Wizard | false | True once the first-run wizard has completed machine calibration on this device. |
 | UDisplayUserSettings | LastBenchmarkOverallLevel | int32 | DisplayExperience\|Wizard | -1 | Cached overall scalability recommendation from the last hardware benchmark (-1 if not run). |
 | UDisplayUserSettings | HardwareFingerprint | FString | DisplayExperience\|Profiles | - | Hardware fingerprint string of this machine for profile clamping comparisons. |
-| UDisplayUserSettings | SettingsSchemaVersion | int32 | General | 1 | Internal schema version for machine config migrations. |
-| UDisplayBlackLevelCalibration | BlackLevelSlider | TObjectPtr<USlider> | General | - | Configures black level slider under General. |
-| UDisplayBlackLevelCalibration | ValueText | TObjectPtr<UCommonTextBlock> | General | - | Configures value text under General. |
-| UDisplayBlackLevelCalibration | DoneButton | TObjectPtr<UCommonButtonBase> | General | - | Configures done button under General. |
-| UDisplayBlackLevelCalibration | BackButton | TObjectPtr<UCommonButtonBase> | General | - | Configures back button under General. |
-| UDisplayBrightnessCalibration | GammaSlider | TObjectPtr<USlider> | General | - | Configures gamma slider under General. |
-| UDisplayBrightnessCalibration | ValueText | TObjectPtr<UCommonTextBlock> | General | - | Configures value text under General. |
-| UDisplayBrightnessCalibration | DoneButton | TObjectPtr<UCommonButtonBase> | General | - | Configures done button under General. |
-| UDisplayBrightnessCalibration | BackButton | TObjectPtr<UCommonButtonBase> | General | - | Configures back button under General. |
-| UDisplayConfirmVideoDialog | CountdownText | TObjectPtr<UCommonTextBlock> | General | - | Configures countdown text under General. |
-| UDisplayConfirmVideoDialog | KeepButton | TObjectPtr<UCommonButtonBase> | General | - | Configures keep button under General. |
-| UDisplayConfirmVideoDialog | RevertButton | TObjectPtr<UCommonButtonBase> | General | - | Configures revert button under General. |
-| UDisplayProfileLoadDialog | SummaryText | TObjectPtr<UCommonTextBlock> | General | - | Configures summary text under General. |
-| UDisplayProfileLoadDialog | NotesBox | TObjectPtr<UVerticalBox> | General | - | Configures notes box under General. |
-| UDisplaySafeZoneEditor | MarginSlider | TObjectPtr<USlider> | General | - | Configures margin slider under General. |
-| UDisplaySafeZoneEditor | ScaleSlider | TObjectPtr<USlider> | General | - | Configures scale slider under General. |
-| UDisplaySafeZoneEditor | ValueText | TObjectPtr<UCommonTextBlock> | General | - | Configures value text under General. |
-| UDisplaySafeZoneEditor | DoneButton | TObjectPtr<UCommonButtonBase> | General | - | Configures done button under General. |
-| UDisplaySafeZoneEditor | BackButton | TObjectPtr<UCommonButtonBase> | General | - | Configures back button under General. |
-| UDisplayScreenBase | PageBackgroundBorder | TObjectPtr<UBorder> | General | - | Configures page background border. |
-| UDisplayScreenHost | UIScaleRoot | TObjectPtr<UScaleBox> | General | - | Configures iscale root. |
-| UDisplayScreenHost | ScreenStack | TObjectPtr<UCommonActivatableWidgetStack> | General | - | Configures screen stack. |
-| UDisplaySettingRowWidget | LabelText | TObjectPtr<UCommonTextBlock> | General | - | Configures label text under General. |
-| UDisplaySettingRowWidget | ValueText | TObjectPtr<UCommonTextBlock> | General | - | Configures value text under General. |
-| UDisplaySettingRowWidget | BadgeText | TObjectPtr<UCommonTextBlock> | General | - | Configures badge text under General. |
-| UDisplaySettingRowWidget | BoolCheck | TObjectPtr<UCheckBox> | General | - | Configures bool check under General. |
-| UDisplaySettingRowWidget | FloatSlider | TObjectPtr<USlider> | General | - | Configures float slider under General. |
-| UDisplaySettingRowWidget | CycleOrActionBtn | TObjectPtr<UCommonButtonBase> | General | - | Configures cycle or action btn under General. |
-| UDisplaySettingsScreen | RowsContainer | TObjectPtr<UVerticalBox> | General | - | Configures rows container under General. |
-| UDisplaySettingsScreen | FocusedDescriptionText | TObjectPtr<UCommonTextBlock> | General | - | Configures focused description text under General. |
-| UDisplaySettingsScreen | ConfigWarningText | TObjectPtr<UCommonTextBlock> | General | - | Configures config warning text under General. |
-| UDisplaySettingsScreen | SpawnedRows | TArray<TObjectPtr<UDisplaySettingRowWidget>> | General | - | Configures spawned rows under General. |
 | UDisplayTheme | TitleTextStyle | TSubclassOf<UCommonTextStyle> | Styles | - | Configures title text style. |
 | UDisplayTheme | BodyTextStyle | TSubclassOf<UCommonTextStyle> | Styles | - | Configures body text style. |
 | UDisplayTheme | CaptionTextStyle | TSubclassOf<UCommonTextStyle> | Styles | - | Configures caption text style. |
@@ -267,12 +233,6 @@ UDisplayHotkeyComponent provides optional Enhanced Input bindings (OpenSettingsA
 | FDisplayWizardStepEntry | bMachineStep | bool | Wizard | true | Configures machine step. |
 | FDisplayWizardStepEntry | bPlayerStep | bool | Wizard | false | Configures player step. |
 | UDisplayWizardConfig | Steps | TArray<FDisplayWizardStepEntry> | Wizard | - | Configures steps. |
-| UDisplayWizardScreen | StepTitleText | TObjectPtr<UCommonTextBlock> | General | - | Configures step title text under General. |
-| UDisplayWizardScreen | StepInstructionText | TObjectPtr<UCommonTextBlock> | General | - | Configures step instruction text under General. |
-| UDisplayWizardScreen | StepBodyBox | TObjectPtr<UVerticalBox> | General | - | Configures step body box under General. |
-| UDisplayWizardScreen | BackButton | TObjectPtr<UCommonButtonBase> | General | - | Configures back button under General. |
-| UDisplayWizardScreen | SkipButton | TObjectPtr<UCommonButtonBase> | General | - | Configures skip button under General. |
-| UDisplayWizardScreen | NextButton | TObjectPtr<UCommonButtonBase> | General | - | Configures next button under General. |
 
 ## 4. Complete Methods & Functions Reference
 
@@ -338,9 +298,9 @@ UDisplayHotkeyComponent provides optional Enhanced Input bindings (OpenSettingsA
 
 ## Blueprint & C++ Interfaces
 
-| Interface | Method | Specifiers | Inputs / Outputs | Functionality |
-| --- | --- | --- | --- | --- |
-| IDisplayCameraSettings | ApplyFieldOfView | BlueprintCallable, BlueprintNativeEvent | In: float NewFOV | Applies the player's preferred field of view in degrees. |
+| Interface | Header | Method | Specifiers | Inputs / Outputs | Functionality |
+| --- | --- | --- | --- | --- | --- |
+| IDisplayCameraSettings | DisplayCameraSettings.h | ApplyFieldOfView | BlueprintCallable, BlueprintNativeEvent | In: float NewFOV | Applies the player's preferred field of view in degrees. |
 
 ## Structs
 

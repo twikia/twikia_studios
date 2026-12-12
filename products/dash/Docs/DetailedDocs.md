@@ -1,6 +1,6 @@
-# Dash (v1.2.1) - Detailed API Reference
+# Dash (v1.3.0) - Detailed API Reference
 
-By **Twikia Studios** · UE 5.5 - 5.8 · Tested Platforms: `Win64`, `Mac`, `IOS`, `Linux`, `Android` (UE 5.8) · Single-Player Only (Not Network Replicated)
+By **Twikia Studios** · UE 5.5 - 5.8 · Development & Target: Windows, Mac, Linux, iOS · Single-Player Only (Not Network Replicated)
 
 ## Dependencies & Module Setup
 

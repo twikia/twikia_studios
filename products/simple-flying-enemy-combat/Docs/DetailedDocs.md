@@ -1,8 +1,6 @@
 # Simple Flying Enemy Combat (v1.1.2) - Detailed API Reference
 
-By **Twikia Studios** · UE 5.5 - 5.8 · Verified platforms: `Win64`, `Mac`, `Linux` · Single-Player Only (Not Network Replicated)
-
-Mac verification covers packaging and headless editor smoke, not gameplay automation. Win64 and Linux passed gameplay automation.
+By **Twikia Studios** · UE 5.5 - 5.8 · Development & Target: Windows, Mac, Linux · Single-Player Only (Not Network Replicated)
 
 ## Dependencies & Module Setup
 
@@ -84,8 +82,6 @@ Damage flows through `ICombatTarget` or `ApplyPointDamage` when fallback is enab
 | ABullet | ImpactExplosionNiagaraEffect | TSoftObjectPtr<UNiagaraSystem> | Combat\|FX | - | Configures impact explosion niagara effect under Combat\|FX. |
 | ABullet | StreakNiagaraEffect | TSoftObjectPtr<UNiagaraSystem> | Combat\|FX | - | Configures streak niagara effect under Combat\|FX. |
 | ABullet | ImpactSound | TSoftObjectPtr<USoundBase> | Combat\|Audio | - | Configures impact sound under Combat\|Audio. |
-| ABullet | DirectHitActors | TSet<TObjectPtr<AActor>> | General | - | Configures direct hit actors. |
-| ABullet | ExplosionHitActors | TSet<TObjectPtr<AActor>> | General | - | Configures explosion hit actors. |
 | UBulletSpawnerComponent | GunAttributes | FGunAttributes | Combat\|Spawner | - | Configures gun attributes under Combat\|Spawner. |
 | UBulletSpawnerComponent | FallbackBulletClass | TSubclassOf<ABullet> | Combat\|Spawner | - | Configures fallback bullet class under Combat\|Spawner. |
 | UCombatDemoOverlayWidget | RootCanvas | TObjectPtr<UCanvasPanel> | Combat\|DemoUI | - | Configures root canvas under Combat\|DemoUI. |
@@ -95,7 +91,6 @@ Damage flows through `ICombatTarget` or `ApplyPointDamage` when fallback is enab
 | UCombatDemoOverlayWidget | EnemyStatusText | TObjectPtr<UTextBlock> | Combat\|DemoUI | - | Configures enemy status text under Combat\|DemoUI. |
 | UCombatDemoOverlayWidget | bShowCrosshair | bool | Combat\|DemoUI | true | Enables or gates show crosshair behavior. |
 | UCombatDemoOverlayWidget | bShowControlsHint | bool | Combat\|DemoUI | true | Enables or gates show controls hint behavior. |
-| UCombatDemoOverlayWidget | ObservedPlayer | TWeakObjectPtr<APlayerShell> | General | - | Configures observed player. |
 | UCombatSettings | ProjectileObjectChannel | TEnumAsByte<ECollisionChannel> | Collision | ECC_WorldDynamic | Configures projectile object channel under Collision. |
 | UCombatSettings | ExplosionTraceProfileName | FName | Collision | TEXT("Pawn") | Configures explosion trace profile name under Collision. |
 | UCombatSettings | PlayerTeamActorTag | FName | Tags | TEXT("Team.Player") | Configures player team actor tag under Tags. |
@@ -215,14 +210,10 @@ Damage flows through `ICombatTarget` or `ApplyPointDamage` when fallback is enab
 | UDamageHUDWidget | NumberXOffset | float | Combat\|UI | -50.0f | Configures number x offset (cm) under Combat\|UI. |
 | UDamageHUDWidget | NumberAngleRange | float | Combat\|UI | 20.0f | Configures number angle range (degrees) under Combat\|UI. |
 | UDamageHUDWidget | BaseFontSize | float | Combat\|UI | 37.5f | Configures base font size under Combat\|UI. |
-| UDamageHUDWidget | LastPopupRecord | FDamagePopupRecord | General | - | Configures last popup record. |
 | UDamagePopupComponent | OverrideDisplayReceiver | TObjectPtr<UObject> | Combat\|Popup | - | Configures override display receiver under Combat\|Popup. |
 | UDamagePopupComponent | bShowZeroDamagePopups | bool | Combat\|Popup | false | Enables or gates show zero damage popups behavior. |
 | UDamagePopupComponent | bNotifyOnDodge | bool | Combat\|Popup | false | Enables or gates notify on dodge behavior. |
 | UDamagePopupComponent | FallbackWorldOffset | FVector | Combat\|Popup | FVector(0.0f, 0.0f, 100.0f) | Configures fallback world offset (cm) under Combat\|Popup. |
-| UDamagePopupComponent | BoundHealthComponent | TWeakObjectPtr<UHealthComponent> | General | - | Configures bound health component. |
-| UDamagePopupComponent | PopupAnchor | TWeakObjectPtr<USceneComponent> | General | - | Configures popup anchor. |
-| UDamagePopupComponent | LastDispatchedPopup | FTookDamagePopup | General | - | Configures last dispatched popup. |
 | UDamageTextWidget | DamageTextBlock | TObjectPtr<UTextBlock> | Combat\|UI | - | Configures damage text block under Combat\|UI. |
 | UDamageTextWidget | PopHit | TObjectPtr<UWidgetAnimation> | Combat\|UI | - | Configures pop hit under Combat\|UI. |
 | UDamageTextWidget | PopHitPlaybackSpeed | float | Combat\|UI | 1.5f | Configures pop hit playback speed (cm/s) under Combat\|UI. |
@@ -242,19 +233,15 @@ Damage flows through `ICombatTarget` or `ApplyPointDamage` when fallback is enab
 | UFlyingAirBaseLogic | AvoidanceInterval | float | Configs\|Avoidance | 0.5f | Configures avoidance interval (seconds) under Configs\|Avoidance. |
 | UFlyingAirBaseLogic | DesiredMoveDirection | FVector | Flying Enemies\|Navigation | FVector::ZeroVector | Configures desired move direction. |
 | UFlyingAirBaseLogic | DesiredRotation | FRotator | Flying Enemies\|Navigation | FRotator::ZeroRotator | Configures desired rotation. |
-| UFlyingAirBaseLogic | CachedMovementComponent | TObjectPtr<UFloatingPawnMovement> | General | - | Configures cached movement component. |
 | UFlyingBombBotLogic | InitialRotationSpeed | float | Configs | 0.4f | Configures initial rotation speed (cm/s) under Configs. |
 | UFlyingBombBotLogic | FinalRotationSpeed | float | Configs | 2.0f | Configures final rotation speed (cm/s) under Configs. |
 | UFlyingBombBotLogic | PowerUpDuration | float | Configs | 2.0f | Configures power up duration (seconds) under Configs. |
 | UFlyingEnemyBaseLogic | AttackTelegraphDuration | float | Flying Enemies\|Combat | 0.0f | Configures attack telegraph duration. |
 | UFlyingEnemyBaseLogic | bAutoAcquirePlayerTarget | bool | Flying Enemies\|Targeting | true | Enables or gates auto acquire player target behavior. |
 | UFlyingEnemyBaseLogic | FireRate | float | Flying Enemies\|Combat | 1.0f | Configures fire rate under Flying Enemies\|Combat. |
-| UFlyingEnemyBaseLogic | CachedTargetActor | TWeakObjectPtr<AActor> | General | - | Configures cached target actor. |
-| UFlyingEnemyBaseLogic | CachedStateMachine | TObjectPtr<UFlyingEnemyStateMachine> | General | - | Configures cached state machine. |
 | UFlyingEnemyStateMachine | StateMachineMap | TMap<EFlyingEnemyState, FFlyingStateToDuration> | Flying Enemies\|State Machine | - | Configures state machine map under Flying Enemies\|State Machine. |
 | UFlyingEnemyStateMachine | StateTimer | FTimerHandle | Flying Enemies\|State Machine | - | Configures state timer (seconds) under Flying Enemies\|State Machine. |
 | UFlyingEnemyStateMachine | CurrentState | EFlyingEnemyState | Flying Enemies\|State Machine | EFlyingEnemyState::None | Configures current state under Flying Enemies\|State Machine. |
-| UFlyingEnemyStateMachine | NextState | EFlyingEnemyState | General | EFlyingEnemyState::None | Configures next state. |
 | UFlyingLaserBallBotLogic | AttackMoveSpeed | float | Configs | 250.0f | Configures attack move speed (cm/s) under Configs. |
 | UFlyingLaserBallBotLogic | DashSpeed | float | Configs | 2500.0f | Configures dash speed (cm/s) under Configs. |
 | UFlyingLaserBallBotLogic | AttackRotationSpeedRange | FVector2D | Configs | FVector2D(35.0f, 70.0f) | Configures attack rotation speed range (cm/s) under Configs. |
@@ -264,7 +251,6 @@ Damage flows through `ICombatTarget` or `ApplyPointDamage` when fallback is enab
 | UFlyingLaserBallBotLogic | BeamBuffer | float | Configs | -75.0f | Configures beam buffer under Configs. |
 | UFlyingLaserBallBotLogic | BeamTraceProfile | FName | Configs | FName("BlockAll") | Configures beam trace profile under Configs. |
 | UFlyingLaserBallBotLogic | BeamUpdateInterval | float | Configs | 0.05f | Configures beam update interval (seconds) under Configs. |
-| UFlyingLaserBallBotLogic | BeamsToEndpoints | TMap<TObjectPtr<USceneComponent>, TObjectPtr<USceneComponent>> | General | - | Configures beams to endpoints. |
 | UFlyingMachineGunnerLogic | AttackRange | float | Config | 4000.0f | Configures attack range (cm) under Config. |
 | UFlyingMachineGunnerLogic | OrbitDistance | float | Config | 2000.0f | Configures orbit distance (cm) under Config. |
 | UFlyingMachineGunnerLogic | OrbitUpdateInterval | float | Config | 0.5f | Configures orbit update interval (seconds) under Config. |
@@ -291,11 +277,6 @@ Damage flows through `ICombatTarget` or `ApplyPointDamage` when fallback is enab
 | AEnemyWaveSpawner | MaxAlive | int32 | Spawner | 0 | Configures max alive. |
 | AEnemyWaveSpawner | bAutoStart | bool | Spawner | true | Configures auto start. |
 | AEnemyWaveSpawner | bLoopWaves | bool | Spawner | false | Configures loop waves. |
-| AEnemyWaveSpawner | CurrentWaveIndex | int32 | General | -1 | Configures current wave index under General. |
-| AEnemyWaveSpawner | PendingSpawnsInWave | int32 | General | 0 | Configures pending spawns in wave under General. |
-| AEnemyWaveSpawner | EntryIndex | int32 | General | 0 | Configures entry index under General. |
-| AEnemyWaveSpawner | SpawnedFromCurrentEntry | int32 | General | 0 | Configures spawned from current entry under General. |
-| AEnemyWaveSpawner | TrackedEnemies | TArray<TWeakObjectPtr<AFlyingEnemyPawn>> | General | - | Configures tracked enemies under General. |
 | FFlyingThrusterAttachment | RelativeLocation | FVector | FX | FVector::ZeroVector | Configures relative location under FX. |
 | FFlyingThrusterAttachment | RelativeScale | FVector | FX | FVector(0.01f) | Configures relative scale (normalized/multiplier) under FX. |
 | AFlyingEnemyPawn | CapsuleRoot | TObjectPtr<UCapsuleComponent> | Combat\|Components | - | Configures capsule root under Combat\|Components. |
@@ -346,10 +327,6 @@ Damage flows through `ICombatTarget` or `ApplyPointDamage` when fallback is enab
 | AFlyingEnemyPawn | DeathNiagaraEffect | TSoftObjectPtr<UNiagaraSystem> | Enemy\|FX | - | Configures death niagara effect under Enemy\|FX. |
 | AFlyingEnemyPawn | DeathFXScale | float | Enemy\|FX | 1.0f | Configures death fx scale (normalized/multiplier) under Enemy\|FX. |
 | AFlyingEnemyPawn | DeathSound | TSoftObjectPtr<USoundBase> | Enemy\|Audio | - | Configures death sound under Enemy\|Audio. |
-| AFlyingEnemyPawn | ActiveLogicComponent | TObjectPtr<UFlyingEnemyBaseLogic> | General | - | Configures active logic component. |
-| AFlyingEnemyPawn | SpawnedThrusters | TArray<TObjectPtr<UNiagaraComponent>> | General | - | Configures spawned thrusters. |
-| AFlyingEnemyPawn | LaserBeamComponents | TArray<TObjectPtr<UNiagaraComponent>> | General | - | Configures laser beam components. |
-| AFlyingEnemyPawn | LaserHitComponents | TArray<TObjectPtr<UNiagaraComponent>> | General | - | Configures laser hit components. |
 | AGun | DefaultSceneRoot | TObjectPtr<USceneComponent> | Combat\|Components | - | Configures default scene root under Combat\|Components. |
 | AGun | PivotPoint | TObjectPtr<USceneComponent> | Combat\|Components | - | Configures pivot point under Combat\|Components. |
 | AGun | GunMesh | TObjectPtr<UStaticMeshComponent> | Combat\|Components | - | Configures gun mesh under Combat\|Components. |
@@ -363,8 +340,6 @@ Damage flows through `ICombatTarget` or `ApplyPointDamage` when fallback is enab
 | AGun | ShootSound | TSoftObjectPtr<USoundBase> | Combat\|Audio | - | Configures shoot sound under Combat\|Audio. |
 | AGun | SwapInSound | TSoftObjectPtr<USoundBase> | Combat\|Audio | - | Configures swap in sound under Combat\|Audio. |
 | AGun | ShootConcurrency | TSoftObjectPtr<USoundConcurrency> | Combat\|Audio | - | Configures shoot concurrency under Combat\|Audio. |
-| AGun | OriginalRot | FRotator | General | FRotator::ZeroRotator | Configures original rot. |
-| AGun | OriginalLocation | FVector | General | FVector::ZeroVector | Configures original location. |
 | UGunComponent | DefaultGunDataAsset | TObjectPtr<UGunDataAsset> | Combat\|Gun | - | Configures default gun data asset under Combat\|Gun. |
 | UGunComponent | DefaultGunAttributes | FGunAttributes | Combat\|Gun | - | Configures default gun attributes under Combat\|Gun. |
 | UGunComponent | GunDataAssets | TMap<FGameplayTag, TObjectPtr<UGunDataAsset>> | Combat\|Gun | - | Configures gun data assets under Combat\|Gun. |
@@ -375,22 +350,17 @@ Damage flows through `ICombatTarget` or `ApplyPointDamage` when fallback is enab
 | UGunComponent | GlobalFireRateMod | float | Combat\|Gun | 1.0f | Configures global fire rate mod under Combat\|Gun. |
 | UGunComponent | GlobalDamageMod | float | Combat\|Gun | 1.0f | Configures global damage mod under Combat\|Gun. |
 | UGunComponent | MaxCatchupLoops | int32 | Combat\|Gun | 10 | Configures max catchup loops under Combat\|Gun. |
-| UGunComponent | BulletSpawner | TObjectPtr<UBulletSpawnerComponent> | General | - | Configures bullet spawner. |
-| UGunComponent | CurrGunState | FGunAttributes | General | - | Configures curr gun state. |
 | UGunCosmeticComponent | GunClass | TSubclassOf<AGun> | Combat\|GunCosmetics | - | Configures gun class under Combat\|GunCosmetics. |
 | UGunCosmeticComponent | AttachOffset | FTransform | Combat\|GunCosmetics | - | Configures attach offset (cm) under Combat\|GunCosmetics. |
 | UGunCosmeticComponent | ScreenRecoilPerShot | float | Combat\|GunCosmetics | 0.5f | Configures screen recoil per shot under Combat\|GunCosmetics. |
 | UGunCosmeticComponent | RecoilInterpSpeed | float | Combat\|GunCosmetics | 12.0f | Configures recoil interp speed (cm/s) under Combat\|GunCosmetics. |
 | UGunCosmeticComponent | bEnableCameraRecoil | bool | Combat\|GunCosmetics | true | Enables or gates enable camera recoil behavior. |
-| UGunCosmeticComponent | SpawnedGun | TObjectPtr<AGun> | General | - | Configures spawned gun. |
-| UGunCosmeticComponent | ObservedGunComponent | TObjectPtr<UGunComponent> | General | - | Configures observed gun component. |
 | UHealthBarWidget | HealthFillBar | TObjectPtr<UProgressBar> | Combat\|UI | - | Configures health fill bar under Combat\|UI. |
 | UHealthBarWidget | HealthText | TObjectPtr<UTextBlock> | Combat\|UI | - | Configures health text under Combat\|UI. |
 | UHealthBarWidget | HealthColorCurve | TObjectPtr<UCurveLinearColor> | Combat\|UI | - | Configures health color curve under Combat\|UI. |
 | UHealthBarWidget | DefaultFillColor | FLinearColor | Combat\|UI | FLinearColor(0.0f, 0.5f, 1.0f, 1.0f) | Configures default fill color under Combat\|UI. |
 | UHealthBarWidget | bUseColorCurve | bool | Combat\|UI | false | Enables or gates use color curve behavior. |
 | UHealthBarWidget | bShowNumericText | bool | Combat\|UI | true | Enables or gates show numeric text behavior. |
-| UHealthBarWidget | BoundHealthComponent | TWeakObjectPtr<UHealthComponent> | General | - | Configures bound health component. |
 | UHealthComponent | HealthDataAsset | TObjectPtr<UHealthDataAsset> | Combat\|Health | - | Configures health data asset under Combat\|Health. |
 | UHealthComponent | BaseHealthStats | FHealthStats | Combat\|Health | - | Configures base health stats under Combat\|Health. |
 | UHealthComponent | HealthStats | FHealthStats | Combat\|Health | - | Configures health stats under Combat\|Health. |
@@ -399,7 +369,6 @@ Damage flows through `ICombatTarget` or `ApplyPointDamage` when fallback is enab
 | UHealthComponent | bBindOwnerAnyDamage | bool | Combat\|Health | true | Binds owner OnTakeAnyDamage to ComponentTakeDamage when the owner does not implement ICombatTarget. |
 | UHealthComponent | RegenTickInterval | float | Combat\|Health | 0.1f | Configures regen tick interval (seconds) under Combat\|Health. |
 | UHealthComponent | SaveVersion | int32 | Combat\|Persistence | 1 | Configures save version under Combat\|Persistence. |
-| UHealthComponent | KnockbackToTake | float | General | 0.0f | Configures knockback to take. |
 | UHitFlashComponent | LastHitTimeParamName | FName | Combat\|HitFlash | TEXT("LastHitTime") | Configures last hit time param name (seconds) under Combat\|HitFlash. |
 | UHitFlashComponent | GlowDurationParamName | FName | Combat\|HitFlash | TEXT("GlowDuration") | Configures glow duration param name (seconds) under Combat\|HitFlash. |
 | UHitFlashComponent | HitGlowIntensityParamName | FName | Combat\|HitFlash | TEXT("HitGlowIntensity") | Configures hit glow intensity param name under Combat\|HitFlash. |
@@ -410,14 +379,10 @@ Damage flows through `ICombatTarget` or `ApplyPointDamage` when fallback is enab
 | UHitFlashComponent | FlashCurve | TObjectPtr<UCurveFloat> | Combat\|HitFlash | - | Configures flash curve under Combat\|HitFlash. |
 | UHitFlashComponent | bIgnoreDodgedHits | bool | Combat\|HitFlash | true | Enables or gates ignore dodged hits behavior. |
 | UHitFlashComponent | bTriggerOnZeroDamage | bool | Combat\|HitFlash | false | Enables or gates trigger on zero damage behavior. |
-| UHitFlashComponent | DynamicMaterials | TArray<TObjectPtr<UMaterialInstanceDynamic>> | General | - | Configures dynamic materials. |
-| UHitFlashComponent | BoundHealthComponent | TWeakObjectPtr<UHealthComponent> | General | - | Configures bound health component. |
 | UMeleeComponent | MeleeAttributes | FMeleeAttributes | Combat\|Melee | - | Configures melee attributes under Combat\|Melee. |
 | UMeleeComponent | TeamTag | FName | Combat\|Melee | TEXT("Team.Enemy") | Configures team tag under Combat\|Melee. |
 | UMeleeComponent | DamageMultiplier | float | Combat\|Melee | 1.0f | Configures damage multiplier (normalized/multiplier) under Combat\|Melee. |
 | UMeleeComponent | bExplodeOwnerOnHit | bool | Combat\|Melee | false | When true (e.g. BombBot), notifies OnMeleeHit so owner explodes and dies after landing its melee strike. |
-| UMeleeComponent | BoundHitbox | TWeakObjectPtr<UPrimitiveComponent> | General | - | Configures bound hitbox. |
-| UMeleeComponent | OverlappingTargets | TArray<TWeakObjectPtr<AActor>> | General | - | Configures overlapping targets. |
 | APlayerShell | FirstPersonCamera | TObjectPtr<UCameraComponent> | Combat\|Components | - | Configures first person camera under Combat\|Components. |
 | APlayerShell | GunMountPoint | TObjectPtr<USceneComponent> | Combat\|Components | - | Configures gun mount point under Combat\|Components. |
 | APlayerShell | BulletSpawnerComponent | TObjectPtr<UBulletSpawnerComponent> | Combat\|Components | - | Configures bullet spawner component under Combat\|Components. |
@@ -432,13 +397,10 @@ Damage flows through `ICombatTarget` or `ApplyPointDamage` when fallback is enab
 | APlayerShell | bAutoCreateHUD | bool | Combat\|Player\|UI | true | Enables or gates auto create hud behavior. |
 | APlayerShell | DamageHUDWidgetClass | TSubclassOf<UDamageHUDWidget> | Combat\|Player\|UI | - | Configures damage hud widget class under Combat\|Player\|UI. |
 | APlayerShell | PlayerHealthBarWidgetClass | TSubclassOf<UHealthBarWidget> | Combat\|Player\|UI | - | Configures player health bar widget class under Combat\|Player\|UI. |
-| APlayerShell | DamageHUDWidget | TObjectPtr<UDamageHUDWidget> | General | - | Configures damage hud widget. |
-| APlayerShell | PlayerHealthBarWidget | TObjectPtr<UHealthBarWidget> | General | - | Configures player health bar widget. |
 | UShootInputComponent | CombatMappingContext | TObjectPtr<UInputMappingContext> | Combat\|Input | - | Enhanced Input Mapping Context registered on the local player for Combat\|Input actions. |
 | UShootInputComponent | ShootAction | TObjectPtr<UInputAction> | Combat\|Input | - | Configures shoot action under Combat\|Input. |
 | UShootInputComponent | MappingPriority | int32 | Combat\|Input | 0 | Configures mapping priority under Combat\|Input. |
 | UShootInputComponent | FallbackShootKey | FKey | Combat\|Input | EKeys::LeftMouseButton | Configures fallback shoot key under Combat\|Input. |
-| UShootInputComponent | TargetGunComponent | TObjectPtr<UGunComponent> | General | - | Configures target gun component. |
 
 ## 4. Complete Methods & Functions Reference
 
@@ -812,14 +774,14 @@ Damage flows through `ICombatTarget` or `ApplyPointDamage` when fallback is enab
 
 ## Blueprint & C++ Interfaces
 
-| Interface | Method | Specifiers | Inputs / Outputs | Functionality |
-| --- | --- | --- | --- | --- |
-| ICombatTarget | TakeCombatDamage | BlueprintCallable, BlueprintNativeEvent | In: float Damage<br>In: float Knockback<br>In: bool bWasCrit<br>In: FVector HitLocation | Executes take combat damage for the owning actor or component. |
-| IDamageDisplay | DisplayDamageTaken | BlueprintCallable, BlueprintNativeEvent | In: const FTookDamagePopup& DamageStats | Executes display damage taken for the owning actor or component. |
-| IStatModifier | ModifyStat | BlueprintCallable, BlueprintNativeEvent | In: FGameplayTag StatTag<br>In: float BaseValue<br>Return: float | Executes modify stat for the owning actor or component. |
-| IFlyingEnemyLogic | ShootBullet | BlueprintCallable, BlueprintNativeEvent | None | Executes shoot bullet for the owning actor or component. |
-| IFlyingEnemyLogic | EnterNewMovementState | BlueprintCallable, BlueprintNativeEvent | In: EFlyingEnemyState NewState | Executes enter new movement state for the owning actor or component. |
-| IFlyingEnemyLogic | TryHitPlayer | BlueprintCallable, BlueprintNativeEvent | In: FVector HitLocation<br>In: AActor* HitActor | Executes try hit player for the owning actor or component. |
+| Interface | Header | Method | Specifiers | Inputs / Outputs | Functionality |
+| --- | --- | --- | --- | --- | --- |
+| ICombatTarget | CombatInterfaces.h | TakeCombatDamage | BlueprintCallable, BlueprintNativeEvent | In: float Damage<br>In: float Knockback<br>In: bool bWasCrit<br>In: FVector HitLocation | Executes take combat damage for the owning actor or component. |
+| IDamageDisplay | CombatInterfaces.h | DisplayDamageTaken | BlueprintCallable, BlueprintNativeEvent | In: const FTookDamagePopup& DamageStats | Executes display damage taken for the owning actor or component. |
+| IStatModifier | CombatInterfaces.h | ModifyStat | BlueprintCallable, BlueprintNativeEvent | In: FGameplayTag StatTag<br>In: float BaseValue<br>Return: float | Executes modify stat for the owning actor or component. |
+| IFlyingEnemyLogic | CombatInterfaces.h | ShootBullet | BlueprintCallable, BlueprintNativeEvent | None | Executes shoot bullet for the owning actor or component. |
+| IFlyingEnemyLogic | CombatInterfaces.h | EnterNewMovementState | BlueprintCallable, BlueprintNativeEvent | In: EFlyingEnemyState NewState | Executes enter new movement state for the owning actor or component. |
+| IFlyingEnemyLogic | CombatInterfaces.h | TryHitPlayer | BlueprintCallable, BlueprintNativeEvent | In: FVector HitLocation<br>In: AActor* HitActor | Executes try hit player for the owning actor or component. |
 
 ## Structs
 

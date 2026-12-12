@@ -1,6 +1,6 @@
 # Slide Sprint Jump (v2.0.0) - Detailed API Reference
 
-By **Twikia Studios** · UE 5.5 - 5.8 · Tested Platform: `Win64` · Single-Player Only (Not Network Replicated)
+By **Twikia Studios** · UE 5.5 - 5.8 · Development & Target: Windows · Single-Player Only (Not Network Replicated)
 
 ## Dependencies & Module Setup
 
