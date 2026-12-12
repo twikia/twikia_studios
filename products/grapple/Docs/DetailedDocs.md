@@ -1,6 +1,6 @@
 # Grapple (v1.6.1) - Detailed API Reference
 
-By **Twikia Studios** · UE 5.5 - 5.8 · Tested Platforms: `Win64`, `Mac`, `Linux` · Single-Player Only (Not Network Replicated)
+By **Twikia Studios** · UE 5.5 - 5.8 · Tested Platform: `Win64` · Single-Player Only (Not Network Replicated)
 
 ## Dependencies & Module Setup
 
@@ -30,10 +30,10 @@ Custom pawns or rope actors can implement IGrappleCharacterContract, IGrappleSpl
 
 | Class | Inherits From | Header | Description |
 | --- | --- | --- | --- |
-| UGrappleCameraModifier | public UCameraModifier | Grapple/GrappleCameraFXComponent.h | Camera modifier that applies additive Grapple camera FX from UGrappleCameraFXComponent. |
-| UGrappleCameraFXComponent | public UActorComponent, public IGrappleListener | Grapple/GrappleCameraFXComponent.h | Additive camera roll and FOV layers while grappling, applied via UGrappleCameraModifier without writing the camera component. |
-| UGrappleComponent | public UActorComponent | Grapple/GrappleComponent.h | Standalone first-person grapple state, physics-inspired pull/swing, auto-release, and cooldown component for ACharacter owners. |
-| AGrappleSplineActor | public AActor, public IGrappleSplineContract | Grapple/GrappleSplineActor.h | Procedural sagging rope tether and hook actor implementing IGrappleSplineContract for UGrappleComponent. |
+| UGrappleCameraModifier | public UCameraModifier | GrappleCameraFXComponent.h | Camera modifier that applies additive Grapple camera FX from UGrappleCameraFXComponent. |
+| UGrappleCameraFXComponent | public UActorComponent, public IGrappleListener | GrappleCameraFXComponent.h | Additive camera roll and FOV layers while grappling, applied via UGrappleCameraModifier without writing the camera component. |
+| UGrappleComponent | public UActorComponent | GrappleComponent.h | Standalone first-person grapple state, physics-inspired pull/swing, auto-release, and cooldown component for ACharacter owners. |
+| AGrappleSplineActor | public AActor, public IGrappleSplineContract | GrappleSplineActor.h | Procedural sagging rope tether and hook actor implementing IGrappleSplineContract for UGrappleComponent. |
 
 ## 3. Complete Details Panel Configuration & Properties
 
@@ -118,36 +118,20 @@ Custom pawns or rope actors can implement IGrappleCharacterContract, IGrappleSpl
 
 | Interface | Header | Method | Specifiers | Inputs / Outputs | Functionality |
 | --- | --- | --- | --- | --- | --- |
-| IGrappleCharacterContract | Grapple/GrappleContract.h | GetGrappleViewLocation | BlueprintCallable, BlueprintNativeEvent | Return: FVector | Returns the world-space eye/camera origin from which grapple traces are cast. |
-| IGrappleCharacterContract | Grapple/GrappleContract.h | GetGrappleViewForward | BlueprintCallable, BlueprintNativeEvent | Return: FVector | Returns the normalized world-space forward aim vector for grapple traces. |
-| IGrappleCharacterContract | Grapple/GrappleContract.h | GetGrappleRightVector | BlueprintCallable, BlueprintNativeEvent | Return: FVector | Returns the normalized world-space right vector used to compute perpendicular swing forces. |
-| IGrappleCharacterContract | Grapple/GrappleContract.h | GetGrappleMoveInput | BlueprintCallable, BlueprintNativeEvent | Return: FVector2D | Returns the 2D horizontal movement input (X = right, Y = forward) used for mid-air swing steering. |
-| IGrappleCharacterContract | Grapple/GrappleContract.h | GetGrappleAnchorOrigin | BlueprintCallable, BlueprintNativeEvent | Return: FVector | Returns the world-space origin where the grapple tether attaches on the character (e.g., hand or launcher socket). |
-| IGrappleCharacterContract | Grapple/GrappleContract.h | GetGrappleCharacterMovement | BlueprintCallable, BlueprintNativeEvent | Return: UCharacterMovementComponent* | Returns the UCharacterMovementComponent driven by grapple pull and swing forces. |
-| IGrappleSplineContract | Grapple/GrappleContract.h | ShowSpline | BlueprintCallable, BlueprintNativeEvent | In: const FVector &HitLocation | Shows the grapple rope/spline and snaps its endpoint to the world hit location. |
-| IGrappleSplineContract | Grapple/GrappleContract.h | HideSpline | BlueprintCallable, BlueprintNativeEvent | None | Hides the grapple rope/spline when the grapple detaches. |
-| IGrappleSplineContract | Grapple/GrappleContract.h | UpdateSplineTarget | BlueprintCallable, BlueprintNativeEvent | In: const FVector &TargetPositionWorld<br>In: const FVector &PlayerVelocity | Updates the spline endpoint and mid-air sag curvature each tick using the target world position and player velocity. |
-| IGrappleListener | Grapple/GrappleContract.h | OnGrappleEntered | BlueprintCallable, BlueprintNativeEvent | In: const FVector &GrapplePoint | Called when a grapple attaches to the specified world-space anchor point. |
-| IGrappleListener | Grapple/GrappleContract.h | OnGrappleExited | BlueprintCallable, BlueprintNativeEvent | In: float CooldownDuration | Called when a grapple detaches and begins its cooldown period. |
+| IGrappleCharacterContract | GrappleContract.h | GetGrappleViewLocation | BlueprintCallable, BlueprintNativeEvent | Return: FVector | Returns the world-space eye/camera origin from which grapple traces are cast. |
+| IGrappleCharacterContract | GrappleContract.h | GetGrappleViewForward | BlueprintCallable, BlueprintNativeEvent | Return: FVector | Returns the normalized world-space forward aim vector for grapple traces. |
+| IGrappleCharacterContract | GrappleContract.h | GetGrappleRightVector | BlueprintCallable, BlueprintNativeEvent | Return: FVector | Returns the normalized world-space right vector used to compute perpendicular swing forces. |
+| IGrappleCharacterContract | GrappleContract.h | GetGrappleMoveInput | BlueprintCallable, BlueprintNativeEvent | Return: FVector2D | Returns the 2D horizontal movement input (X = right, Y = forward) used for mid-air swing steering. |
+| IGrappleCharacterContract | GrappleContract.h | GetGrappleAnchorOrigin | BlueprintCallable, BlueprintNativeEvent | Return: FVector | Returns the world-space origin where the grapple tether attaches on the character (e.g., hand or launcher socket). |
+| IGrappleSplineContract | GrappleContract.h | ShowSpline | BlueprintCallable, BlueprintNativeEvent | In: const FVector &HitLocation | Shows the grapple rope/spline and snaps its endpoint to the world hit location. |
+| IGrappleSplineContract | GrappleContract.h | HideSpline | BlueprintCallable, BlueprintNativeEvent | None | Hides the grapple rope/spline when the grapple detaches. |
+| IGrappleSplineContract | GrappleContract.h | UpdateSplineTarget | BlueprintCallable, BlueprintNativeEvent | In: const FVector &TargetPositionWorld<br>In: const FVector &PlayerVelocity | Updates the spline endpoint and mid-air sag curvature each tick using the target world position and player velocity. |
+| IGrappleListener | GrappleContract.h | OnGrappleEntered | BlueprintCallable, BlueprintNativeEvent | In: const FVector &GrapplePoint | Called when a grapple attaches to the specified world-space anchor point. |
+| IGrappleListener | GrappleContract.h | OnGrappleExited | BlueprintCallable, BlueprintNativeEvent | In: float CooldownDuration | Called when a grapple detaches and begins its cooldown period. |
 
 ## Structs
 
 | Struct | Header | Description |
 | --- | --- | --- |
-| FGrappleCameraFXOffset | Grapple/GrappleCameraFXComponent.h | Additive camera offsets applied on top of the active camera view. |
-| FGrappleCameraFXLayerSettings | Grapple/GrappleCameraFXComponent.h | Target offset and per-layer blend speed for a named custom Camera FX layer. |
-
-## C++ Interfaces & Contracts (`Grapple/GrappleContract.h`)
-
-`IGrappleCharacterContract`, `IGrappleSplineContract`, and `IGrappleListener` are declared in `Grapple/GrappleContract.h`:
-
-```cpp
-#include "Grapple/GrappleComponent.h"
-#include "Grapple/GrappleCameraFXComponent.h"
-#include "Grapple/GrappleSplineActor.h"
-#include "Grapple/GrappleContract.h"
-```
-
-- **`IGrappleCharacterContract`**: Implement on your `ACharacter` or custom pawn (Blueprint or C++) to override `GetGrappleViewLocation`, `GetGrappleViewForward`, `GetGrappleRightVector`, `GetGrappleMoveInput`, `GetGrappleAnchorOrigin`, or `GetGrappleCharacterMovement`.
-- **`IGrappleSplineContract`**: Implement on a custom tether actor passed to `SetSplineActor` to handle `ShowSpline`, `HideSpline`, and `UpdateSplineTarget`.
-- **`IGrappleListener`**: Implement on any character or actor to receive `OnGrappleEntered(const FVector& GrapplePoint)` and `OnGrappleExited(float CooldownDuration)` notifications.
+| FGrappleCameraFXOffset | GrappleCameraFXComponent.h | Additive camera offsets applied on top of the active camera view. |
+| FGrappleCameraFXLayerSettings | GrappleCameraFXComponent.h | Target offset and per-layer blend speed for a named custom Camera FX layer. |
