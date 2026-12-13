@@ -1,4 +1,4 @@
-# WallRun (v1.6.2) - Detailed API Reference
+# Wall Run (v1.6.2) - Detailed API Reference
 
 By **Twikia Studios** · UE 5.5 - 5.8 · Development: Windows, Mac, Linux · Target: Windows, Mac, Linux, iOS, Android · Single-Player Only (Not Network Replicated)
 
@@ -143,9 +143,6 @@ Implement IWallRunCharacterContract (custom 2D movement input and wall-jump elig
 Both `IWallRunCharacterContract` and `IWallRunListener` are declared in `WallRun/WallRunContract.h` (not included transitively by `WallRunComponent.h`):
 
 ```cpp
-#include "WallRun/WallRunComponent.h"
-#include "WallRun/WallRunCameraFXComponent.h"
-#include "WallRun/WallRunContract.h"
 ```
 
 - **`IWallRunCharacterContract`**: Implement on your `ACharacter` (Blueprint or C++) to supply custom 2D movement input (`GetWallRunMoveInput_Implementation()`, returning `FVector2D` with `X` = right, `Y` = forward) or gate wall jumps (`CanExecuteWallJump_Implementation()`).
