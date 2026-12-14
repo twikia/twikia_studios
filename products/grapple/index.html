@@ -106,6 +106,49 @@ pre code {
 .tok-type { color: #4ec9b0; }
 .tok-fn { color: #dcdcaa; }
 .tok-num { color: #b5cea8; }
+.code-block {
+  position: relative;
+  margin: 10px 0 16px;
+}
+.code-block pre {
+  margin: 0;
+  padding-right: 44px;
+}
+.code-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: rgba(22, 29, 38, 0.92);
+  color: var(--muted);
+  cursor: pointer;
+}
+.code-copy:hover {
+  color: var(--text);
+  border-color: #3d4b5c;
+  background: #1c2530;
+}
+.code-copy:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.code-copy svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+.code-copy.copied {
+  color: var(--green);
+  border-color: rgba(63, 185, 80, 0.45);
+}
 .demo-video-link {
   margin: 4px 0 10px;
   font-size: 14.5px;
@@ -560,19 +603,51 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
     <div class="step"><h3>Step 1: Add Grapple to Your Character</h3><p>Drag <strong>Grapple</strong> onto your <code>ACharacter</code>, then assign <code>IA_Grapple</code> and an optional <code>InputMappingContext</code> under <code>Configs &gt; Input</code> in Details (see Section 3 for <strong>Trace Channel</strong> filtering and pull/swing tuning).</p><div class="setup-visuals"><img src="Docs/Images/Nodes/node_add_grapple_component.png" alt="Add Grapple to Your Character" /><img src="Docs/Images/Nodes/details_grapple_setup.png" alt="Add Grapple to Your Character Details" /></div></div><div class="step"><h3>Step 2: Add Camera FX (Optional)</h3><p>Drag in <strong>Grapple Camera FX</strong> to lean camera roll and widen FOV smoothly while swinging. Grapple has no Details Target Spring Arm / Target Camera fields; for third-person or multi-camera characters, wire <code>BindCameraReferences</code> on BeginPlay with your <code>UCameraComponent</code> and spring arm / boom as <code>In Rotation Target</code> (leave unbound to auto-use the first camera on the character).</p><div class="setup-visuals"><img src="Docs/Images/Nodes/node_add_grapple_camerafx.png" alt="Add Camera FX (Optional)" /><img src="Docs/Images/Nodes/details_grapple_camerafx.png" alt="Add Camera FX (Optional) Details" /></div><div class="setup-visuals stacked"><img src="Docs/Images/Nodes/node_wire_bind_camera_refs.png" alt="Bind Camera References Blueprint Graph" /></div></div><div class="step"><h3>Step 3: Add Visual Rope Tether (Optional)</h3><p>Spawn <code>AGrappleSplineActor</code>, attach it to your character, and call <code>SetSplineActor</code> on BeginPlay so the rope renders on every shot (without this step the grapple works but stays invisible).</p><div class="setup-visuals stacked"><img src="Docs/Images/Nodes/node_wire_spawn_attach_spline.png" alt="Add Visual Rope Tether (Optional)" /></div></div>
     <table><thead><tr><th>Input Action</th><th>Required Value Type</th><th>Where Assigned &amp; Behavior</th></tr></thead><tbody><tr><td><code>IA_Move</code>, <code>IA_Look</code>, <code>IA_Jump</code></td><td><code>Axis2D</code> / <code>Digital (bool)</code></td><td>Keep wired in your Character Blueprint (or C++ character). <code>Grapple</code> reads movement steering from your character and leaves look/move/jump as character behavior.</td></tr><tr><td><code>IA_Grapple</code></td><td><code>Digital (bool)</code></td><td>Assign under <code>Grapple &gt; Configs|Input</code> (with optional <code>InputMappingContext</code>). <code>Started</code> calls <code>TryEnterGrapple()</code>; <code>Completed</code>/<code>Canceled</code> calls <code>ExitGrapple()</code>. Leave unset to drive those nodes manually in Blueprint.</td></tr></tbody></table>
         <div class="step" id="cpp-setup">
-      <h3>C++ Setup: Build.cs &amp; Header Include</h3>
-      <p>To use <strong>Grapple</strong> directly from C++, add the runtime module (<code>GrappleRuntime</code>) in your project's <code>&lt;ProjectName&gt;.Build.cs</code> and include <code>UGrappleComponent</code> (plus optional <code>UGrappleCameraFXComponent</code> and <code>AGrappleSplineActor</code>) in your character header/source:</p>
+      <h3>C++ Setup: Build.cs, Components &amp; Wiring</h3>
+      <p>To use <strong>Grapple</strong> from C++, mirror the Blueprint Steps 1-3 below: add <code>GrappleRuntime</code> to your <code>.Build.cs</code>, create the components, assign Enhanced Input assets, bind camera references (or leave unbound for auto-bind), and spawn/register the rope tether.</p>
       <pre><code><span class="tok-cmt">// &lt;ProjectName&gt;.Build.cs (plugin name is Grapple; runtime C++ module name is GrappleRuntime)</span>
 <span class="tok-type">PublicDependencyModuleNames</span>.<span class="tok-fn">Add</span>(<span class="tok-str">&quot;GrappleRuntime&quot;</span>);</code></pre>
-      <pre><code><span class="tok-cmt">// In your ACharacter .h / .cpp</span>
+      <p><strong>Step 1 equivalent:</strong> create <code>UGrappleComponent</code> (plus optional Camera FX) and assign <code>IA_Grapple</code> / <code>InputMappingContext</code> with <code>ConstructorHelpers</code>, soft refs, or Details on a BP subclass.</p>
+      <pre><code><span class="tok-cmt">// YourCharacter.cpp constructor</span>
 <span class="tok-pp">#include</span> <span class="tok-str">&quot;Grapple/GrappleComponent.h&quot;</span>
 <span class="tok-pp">#include</span> <span class="tok-str">&quot;Grapple/GrappleCameraFXComponent.h&quot;</span>
-<span class="tok-pp">#include</span> <span class="tok-str">&quot;Grapple/GrappleSplineActor.h&quot;</span> <span class="tok-cmt">// Optional: spawn/attach rope tether</span>
-<span class="tok-pp">#include</span> <span class="tok-str">&quot;Grapple/GrappleContract.h&quot;</span>    <span class="tok-cmt">// Optional: IGrappleCharacterContract / IGrappleListener</span>
+<span class="tok-pp">#include</span> <span class="tok-str">&quot;Grapple/GrappleSplineActor.h&quot;</span>
+<span class="tok-pp">#include</span> <span class="tok-str">&quot;InputAction.h&quot;</span>
+<span class="tok-pp">#include</span> <span class="tok-str">&quot;InputMappingContext.h&quot;</span>
+<span class="tok-pp">#include</span> <span class="tok-str">&quot;UObject/ConstructorHelpers.h&quot;</span>
 
-<span class="tok-cmt">// Optional: attach in your ACharacter constructor</span>
 <span class="tok-type">Grapple</span> = <span class="tok-type">CreateDefaultSubobject</span>&lt;<span class="tok-type">UGrappleComponent</span>&gt;(<span class="tok-fn">TEXT</span>(<span class="tok-str">&quot;Grapple&quot;</span>));
-<span class="tok-type">GrappleCameraFX</span> = <span class="tok-type">CreateDefaultSubobject</span>&lt;<span class="tok-type">UGrappleCameraFXComponent</span>&gt;(<span class="tok-fn">TEXT</span>(<span class="tok-str">&quot;GrappleCameraFX&quot;</span>));</code></pre>
+<span class="tok-type">GrappleCameraFX</span> = <span class="tok-type">CreateDefaultSubobject</span>&lt;<span class="tok-type">UGrappleCameraFXComponent</span>&gt;(<span class="tok-fn">TEXT</span>(<span class="tok-str">&quot;GrappleCameraFX&quot;</span>));
+
+<span class="tok-cmt">// Assign IA_Grapple + InputMappingContext (ConstructorHelpers, soft refs, or leave blank and set in Details on a BP subclass)</span>
+<span class="tok-kw">static</span> <span class="tok-type">ConstructorHelpers</span>::<span class="tok-type">FObjectFinder</span>&lt;<span class="tok-type">UInputAction</span>&gt; <span class="tok-fn">GrappleIA</span>(<span class="tok-fn">TEXT</span>(<span class="tok-str">&quot;/Grapple/Examples/IA_Grapple.IA_Grapple&quot;</span>));
+<span class="tok-kw">static</span> <span class="tok-type">ConstructorHelpers</span>::<span class="tok-type">FObjectFinder</span>&lt;<span class="tok-type">UInputMappingContext</span>&gt; <span class="tok-fn">GrappleIMC</span>(<span class="tok-fn">TEXT</span>(<span class="tok-str">&quot;/Grapple/Examples/IMC_GrappleDemo.IMC_GrappleDemo&quot;</span>));
+<span class="tok-kw">if</span> (<span class="tok-type">GrappleIA</span>.<span class="tok-fn">Succeeded</span>())
+{
+	<span class="tok-type">Grapple</span>-&gt;<span class="tok-type">IA_Grapple</span> = <span class="tok-type">GrappleIA</span>.<span class="tok-type">Object</span>;
+}
+<span class="tok-kw">if</span> (<span class="tok-type">GrappleIMC</span>.<span class="tok-fn">Succeeded</span>())
+{
+	<span class="tok-type">Grapple</span>-&gt;<span class="tok-type">InputMappingContext</span> = <span class="tok-type">GrappleIMC</span>.<span class="tok-type">Object</span>;
+}</code></pre>
+      <p><strong>Step 2 equivalent:</strong> call <code>BindCameraReferences</code> with your <code>UCameraComponent</code> and spring arm / boom as the rotation target, or omit the call so Camera FX auto-uses the first camera on the character.</p>
+      <pre><code><span class="tok-cmt">// BeginPlay - Camera FX (Step 2). Leave unbound to auto-use the first camera on the character.</span>
+<span class="tok-kw">if</span> (<span class="tok-type">GrappleCameraFX</span>)
+{
+	<span class="tok-type">GrappleCameraFX</span>-&gt;<span class="tok-fn">BindCameraReferences</span>(<span class="tok-type">FirstPersonCamera</span>, <span class="tok-type">CameraSpringArm</span>); <span class="tok-cmt">// or omit for auto-bind</span>
+}</code></pre>
+      <p><strong>Step 3 equivalent:</strong> spawn <code>AGrappleSplineActor</code>, attach it, and call <code>SetSplineActor</code> so the rope renders (without this the grapple works but stays invisible).</p>
+      <pre><code><span class="tok-cmt">// BeginPlay - visual rope tether (Step 3)</span>
+<span class="tok-type">FActorSpawnParameters</span> <span class="tok-type">SpawnParams</span>;
+<span class="tok-type">SpawnParams</span>.<span class="tok-type">Owner</span> = <span class="tok-kw">this</span>;
+<span class="tok-type">SpawnParams</span>.<span class="tok-type">SpawnCollisionHandlingOverride</span> = <span class="tok-type">ESpawnActorCollisionHandlingMethod</span>::<span class="tok-type">AlwaysSpawn</span>;
+<span class="tok-type">AGrappleSplineActor</span>* <span class="tok-type">Spline</span> = <span class="tok-fn">GetWorld</span>()-&gt;<span class="tok-type">SpawnActor</span>&lt;<span class="tok-type">AGrappleSplineActor</span>&gt;(
+	<span class="tok-type">AGrappleSplineActor</span>::<span class="tok-fn">StaticClass</span>(), <span class="tok-fn">GetActorTransform</span>(), <span class="tok-type">SpawnParams</span>);
+<span class="tok-kw">if</span> (<span class="tok-type">Spline</span> &amp;&amp; <span class="tok-type">Grapple</span>)
+{
+	<span class="tok-type">Spline</span>-&gt;<span class="tok-fn">AttachToComponent</span>(<span class="tok-fn">GetCapsuleComponent</span>(), <span class="tok-type">FAttachmentTransformRules</span>::<span class="tok-type">KeepWorldTransform</span>);
+	<span class="tok-type">Grapple</span>-&gt;<span class="tok-fn">SetSplineActor</span>(<span class="tok-type">Spline</span>);
+}</code></pre>
     </div>
 
     <div class="boundary" id="end-setup">
@@ -863,6 +938,58 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
         });
       });
       applyApiFilter();
+
+      // Code block clipboard copy (GitHub-style)
+      document.querySelectorAll('pre').forEach(function (pre) {
+        if (pre.closest('.code-block')) {
+          return;
+        }
+        var wrap = document.createElement('div');
+        wrap.className = 'code-block';
+        pre.parentNode.insertBefore(wrap, pre);
+        wrap.appendChild(pre);
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-copy';
+        btn.setAttribute('aria-label', 'Copy code');
+        btn.setAttribute('title', 'Copy');
+        btn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"/><path fill="currentColor" d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg>';
+        wrap.appendChild(btn);
+        btn.addEventListener('click', function () {
+          var text = pre.innerText.replace(/\n$/, '');
+          function markCopied() {
+            btn.classList.add('copied');
+            btn.setAttribute('aria-label', 'Copied');
+            btn.setAttribute('title', 'Copied');
+            btn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>';
+            setTimeout(function () {
+              btn.classList.remove('copied');
+              btn.setAttribute('aria-label', 'Copy code');
+              btn.setAttribute('title', 'Copy');
+              btn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"/><path fill="currentColor" d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg>';
+            }, 1600);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(markCopied).catch(function () {
+              var area = document.createElement('textarea');
+              area.value = text;
+              document.body.appendChild(area);
+              area.select();
+              document.execCommand('copy');
+              document.body.removeChild(area);
+              markCopied();
+            });
+          } else {
+            var area = document.createElement('textarea');
+            area.value = text;
+            document.body.appendChild(area);
+            area.select();
+            document.execCommand('copy');
+            document.body.removeChild(area);
+            markCopied();
+          }
+        });
+      });
     })();
   </script>
 </body>
