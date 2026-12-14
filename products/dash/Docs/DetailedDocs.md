@@ -1,4 +1,4 @@
-# Dash (v1.3.0) - Detailed API Reference
+# Dash (v2.0.0) - Detailed API Reference
 
 By **Twikia Studios** · UE 5.5 - 5.8 · Development: Windows, Mac, Linux · Target: Windows, Mac, Linux, iOS, Android · Single-Player Only (Not Network Replicated)
 
@@ -10,19 +10,19 @@ By **Twikia Studios** · UE 5.5 - 5.8 · Development: Windows, Mac, Linux · Tar
 
 ## Nice to Knows
 
-- **2-Second Enhanced Input Binding Window** (`UDashBaseComponent`): `UDashBaseComponent` and `UAirJumpComponent` retry Enhanced Input binding for `InputBindingRetrySeconds` (default 2) after `BeginPlay` when a pawn is not yet locally possessed, and broadcast `OnInputBindingTimedOut` once if that window expires. Call `RetryInputBinding()` after late possession or controller swaps, or trigger `TryAirDash`, `TryForwardDash`, `TryBackDash`, and `TryJump` directly.
-- **Ground Dodge & Velocity Override** (`UAirDashComponent`): Set `bAllowOnGround = true` in Details to turn `UAirDashComponent` into an 8-way ground dodge. `bOverrideVelocity` (default `true`) snaps horizontal velocity onto the dash vector instead of fighting existing momentum.
-- **Dash I-Frames & Direction Overrides** (`UDashBaseComponent`): Enable `bInvulnerableDuringDash` and query `IsInvulnerable()` in your damage handler to grant dash i-frames cleanly. Always pair `SetMoveInputOverride` / `SetViewDirectionOverride` with `ClearMoveInputOverride()` / `ClearViewDirectionOverride()` when AI or custom controllers release control.
-- **Knockback Filtering & Optional Damage** (`UForwardDashComponent`): Use `bKnockbackPawnsOnly`, `KnockbackIgnoreTag`, and `KnockbackIgnoreClasses` to prevent pushing allies or destructible props, and bind `OnForwardDashHit` for impact audio/VFX or `KnockbackDamage`.
-- **Ground vs Air Jump Events & Assists** (`UAirJumpComponent`): `OnGroundJumpPerformed` fires separately from `OnAirJumpPerformed` so footstep/landing audio never mixes with double-jump VFX. `CoyoteTime` and `JumpBufferTime` make edge jumps forgiving.
+- **2-Second Enhanced Input Binding Window** (`UDashComponent`): `UDashComponent` retries Enhanced Input binding for `InputBindingRetrySeconds` (default 2) after `BeginPlay` when a pawn is not yet locally possessed, and broadcasts `OnInputBindingTimedOut` once if that window expires. Call `RetryInputBinding()` after late possession or controller swaps, or trigger `TryAirDash`, `TryForwardDash`, `TryBackDash`, and `TryJump` directly.
+- **Ground Dodge & Velocity Override** (`UDashComponent`): Set `bAllowOnGround = true` under `Dash|AirDash` for an 8-way ground dodge. `bOverrideVelocity` (default `true`) snaps horizontal velocity onto the dash vector instead of fighting existing momentum.
+- **Dash I-Frames & Direction Overrides** (`UDashComponent`): Enable `bInvulnerableDuringDash` and query `IsInvulnerable()` in your damage handler to grant dash i-frames cleanly. Always pair `SetMoveInputOverride` / `SetViewDirectionOverride` with `ClearMoveInputOverride()` / `ClearViewDirectionOverride()` when AI or custom controllers release control.
+- **Knockback Filtering & Optional Damage** (`UDashComponent`): Use `bKnockbackPawnsOnly`, `KnockbackIgnoreTag`, and `KnockbackIgnoreClasses` under `Dash|ForwardDash` to prevent pushing allies or destructible props, and bind `OnForwardDashHit` for impact audio/VFX or `KnockbackDamage`.
+- **Ground vs Air Jump Events & Assists** (`UDashComponent`): `OnGroundJumpPerformed` fires separately from `OnAirJumpPerformed` so footstep/landing audio never mixes with double-jump VFX. `CoyoteTime` and `JumpBufferTime` under `Dash|Jump` make edge jumps forgiving.
 
 ## 1. Architecture & Feature Breakdown
 
-### Architecture & Self-Sustaining Components
+### Unified Dash Component
 
-Dash is built from five standalone, self-sustaining UActorComponents with zero central manager and no MovementSuite selector: UAirDashComponent (airborne directional burst with landing-reset cap), UForwardDashComponent (ground/air forward dash with optional Pawn and PhysicsBody knockback overlap), UBackDashComponent (ground/air inverse-view evade), UAirJumpComponent (ground jump plus tunable double/multi-jump), and UDashCameraFXComponent (additive camera FX).
+Dash v2 ships one gameplay component, `UDashComponent`, on `ACharacter` owners: air dash, forward dash, back dash, and multi-jump share Enhanced Input binding, per-ability cooldown timers, direction resolution, and optional camera FX dispatch. No central manager and no MovementSuite dependency.
 
-UAirDashComponent, UForwardDashComponent, and UBackDashComponent share UDashBaseComponent for cooldown timers, deferred Enhanced Input registration (FDashInputBinding), direction resolution, and Camera FX dispatch. Assign InputAction in Details for zero-graph dash binding, or leave InputAction unset and call TryAirDash / TryForwardDash / TryBackDash directly; UAirJumpComponent supports the same optional InputAction / InputMappingContext auto-binding or direct Character IA_Jump calls to TryJump and StopJump.
+Assign `IA_AirDash`, `IA_ForwardDash`, `IA_BackDash`, and `IA_Jump` under `Dash|Input` for zero-graph binding, or leave unset and call `Try*` from Blueprint/C++. Move and look stay on your character (not on `UDashComponent`).
 
 ### Additive Camera FX & Contracts
 
@@ -34,141 +34,101 @@ Custom pawns, vehicles, and AI can implement IDashCharacterContract (GetDashMove
 
 | Class | Inherits From | Header | Description |
 | --- | --- | --- | --- |
-| UAirDashComponent | public UDashBaseComponent | AirDashComponent.h | Standalone directional dash component that launches along 2D move input with upward lift, optional velocity override, optional ground-dodge mode, ending dampen, and a landing-reset air dash cap. |
-| UAirJumpComponent | public UActorComponent | AirJumpComponent.h | Standalone ground jump and mid-air multi-jump component supporting double jump, N-jump caps, unlimited jumps (-1), coyote time, jump buffering, optional Enhanced Input binding, Camera FX, IDashListener dispatch, and automatic landing resets. |
-| UBackDashComponent | public UDashBaseComponent | BackDashComponent.h | Standalone ground-and-air back dash component that evades opposite the character's view direction with ground lift and optional 3D airborne pitch. |
-| UDashBaseComponent | public UActorComponent | DashBaseComponent.h | Abstract base actor component shared by AirDash, ForwardDash, BackDash, and custom Blueprint dashes providing cooldowns, Enhanced Input binding, additive Camera FX, optional audio/shake, invulnerability window, and move/view direction resolution. |
 | UDashCameraModifier | public UCameraModifier | DashCameraFXComponent.h | Transient UCameraModifier that applies summed additive dash camera FX to the active view target. |
 | UDashCameraFXComponent | public UActorComponent | DashCameraFXComponent.h | Standalone additive multi-layer camera FX component for AirDash, ForwardDash, BackDash, and custom Blueprint FX layers. |
-| UForwardDashComponent | public UDashBaseComponent | ForwardDashComponent.h | Standalone ground-and-air forward dash component that launches along the view direction and optionally knocks back and damages nearby pawns and simulating physics bodies in a forward overlap sphere. |
+| UDashComponent | public UActorComponent | DashComponent.h | Unified air dash, forward dash, back dash, and multi-jump component for ACharacter owners. |
 
 ## 3. Complete Details Panel Configuration & Properties
 
 | Owner | Property | Type | Category | Default | Description |
 | --- | --- | --- | --- | --- | --- |
-| UAirDashComponent | DashSpeed | float | Dash\|AirDash | 1200.0f | Horizontal launch speed in cm/s along the resolved 2D move input direction (default 1200 cm/s). |
-| UAirDashComponent | AirDashUpwardImpulse | float | Dash\|AirDash | 400.0f | Upward Z impulse in cm/s added to any positive existing vertical velocity during an air dash (default 400 cm/s). |
-| UAirDashComponent | GroundLiftVelocity | float | Dash\|AirDash | 150.0f | Upward Z lift in cm/s applied when bAllowOnGround is true and dashing on the ground (default 150 cm/s). |
-| UAirDashComponent | EndingDampen | float | Dash\|AirDash | 0.7f | Horizontal XY velocity multiplier applied when the air dash finishes (0.0 = full stop, 1.0 = preserve full speed, default 0.7). |
-| UAirDashComponent | bOverrideVelocity | bool | Dash\|AirDash | true | When true, replaces existing horizontal XY velocity with DashSpeed so you can cleanly reverse direction mid-air; when false, adds to existing XY velocity. |
-| UAirDashComponent | bAllowOnGround | bool | Dash\|AirDash | false | When true, allows dashing along 2D move input while grounded (8-way ground dodge) without consuming air dash charges. |
-| UAirDashComponent | MaxAirDashes | int32 | Dash\|AirDash | 2 | Maximum air dashes allowed before landing resets the counter when bLimitAirDashes is true (>= 0, default 2). |
-| UAirDashComponent | bLimitAirDashes | bool | Dash\|AirDash | true | When true, air dashes are capped at MaxAirDashes per airborne stint and reset automatically on landing. |
-| UAirDashComponent | AirDashCameraOffset | FDashCameraFXOffset | Dash\|FX | - | Additive Camera FX offset applied while AirDash is active (default FOV +14 deg). |
-| UAirDashComponent | AirDashesUsed | int32 | Dash\|AirDash | 0 | Number of air dashes consumed since the last landing reset. |
-| UAirJumpComponent | bEnabled | bool | Dash\|AirJump | true | When false, TryJump always rejects with reason Disabled. |
-| UAirJumpComponent | GroundJumpZVelocity | float | Dash\|AirJump | 700.0f | Jump Z velocity (cm/s) applied to character movement before a ground or coyote jump. |
-| UAirJumpComponent | AirJumpZVelocity | float | Dash\|AirJump | 700.0f | Upward launch speed (cm/s) for air jumps via LaunchCharacter. |
-| UAirJumpComponent | MaxAirJumps | int32 | Dash\|AirJump | 1 | Air jumps allowed per landing cycle. -1 = unlimited until land, 0 = ground jump only. |
-| UAirJumpComponent | CoyoteTime | float | Dash\|AirJump | 0.1f | Grace window in seconds after walking off a ledge where TryJump still performs a ground jump without consuming an air jump (0 disables). |
-| UAirJumpComponent | JumpBufferTime | float | Dash\|AirJump | 0.1f | Pre-landing jump buffer window in seconds; if air jumps are exhausted right before touching down, queues a ground jump on landing (0 disables). |
-| UAirJumpComponent | InputAction | TObjectPtr<UInputAction> | Dash\|Input | - | Optional Enhanced Input action bound to Started (TryJump) and Completed/Canceled (StopJump); leave unset to wire jump in your Character Blueprint. |
-| UAirJumpComponent | InputMappingContext | TObjectPtr<UInputMappingContext> | Dash\|Input | - | Optional Input Mapping Context added to the local player subsystem when InputAction is bound; leave unset if your character already registers one. |
-| UAirJumpComponent | InputMappingPriority | int32 | Dash\|Input | 1 | Mapping priority used when InputMappingContext is registered by this component (default 1). |
-| UAirJumpComponent | InputBindingRetrySeconds | float | Dash\|Input | 2.0f | Seconds to retry Enhanced Input binding when the pawn is not yet locally possessed (default 2.0); 0 expires on the first failed attempt. |
-| UAirJumpComponent | AirJumpCameraOffset | FDashCameraFXOffset | Dash\|FX | - | Additive Camera FX offset applied on mid-air jumps when a UDashCameraFXComponent is present (default FOV +6 deg). |
-| UAirJumpComponent | CameraFXDuration | float | Dash\|FX | 0.12f | Duration in seconds the AirJump Camera FX layer and IDashListener active state remain active (default 0.12s). |
-| UAirJumpComponent | bDispatchDashListener | bool | Dash\|FX | true | When true, dispatches IDashListener OnDashStarted / OnDashEnded with DashId "AirJump" on mid-air jumps. |
-| UAirJumpComponent | StartSound | TObjectPtr<USoundBase> | Dash\|FX | - | Optional sound played at the owner's location on a mid-air jump. |
-| UAirJumpComponent | CameraShake | TSubclassOf<UCameraShakeBase> | Dash\|FX | - | Optional camera shake played on the local player controller on a mid-air jump. |
-| UAirJumpComponent | CameraShakeScale | float | Dash\|FX | 1.0f | Scale multiplier applied when playing CameraShake (default 1.0). |
-| UAirJumpComponent | AirJumpsUsed | int32 | Dash\|AirJump | 0 | Number of air jumps used since last landing reset. |
-| UAirJumpComponent | LastRejectReason | FName | Dash\|AirJump | - | Last TryJump rejection reason; cleared on success. |
-| UBackDashComponent | DashStrength | float | Dash\|BackDash | 3200.0f | Launch speed in cm/s applied opposite the resolved view direction (default 3200 cm/s). |
-| UBackDashComponent | DampStrength | float | Dash\|BackDash | 0.3f | Existing velocity retention multiplier applied immediately before launching (0.0 = clear momentum, 1.0 = keep full momentum, default 0.3). |
-| UBackDashComponent | GroundLiftVelocity | float | Dash\|BackDash | 150.0f | Upward Z lift in cm/s added when back dashing on the ground so floor friction does not stall the launch (default 150 cm/s). |
-| UBackDashComponent | bUseViewPitchInAir | bool | Dash\|BackDash | true | When true and airborne, back dash uses full 3D inverse view direction instead of flattening to horizontal XY. |
-| UBackDashComponent | BackDashCameraOffset | FDashCameraFXOffset | Dash\|FX | - | Additive Camera FX offset applied while BackDash is active (default FOV +6 deg, Location -15 cm forward). |
-| UDashBaseComponent | bEnabled | bool | Dash\|Setup | true | Enables or disables this dash component; when false, activation rejects with reason Disabled. |
-| UDashBaseComponent | CooldownDuration | float | Dash\|Setup | 0.0f | Cooldown duration in seconds (>= 0) started after the dash finishes; 0 disables cooldown. |
-| UDashBaseComponent | DashDuration | float | Dash\|Setup | 0.12f | Active dash window duration in seconds before OnDashEnded fires and cooldown begins (min 0.01s). |
-| UDashBaseComponent | bBlockWhileDashing | bool | Dash\|Setup | true | When true, rejects new dash activations while this dash is still active with reason DashActive. |
-| UDashBaseComponent | bInvulnerableDuringDash | bool | Dash\|Setup | false | When true, IsInvulnerable() returns true while this dash is active so damage code can grant i-frames. |
-| UDashBaseComponent | ZeroInputFallbackDirection | FVector | Dash\|Setup | FVector(1.f, 0.f, 0.f) | World direction used when move input, view, and actor forward are all vertical or missing (default +X); safe-normalizes and falls back to ForwardVector when nearly zero. |
-| UDashBaseComponent | InputAction | TObjectPtr<UInputAction> | Dash\|Input | - | Optional Enhanced Input action bound to Started for automatic dash activation; leave unset to trigger manually via Blueprint/C++. |
-| UDashBaseComponent | InputMappingContext | TObjectPtr<UInputMappingContext> | Dash\|Input | - | Optional Input Mapping Context added to the local player subsystem when InputAction is bound; leave unset if your character already registers one. |
-| UDashBaseComponent | InputMappingPriority | int32 | Dash\|Input | 1 | Mapping priority used when InputMappingContext is registered by this component (default 1). |
-| UDashBaseComponent | InputBindingRetrySeconds | float | Dash\|Input | 2.0f | Seconds to retry Enhanced Input binding when the pawn is not yet locally possessed (default 2.0); 0 expires on the first failed attempt. |
-| UDashBaseComponent | StartSound | TObjectPtr<USoundBase> | Dash\|FX | - | Optional sound played at the owner's location when this dash starts. |
-| UDashBaseComponent | CameraShake | TSubclassOf<UCameraShakeBase> | Dash\|FX | - | Optional camera shake played on the local player controller when this dash starts. |
-| UDashBaseComponent | CameraShakeScale | float | Dash\|FX | 1.0f | Scale multiplier applied when playing CameraShake (default 1.0). |
-| UDashBaseComponent | bDashActive | bool | Dash\|State | false | True while the dash impulse window is currently active. |
-| UDashBaseComponent | bOnCooldown | bool | Dash\|State | false | True while the post-dash cooldown timer is active. |
-| UDashBaseComponent | LastRejectReason | FName | Dash\|State | - | Most recent rejection reason (Disabled, Cooldown, DashActive, NotAirborne, AirDashLimitReached); cleared to None on success. |
-| UDashBaseComponent | LastDashDirection | FVector | Dash\|State | FVector::ZeroVector | Normalized direction vector of the most recent successful dash. |
 | FDashCameraFXOffset | FOVDegrees | float | Dash\|CameraFX | 0.0f | Additive field of view offset in degrees added on top of the active camera FOV. |
 | FDashCameraFXOffset | LocationOffset | FVector | Dash\|CameraFX | FVector::ZeroVector | Camera-local translation offset in cm (X forward, Y right, Z up). |
 | FDashCameraFXOffset | RotationOffset | FRotator | Dash\|CameraFX | FRotator::ZeroRotator | Camera-local rotation offset in degrees (Pitch, Yaw, Roll). |
 | FDashCameraFXOffset | SpringArmLengthOffset | float | Dash\|CameraFX | 0.0f | Additive spring-arm pull-back offset in cm along the view backward axis. |
-| UDashCameraFXComponent | BaseFOV | float | Dash\|CameraFX | 90.0f | Reference FOV in degrees used by GetCurrentFOV when no CameraComponent is bound (default 90 deg; never written to camera). |
-| UDashCameraFXComponent | BlendSpeed | float | Dash\|CameraFX | 8.0f | Interpolation speed (1/s) used when blending all camera FX layers toward their target offsets (default 8.0). |
-| UDashCameraFXComponent | bEnabled | bool | Dash\|CameraFX | true | Enables or disables additive camera modifier application (default true). |
-| UDashCameraFXComponent | ReservedAirDashLayer | FName | Dash\|CameraFX | - | Reserved built-in layer id for AirDash (default AirDash). |
-| UDashCameraFXComponent | ReservedForwardDashLayer | FName | Dash\|CameraFX | - | Reserved built-in layer id for ForwardDash (default ForwardDash). |
-| UDashCameraFXComponent | ReservedBackDashLayer | FName | Dash\|CameraFX | - | Reserved built-in layer id for BackDash (default BackDash). |
-| UDashCameraFXComponent | ReservedAirJumpLayer | FName | Dash\|CameraFX | - | Reserved built-in layer id for AirJump (default AirJump). |
+| UDashCameraFXComponent | BaseFOV | float | Dash\|CameraFX | 90.0f | Reference FOV in degrees used by GetCurrentFOV when no CameraComponent is bound. Default: 90 deg; never written to camera. |
+| UDashCameraFXComponent | BlendSpeed | float | Dash\|CameraFX | 8.0f | Interpolation speed (1/s) used when blending all camera FX layers toward their target offsets. Default: 8.0. |
+| UDashCameraFXComponent | bEnabled | bool | Dash\|CameraFX | true | Enables or disables additive camera modifier application. Default: true. |
+| UDashCameraFXComponent | ReservedAirDashLayer | FName | Dash\|CameraFX | - | Reserved built-in layer id for AirDash. Default: AirDash. |
+| UDashCameraFXComponent | ReservedForwardDashLayer | FName | Dash\|CameraFX | - | Reserved built-in layer id for ForwardDash. Default: ForwardDash. |
+| UDashCameraFXComponent | ReservedBackDashLayer | FName | Dash\|CameraFX | - | Reserved built-in layer id for BackDash. Default: BackDash. |
+| UDashCameraFXComponent | ReservedAirJumpLayer | FName | Dash\|CameraFX | - | Reserved built-in layer id for AirJump. Default: AirJump. |
 | UDashCameraFXComponent | TargetSpringArm | FComponentReference | Dash\|CameraFX | - | Optional SpringArm picker used for view-target resolution; leave empty to auto-discover the first SpringArm on the owner. |
 | UDashCameraFXComponent | TargetCamera | FComponentReference | Dash\|CameraFX | - | Optional Camera picker used for view-target matching and FOV readback; leave empty to auto-discover on BeginPlay. |
-| UForwardDashComponent | DashStrength | float | Dash\|ForwardDash | 2200.0f | Launch speed in cm/s applied along the resolved view direction (default 2200 cm/s). |
-| UForwardDashComponent | DampStrength | float | Dash\|ForwardDash | 0.3f | Existing velocity retention multiplier applied immediately before launching (0.0 = clear momentum, 1.0 = keep full momentum, default 0.3). |
-| UForwardDashComponent | ConeRadius | float | Dash\|ForwardDash | 250.0f | Sphere overlap radius in cm centered at Location + Dir * (ConeReach * 0.5) for forward knockback (default 250 cm). |
-| UForwardDashComponent | ConeReach | float | Dash\|ForwardDash | 350.0f | Forward reach offset in cm used to position the knockback overlap sphere ahead of the character (default 350 cm). |
-| UForwardDashComponent | KnockbackStrength | float | Dash\|ForwardDash | 1200.0f | Launch/impulse velocity in cm/s applied away from the dashing character to overlapped pawns and simulating physics bodies (default 1200 cm/s). |
-| UForwardDashComponent | bEnableKnockback | bool | Dash\|ForwardDash | true | Enables the forward Pawn and PhysicsBody overlap knockback check on forward dash activation. |
-| UForwardDashComponent | bKnockbackPawnsOnly | bool | Dash\|ForwardDash | false | When true, forward knockback only targets Pawns and ignores simulating physics bodies. |
-| UForwardDashComponent | KnockbackIgnoreTag | FName | Dash\|ForwardDash | - | Optional Actor Tag excluded from forward dash knockback and damage. |
-| UForwardDashComponent | KnockbackIgnoreClasses | TArray<TSubclassOf<AActor>> | Dash\|ForwardDash | - | Optional actor classes excluded from forward dash knockback and damage. |
-| UForwardDashComponent | bApplyDamage | bool | Dash\|ForwardDash | false | When true, applies point damage to each unique knocked-back actor via UGameplayStatics::ApplyPointDamage. |
-| UForwardDashComponent | KnockbackDamage | float | Dash\|ForwardDash | 25.0f | Point damage applied to each knocked-back actor when bApplyDamage is true (default 25.0). |
-| UForwardDashComponent | GroundLiftVelocity | float | Dash\|ForwardDash | 150.0f | Upward Z lift in cm/s added when forward dashing on the ground so floor friction does not stall the launch (default 150 cm/s). |
-| UForwardDashComponent | bUseViewPitchInAir | bool | Dash\|ForwardDash | true | When true and airborne, forward dash includes the vertical camera pitch angle instead of flattening to horizontal XY. |
-| UForwardDashComponent | ForwardDashCameraOffset | FDashCameraFXOffset | Dash\|FX | - | Additive Camera FX offset applied while ForwardDash is active (default FOV +8 deg, SpringArm +30 cm). |
+| UDashComponent | IA_AirDash | TObjectPtr<UInputAction> | Dash\|Input | - | Configures ia_air dash under Dash\|Input. |
+| UDashComponent | IA_ForwardDash | TObjectPtr<UInputAction> | Dash\|Input | - | Configures ia_forward dash under Dash\|Input. |
+| UDashComponent | IA_BackDash | TObjectPtr<UInputAction> | Dash\|Input | - | Configures ia_back dash under Dash\|Input. |
+| UDashComponent | IA_Jump | TObjectPtr<UInputAction> | Dash\|Input | - | Configures ia_jump under Dash\|Input. |
+| UDashComponent | InputMappingContext | TObjectPtr<UInputMappingContext> | Dash\|Input | - | Configures input mapping context under Dash\|Input. |
+| UDashComponent | InputMappingPriority | int32 | Dash\|Input | 1 | Configures input mapping priority under Dash\|Input. |
+| UDashComponent | InputBindingRetrySeconds | float | Dash\|Input | 2.0f | Configures input binding retry seconds under Dash\|Input. |
+| UDashComponent | bEnableAirDash | bool | Dash\|Setup | true | Configures b enable air dash under Dash\|Setup. |
+| UDashComponent | bEnableForwardDash | bool | Dash\|Setup | true | Configures b enable forward dash under Dash\|Setup. |
+| UDashComponent | bEnableBackDash | bool | Dash\|Setup | true | Configures b enable back dash under Dash\|Setup. |
+| UDashComponent | bEnableJump | bool | Dash\|Setup | true | Configures b enable jump under Dash\|Setup. |
+| UDashComponent | bInvulnerableDuringDash | bool | Dash\|Setup | false | Configures b invulnerable during dash under Dash\|Setup. |
+| UDashComponent | bBlockWhileDashing | bool | Dash\|Setup | true | Configures b block while dashing under Dash\|Setup. |
+| UDashComponent | ZeroInputFallbackDirection | FVector | Dash\|Setup | FVector(1.f, 0.f, 0.f) | Configures zero input fallback direction under Dash\|Setup. |
+| UDashComponent | StartSound | TObjectPtr<USoundBase> | Dash\|FX | - | Configures start sound under Dash\|FX. |
+| UDashComponent | CameraShake | TSubclassOf<UCameraShakeBase> | Dash\|FX | - | Configures camera shake under Dash\|FX. |
+| UDashComponent | CameraShakeScale | float | Dash\|FX | 1.0f | Configures camera shake scale under Dash\|FX. |
+| UDashComponent | DashSpeed | float | Dash\|AirDash | 1200.0f | Configures dash speed under Dash\|AirDash. |
+| UDashComponent | AirDashUpwardImpulse | float | Dash\|AirDash | 400.0f | Configures air dash upward impulse under Dash\|AirDash. |
+| UDashComponent | GroundLiftVelocity | float | Dash\|AirDash | 150.0f | Configures ground lift velocity under Dash\|AirDash. |
+| UDashComponent | EndingDampen | float | Dash\|AirDash | 0.7f | Configures ending dampen under Dash\|AirDash. |
+| UDashComponent | bOverrideVelocity | bool | Dash\|AirDash | true | Configures b override velocity under Dash\|AirDash. |
+| UDashComponent | bAllowOnGround | bool | Dash\|AirDash | false | Configures b allow on ground under Dash\|AirDash. |
+| UDashComponent | MaxAirDashes | int32 | Dash\|AirDash | 2 | Configures max air dashes under Dash\|AirDash. |
+| UDashComponent | bLimitAirDashes | bool | Dash\|AirDash | true | Configures b limit air dashes under Dash\|AirDash. |
+| UDashComponent | AirDashCooldownDuration | float | Dash\|AirDash | 0.6f | Configures air dash cooldown duration under Dash\|AirDash. |
+| UDashComponent | AirDashDuration | float | Dash\|AirDash | 0.15f | Configures air dash duration under Dash\|AirDash. |
+| UDashComponent | AirDashCameraOffset | FDashCameraFXOffset | Dash\|FX | - | Configures air dash camera offset under Dash\|FX. |
+| UDashComponent | AirDashesUsed | int32 | Dash\|AirDash | 0 | Configures air dashes used under Dash\|AirDash. |
+| UDashComponent | ForwardDashStrength | float | Dash\|ForwardDash | 2200.0f | Configures forward dash strength under Dash\|ForwardDash. |
+| UDashComponent | ForwardDampStrength | float | Dash\|ForwardDash | 0.3f | Configures forward damp strength under Dash\|ForwardDash. |
+| UDashComponent | ConeRadius | float | Dash\|ForwardDash | 250.0f | Configures cone radius under Dash\|ForwardDash. |
+| UDashComponent | ConeReach | float | Dash\|ForwardDash | 350.0f | Configures cone reach under Dash\|ForwardDash. |
+| UDashComponent | KnockbackStrength | float | Dash\|ForwardDash | 1200.0f | Configures knockback strength under Dash\|ForwardDash. |
+| UDashComponent | bEnableKnockback | bool | Dash\|ForwardDash | true | Configures b enable knockback under Dash\|ForwardDash. |
+| UDashComponent | bKnockbackPawnsOnly | bool | Dash\|ForwardDash | false | Configures b knockback pawns only under Dash\|ForwardDash. |
+| UDashComponent | KnockbackIgnoreTag | FName | Dash\|ForwardDash | - | Configures knockback ignore tag under Dash\|ForwardDash. |
+| UDashComponent | KnockbackIgnoreClasses | TArray<TSubclassOf<AActor>> | Dash\|ForwardDash | - | Configures knockback ignore classes under Dash\|ForwardDash. |
+| UDashComponent | bApplyDamage | bool | Dash\|ForwardDash | false | Configures b apply damage under Dash\|ForwardDash. |
+| UDashComponent | KnockbackDamage | float | Dash\|ForwardDash | 25.0f | Configures knockback damage under Dash\|ForwardDash. |
+| UDashComponent | ForwardGroundLiftVelocity | float | Dash\|ForwardDash | 150.0f | Configures forward ground lift velocity under Dash\|ForwardDash. |
+| UDashComponent | bForwardUseViewPitchInAir | bool | Dash\|ForwardDash | true | Configures b forward use view pitch in air under Dash\|ForwardDash. |
+| UDashComponent | ForwardDashCooldownDuration | float | Dash\|ForwardDash | 1.5f | Configures forward dash cooldown duration under Dash\|ForwardDash. |
+| UDashComponent | ForwardDashDuration | float | Dash\|ForwardDash | 0.12f | Configures forward dash duration under Dash\|ForwardDash. |
+| UDashComponent | ForwardDashCameraOffset | FDashCameraFXOffset | Dash\|FX | - | Configures forward dash camera offset under Dash\|FX. |
+| UDashComponent | BackDashStrength | float | Dash\|BackDash | 3200.0f | Configures back dash strength under Dash\|BackDash. |
+| UDashComponent | BackDampStrength | float | Dash\|BackDash | 0.3f | Configures back damp strength under Dash\|BackDash. |
+| UDashComponent | BackGroundLiftVelocity | float | Dash\|BackDash | 150.0f | Configures back ground lift velocity under Dash\|BackDash. |
+| UDashComponent | bBackUseViewPitchInAir | bool | Dash\|BackDash | true | Configures b back use view pitch in air under Dash\|BackDash. |
+| UDashComponent | BackDashCooldownDuration | float | Dash\|BackDash | 1.5f | Configures back dash cooldown duration under Dash\|BackDash. |
+| UDashComponent | BackDashDuration | float | Dash\|BackDash | 0.12f | Configures back dash duration under Dash\|BackDash. |
+| UDashComponent | BackDashCameraOffset | FDashCameraFXOffset | Dash\|FX | - | Configures back dash camera offset under Dash\|FX. |
+| UDashComponent | GroundJumpZVelocity | float | Dash\|Jump | 700.0f | Configures ground jump zvelocity under Dash\|Jump. |
+| UDashComponent | AirJumpZVelocity | float | Dash\|Jump | 700.0f | Configures air jump zvelocity under Dash\|Jump. |
+| UDashComponent | MaxAirJumps | int32 | Dash\|Jump | 1 | Configures max air jumps under Dash\|Jump. |
+| UDashComponent | CoyoteTime | float | Dash\|Jump | 0.1f | Configures coyote time under Dash\|Jump. |
+| UDashComponent | JumpBufferTime | float | Dash\|Jump | 0.1f | Configures jump buffer time under Dash\|Jump. |
+| UDashComponent | AirJumpCameraOffset | FDashCameraFXOffset | Dash\|FX | - | Configures air jump camera offset under Dash\|FX. |
+| UDashComponent | CameraFXDuration | float | Dash\|Jump | 0.12f | Configures camera fxduration under Dash\|Jump. |
+| UDashComponent | bDispatchDashListener | bool | Dash\|Jump | true | Configures b dispatch dash listener under Dash\|Jump. |
+| UDashComponent | JumpStartSound | TObjectPtr<USoundBase> | Dash\|FX | - | Configures jump start sound under Dash\|FX. |
+| UDashComponent | JumpCameraShake | TSubclassOf<UCameraShakeBase> | Dash\|FX | - | Configures jump camera shake under Dash\|FX. |
+| UDashComponent | JumpCameraShakeScale | float | Dash\|FX | 1.0f | Configures jump camera shake scale under Dash\|FX. |
+| UDashComponent | AirJumpsUsed | int32 | Dash\|Jump | 0 | Configures air jumps used under Dash\|Jump. |
+| UDashComponent | bDashActive | bool | Dash\|State | false | Configures b dash active under Dash\|State. |
+| UDashComponent | ActiveDashId | FName | Dash\|State | - | Configures active dash id under Dash\|State. |
+| UDashComponent | bOnCooldown | bool | Dash\|State | false | Configures b on cooldown under Dash\|State. |
+| UDashComponent | LastRejectReason | FName | Dash\|State | - | Configures last reject reason under Dash\|State. |
+| UDashComponent | LastDashDirection | FVector | Dash\|State | FVector::ZeroVector | Configures last dash direction under Dash\|State. |
 
 ## 4. Complete Methods & Functions Reference
 
 | Owner | Method | Specifiers | Inputs / Outputs | Functionality |
 | --- | --- | --- | --- | --- |
-| UAirDashComponent | TryAirDash | BlueprintCallable | Return: bool | Attempts an airborne dash (or ground dodge if bAllowOnGround is true) along 2D move input; fails on ground with NotAirborne or at cap with AirDashLimitReached. |
-| UAirDashComponent | FinishAirDash | BlueprintCallable | None | Ends the active air dash early, applying EndingDampen to XY velocity and starting cooldown. |
-| UAirDashComponent | ResetAirDashes | BlueprintCallable | None | Resets AirDashesUsed to 0 and broadcasts OnAirDashCountChanged (called automatically when landing). |
-| UAirDashComponent | GetAirDashesUsed | BlueprintPure | Return: int32 | Returns the number of air dashes used since the last landing reset. |
-| UAirDashComponent | GetAirDashesRemaining | BlueprintPure | Return: int32 | Returns remaining air dashes in the current airborne stint (99 when bLimitAirDashes is false). |
-| UAirDashComponent | SetMaxAirDashes | BlueprintCallable | In: int32 InMax | Updates MaxAirDashes (clamped >= 0) and broadcasts OnAirDashCountChanged. |
-| UAirDashComponent | SetLimitAirDashes | BlueprintCallable | In: bool bInLimit | Enables or disables the per-stint air dash cap at runtime. |
-| UAirJumpComponent | RetryInputBinding | BlueprintCallable | None | Restarts Enhanced Input action and mapping context binding with a fresh retry window. Call after late pawn possession or controller swaps if BeginPlay binding timed out. |
-| UAirJumpComponent | TryJump | BlueprintCallable | Return: bool | Attempt a ground, coyote, or air jump. |
-| UAirJumpComponent | StopJump | BlueprintCallable | None | Forwards StopJumping on the owning character and cancels any pending jump buffer. |
-| UAirJumpComponent | ResetAirJumps | BlueprintCallable | None | Clears air jump count and broadcasts OnAirJumpCountChanged. |
-| UAirJumpComponent | GetAirJumpsUsed | BlueprintPure | Return: int32 | Air jumps consumed this stint. |
-| UAirJumpComponent | GetAirJumpsRemaining | BlueprintPure | Return: int32 | Remaining air jumps; -1 when MaxAirJumps is unlimited. |
-| UAirJumpComponent | SetMaxAirJumps | BlueprintCallable | In: int32 InMax | Sets MaxAirJumps and broadcasts count. |
-| UAirJumpComponent | GetLastRejectReason | BlueprintPure | Return: FName | Returns the last TryJump rejection reason. |
-| UAirJumpComponent | BindCameraFX | BlueprintCallable | In: UDashCameraFXComponent* InCameraFX | Binds an external or dynamically created UDashCameraFXComponent to receive the AirJump Camera FX layer. |
-| UBackDashComponent | TryBackDash | BlueprintCallable | Return: bool | Executes a back dash opposite the view direction (ground or air); returns true on success. |
-| UDashBaseComponent | SetDashEnabled | BlueprintCallable | In: bool bInEnabled | Enables or disables this dash component at runtime. |
-| UDashBaseComponent | SetCooldownDuration | BlueprintCallable | In: float InDuration | Updates CooldownDuration in seconds (clamped >= 0); setting 0 clears any active cooldown immediately. |
-| UDashBaseComponent | IsDashActive | BlueprintPure | Return: bool | Returns true while this dash is currently executing. |
-| UDashBaseComponent | IsOnCooldown | BlueprintPure | Return: bool | Returns true while this dash is waiting for its cooldown timer to finish. |
-| UDashBaseComponent | IsInvulnerable | BlueprintPure | Return: bool | Returns true when bInvulnerableDuringDash is enabled and this dash is currently active. |
-| UDashBaseComponent | GetCooldownRemaining | BlueprintPure | Return: float | Returns remaining cooldown seconds (0 if not on cooldown). |
-| UDashBaseComponent | GetLastRejectReason | BlueprintPure | Return: FName | Returns the last rejection reason (None if the last attempt succeeded). |
-| UDashBaseComponent | GetLastDashDirection | BlueprintPure | Return: FVector | Returns the normalized world direction of the most recent successful dash. |
-| UDashBaseComponent | BindCameraFX | BlueprintCallable | In: UDashCameraFXComponent* InCameraFX | Binds an external or dynamically created UDashCameraFXComponent to receive built-in dash layer offsets. |
-| UDashBaseComponent | SetMoveInputOverride | BlueprintCallable | In: FVector2D MoveInput | Overrides the 2D movement input (X = right, Y = forward) used when resolving AirDash direction for AI or custom pawns. |
-| UDashBaseComponent | ClearMoveInputOverride | BlueprintCallable | None | Clears the manual 2D movement input override so direction falls back to CharacterMovement or IDashCharacterContract. |
-| UDashBaseComponent | SetViewDirectionOverride | BlueprintCallable | In: FVector ViewDirection | Overrides the world-space view direction used by ForwardDash and BackDash for AI or custom camera rigs. |
-| UDashBaseComponent | ClearViewDirectionOverride | BlueprintCallable | None | Clears the manual view direction override so direction falls back to IDashCharacterContract or Controller control rotation. |
-| UDashBaseComponent | RetryInputBinding | BlueprintCallable | None | Restarts Enhanced Input action and mapping context binding with a fresh retry window. Call after late pawn possession or controller swaps if BeginPlay binding timed out. |
-| UDashBaseComponent | TryActivateDash | BlueprintCallable | Return: bool | Generic polymorphic activation entry point that invokes this dash component's TryDash implementation; returns true if activated. |
-| UDashBaseComponent | GetDashId | BlueprintCallable, BlueprintNativeEvent | Return: FName | Returns the identifier FName for this dash (override in C++ or Blueprint subclasses). |
-| UDashBaseComponent | TryDash | BlueprintCallable, BlueprintNativeEvent | Return: bool | Attempts this dash (override in C++ or Blueprint subclasses to create custom dashes). |
-| UDashBaseComponent | GetActiveCameraOffset | BlueprintCallable, BlueprintNativeEvent | Return: FDashCameraFXOffset | Returns the additive Camera FX offset applied while this dash is active. |
-| UDashBaseComponent | Reject | BlueprintCallable | In: FName Reason<br>Return: bool | Records a rejection reason and broadcasts OnDashRejected; returns false for convenience. |
-| UDashBaseComponent | NotifyStarted | BlueprintCallable | None | Marks the dash active, dispatches start events/listeners/FX, and clears LastRejectReason. |
-| UDashBaseComponent | NotifyStartedWithDirection | BlueprintCallable | In: FVector DashDirection | Marks the dash active with an explicit direction vector for OnDashStartedWithDirection and LastDashDirection. |
-| UDashBaseComponent | NotifyEnded | BlueprintCallable | None | Marks the dash inactive, dispatches end events/listeners/FX, and starts cooldown unless ending play. |
-| UDashBaseComponent | ResolveMoveDirection2D | BlueprintCallable | In: ACharacter* Character<br>In: UCharacterMovementComponent* Movement<br>Return: FVector2D | Resolves the normalized 2D world direction from move input overrides, CharacterMovement, contract, or actor forward. |
-| UDashBaseComponent | ResolveViewDirection | BlueprintCallable | In: ACharacter* Character<br>Return: FVector | Resolves the normalized 3D world view direction from view override, contract, controller rotation, or actor forward. |
 | UDashCameraFXComponent | BindCameraTargets | BlueprintCallable | In: USpringArmComponent* InSpringArm<br>In: UCameraComponent* InCamera | Binds runtime or dynamically spawned SpringArm and Camera references for view-target matching. |
 | UDashCameraFXComponent | SetBuiltInCameraFX | BlueprintCallable | In: FName LayerId<br>In: const FDashCameraFXOffset& TargetOffset | Updates one of the built-in dash layers (AirDash, ForwardDash, BackDash, or AirJump). |
 | UDashCameraFXComponent | SetCameraFXLayer | BlueprintCallable | In: FName LayerId<br>In: const FDashCameraFXOffset& TargetOffset | Adds or updates a named custom user camera FX layer (cannot overwrite reserved AirDash, ForwardDash, BackDash, or AirJump layers). |
@@ -179,28 +139,65 @@ Custom pawns, vehicles, and AI can implement IDashCharacterContract (GetDashMove
 | UDashCameraFXComponent | GetCurrentFOV | BlueprintPure | Return: float | Returns the live camera FOV plus the summed additive FOV degrees. |
 | UDashCameraFXComponent | GetCurrentRollDegrees | BlueprintPure | Return: float | Returns the summed additive camera roll in degrees across all active layers. |
 | UDashCameraFXComponent | RunTickForTest | BlueprintCallable | In: float DeltaTime | Advances layer blending manually for unit tests without waiting on world tick. |
-| UForwardDashComponent | TryForwardDash | BlueprintCallable | Return: bool | Executes a forward dash along the view direction (ground or air) and applies optional knockback; returns true on success. |
-| UForwardDashComponent | GetLastKnockbackCount | BlueprintPure | Return: int32 | Returns the number of unique actors hit by the most recent forward dash knockback overlap. |
+| UDashComponent | IsDashActive | BlueprintPure | Return: bool | Executes dash active. |
+| UDashComponent | IsOnCooldown | BlueprintPure | Return: bool | Executes on cooldown. |
+| UDashComponent | IsInvulnerable | BlueprintPure | Return: bool | Executes invulnerable. |
+| UDashComponent | GetCooldownRemaining | BlueprintPure | Return: float | Executes cooldown remaining. |
+| UDashComponent | GetLastRejectReason | BlueprintPure | Return: FName | Executes last reject reason. |
+| UDashComponent | GetLastDashDirection | BlueprintPure | Return: FVector | Executes last dash direction. |
+| UDashComponent | BindCameraFX | BlueprintCallable | In: UDashCameraFXComponent* InCameraFX | Executes bind camera fx. |
+| UDashComponent | SetMoveInputOverride | BlueprintCallable | In: FVector2D MoveInput | Executes move input override. |
+| UDashComponent | ClearMoveInputOverride | BlueprintCallable | None | Executes clear move input override. |
+| UDashComponent | SetViewDirectionOverride | BlueprintCallable | In: FVector ViewDirection | Executes view direction override. |
+| UDashComponent | ClearViewDirectionOverride | BlueprintCallable | None | Executes clear view direction override. |
+| UDashComponent | RetryInputBinding | BlueprintCallable | None | Executes retry input binding. |
+| UDashComponent | TryActivateDash | BlueprintCallable | In: FName DashId<br>Return: bool | Executes activate dash. |
+| UDashComponent | TryAirDash | BlueprintCallable | Return: bool | Executes air dash. |
+| UDashComponent | FinishAirDash | BlueprintCallable | None | Executes finish air dash. |
+| UDashComponent | ResetAirDashes | BlueprintCallable | None | Executes reset air dashes. |
+| UDashComponent | GetAirDashesUsed | BlueprintPure | Return: int32 | Executes air dashes used. |
+| UDashComponent | GetAirDashesRemaining | BlueprintPure | Return: int32 | Executes air dashes remaining. |
+| UDashComponent | SetMaxAirDashes | BlueprintCallable | In: int32 InMax | Executes max air dashes. |
+| UDashComponent | SetLimitAirDashes | BlueprintCallable | In: bool bInLimit | Executes limit air dashes. |
+| UDashComponent | SetDashSpeed | BlueprintCallable | In: float InDashSpeed | Sets DashSpeed in cm/s (clamped >= 0). |
+| UDashComponent | SetAirDashCooldownDuration | BlueprintCallable | In: float InDuration | Sets AirDashCooldownDuration in seconds (clamped >= 0). |
+| UDashComponent | SetForwardDashStrength | BlueprintCallable | In: float InStrength | Sets ForwardDashStrength in cm/s (clamped >= 0). |
+| UDashComponent | SetForwardDashCooldownDuration | BlueprintCallable | In: float InDuration | Sets ForwardDashCooldownDuration in seconds (clamped >= 0). |
+| UDashComponent | TryForwardDash | BlueprintCallable | Return: bool | Executes forward dash. |
+| UDashComponent | GetLastKnockbackCount | BlueprintPure | Return: int32 | Executes last knockback count. |
+| UDashComponent | SetBackDashCooldownDuration | BlueprintCallable | In: float InDuration | Sets BackDashCooldownDuration in seconds (clamped >= 0). |
+| UDashComponent | TryBackDash | BlueprintCallable | Return: bool | Executes back dash. |
+| UDashComponent | TryJump | BlueprintCallable | Return: bool | Executes jump. |
+| UDashComponent | StopJump | BlueprintCallable | None | Executes stop jump. |
+| UDashComponent | ResetAirJumps | BlueprintCallable | None | Executes reset air jumps. |
+| UDashComponent | GetAirJumpsUsed | BlueprintPure | Return: int32 | Executes air jumps used. |
+| UDashComponent | GetAirJumpsRemaining | BlueprintPure | Return: int32 | Executes air jumps remaining. |
+| UDashComponent | SetMaxAirJumps | BlueprintCallable | In: int32 InMax | Executes max air jumps. |
+| UDashComponent | Reject | BlueprintCallable | In: FName Reason<br>Return: bool | Executes reject. |
+| UDashComponent | NotifyStarted | BlueprintCallable | None | Executes notify started. |
+| UDashComponent | NotifyStartedWithDirection | BlueprintCallable | In: FVector DashDirection | Executes notify started with direction. |
+| UDashComponent | NotifyEnded | BlueprintCallable | None | Executes notify ended. |
+| UDashComponent | ResolveMoveDirection2D | BlueprintCallable | In: ACharacter* Character<br>In: UCharacterMovementComponent* Movement<br>Return: FVector2D | Executes resolve move direction2 d. |
+| UDashComponent | ResolveViewDirection | BlueprintCallable | In: ACharacter* Character<br>Return: FVector | Executes resolve view direction. |
 
 ## 5. Complete Event Delegates & Callbacks
 
 | Owner | Delegate | Signature / Parameters | Description |
 | --- | --- | --- | --- |
-| UAirDashComponent | OnAirDashCountChanged | int32, Used, int32, Max | Broadcast whenever AirDashesUsed or MaxAirDashes changes (on air dash, reset, or SetMaxAirDashes). |
-| UAirJumpComponent | OnGroundJumpPerformed | void | Broadcast when a ground jump or coyote jump succeeds. |
-| UAirJumpComponent | OnAirJumpPerformed | void | Broadcast when a mid-air jump succeeds (does not fire for ground jumps). |
-| UAirJumpComponent | OnAirJumpRejected | FName, Reason | Broadcast when TryJump fails, providing Reason (Disabled, CannotJump, or AirJumpLimitReached). |
-| UAirJumpComponent | OnAirJumpCountChanged | int32, Used, int32, Max | Broadcast whenever AirJumpsUsed or MaxAirJumps changes (air jump, landing reset, or SetMaxAirJumps). |
-| UAirJumpComponent | OnInputBindingTimedOut | FDashInputBindingTimedOut | Broadcasts once when the Enhanced Input binding retry window expires without a locally possessed EnhancedInputComponent. Call RetryInputBinding after possessing late. |
-| UDashBaseComponent | OnDashStarted | void | Broadcast when this dash activates successfully. |
-| UDashBaseComponent | OnDashStartedWithDirection | FName, DashId, FVector, Direction | Broadcast when this dash activates successfully, including DashId and normalized Direction. |
-| UDashBaseComponent | OnDashEnded | void | Broadcast when this dash finishes its active duration window and begins cooldown. |
-| UDashBaseComponent | OnDashRejected | FName, Reason | Broadcast when a dash attempt is rejected, providing the Reason name (Disabled, Cooldown, DashActive, NotAirborne, AirDashLimitReached). |
-| UDashBaseComponent | OnCooldownChanged | bool, bIsOnCooldown, float, Remaining, float, Total | Broadcast when cooldown starts or finishes with bIsOnCooldown, Remaining seconds, and Total seconds. |
-| UDashBaseComponent | OnInputBindingTimedOut | FDashInputBindingTimedOut | Broadcasts once when the Enhanced Input binding retry window expires without a locally possessed EnhancedInputComponent. Call RetryInputBinding after possessing late. |
 | UDashCameraFXComponent | OnCameraFXLayerChanged | FName, LayerId, FDashCameraFXOffset, TargetOffset | Broadcast whenever a built-in or custom camera FX layer target is updated or removed. |
 | UDashCameraFXComponent | OnCameraFXReset | void | Broadcast when ResetCameraFX clears all built-in and custom camera FX layers to zero. |
-| UForwardDashComponent | OnForwardDashHit | AActor*, HitActor | Broadcast once per unique actor knocked back by TryForwardDash. |
+| UDashComponent | OnAirDashCountChanged | int32, Used, int32, Max | Multicast event delegate OnAirDashCountChanged. |
+| UDashComponent | OnForwardDashHit | AActor*, HitActor | Multicast event delegate OnForwardDashHit. |
+| UDashComponent | OnGroundJumpPerformed | void | Multicast event delegate OnGroundJumpPerformed. |
+| UDashComponent | OnAirJumpPerformed | void | Multicast event delegate OnAirJumpPerformed. |
+| UDashComponent | OnAirJumpRejected | FName, Reason | Multicast event delegate OnAirJumpRejected. |
+| UDashComponent | OnAirJumpCountChanged | int32, Used, int32, Max | Multicast event delegate OnAirJumpCountChanged. |
+| UDashComponent | OnDashStarted | void | Multicast event delegate OnDashStarted. |
+| UDashComponent | OnDashStartedWithDirection | FName, DashId, FVector, Direction | Multicast event delegate OnDashStartedWithDirection. |
+| UDashComponent | OnDashEnded | void | Multicast event delegate OnDashEnded. |
+| UDashComponent | OnDashRejected | FName, Reason | Multicast event delegate OnDashRejected. |
+| UDashComponent | OnCooldownChanged | bool, bIsOnCooldown, float, Remaining, float, Total | Multicast event delegate OnCooldownChanged. |
+| UDashComponent | OnInputBindingTimedOut | FDashInputBindingTimedOut | Multicast event delegate OnInputBindingTimedOut. |
 
 ## Blueprint & C++ Interfaces
 
