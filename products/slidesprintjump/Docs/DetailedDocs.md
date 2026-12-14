@@ -13,7 +13,7 @@ By **Twikia Studios** · UE 5.5 - 5.8 · Development & Target: Windows · Single
 - **2-Second Enhanced Input Binding Window** (`USlideSprintJumpComponent`): `USlideSprintJumpComponent` retries Enhanced Input binding for up to 2 seconds after `BeginPlay` when a pawn is not yet locally possessed, registers one optional `InputMappingContext` for sprint/slide/jump, and broadcasts `OnInputBindingTimedOut` if binding expires. Call `RetryInputBinding()` after late possession or controller swaps (same pattern as Wall Run and Grapple), or trigger `TryEnterSprint`, `TryEnterSlide`, and `TryJump` directly from your Character graph.
 - **Sprint, Slide & Jump Feature Toggles** (`USlideSprintJumpComponent`): `bEnableSprint`, `bEnableSlide`, and `bEnableJump` default true; turning one off disables that move. `bSprintBoostsJump` and `bSlideBoostsJump` default true (when false, jumps from that state use normal ground jump height). Slide entry strips speed above walk before `InitialBoost` so sprint and slide cannot stack.
 - **Overhead Clearance & Auto-Crouch Exit** (`USlideSprintJumpComponent`): When `bAutoEnableCrouch` is enabled, `NavAgentProps.bCanCrouch` is turned on automatically. If the player exits a slide underneath low geometry, the character stays crouched until headroom clears and broadcasts `OnOverheadClearanceChanged`.
-- **Coyote Time, Jump Buffer & Air Jumps** (`USlideSprintJumpComponent`): `CoyoteTime` and `JumpBufferTime` default `0.1`s; set either to `0` to disable that assist. Counted mid-air jumps (`MaxAirJumps`, `-1` for unlimited) reset on `Landed`. If pairing with `Dash`'s `UAirJumpComponent`, set `MaxAirJumps = 0` on one of them.
+- **Coyote Time, Jump Buffer & Air Jumps** (`USlideSprintJumpComponent`): `CoyoteTime` default `0.1`s; `JumpBufferTime` default `0.2`s; set either to `0` to disable that assist. Counted mid-air jumps (`MaxAirJumps`, `-1` for unlimited) reset on `Landed`. If pairing with `Dash`'s `UAirJumpComponent`, set `MaxAirJumps = 0` on one of them.
 
 ## 1. Architecture & Feature Breakdown
 
@@ -46,11 +46,16 @@ USlideSprintJumpCameraFXComponent adds FOV, location, rotation, and spring-arm p
 | USlideSprintJumpCameraFXComponent | BlendSpeed | float | SlideSprintJump\|CameraFX | 8.0f | Layer blend speed (1/s). |
 | USlideSprintJumpCameraFXComponent | TargetSpringArm | FComponentReference | SlideSprintJump\|CameraFX | - | Optional spring arm for view-target resolution. |
 | USlideSprintJumpCameraFXComponent | TargetCamera | FComponentReference | SlideSprintJump\|CameraFX | - | Optional camera for FOV readback. |
-| USlideSprintJumpComponent | bEnableSprint | bool | SlideSprintJump\|Sprint | true | Enables sprint entry and active sprinting. |
-| USlideSprintJumpComponent | bEnableSlide | bool | SlideSprintJump\|Slide | true | Enables slide entry and active sliding. |
-| USlideSprintJumpComponent | bEnableJump | bool | SlideSprintJump\|Jump | true | Enables all jump variants handled by this component. |
+| USlideSprintJumpComponent | IA_Sprint | TObjectPtr<UInputAction> | SlideSprintJump\|Input | - | Sprint input action (hold by default, or press to toggle when bToggleSprint is true). |
+| USlideSprintJumpComponent | IA_Slide | TObjectPtr<UInputAction> | SlideSprintJump\|Input | - | Hold slide input action. |
+| USlideSprintJumpComponent | IA_Jump | TObjectPtr<UInputAction> | SlideSprintJump\|Input | - | Jump input action. |
+| USlideSprintJumpComponent | InputMappingContext | TObjectPtr<UInputMappingContext> | SlideSprintJump\|Input | - | Optional Enhanced Input mapping context registered if the pawn has not already added it. |
+| USlideSprintJumpComponent | InputMappingPriority | int32 | SlideSprintJump\|Input | 1 | Mapping context priority (higher wins). |
+| USlideSprintJumpComponent | bEnableSprint | bool | SlideSprintJump\|Setup | true | Enables sprint entry and active sprinting. |
+| USlideSprintJumpComponent | bEnableSlide | bool | SlideSprintJump\|Setup | true | Enables slide entry and active sliding. |
+| USlideSprintJumpComponent | bEnableJump | bool | SlideSprintJump\|Setup | true | Enables all jump variants handled by this component. |
 | USlideSprintJumpComponent | WalkSpeed | float | SlideSprintJump\|Sprint | 600.0f | Walk speed in cm/s written to MaxWalkSpeed when idle (ClampMin 0). |
-| USlideSprintJumpComponent | SprintSpeed | float | SlideSprintJump\|Sprint | 2000.0f | Sprint max walk speed in cm/s (ClampMin 0). |
+| USlideSprintJumpComponent | SprintSpeed | float | SlideSprintJump\|Sprint | 2400.0f | Sprint max walk speed in cm/s (ClampMin 0). |
 | USlideSprintJumpComponent | EnterInterpSpeed | float | SlideSprintJump\|Sprint | 100.0f | Enter sprint blend speed toward SprintSpeed (1/s, ClampMin 0.1). |
 | USlideSprintJumpComponent | ExitInterpSpeed | float | SlideSprintJump\|Sprint | 20.0f | Exit blend speed when restoring walk speed (1/s, ClampMin 0.1). |
 | USlideSprintJumpComponent | SnapTolerance | float | SlideSprintJump\|Sprint | 25.0f | Snap tolerance in cm/s when enter/exit speed blends complete (ClampMin 0.1). |
@@ -66,8 +71,8 @@ USlideSprintJumpCameraFXComponent adds FOV, location, rotation, and spring-arm p
 | USlideSprintJumpComponent | MinStaminaToStart | float | SlideSprintJump\|Sprint\|Stamina | 10.0f | Minimum stamina required to start a sprint when bUseStamina is enabled. |
 | USlideSprintJumpComponent | SprintCameraFOV | float | SlideSprintJump\|Sprint\|Camera | 12.0f | Additive FOV in degrees applied to the built-in Sprint camera layer. |
 | USlideSprintJumpComponent | bScaleCameraFXBySpeed | bool | SlideSprintJump\|Sprint\|Camera | true | When true, SprintCameraFOV scales proportionally with actual horizontal speed between walk and sprint speed. |
-| USlideSprintJumpComponent | InitialBoost | float | SlideSprintJump\|Slide | 800.0f | Speed boost in cm/s added along the entry direction when starting a slide. |
-| USlideSprintJumpComponent | MinSlideSpeed | float | SlideSprintJump\|Slide | 700.0f | Minimum speed in cm/s required to sustain an active slide before auto-exiting. |
+| USlideSprintJumpComponent | InitialBoost | float | SlideSprintJump\|Slide | 1100.0f | Speed boost in cm/s added along the entry direction when starting a slide. |
+| USlideSprintJumpComponent | MinSlideSpeed | float | SlideSprintJump\|Slide | 850.0f | Minimum speed in cm/s required to sustain an active slide before auto-exiting. |
 | USlideSprintJumpComponent | TurnSpeed | float | SlideSprintJump\|Slide | 1.5f | Steering interpolation speed (1/s) toward movement input during a slide. |
 | USlideSprintJumpComponent | DecelerationTick | float | SlideSprintJump\|Slide | 0.12f | Fractional horizontal speed decay rate per second while sliding (e.g. 0.12 = ~12%/s). |
 | USlideSprintJumpComponent | DownhillImpulse | float | SlideSprintJump\|Slide | 30.0f | Velocity impulse (scaled by DeltaTime * 60) added when sliding downhill. |
@@ -87,24 +92,21 @@ USlideSprintJumpCameraFXComponent adds FOV, location, rotation, and spring-arm p
 | USlideSprintJumpComponent | bSprintBoostsJump | bool | SlideSprintJump\|Jump | true | When true, jumping while sprinting applies SprintJumpMultiplier. |
 | USlideSprintJumpComponent | bSlideBoostsJump | bool | SlideSprintJump\|Jump | true | When true, jumping while sliding applies slide boost and SlideJumpMultiplier. |
 | USlideSprintJumpComponent | JumpHeight | float | SlideSprintJump\|Jump | 350.0f | Base ground jump Z velocity in cm/s applied when jumping while walking. |
-| USlideSprintJumpComponent | SprintJumpMultiplier | float | SlideSprintJump\|Jump | 4.0f | Multiplier applied to JumpHeight when jumping out of an active sprint. |
+| USlideSprintJumpComponent | SprintJumpMultiplier | float | SlideSprintJump\|Jump | 2.5f | Multiplier applied to JumpHeight when jumping out of an active sprint. |
 | USlideSprintJumpComponent | SlideJumpMultiplier | float | SlideSprintJump\|Jump | 1.7f | Multiplier applied to JumpHeight when jumping out of an active slide. |
-| USlideSprintJumpComponent | SlideHorizontalBoost | float | SlideSprintJump\|Jump | 700.0f | Additive horizontal launch speed in cm/s along move direction when jumping out of a slide. |
+| USlideSprintJumpComponent | SlideHorizontalBoost | float | SlideSprintJump\|Jump | 1000.0f | Additive horizontal launch speed in cm/s along move direction when jumping out of a slide. |
 | USlideSprintJumpComponent | bEnableDoubleJump | bool | SlideSprintJump\|Jump\|AirJump | true | Enables mid-air jumping (set false if delegating air jumps to Dash UAirJumpComponent). |
 | USlideSprintJumpComponent | MaxAirJumps | int32 | SlideSprintJump\|Jump\|AirJump | 1 | Air jumps allowed per landing cycle (1 = double jump, 2+ = multi-jump, 0 = ground only, -1 = unlimited until land). |
-| USlideSprintJumpComponent | DoubleJumpZVelocity | float | SlideSprintJump\|Jump\|AirJump | 2000.0f | Upward launch speed in cm/s for mid-air jumps via LaunchCharacter. |
+| USlideSprintJumpComponent | DoubleJumpZVelocity | float | SlideSprintJump\|Jump\|AirJump | 600.0f | Upward launch speed in cm/s for mid-air jumps via LaunchCharacter. |
 | USlideSprintJumpComponent | DoubleJumpEndZDampen | float | SlideSprintJump\|Jump\|AirJump | 0.4f | Post-delay Z velocity multiplier for snappy apex cutoff (1.0 = no cutoff). |
 | USlideSprintJumpComponent | DoubleJumpDampDelay | float | SlideSprintJump\|Jump\|AirJump | 0.1f | Delay in seconds after air jump launch before DoubleJumpEndZDampen is applied (when < 1.0). |
-| USlideSprintJumpComponent | DoubleJumpCooldown | float | SlideSprintJump\|Jump\|AirJump | 1.0f | Optional cooldown in seconds between mid-air jumps (0 disables timer gating). |
+| USlideSprintJumpComponent | DoubleJumpCooldown | float | SlideSprintJump\|Jump\|AirJump | 0.0f | Optional cooldown in seconds between mid-air jumps (0 disables timer gating). |
 | USlideSprintJumpComponent | CoyoteTime | float | SlideSprintJump\|Jump\|Assist | 0.1f | Grace period in seconds after walking off a ledge during which a ground/sprint jump still succeeds (0 disables). |
-| USlideSprintJumpComponent | JumpBufferTime | float | SlideSprintJump\|Jump\|Assist | 0.1f | Buffer window in seconds before landing to automatically fire a queued jump upon touching down (0 disables). |
-| USlideSprintJumpComponent | JumpCameraFOV | float | SlideSprintJump\|Jump\|Camera | 6.0f | Additive FOV in degrees pushed to the built-in Jump camera layer on every jump. |
-| USlideSprintJumpComponent | JumpCameraFXDuration | float | SlideSprintJump\|Jump\|Camera | 0.25f | Duration in seconds before the built-in Jump camera FX layer clears back to zero. |
-| USlideSprintJumpComponent | IA_Sprint | TObjectPtr<UInputAction> | SlideSprintJump\|Input | - | Sprint input action (hold by default, or press to toggle when bToggleSprint is true). |
-| USlideSprintJumpComponent | IA_Slide | TObjectPtr<UInputAction> | SlideSprintJump\|Input | - | Hold slide input action. |
-| USlideSprintJumpComponent | IA_Jump | TObjectPtr<UInputAction> | SlideSprintJump\|Input | - | Jump input action. |
-| USlideSprintJumpComponent | InputMappingContext | TObjectPtr<UInputMappingContext> | SlideSprintJump\|Input | - | Optional Enhanced Input mapping context registered if the pawn has not already added it. |
-| USlideSprintJumpComponent | InputMappingPriority | int32 | SlideSprintJump\|Input | 1 | Mapping context priority (higher wins). |
+| USlideSprintJumpComponent | JumpBufferTime | float | SlideSprintJump\|Jump\|Assist | 0.2f | Seconds an unsuccessful jump input is remembered before landing, so the jump fires when you touch down. Set to 0 to turn it off. |
+| USlideSprintJumpComponent | JumpCameraFOV | float | SlideSprintJump\|Jump\|Camera | 6.0f | Additive FOV in degrees pushed to the built-in Jump camera layer for ground, sprint, and slide jumps. |
+| USlideSprintJumpComponent | JumpCameraFXDuration | float | SlideSprintJump\|Jump\|Camera | 0.25f | Duration in seconds before the built-in Jump camera FX layer clears back to zero for ground, sprint, and slide jumps. |
+| USlideSprintJumpComponent | DoubleJumpCameraFOV | float | SlideSprintJump\|Jump\|Camera | -5.0f | Additive FOV in degrees for mid-air (double) jumps only on the built-in Jump camera layer. |
+| USlideSprintJumpComponent | DoubleJumpCameraFXDuration | float | SlideSprintJump\|Jump\|Camera | 0.12f | Duration in seconds before the built-in Jump camera FX layer clears after a mid-air (double) jump. Default: 0.12 |
 | USlideSprintJumpComponent | AirJumpsUsed | int32 | SlideSprintJump\|Jump\|AirJump | 0 | Number of mid-air jumps used since the last landing reset. |
 | USlideSprintJumpComponent | bOnDoubleJumpCooldown | bool | SlideSprintJump\|Jump\|AirJump | false | True while the optional DoubleJumpCooldown timer is active. |
 
@@ -121,47 +123,47 @@ USlideSprintJumpCameraFXComponent adds FOV, location, rotation, and spring-arm p
 | USlideSprintJumpCameraFXComponent | GetTotalCameraFXOffset | BlueprintPure | Return: FSlideSprintJumpCameraFXOffset | Sum of all layers' current offsets. |
 | USlideSprintJumpCameraFXComponent | GetCurrentFOV | BlueprintPure | Return: float | Live camera FOV plus total additive FOV degrees. |
 | USlideSprintJumpCameraFXComponent | GetCurrentRollDegrees | BlueprintPure | Return: float | Total additive roll in degrees across layers. |
-| USlideSprintJumpComponent | TryEnterSprint | BlueprintCallable | Return: bool | Executes sprint. |
-| USlideSprintJumpComponent | RetryInputBinding | BlueprintCallable | None | Executes retry input binding. |
-| USlideSprintJumpComponent | ExitSprint | BlueprintCallable | None | Executes sprint. |
-| USlideSprintJumpComponent | IsSprinting | BlueprintPure | Return: bool | Executes sprinting. |
-| USlideSprintJumpComponent | TryEnterSlide | BlueprintCallable | Return: bool | Executes slide. |
-| USlideSprintJumpComponent | ExitSlide | BlueprintCallable | None | Executes slide. |
-| USlideSprintJumpComponent | IsSliding | BlueprintPure | Return: bool | Executes sliding. |
-| USlideSprintJumpComponent | StepSlide | BlueprintCallable | In: float DeltaTime | Executes step slide. |
-| USlideSprintJumpComponent | TryJump | BlueprintCallable | Return: bool | Executes jump. |
-| USlideSprintJumpComponent | StopJump | BlueprintCallable | None | Executes stop jump. |
-| USlideSprintJumpComponent | SetMoveInputOverride | BlueprintCallable | In: FVector2D Input | Executes move input override. |
-| USlideSprintJumpComponent | ClearMoveInputOverride | BlueprintCallable | None | Executes clear move input override. |
-| USlideSprintJumpComponent | SetSprintSpeed | BlueprintCallable | In: float NewSpeed | Executes sprint speed. |
-| USlideSprintJumpComponent | SetWalkSpeed | BlueprintCallable | In: float NewSpeed | Executes walk speed. |
-| USlideSprintJumpComponent | SetEnterInterpSpeed | BlueprintCallable | In: float NewSpeed | Executes enter interp speed. |
-| USlideSprintJumpComponent | SetExitInterpSpeed | BlueprintCallable | In: float NewSpeed | Executes exit interp speed. |
-| USlideSprintJumpComponent | SetSnapTolerance | BlueprintCallable | In: float NewTolerance | Executes snap tolerance. |
-| USlideSprintJumpComponent | SetSprintEnabled | BlueprintCallable | In: bool bNewEnabled | Executes sprint enabled. |
-| USlideSprintJumpComponent | SetSlideEnabled | BlueprintCallable | In: bool bNewEnabled | Executes slide enabled. |
-| USlideSprintJumpComponent | SetJumpEnabled | BlueprintCallable | In: bool bNewEnabled | Executes jump enabled. |
-| USlideSprintJumpComponent | GetCurrentStamina | BlueprintPure | Return: float | Executes current stamina. |
-| USlideSprintJumpComponent | GetMaxStamina | BlueprintPure | Return: float | Executes max stamina. |
-| USlideSprintJumpComponent | GetStaminaNormalized | BlueprintPure | Return: float | Executes stamina normalized. |
-| USlideSprintJumpComponent | SetCurrentStamina | BlueprintCallable | In: float NewStamina | Executes current stamina. |
-| USlideSprintJumpComponent | RestoreStamina | BlueprintCallable | In: float Amount | Executes restore stamina. |
-| USlideSprintJumpComponent | SetAutoSlideOnSlope | BlueprintCallable | In: bool bNewEnabled | Executes auto slide on slope. |
-| USlideSprintJumpComponent | ClearCooldown | BlueprintCallable | None | Executes clear cooldown. |
-| USlideSprintJumpComponent | ResetAirJumps | BlueprintCallable | None | Executes reset air jumps. |
-| USlideSprintJumpComponent | GetAirJumpsUsed | BlueprintPure | Return: int32 | Executes air jumps used. |
-| USlideSprintJumpComponent | GetAirJumpsRemaining | BlueprintPure | Return: int32 | Executes air jumps remaining. |
-| USlideSprintJumpComponent | SetMaxAirJumps | BlueprintCallable | In: int32 InMax | Executes max air jumps. |
-| USlideSprintJumpComponent | GetLastJumpVariant | BlueprintPure | Return: EJumpVariant | Executes last jump variant. |
-| USlideSprintJumpComponent | GetLastSprintRejectReason | BlueprintPure | Return: FName | Executes last sprint reject reason. |
-| USlideSprintJumpComponent | GetLastSlideRejectReason | BlueprintPure | Return: FName | Executes last slide reject reason. |
-| USlideSprintJumpComponent | GetLastJumpRejectReason | BlueprintPure | Return: FName | Executes last jump reject reason. |
-| USlideSprintJumpComponent | IsWithinCoyoteTime | BlueprintPure | Return: bool | Executes within coyote time. |
-| USlideSprintJumpComponent | HasBufferedJump | BlueprintPure | Return: bool | Executes has buffered jump. |
-| USlideSprintJumpComponent | IsOnCooldown | BlueprintPure | Return: bool | Executes on cooldown. |
-| USlideSprintJumpComponent | HasHeadroomToStand | BlueprintPure | Return: bool | Executes has headroom to stand. |
-| USlideSprintJumpComponent | IsCrouchedBlockedByOverhead | BlueprintPure | Return: bool | Executes crouched blocked by overhead. |
-| USlideSprintJumpComponent | BindCameraFX | BlueprintCallable | In: USlideSprintJumpCameraFXComponent* InCameraFX | Executes bind camera fx. |
+| USlideSprintJumpComponent | TryEnterSprint | BlueprintCallable | Return: bool | Attempts to start sprinting when grounded movement, stamina, and state rules pass. |
+| USlideSprintJumpComponent | RetryInputBinding | BlueprintCallable | None | Rebinds sprint, slide, and jump Enhanced Input actions on the possessed pawn. |
+| USlideSprintJumpComponent | ExitSprint | BlueprintCallable | None | Stops sprinting and begins the sprint exit speed blend. |
+| USlideSprintJumpComponent | IsSprinting | BlueprintPure | Return: bool | Returns whether the character is currently sprinting. |
+| USlideSprintJumpComponent | TryEnterSlide | BlueprintCallable | Return: bool | Attempts to start a slide when entry rules and cooldown state allow. |
+| USlideSprintJumpComponent | ExitSlide | BlueprintCallable | None | Ends an active slide and starts the slide cooldown timer. |
+| USlideSprintJumpComponent | IsSliding | BlueprintPure | Return: bool | Returns whether the character is currently sliding. |
+| USlideSprintJumpComponent | StepSlide | BlueprintCallable | In: float DeltaTime | Updates slide steering, slope forces, and speed decay for the current frame. |
+| USlideSprintJumpComponent | TryJump | BlueprintCallable | Return: bool | Attempts a ground, sprint, slide, air, or buffered jump according to current movement state. |
+| USlideSprintJumpComponent | StopJump | BlueprintCallable | None | Forwards jump-release input to the owner character StopJumping. |
+| USlideSprintJumpComponent | SetMoveInputOverride | BlueprintCallable | In: FVector2D Input | Overrides movement input used for sprint and slide direction tests. |
+| USlideSprintJumpComponent | ClearMoveInputOverride | BlueprintCallable | None | Clears programmatic movement input override so live input is used again. |
+| USlideSprintJumpComponent | SetSprintSpeed | BlueprintCallable | In: float NewSpeed | Sets the sprint target speed and reapplies walk speed if not sprinting. |
+| USlideSprintJumpComponent | SetWalkSpeed | BlueprintCallable | In: float NewSpeed | Sets walk speed and updates the movement component max speed when appropriate. |
+| USlideSprintJumpComponent | SetEnterInterpSpeed | BlueprintCallable | In: float NewSpeed | Sets interpolation speed when blending into sprint speed. |
+| USlideSprintJumpComponent | SetExitInterpSpeed | BlueprintCallable | In: float NewSpeed | Sets interpolation speed when blending out of sprint speed. |
+| USlideSprintJumpComponent | SetSnapTolerance | BlueprintCallable | In: float NewTolerance | Sets tolerance for snapping walk speed after sprint exit completes. |
+| USlideSprintJumpComponent | SetSprintEnabled | BlueprintCallable | In: bool bNewEnabled | Enables or disables sprint attempts and exits sprint when disabled. |
+| USlideSprintJumpComponent | SetSlideEnabled | BlueprintCallable | In: bool bNewEnabled | Enables or disables slide attempts and exits slide when disabled. |
+| USlideSprintJumpComponent | SetJumpEnabled | BlueprintCallable | In: bool bNewEnabled | Enables or disables TryJump and related jump processing. |
+| USlideSprintJumpComponent | GetCurrentStamina | BlueprintPure | Return: float | Returns the current sprint stamina value. |
+| USlideSprintJumpComponent | GetMaxStamina | BlueprintPure | Return: float | Returns the configured maximum sprint stamina. |
+| USlideSprintJumpComponent | GetStaminaNormalized | BlueprintPure | Return: float | Returns current stamina divided by max stamina in the range 0 to 1. |
+| USlideSprintJumpComponent | SetCurrentStamina | BlueprintCallable | In: float NewStamina | Clamps and assigns current stamina, broadcasting changes when modified. |
+| USlideSprintJumpComponent | RestoreStamina | BlueprintCallable | In: float Amount | Adds the given amount to current stamina up to the maximum. |
+| USlideSprintJumpComponent | SetAutoSlideOnSlope | BlueprintCallable | In: bool bNewEnabled | Enables or disables automatic slide entry on steep grounded slopes. |
+| USlideSprintJumpComponent | ClearCooldown | BlueprintCallable | None | Clears the slide cooldown timer so another slide can start immediately. |
+| USlideSprintJumpComponent | ResetAirJumps | BlueprintCallable | None | Resets mid-air jump counters and cooldown state after landing. |
+| USlideSprintJumpComponent | GetAirJumpsUsed | BlueprintPure | Return: int32 | Returns how many mid-air jumps have been used since the last landing reset. |
+| USlideSprintJumpComponent | GetAirJumpsRemaining | BlueprintPure | Return: int32 | Returns remaining mid-air jumps allowed before landing, or a large value when unlimited. |
+| USlideSprintJumpComponent | SetMaxAirJumps | BlueprintCallable | In: int32 InMax | Sets MaxAirJumps and reclamps the current air-jump count. |
+| USlideSprintJumpComponent | GetLastJumpVariant | BlueprintPure | Return: EJumpVariant | Returns the variant recorded for the most recent successful jump. |
+| USlideSprintJumpComponent | GetLastSprintRejectReason | BlueprintPure | Return: FName | Returns the reason name from the last rejected TryEnterSprint call. |
+| USlideSprintJumpComponent | GetLastSlideRejectReason | BlueprintPure | Return: FName | Returns the reason name from the last rejected TryEnterSlide call. |
+| USlideSprintJumpComponent | GetLastJumpRejectReason | BlueprintPure | Return: FName | Returns the reason name from the last rejected TryJump call. |
+| USlideSprintJumpComponent | IsWithinCoyoteTime | BlueprintPure | Return: bool | Returns whether a coyote-time ground jump is still allowed while falling. |
+| USlideSprintJumpComponent | HasBufferedJump | BlueprintPure | Return: bool | Returns whether a jump input is buffered and still within JumpBufferTime. |
+| USlideSprintJumpComponent | IsOnCooldown | BlueprintPure | Return: bool | Returns whether slide cooldown is still active. |
+| USlideSprintJumpComponent | HasHeadroomToStand | BlueprintPure | Return: bool | Returns whether overhead clearance allows standing from crouch. |
+| USlideSprintJumpComponent | IsCrouchedBlockedByOverhead | BlueprintPure | Return: bool | Returns whether overhead clearance blocks uncrouching after a slide. |
+| USlideSprintJumpComponent | BindCameraFX | BlueprintCallable | In: USlideSprintJumpCameraFXComponent* InCameraFX | Assigns the optional camera FX component that receives sprint, slide, and jump layers. |
 
 ## 5. Complete Event Delegates & Callbacks
 
