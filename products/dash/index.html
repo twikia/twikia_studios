@@ -15,7 +15,7 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Dash <!-- AUTO:BEGIN version.title.0.0 sha256=c0971f4f1c8c7843a3b5a47b2acfa665756cef9834be691a99dfd758588f9539 -->v2.2.1<!-- AUTO:END version.title.0.0 --> - User Guide</title>
+  <title>Dash - User Guide</title>
 
   <style>
 
@@ -1068,7 +1068,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
 
       <div>
 
-        <h1>Dash (<!-- AUTO:BEGIN version.title.1.0 sha256=c0971f4f1c8c7843a3b5a47b2acfa665756cef9834be691a99dfd758588f9539 -->v2.2.1<!-- AUTO:END version.title.1.0 -->) - User Guide</h1>
+        <h1>Dash (<!-- AUTO:BEGIN version.title.0.0 sha256=c0971f4f1c8c7843a3b5a47b2acfa665756cef9834be691a99dfd758588f9539 -->v2.2.1<!-- AUTO:END version.title.0.0 -->) - User Guide</h1>
 
         <p class="byline">By <strong>Twikia Studios</strong> &middot; UE 5.5 - 5.8 &middot; &copy; 2026 Twikia Studios &middot; <a href="https://twikiastudios.com/products/dash/">Online User Guide</a> &middot; <a href="https://discord.com/channels/1404270114395914301/1576331468744036492" target="_blank" rel="noopener noreferrer">Discord Support</a></p>
 
@@ -1494,7 +1494,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
 
 <div class="card medium api-card" data-api-cat="architecture"><div class="api-card-head"><span class="api-tag tag-arch">Architecture</span></div><h3>Additive Camera FX &amp; Contracts</h3><p>UDashCameraFXComponent registers a transient UDashCameraModifier on the player&#x27;s APlayerCameraManager so built-in AirDash, ForwardDash, BackDash, and AirJump layers plus custom SetCameraFXLayer offsets blend smoothly in FOV, camera-local location, rotation, and spring-arm length without mutating the CameraComponent.</p><p>Custom pawns, vehicles, and AI can implement IDashCharacterContract (GetDashMoveInput, GetDashViewDirection) and IDashListener (OnDashStarted, OnDashEnded), or call SetMoveInputOverride / SetViewDirectionOverride without subclassing.</p></div>
 
-<!-- AUTO:BEGIN api.classes.0 sha256=9640e2c913c7d7b9aba7e59c3ecb68b14c334cd0d58cccf1ca12761e687912ca -->
+<!-- AUTO:BEGIN api.classes.0 sha256=225037209262db67e228cd975833e88c314c4fe67e3c77f6aa2a364cfe630e1b -->
 
 
 
@@ -1510,7 +1510,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
 
 <div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">DashComponent.h</span></div><h3><code>UDashComponent</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UActorComponent</code></p><p>Unified air dash, forward dash, back dash, and double jump component for ACharacter owners.</p></div><!-- AUTO:END api.classes.0 -->
 
-<!-- AUTO:BEGIN api.properties.0 sha256=2946bfcc29df2a41c48f03fba63efeb29f1e2c55e8c3fa038c34880f285b26f5 -->
+<!-- AUTO:BEGIN api.properties.0 sha256=951a7f64653758ef22565967dc82559b199dca9f241ee815d6e8cb0e11d4e850 -->
 
 
 
@@ -1803,7 +1803,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
 <div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDashComponent</span></div><h3><code>bOverrideVelocity</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> Dash|AirDash &middot; <strong>Default:</strong> <code>true</code></p><p>Replace existing velocity when starting an air dash.</p></div>
 <div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UDashComponent</span></div><h3><code>AirJumpCooldown</code></h3><p class="api-meta"><code>float</code> &middot; <strong>Category:</strong> Dash|Jump &middot; <strong>Default:</strong> <code>0.0f</code></p><p>Minimum seconds between air jumps. Set to 0 to disable; landing resets the cooldown. Default: 0 seconds.</p></div><!-- AUTO:END api.properties.0 -->
 
-<!-- AUTO:BEGIN api.methods.0 sha256=fd0173c1f6ecfad4dc3377b901f2f7b420855e316731ccbb944b8a521beea4fd -->
+<!-- AUTO:BEGIN api.methods.0 sha256=f51d71bf37450578427ecfe762f614c66e236aac536c6725f5fd94f8976978ab -->
 
 
 
@@ -1989,7 +1989,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
 
 <div class="card small api-card" data-api-cat="methods"><div class="api-card-head"><span class="api-tag tag-method">Method</span><span class="api-owner">UDashComponent</span></div><h3><code>TryJump</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable<br /><strong>I/O:</strong> Return: bool</p><p>Executes jump.</p></div><!-- AUTO:END api.methods.0 -->
 
-<!-- AUTO:BEGIN api.delegates.0 sha256=0a12505b8c4ccc67543ec969011dbcd31ca31f7de7733254ad7de27eb284bf5f -->
+<!-- AUTO:BEGIN api.delegates.0 sha256=11e90ac347fc9fdad4f8e12a2aa1f034d0d1dbe8e3318a1754ffea523b39c3f1 -->
 
 
 
@@ -2043,7 +2043,7 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
 
 <div class="card medium api-card" data-api-cat="delegates"><div class="api-card-head"><span class="api-tag tag-delegate">Delegate</span><span class="api-owner">UDashComponent</span></div><h3><code>OnInputBindingTimedOut</code></h3><p class="api-meta"><strong>Params:</strong> <code>FDashInputBindingTimedOut</code></p><p>Fires when input binding does not succeed within the retry window.</p></div><!-- AUTO:END api.delegates.0 -->
 
-<!-- AUTO:BEGIN api.types.0 sha256=d2d14e81f8a574c31ec66a4b8cf9ae26ae8370488acecc11e8773c7c8fc3401f --><div class="card small api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Interface</span><span class="api-owner">IDashCharacterContract &middot; DashContract.h</span></div><h3><code>GetDashMoveInput</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable, BlueprintNativeEvent<br /><strong>I/O:</strong> Return: FVector2D</p><p>Horizontal move input (X = right, Y = forward) used by AirDash when no CharacterMovement input vector is active.</p></div>
+<!-- AUTO:BEGIN api.types.0 sha256=566a640a86dd6cdbe055c1e14dc4fde91678cccbd5710561cdcbab845ae9ebf9 --><div class="card small api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Interface</span><span class="api-owner">IDashCharacterContract &middot; DashContract.h</span></div><h3><code>GetDashMoveInput</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable, BlueprintNativeEvent<br /><strong>I/O:</strong> Return: FVector2D</p><p>Horizontal move input (X = right, Y = forward) used by AirDash when no CharacterMovement input vector is active.</p></div>
 
 <div class="card small api-card" data-api-cat="types"><div class="api-card-head"><span class="api-tag tag-type">Interface</span><span class="api-owner">IDashCharacterContract &middot; DashContract.h</span></div><h3><code>GetDashViewDirection</code></h3><p class="api-meta"><strong>Specifiers:</strong> BlueprintCallable, BlueprintNativeEvent<br /><strong>I/O:</strong> Return: FVector</p><p>World view direction used by ForwardDash and BackDash; zero falls back to Controller control rotation or actor forward.</p></div>
 

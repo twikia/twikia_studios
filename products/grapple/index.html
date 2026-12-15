@@ -10,15 +10,15 @@
   </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Grapple <!-- AUTO:BEGIN version.title.0.0 sha256=1be485475e3351f07e1a191bcbcfde3428a4d0e3294f7e251ecc064f0fd8a04b -->v1.6.1<!-- AUTO:END version.title.0.0 --> - User Guide</title>
+  <title>Grapple - User Guide</title>
   <style>
 :root {
-  --bg: #0f141a;
+  --bg: #080b0f;
   --surface: #161d26;
   --surface-2: #1c2530;
   --border: #2a3542;
-  --text: #e7edf4;
-  --muted: #9aa7b8;
+  --text: #ffffff;
+  --muted: #e8eef5;
   --accent: #58a6ff;
   --green: #3fb950;
   --amber: #f0a830;
@@ -31,7 +31,7 @@ body {
   font: 15px/1.62 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 .wrap {
-  max-width: 1120px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 36px 24px 72px;
 }
@@ -70,7 +70,7 @@ h2 {
   padding-bottom: 6px;
   border-bottom: 1px solid var(--border);
 }
-h3 { font-size: 17px; margin: 18px 0 6px; color: #f4f8fc; }
+h3 { font-size: 17px; margin: 18px 0 6px; color: #ffffff; }
 p { margin: 8px 0 12px; }
 ul, ol { margin: 8px 0 14px; padding-left: 22px; }
 li { margin: 5px 0; }
@@ -233,22 +233,32 @@ img.folder-shot { width: 100%; max-width: 720px; margin: 10px 0 6px; }
 }
 .toc {
   background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 14px 18px;
+  padding: 0;
   margin: 18px 0 28px;
 }
-.toc strong {
-  display: block;
-  margin-bottom: 8px;
+.toc details { padding: 0; }
+.toc summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 12px 16px;
   font-size: 13px;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-weight: 650;
+  color: var(--text);
 }
+.toc summary::-webkit-details-marker { display: none; }
+.toc summary::after {
+  content: " +";
+  color: var(--muted);
+  font-weight: 400;
+}
+.toc details[open] summary::after { content: " -"; }
 .toc-list {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  padding: 0 16px 12px;
 }
 .toc a { display: block; font-size: 14px; }
 .boundary {
@@ -566,19 +576,21 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
     <div class="title-row">
       <img class="brand-icon-lg" src="Docs/Images/twikia-studios-logo.png" alt="Twikia Studios" />
       <div>
-        <h1>Grapple (<!-- AUTO:BEGIN version.title.1.0 sha256=1be485475e3351f07e1a191bcbcfde3428a4d0e3294f7e251ecc064f0fd8a04b -->v1.6.1<!-- AUTO:END version.title.1.0 -->) - User Guide</h1>
+        <h1>Grapple (<!-- AUTO:BEGIN version.title.0.0 sha256=1be485475e3351f07e1a191bcbcfde3428a4d0e3294f7e251ecc064f0fd8a04b -->v1.6.1<!-- AUTO:END version.title.0.0 -->) - User Guide</h1>
         <p class="byline">By <strong>Twikia Studios</strong> &middot; UE 5.5 - 5.8 &middot; &copy; 2026 Twikia Studios &middot; <a href="https://twikiastudios.com/products/grapple/">Online User Guide</a> &middot; <a href="https://discord.com/channels/1404270114395914301/1576331468744036492" target="_blank" rel="noopener noreferrer">Discord Support</a></p>
       </div>
     </div>
     <p class="pitch">Simple Grapple System gives your game a tuned, tested grappling foundation: fire at the crosshair, steer the swing with WASD, and ride a sagging tether that pulls the thrill into your game. Customize every part of the feel and behavior, with nearly all aspects easily tunable in Blueprints &amp; C++.</p>
     
 
-    <div class="toc">
-      <strong>Quick Navigation</strong>
-      <div class="toc-list">
-        <a href="#demo">1. Immediate First-Person Demo Map</a><a href="#setup">2. Installation &amp; Character Setup (Blueprint &amp; C++)</a><a href="#level-camera-setup">3. More Setup &amp; Customization</a><a href="#module-reference">4. Grapple Reference (Blueprint Nodes &amp; Callbacks)</a><a href="#troubleshooting">5. Troubleshooting FAQ &amp; Changelog</a><a href="#api-reference">6. API Reference &amp; Dependencies</a>
-      </div>
-    </div>
+    <nav class="toc" aria-label="Quick Navigation">
+      <details>
+        <summary>Quick Navigation</summary>
+        <div class="toc-list">
+          <a href="#demo">1. Immediate First-Person Demo Map</a><a href="#setup">2. Installation &amp; Character Setup (Blueprint &amp; C++)</a><a href="#level-camera-setup">3. More Setup &amp; Customization</a><a href="#module-reference">4. Grapple Reference (Blueprint Nodes &amp; Callbacks)</a><a href="#troubleshooting">5. Troubleshooting FAQ &amp; Changelog</a><a href="#api-reference">6. API Reference &amp; Dependencies</a>
+        </div>
+      </details>
+    </nav>
 
     <h2 id="demo">1. Immediate First-Person Demo Map</h2>
     <p class="demo-video-link"><a href="https://youtu.be/e6dSMXW2ndQ" target="_blank" rel="noopener noreferrer">Watch the showcase video on YouTube &rarr;</a></p>
@@ -600,8 +612,8 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
         <ol><li>Copy the <code>Grapple</code> folder into <code>&lt;YourProject&gt;/Plugins/Grapple/</code>.</li><li>Confirm the built-in <strong>Enhanced Input</strong> plugin is enabled under <strong>Edit &gt; Plugins</strong>.</li><li>Launch the project (or regenerate project files) and allow Unreal Editor to compile <code>GrappleRuntime</code>.</li></ol>
       </div>
     </div>
-    <div class="step"><h3>Step 1: Add Grapple to Your Character</h3><p>Drag <strong>Grapple</strong> onto your <code>ACharacter</code>, then assign <code>IA_Grapple</code> and an optional <code>InputMappingContext</code> under <code>Configs &gt; Input</code> in Details (see Section 3 for <strong>Trace Channel</strong> filtering and pull/swing tuning).</p><div class="setup-visuals"><img src="Docs/Images/Nodes/node_add_grapple_component.png" alt="Add Grapple to Your Character" /><img src="Docs/Images/Nodes/details_grapple_setup.png" alt="Add Grapple to Your Character Details" /></div></div><div class="step"><h3>Step 2: Add Camera FX (Optional)</h3><p>Drag in <strong>Grapple Camera FX</strong> to lean camera roll and widen FOV smoothly while swinging. Grapple has no Details Target Spring Arm / Target Camera fields; for third-person or multi-camera characters, wire <code>BindCameraReferences</code> on BeginPlay with your <code>UCameraComponent</code> and spring arm / boom as <code>In Rotation Target</code> (leave unbound to auto-use the first camera on the character).</p><div class="setup-visuals"><img src="Docs/Images/Nodes/node_add_grapple_camerafx.png" alt="Add Camera FX (Optional)" /><img src="Docs/Images/Nodes/details_grapple_camerafx.png" alt="Add Camera FX (Optional) Details" /></div><div class="setup-visuals stacked"><img src="Docs/Images/Nodes/node_wire_bind_camera_refs.png" alt="Bind Camera References Blueprint Graph" /></div></div><div class="step"><h3>Step 3: Add Visual Rope Tether (Optional)</h3><p>Spawn <code>AGrappleSplineActor</code>, attach it to your character, and call <code>SetSplineActor</code> on BeginPlay so the rope renders on every shot (without this step the grapple works but stays invisible).</p><div class="setup-visuals stacked"><img src="Docs/Images/Nodes/node_wire_spawn_attach_spline.png" alt="Add Visual Rope Tether (Optional)" /></div></div>
-    <table><thead><tr><th>Input Action</th><th>Required Value Type</th><th>Where Assigned &amp; Behavior</th></tr></thead><tbody><tr><td><code>IA_Move</code>, <code>IA_Look</code>, <code>IA_Jump</code></td><td><code>Axis2D</code> / <code>Digital (bool)</code></td><td>Keep wired in your Character Blueprint (or C++ character). <code>Grapple</code> reads movement steering from your character and leaves look/move/jump as character behavior.</td></tr><tr><td><code>IA_Grapple</code></td><td><code>Digital (bool)</code></td><td>Assign under <code>Grapple &gt; Configs|Input</code> (with optional <code>InputMappingContext</code>). <code>Started</code> calls <code>TryEnterGrapple()</code>; <code>Completed</code>/<code>Canceled</code> calls <code>ExitGrapple()</code>. Leave unset to drive those nodes manually in Blueprint.</td></tr></tbody></table>
+    <div class="step"><h3>Step 1: Add Grapple to Your Character</h3><p>Drag <strong>Grapple</strong> onto your <code>ACharacter</code>, then assign <code>IA_Grapple</code> and an optional <code>InputMappingContext</code> under <code>Configs &gt; Input</code> in Details (see Section 3 for <strong>Trace Channel</strong> filtering and pull/swing tuning).</p><div class="setup-visuals"><img src="Docs/Images/Nodes/node_add_grapple_component.png" alt="Add Grapple to Your Character" /><img src="Docs/Images/Nodes/details_grapple_setup.png" alt="Add Grapple to Your Character Details" /></div></div>
+    <table><thead><tr><th>Input Action</th><th>Required Value Type</th><th>Where Assigned &amp; Behavior</th></tr></thead><tbody><tr><td><code>IA_Move</code>, <code>IA_Look</code>, <code>IA_Jump</code></td><td><code>Axis2D</code> / <code>Digital (bool)</code></td><td>Keep wired in your Character Blueprint (or C++ character). <code>Grapple</code> reads movement steering from your character and leaves look/move/jump as character behavior.</td></tr><tr><td><code>IA_Grapple</code></td><td><code>Digital (bool)</code></td><td>Assign under <code>Grapple &gt; Configs|Input</code> (with optional <code>InputMappingContext</code>). <code>Started</code> calls <code>TryEnterGrapple()</code>; <code>Completed</code>/<code>Canceled</code> calls <code>ExitGrapple()</code>. Leave unset to drive those nodes manually in Blueprint.</td></tr></tbody></table><div class="step"><h3>Step 2: Add Camera FX (Optional)</h3><p>Drag in <strong>Grapple Camera FX</strong> to lean camera roll and widen FOV smoothly while swinging. Grapple has no Details Target Spring Arm / Target Camera fields; for third-person or multi-camera characters, wire <code>BindCameraReferences</code> on BeginPlay with your <code>UCameraComponent</code> and spring arm / boom as <code>In Rotation Target</code> (leave unbound to auto-use the first camera on the character).</p><div class="setup-visuals"><img src="Docs/Images/Nodes/node_add_grapple_camerafx.png" alt="Add Camera FX (Optional)" /><img src="Docs/Images/Nodes/details_grapple_camerafx.png" alt="Add Camera FX (Optional) Details" /></div><div class="setup-visuals stacked"><img src="Docs/Images/Nodes/node_wire_bind_camera_refs.png" alt="Bind Camera References Blueprint Graph" /></div></div><div class="step"><h3>Step 3: Add Visual Rope Tether (Optional)</h3><p>Spawn <code>AGrappleSplineActor</code>, attach it to your character, and call <code>SetSplineActor</code> on BeginPlay so the rope renders on every shot (without this step the grapple works but stays invisible).</p><div class="setup-visuals stacked"><img src="Docs/Images/Nodes/node_wire_spawn_attach_spline.png" alt="Add Visual Rope Tether (Optional)" /></div></div>
         <div class="step" id="cpp-setup">
       <h3>C++ Setup: Build.cs, Components &amp; Wiring</h3>
       <p>To use <strong>Grapple</strong> from C++, mirror the Blueprint Steps 1-3 below: add <code>GrappleRuntime</code> to your <code>.Build.cs</code>, create the components, assign Enhanced Input assets, bind camera references (or leave unbound for auto-bind), and spawn/register the rope tether.</p>
