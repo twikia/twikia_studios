@@ -743,7 +743,27 @@ img.folder-shot { width: 100%; max-width: 720px; margin: 10px 0 6px; }
 
 .card h3 { margin: 0 0 8px; font-size: 15px; word-break: break-word; }
 
-.card img { margin: 0 0 10px; max-width: 100%; align-self: flex-start; }
+.card img {
+  display: block;
+  margin: 0 auto 10px;
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center center;
+}
+
+.card img[src*="node_wire"],
+.setup-visuals.stacked > img[src*="node_wire"] {
+  width: auto;
+  max-width: 100%;
+  max-height: 240px;
+  object-fit: contain;
+}
+
+.wiring-grid .card.medium {
+  grid-column: span 3;
+}
 
 .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
 
@@ -1120,9 +1140,9 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
 
     </div>
 
-    <div class="step"><h3>Step 1: Add Dash to Your Character</h3><p>Drag <strong>Dash</strong> onto your <code>ACharacter</code> and assign your <code>Digital (bool)</code> Enhanced Input actions (<code>IA_AirDash</code>, <code>IA_ForwardDash</code>, <code>IA_BackDash</code>, <code>IA_Jump</code>, and <code>InputMappingContext</code>) under <code>Dash &gt; Input</code> in Details.</p><div class="setup-visuals"><img src="Docs/Images/Nodes/node_add_dash_components.png" alt="Add Dash to Your Character" /><img src="Docs/Images/Nodes/details_dash_setup.png" alt="Add Dash to Your Character Details" /></div></div><div class="step"><h3>Step 2: Add Camera FX (Optional)</h3><p>Drag in <strong>Dash Camera FX</strong> and set <strong>Target Spring Arm</strong> and <strong>Target Camera</strong> to your character&#x27;s components to drive additive FOV, kick, and roll during dashes and jumps. Leave both blank to auto-use the first spring arm and camera on your character. All FX are additive, so they work in first- or third-person without overwriting your camera or controller.</p><div class="setup-visuals"><img src="Docs/Images/Nodes/node_add_dash_camerafx.png" alt="Add Camera FX (Optional)" /><img src="Docs/Images/Nodes/details_dash_camerafx.png" alt="Add Camera FX (Optional) Details" /></div></div><div class="step"><h3>Step 3: Jump Input (Optional)</h3><p>Assign <code>IA_Jump</code> under <code>Dash &gt; Input</code> on <strong>Dash</strong>, or wire <code>Started</code> → <strong>Try Jump</strong> and <code>Completed</code>/<code>Canceled</code> → <strong>Stop Jump</strong> instead of the stock <code>Jump</code> node so double jump uses <code>MaxAirJumps</code>, coyote time, and jump buffer.</p><div class="setup-visuals stacked"><img src="Docs/Images/Nodes/node_wire_dash_jump_setup.png" alt="Jump Input (Optional)" /></div></div>
+    <div class="step"><h3>Step 1: Add Dash to Your Character</h3><p>Drag <strong>Dash</strong> onto your <code>ACharacter</code> and assign your <code>Digital (bool)</code> Enhanced Input actions (<code>IA_AirDash</code>, <code>IA_ForwardDash</code>, <code>IA_BackDash</code>, <code>IA_Jump</code>, and <code>InputMappingContext</code>) under <code>Dash &gt; Input</code> in Details.</p><div class="setup-visuals"><img src="Docs/Images/Nodes/node_add_dash_components.png" alt="Add Dash to Your Character" /><img src="Docs/Images/Nodes/details_dash_setup.png" alt="Add Dash to Your Character Details" /></div></div>
 
-    <table><thead><tr><th>Input Action</th><th>Required Value Type</th><th>Where Assigned &amp; Behavior</th></tr></thead><tbody><tr><td><code>IA_Move</code>, <code>IA_Look</code>, <code>IA_Jump</code></td><td><code>Axis2D</code> / <code>Digital (bool)</code></td><td>Keep wired in your Character Blueprint (or C++ character). Air dash reads 2D movement input from <code>CharacterMovementComponent</code> or <code>IDashCharacterContract</code>.</td></tr><tr><td><code>IA_AirDash</code></td><td><code>Digital (bool)</code></td><td>Assign under <code>Dash &gt; Input</code> on <code>UDashComponent</code>. Directional dash along move input on the ground or in the air. <code>MaxAirDashes</code> limits airborne uses.</td></tr><tr><td><code>IA_ForwardDash</code></td><td><code>Digital (bool)</code></td><td>Assign under <code>Dash &gt; Input</code>. Ground/air burst along view with optional knockback.</td></tr><tr><td><code>IA_BackDash</code></td><td><code>Digital (bool)</code></td><td>Assign under <code>Dash &gt; Input</code>. Evade opposite view; leave unset to call <code>TryBackDash</code> manually.</td></tr><tr><td><code>IA_Jump</code> (on component)</td><td><code>Digital (bool)</code></td><td>Optional under <code>Dash &gt; Input</code> instead of Step 3 wiring; otherwise wire <code>TryJump</code> / <code>StopJump</code> manually.</td></tr></tbody></table>
+    <table><thead><tr><th>Input Action</th><th>Required Value Type</th><th>Where Assigned &amp; Behavior</th></tr></thead><tbody><tr><td><code>IA_Move</code>, <code>IA_Look</code>, <code>IA_Jump</code></td><td><code>Axis2D</code> / <code>Digital (bool)</code></td><td>Keep wired in your Character Blueprint (or C++ character). Air dash reads 2D movement input from <code>CharacterMovementComponent</code> or <code>IDashCharacterContract</code>.</td></tr><tr><td><code>IA_AirDash</code></td><td><code>Digital (bool)</code></td><td>Assign under <code>Dash &gt; Input</code> on <code>UDashComponent</code>. Directional dash along move input on the ground or in the air. <code>MaxAirDashes</code> limits airborne uses.</td></tr><tr><td><code>IA_ForwardDash</code></td><td><code>Digital (bool)</code></td><td>Assign under <code>Dash &gt; Input</code>. Ground/air burst along view with optional knockback.</td></tr><tr><td><code>IA_BackDash</code></td><td><code>Digital (bool)</code></td><td>Assign under <code>Dash &gt; Input</code>. Evade opposite view; leave unset to call <code>TryBackDash</code> manually.</td></tr><tr><td><code>IA_Jump</code> (on component)</td><td><code>Digital (bool)</code></td><td>Optional under <code>Dash &gt; Input</code> instead of Step 3 wiring; otherwise wire <code>TryJump</code> / <code>StopJump</code> manually.</td></tr></tbody></table><div class="step"><h3>Step 2: Add Camera FX (Optional)</h3><p>Drag in <strong>Dash Camera FX</strong> and set <strong>Target Spring Arm</strong> and <strong>Target Camera</strong> to your character&#x27;s components to drive additive FOV, kick, and roll during dashes and jumps. Leave both blank to auto-use the first spring arm and camera on your character. All FX are additive, so they work in first- or third-person without overwriting your camera or controller.</p><div class="setup-visuals"><img src="Docs/Images/Nodes/node_add_dash_camerafx.png" alt="Add Camera FX (Optional)" /><img src="Docs/Images/Nodes/details_dash_camerafx.png" alt="Add Camera FX (Optional) Details" /></div></div><div class="step"><h3>Step 3: Combine Ground Jump &amp; Component Jump (Optional)</h3><p>Because Unreal&#x27;s built-in <code>Jump</code> only fires on solid ground, share a single Jump key by wiring it into <strong>Try Jump</strong> (component jump on <code>True</code>) with normal <strong>Jump</strong> on <code>False</code>.</p><div class="setup-visuals stacked"><img src="Docs/Images/Nodes/node_wire_dash_jump_setup.png" alt="Combine Ground Jump &amp; Component Jump (Optional)" /></div></div>
 
         <div class="step" id="cpp-setup">
 
@@ -1196,32 +1216,15 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
 
 }</code></pre>
 
-      <p><strong>Step 3 equivalent:</strong> on Jump input, call <code>TryJump</code> on <code>Started</code> and <code>StopJump</code> on <code>Completed</code>/<code>Canceled</code> when not assigning <code>IA_Jump</code> in Details.</p>
-
-      <pre><code><span class="tok-cmt">// Jump input (Step 3) - TryJump / StopJump when not using Details IA_Jump binding</span>
-
+      <p><strong>Step 3 equivalent:</strong> on Jump input, call <code>TryJump</code> first and only fall through to <code>Jump()</code> when it returns false (same as the Blueprint Branch).</p>
+      <pre><code><span class="tok-cmt">// Jump input (Step 3) - TryJump first, then fall through to ground Jump</span>
 <span class="tok-kw">void</span> <span class="tok-type">AYourCharacter</span>::<span class="tok-fn">HandleJumpPressed</span>()
-
 {
-
 	<span class="tok-kw">if</span> (<span class="tok-type">Dash</span> &amp;&amp; <span class="tok-type">Dash</span>-&gt;<span class="tok-fn">TryJump</span>())
-
 	{
-
 		<span class="tok-kw">return</span>;
-
 	}
-
 	<span class="tok-fn">Jump</span>();
-
-}
-
-<span class="tok-kw">void</span> <span class="tok-type">AYourCharacter</span>::<span class="tok-fn">HandleJumpReleased</span>()
-
-{
-
-	<span class="tok-kw">if</span> (<span class="tok-type">Dash</span>) { <span class="tok-type">Dash</span>-&gt;<span class="tok-fn">StopJump</span>(); }
-
 }</code></pre>
 
     </div>
@@ -1239,15 +1242,14 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
     
 
     <h2 id="level-camera-setup">3. More Setup &amp; Customization</h2>
-
-    <h3 id="tuning-wiring">Tuning Feel &amp; Custom Blueprint Wiring</h3>
-
-    <div class="panel"><h3>Jump Timing: Coyote Time &amp; Jump Buffer</h3><p><strong>Coyote Time</strong> gives the player a short grace period to jump after walking off a ledge. For example, <code>0.1</code> means a ground jump can still start for one tenth of a second after leaving the edge. Set it to <code>0</code> to turn it off.</p><p><strong>Jump Buffer Time</strong> remembers a jump pressed after all allowed air jumps are used. If the player lands before the buffer expires, the jump fires on landing. For example, <code>0.2</code> remembers the press for two tenths of a second. Releasing jump clears the buffered input; set the value to <code>0</code> to turn it off.</p><p>Both settings are under <strong>Dash &gt; Jump</strong>. With <code>Max Air Jumps = -1</code> (unlimited), the air-jump limit is never reached, so an airborne press performs an air jump instead of being buffered.</p></div>
-
-    <div class="grid"><div class="card medium"><h3>Air Dash Limits &amp; Setup</h3><img src="Docs/Images/Nodes/details_air_dash_tuning.png" alt="Air Dash Limits and Setup" /><ul><li><strong>Max Air Dashes &amp; Limit Air Dashes</strong>: cap mid-air dashes; resets on landing</li><li><strong>Allow On Ground</strong>: <code>bAllowOnGround</code> for 8-way ground dodge</li><li><strong>Air Dash cooldown and duration</strong>: <code>AirDashCooldownDuration</code> and <code>AirDashDuration</code> under <code>Dash|AirDash</code> (enable flags are on the Ability Enable Flags card)</li></ul></div><div class="card medium"><h3>Air Dash Camera FX</h3><img src="Docs/Images/Nodes/details_air_dash_fx.png" alt="Air Dash Camera FX Offsets" /><ul><li><strong>AirDashCameraOffset</strong>: additive FOV, arm length, kick, and roll during air dash</li><li>Nested struct fields expand for per-axis tuning in Details</li></ul></div><div class="card medium"><h3>Forward Dash Knockback &amp; Movement</h3><img src="Docs/Images/Nodes/details_forward_dash_tuning.png" alt="Forward Dash Knockback and Movement" /><ul><li><strong>Dash Strength &amp; Damp Strength</strong>: launch speed and velocity retention</li><li><strong>Cone Radius, Reach &amp; Knockback Strength</strong>: forward <code>Pawn</code> / <code>PhysicsBody</code> overlap</li><li><strong>Ground Lift Velocity &amp; Use View Pitch In Air</strong>: clear floor friction; pitched air dashes</li></ul></div><div class="card medium"><h3>Ability Enable Flags</h3><img src="Docs/Images/Nodes/details_dash_ability_flags.png" alt="Ability enable flags" /><ul><li><code>bEnableForwardDash</code>, <code>bEnableBackDash</code>, <code>bEnableAirDash</code>, <code>bEnableJump</code> under <code>Dash|Setup</code></li><li>Per-ability cooldown and duration fields on <code>Dash|ForwardDash</code>, <code>Dash|BackDash</code>, <code>Dash|AirDash</code></li></ul></div><div class="card medium"><h3>Back Dash Tuning &amp; FX</h3><img src="Docs/Images/Nodes/details_back_dash_tuning.png" alt="Back Dash Tuning and FX" /><ul><li><strong>Dash Strength &amp; Damp Strength</strong>: burst opposite view</li><li><strong>Ground Lift &amp; View Pitch In Air</strong>: crisp ground disengage or pitched dodge</li><li><strong>FX offsets</strong> on <code>BackDashCameraOffset</code> when expanded in Details</li></ul></div><div class="card medium"><h3>Double Jump Limits &amp; Coyote Assist</h3><img src="Docs/Images/Nodes/details_air_jump_tuning.png" alt="Double Jump Limits and Coyote Assist" /><ul><li><strong>Max Air Jumps &amp; bEnableJump</strong>: double jump (<code>MaxAirJumps = 1</code>), extra air jumps, or ground-only</li><li><strong>Coyote Time</strong> allows a ground jump briefly after leaving a ledge; <strong>Jump Buffer Time</strong> remembers a jump pressed after reaching the air-jump limit and fires it on landing. Set either to 0 to disable it</li><li><strong>Air Jump Cooldown</strong>: minimum seconds between air jumps; 0 disables it and landing resets it</li></ul></div><div class="card large"><h3>Manual Dash Input &amp; Runtime Gating</h3><img src="Docs/Images/Nodes/node_wire_dash_manual_input.png" alt="Manual Dash Input and Runtime Gating" /><p>Leave ability <code>IA_*</code> unset to call <code>TryAirDash</code>, <code>TryForwardDash</code>, <code>TryBackDash</code>, and <code>TryJump</code> yourself. Toggle <code>bEnable*</code> flags or call <code>RetryInputBinding()</code> after late possession.</p></div><div class="card large"><h3>React to Dash, Cooldown &amp; Double Jump Events</h3><img src="Docs/Images/Nodes/node_wire_dash_events.png" alt="React to Dash and Jump Events" /><p>Bind <code>OnAirDashCountChanged</code>, <code>OnDashStarted</code>, <code>OnCooldownChanged</code>, or <code>OnAirJumpCountChanged</code> for HUD and VFX without ticking.</p></div><div class="card medium"><h3>Runtime Camera Binding (Blueprint Alternative to Step 2)</h3><img src="Docs/Images/Nodes/node_wire_dash_camera_bind.png" alt="Runtime Camera Binding Blueprint Alternative" /><p>Call <code>BindCameraTargets</code> and <code>BindCameraFX</code> when rigs spawn or swap.</p></div><div class="card medium"><h3>Stack Your Own Camera FX Layers</h3><img src="Docs/Images/Nodes/node_wire_dash_camera_layers.png" alt="Stack Your Own Camera FX Layers" /><p>Build <code>MakeDashCameraFXOffset</code>, pass to <code>SetCameraFXLayer</code>, clear with <code>RemoveCameraFXLayer</code> or <code>ResetCameraFX</code>.</p></div></div>
-
-
-
+    <h3 id="tuning-abilities">Dash &amp; jump feel</h3>
+    <div class="grid"><div class="card medium"><h3>Air Dash Limits &amp; Setup</h3><img src="Docs/Images/Nodes/details_air_dash_tuning.png" alt="Air Dash Limits and Setup" /><ul><li><strong>Max Air Dashes &amp; Limit Air Dashes</strong>: cap mid-air dashes; resets on landing</li><li><strong>Allow On Ground</strong>: <code>bAllowOnGround</code> for 8-way ground dodge</li><li><strong>Air Dash cooldown and duration</strong>: <code>AirDashCooldownDuration</code> and <code>AirDashDuration</code> under <code>Dash|AirDash</code> (enable flags are on the Ability Enable Flags card)</li></ul></div><div class="card medium"><h3>Forward Dash Knockback &amp; Movement</h3><img src="Docs/Images/Nodes/details_forward_dash_tuning.png" alt="Forward Dash Knockback and Movement" /><ul><li><strong>Dash Strength &amp; Damp Strength</strong>: launch speed and velocity retention</li><li><strong>Cone Radius, Reach &amp; Knockback Strength</strong>: forward <code>Pawn</code> / <code>PhysicsBody</code> overlap</li><li><strong>Ground Lift Velocity &amp; Use View Pitch In Air</strong>: clear floor friction; pitched air dashes</li></ul></div><div class="card medium"><h3>Ability Enable Flags</h3><img src="Docs/Images/Nodes/details_dash_ability_flags.png" alt="Ability enable flags" /><ul><li><code>bEnableForwardDash</code>, <code>bEnableBackDash</code>, <code>bEnableAirDash</code>, <code>bEnableJump</code> under <code>Dash|Setup</code></li><li>Per-ability cooldown and duration on <code>Dash|ForwardDash</code>, <code>Dash|BackDash</code>, and <code>Dash|AirDash</code>; back-dash strength fields on <code>Dash|BackDash</code></li></ul></div><div class="card medium"><h3>Coyote Time, Jump Buffer &amp; Air Jumps</h3><img src="Docs/Images/Nodes/details_dash_coyote_assist.png" alt="Coyote time jump buffer and air jump limits" /><ul><li><strong>Max Air Jumps &amp; bEnableJump</strong>: double jump (<code>MaxAirJumps = 1</code>), extra air jumps, or ground-only</li><li><strong>Coyote Time</strong> and <strong>Jump Buffer Time</strong> under <code>Dash|Jump</code>; set either to <code>0</code> to disable</li><li><strong>Air Jump Cooldown</strong>: minimum seconds between air jumps; <code>0</code> disables it</li></ul></div></div>
+    <h3 id="blueprint-wiring">Blueprint wiring (only if not using Details Input)</h3>
+    <div class="panel"><p>When <code>IA_*</code> actions are assigned under <code>Dash &gt; Input</code> (Section 2), the component binds Enhanced Input for you; skip this subsection. Use the graphs below only for manual <code>Try*</code> routing, jump Branch wiring (Step 3), or event-driven sound and HUD.</p></div>
+    <div class="grid wiring-grid"><div class="card medium"><h3>Enhanced Input in the character graph (Details Input empty)</h3><img src="Docs/Images/Nodes/node_wire_dash_enhanced_input.png" alt="Enhanced Input actions wired to Try dash and jump" /><p>Route <code>IA_AirDash</code>, <code>IA_ForwardDash</code>, <code>IA_BackDash</code>, and <code>IA_Jump</code> <code>Started</code> (and jump <code>Completed</code> / <code>Canceled</code> to <code>StopJump</code>) to <code>Try*</code> on <code>UDashComponent</code>.</p></div><div class="card medium"><h3>React to Dash, Cooldown &amp; Double Jump Events</h3><img src="Docs/Images/Nodes/node_wire_dash_events.png" alt="React to Dash and Jump Events" /><p>Bind <code>OnDashStarted</code>, <code>OnCooldownChanged</code>, or <code>OnAirJumpCountChanged</code> for HUD counters, <strong>Play Sound 2D</strong>, and VFX without ticking.</p></div></div>
+    <h3 id="tuning-camera-sound">Camera, sound &amp; shake</h3>
+    <div class="panel"><p>Under <strong>Dash &gt; FX</strong>, each ability has its own <code>*CameraOffset</code> struct (<code>AirDashCameraOffset</code>, <code>ForwardDashCameraOffset</code>, <code>BackDashCameraOffset</code>, <code>AirJumpCameraOffset</code>). They all share the same <code>FDashCameraFXOffset</code> field layout (FOV, location, rotation, spring arm). Use any one Details row as the reference below, then tune each movement independently. Optional <strong>Sound</strong> and <strong>Camera Shake</strong> on the same FX category drive dash and jump feedback.</p><p><strong>Blend Speed</strong> and reserved layer ids on <code>UDashCameraFXComponent</code> control how built-in layers blend and clear when dashes and jumps end; default gameplay does not need manual <code>ResetCameraFX</code>.</p></div>
+    <div class="grid"><div class="card medium"><h3>Dash Sounds and Camera FX</h3><img src="Docs/Images/Nodes/details_dash_fx_general.png" alt="Dash sound and camera effect settings" /></div><div class="card medium"><h3>Dash Camera FX Reserved Layers</h3><img src="Docs/Images/Nodes/details_dash_camerafx_layers.png" alt="Dash Camera FX Reserved Layer Names" /></div><div class="card medium"><h3>Runtime Camera Binding (Blueprint Alternative to Step 2)</h3><img src="Docs/Images/Nodes/node_wire_dash_camera_bind.png" alt="Runtime Camera Binding Blueprint Alternative" /></div></div>
     <h2 id="module-reference">4. Dash Reference (Blueprint Nodes &amp; Callbacks)</h2>
 
     <div class="filter-bar">
@@ -1463,10 +1465,6 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
       </div>
 
     </div>
-
-
-
-    <div class="grid"><div class="card small"><h3>Dash Sounds and Camera FX</h3><img src="Docs/Images/Nodes/details_dash_fx_general.png" alt="Dash sound and camera effect settings" /><p>Assign optional sounds and camera shakes for dashes and air jumps. The offset settings control each camera effect.</p></div><div class="card small"><h3>Back Dash FX Offsets</h3><img src="Docs/Images/Nodes/details_back_dash_fx.png" alt="Back dash camera effect offsets" /><p>Back dash additive FOV, position, rotation, and spring-arm offsets.</p></div><div class="card small"><h3>Forward Dash FX Offsets</h3><img src="Docs/Images/Nodes/details_forward_dash_fx.png" alt="Forward Dash FX Offsets" /><p><code>ForwardDashCameraOffset</code> additive camera fields on <code>UDashComponent</code> (<code>Dash|FX</code>).</p></div><div class="card small"><h3>Air Jump FX Offsets</h3><img src="Docs/Images/Nodes/details_air_jump_fx.png" alt="Air Jump FX Offsets" /><p><code>AirJumpCameraOffset</code> punch and arm pull on <code>UDashComponent</code> (<code>Dash|FX</code>).</p></div><div class="card small"><h3>Dash Camera FX Reserved Layers</h3><img src="Docs/Images/Nodes/details_dash_camerafx_layers.png" alt="Dash Camera FX Reserved Layer Names" /><p><code>ReservedAirDashLayer</code>, <code>ReservedForwardDashLayer</code>, <code>ReservedBackDashLayer</code>, and <code>ReservedAirJumpLayer</code> on <code>UDashCameraFXComponent</code>. Adjust <strong>Blend Speed</strong> on this component to control how quickly effects blend in and out.</p></div></div>
 
 
 
