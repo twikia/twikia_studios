@@ -1,4 +1,4 @@
-# Slide Sprint Jump (v2.0.0) - Detailed API Reference
+# Slide Sprint Jump (v2.1.0) - Detailed API Reference
 
 By **Twikia Studios** · UE 5.5 - 5.8 · Development & Target: Windows · Single-Player Only (Not Network Replicated)
 
@@ -10,7 +10,7 @@ By **Twikia Studios** · UE 5.5 - 5.8 · Development & Target: Windows · Single
 
 ## Nice to Knows
 
-- **2-Second Enhanced Input Binding Window** (`USlideSprintJumpComponent`): `USlideSprintJumpComponent` retries Enhanced Input binding for up to 2 seconds after `BeginPlay` when a pawn is not yet locally possessed, registers one optional `InputMappingContext` for sprint/slide/jump, and broadcasts `OnInputBindingTimedOut` if binding expires. Call `RetryInputBinding()` after late possession or controller swaps (same pattern as Wall Run and Grapple), or trigger `TryEnterSprint`, `TryEnterSlide`, and `TryJump` directly from your Character graph.
+- **Configurable Enhanced Input Binding Window** (`USlideSprintJumpComponent`): `USlideSprintJumpComponent` retries Enhanced Input binding for up to `InputBindingRetrySeconds` (default `2.0`s; `0` disables retries beyond BeginPlay) when a pawn is not yet locally possessed, registers one optional `InputMappingContext` for sprint/slide/jump, and broadcasts `OnInputBindingTimedOut` if binding expires. Call `RetryInputBinding()` after late possession or controller swaps, or trigger `TryEnterSprint`, `TryEnterSlide`, and `TryJump` directly from your Character graph.
 - **Sprint, Slide & Jump Feature Toggles** (`USlideSprintJumpComponent`): `bEnableSprint`, `bEnableSlide`, and `bEnableJump` default true; turning one off disables that move. `bSprintBoostsJump` and `bSlideBoostsJump` default true (when false, jumps from that state use normal ground jump height). Slide entry strips speed above walk before `InitialBoost` so sprint and slide cannot stack.
 - **Overhead Clearance & Auto-Crouch Exit** (`USlideSprintJumpComponent`): When `bAutoEnableCrouch` is enabled, `NavAgentProps.bCanCrouch` is turned on automatically. If the player exits a slide underneath low geometry, the character stays crouched until headroom clears and broadcasts `OnOverheadClearanceChanged`.
 - **Coyote Time, Jump Buffer & Air Jumps** (`USlideSprintJumpComponent`): `CoyoteTime` default `0.1`s; `JumpBufferTime` default `0.2`s; set either to `0` to disable that assist. Counted mid-air jumps (`MaxAirJumps`, `-1` for unlimited) reset on `Landed`. If pairing with `Dash`'s `UAirJumpComponent`, set `MaxAirJumps = 0` on one of them.
@@ -43,7 +43,10 @@ USlideSprintJumpCameraFXComponent adds FOV, location, rotation, and spring-arm p
 | FSlideSprintJumpCameraFXOffset | SpringArmLengthOffset | float | SlideSprintJump\|CameraFX | 0.0f | Spring-arm length pull along view forward in cm. |
 | USlideSprintJumpCameraFXComponent | bEnabled | bool | SlideSprintJump\|CameraFX | true | Enables camera FX blending and modifier application. |
 | USlideSprintJumpCameraFXComponent | BaseFOV | float | SlideSprintJump\|CameraFX | 90.0f | Reference FOV in degrees; never written to the camera. |
-| USlideSprintJumpCameraFXComponent | BlendSpeed | float | SlideSprintJump\|CameraFX | 8.0f | Layer blend speed (1/s). |
+| USlideSprintJumpCameraFXComponent | BlendSpeed | float | SlideSprintJump\|CameraFX | 8.0f | Layer blend speed (1/s). Higher values blend faster; 0 snaps instantly. |
+| USlideSprintJumpCameraFXComponent | ReservedSprintLayer | FName | SlideSprintJump\|CameraFX | - | Reserved built-in layer id for Sprint. Default: Sprint. |
+| USlideSprintJumpCameraFXComponent | ReservedSlideLayer | FName | SlideSprintJump\|CameraFX | - | Reserved built-in layer id for Slide. Default: Slide. |
+| USlideSprintJumpCameraFXComponent | ReservedJumpLayer | FName | SlideSprintJump\|CameraFX | - | Reserved built-in layer id for Jump. Default: Jump. |
 | USlideSprintJumpCameraFXComponent | TargetSpringArm | FComponentReference | SlideSprintJump\|CameraFX | - | Optional spring arm for view-target resolution. |
 | USlideSprintJumpCameraFXComponent | TargetCamera | FComponentReference | SlideSprintJump\|CameraFX | - | Optional camera for FOV readback. |
 | USlideSprintJumpComponent | IA_Sprint | TObjectPtr<UInputAction> | SlideSprintJump\|Input | - | Sprint input action (hold by default, or press to toggle when bToggleSprint is true). |
@@ -51,6 +54,7 @@ USlideSprintJumpCameraFXComponent adds FOV, location, rotation, and spring-arm p
 | USlideSprintJumpComponent | IA_Jump | TObjectPtr<UInputAction> | SlideSprintJump\|Input | - | Jump input action. |
 | USlideSprintJumpComponent | InputMappingContext | TObjectPtr<UInputMappingContext> | SlideSprintJump\|Input | - | Optional Enhanced Input mapping context registered if the pawn has not already added it. |
 | USlideSprintJumpComponent | InputMappingPriority | int32 | SlideSprintJump\|Input | 1 | Mapping context priority (higher wins). |
+| USlideSprintJumpComponent | InputBindingRetrySeconds | float | SlideSprintJump\|Input | 2.0f | Seconds to retry late pawn/controller input binding after BeginPlay; 0 disables retries beyond the first attempt. |
 | USlideSprintJumpComponent | bEnableSprint | bool | SlideSprintJump\|Setup | true | Enables sprint entry and active sprinting. |
 | USlideSprintJumpComponent | bEnableSlide | bool | SlideSprintJump\|Setup | true | Enables slide entry and active sliding. |
 | USlideSprintJumpComponent | bEnableJump | bool | SlideSprintJump\|Setup | true | Enables all jump variants handled by this component. |
@@ -69,16 +73,14 @@ USlideSprintJumpCameraFXComponent adds FOV, location, rotation, and spring-arm p
 | USlideSprintJumpComponent | StaminaRegenRate | float | SlideSprintJump\|Sprint\|Stamina | 20.0f | Stamina regenerated per second after stopping sprint and clearing StaminaRegenDelay. |
 | USlideSprintJumpComponent | StaminaRegenDelay | float | SlideSprintJump\|Sprint\|Stamina | 0.75f | Delay in seconds after sprint ends before stamina begins regenerating. |
 | USlideSprintJumpComponent | MinStaminaToStart | float | SlideSprintJump\|Sprint\|Stamina | 10.0f | Minimum stamina required to start a sprint when bUseStamina is enabled. |
-| USlideSprintJumpComponent | SprintCameraFOV | float | SlideSprintJump\|Sprint\|Camera | 12.0f | Additive FOV in degrees applied to the built-in Sprint camera layer. |
-| USlideSprintJumpComponent | bScaleCameraFXBySpeed | bool | SlideSprintJump\|Sprint\|Camera | true | When true, SprintCameraFOV scales proportionally with actual horizontal speed between walk and sprint speed. |
-| USlideSprintJumpComponent | InitialBoost | float | SlideSprintJump\|Slide | 1100.0f | Speed boost in cm/s added along the entry direction when starting a slide. |
-| USlideSprintJumpComponent | MinSlideSpeed | float | SlideSprintJump\|Slide | 850.0f | Minimum speed in cm/s required to sustain an active slide before auto-exiting. |
+| USlideSprintJumpComponent | InitialBoost | float | SlideSprintJump\|Slide | 825.0f | Speed boost in cm/s added along the entry direction when starting a slide. |
+| USlideSprintJumpComponent | MinSlideSpeed | float | SlideSprintJump\|Slide | 637.5f | Minimum speed in cm/s required to sustain an active slide before auto-exiting. |
 | USlideSprintJumpComponent | TurnSpeed | float | SlideSprintJump\|Slide | 1.5f | Steering interpolation speed (1/s) toward movement input during a slide. |
 | USlideSprintJumpComponent | DecelerationTick | float | SlideSprintJump\|Slide | 0.12f | Fractional horizontal speed decay rate per second while sliding (e.g. 0.12 = ~12%/s). |
 | USlideSprintJumpComponent | DownhillImpulse | float | SlideSprintJump\|Slide | 30.0f | Velocity impulse (scaled by DeltaTime * 60) added when sliding downhill. |
 | USlideSprintJumpComponent | UphillImpulse | float | SlideSprintJump\|Slide | -20.0f | Velocity impulse (scaled by DeltaTime * 60) added when sliding uphill (negative slows down). |
 | USlideSprintJumpComponent | CooldownDuration | float | SlideSprintJump\|Slide | 0.8f | Cooldown duration in seconds after a slide ends before another slide can begin. |
-| USlideSprintJumpComponent | bAutoRepeatWhileHeld | bool | SlideSprintJump\|Slide\|Rules | false | When true, holding IA_Slide automatically starts another slide as soon as cooldown clears. |
+| USlideSprintJumpComponent | bAutoRepeatWhileHeld | bool | SlideSprintJump\|Slide\|Rules | true | When true, holding IA_Slide automatically starts another slide as soon as cooldown clears. |
 | USlideSprintJumpComponent | bAutoEnableCrouch | bool | SlideSprintJump\|Slide\|Rules | true | Automatically enables NavAgentProps.bCanCrouch on the owner CharacterMovementComponent so Crouch() succeeds. |
 | USlideSprintJumpComponent | bCheckOverheadBeforeStanding | bool | SlideSprintJump\|Slide\|Rules | true | When true, checks for overhead clearance on slide exit and keeps the character crouched until headroom clears. |
 | USlideSprintJumpComponent | bSlideRequireMoveInput | bool | SlideSprintJump\|Slide\|Rules | false | When true, TryEnterSlide requires non-zero movement input and rejects with NoMoveInput otherwise. |
@@ -86,27 +88,28 @@ USlideSprintJumpCameraFXComponent adds FOV, location, rotation, and spring-arm p
 | USlideSprintJumpComponent | MaxSlideDuration | float | SlideSprintJump\|Slide\|Rules | 0.0f | Maximum slide duration in seconds before auto-exiting (0 = unlimited until speed drops or input releases). |
 | USlideSprintJumpComponent | bAutoSlideOnSlope | bool | SlideSprintJump\|Slide\|Rules | false | When true, automatically enters a slide when grounded on slopes steeper than AutoSlideSlopeAngleDegrees. |
 | USlideSprintJumpComponent | AutoSlideSlopeAngleDegrees | float | SlideSprintJump\|Slide\|Rules | 35.0f | Slope angle in degrees (from horizontal) that triggers auto-slide when bAutoSlideOnSlope is enabled. |
-| USlideSprintJumpComponent | SlideCameraFOV | float | SlideSprintJump\|Slide\|Camera | 8.0f | Additive FOV in degrees applied to the built-in Slide camera layer. |
-| USlideSprintJumpComponent | SlideCameraLocationOffset | FVector | SlideSprintJump\|Slide\|Camera | FVector(0.0f, 0.0f, -35.0f) | Camera-local offset in cm applied to the built-in Slide camera layer. |
-| USlideSprintJumpComponent | SlideCameraRollDegrees | float | SlideSprintJump\|Slide\|Camera | 0.0f | Optional camera roll angle in degrees applied when steering left or right during a slide. |
 | USlideSprintJumpComponent | bSprintBoostsJump | bool | SlideSprintJump\|Jump | true | When true, jumping while sprinting applies SprintJumpMultiplier. |
 | USlideSprintJumpComponent | bSlideBoostsJump | bool | SlideSprintJump\|Jump | true | When true, jumping while sliding applies slide boost and SlideJumpMultiplier. |
 | USlideSprintJumpComponent | JumpHeight | float | SlideSprintJump\|Jump | 350.0f | Base ground jump Z velocity in cm/s applied when jumping while walking. |
 | USlideSprintJumpComponent | SprintJumpMultiplier | float | SlideSprintJump\|Jump | 2.5f | Multiplier applied to JumpHeight when jumping out of an active sprint. |
 | USlideSprintJumpComponent | SlideJumpMultiplier | float | SlideSprintJump\|Jump | 1.7f | Multiplier applied to JumpHeight when jumping out of an active slide. |
-| USlideSprintJumpComponent | SlideHorizontalBoost | float | SlideSprintJump\|Jump | 1000.0f | Additive horizontal launch speed in cm/s along move direction when jumping out of a slide. |
+| USlideSprintJumpComponent | SlideHorizontalBoost | float | SlideSprintJump\|Jump | 500.0f | Additive horizontal launch speed in cm/s along move direction when jumping out of a slide. |
 | USlideSprintJumpComponent | bEnableDoubleJump | bool | SlideSprintJump\|Jump\|AirJump | true | Enables mid-air jumping (set false if delegating air jumps to Dash UAirJumpComponent). |
 | USlideSprintJumpComponent | MaxAirJumps | int32 | SlideSprintJump\|Jump\|AirJump | 1 | Air jumps allowed per landing cycle (1 = double jump, 2+ = multi-jump, 0 = ground only, -1 = unlimited until land). |
-| USlideSprintJumpComponent | DoubleJumpZVelocity | float | SlideSprintJump\|Jump\|AirJump | 600.0f | Upward launch speed in cm/s for mid-air jumps via LaunchCharacter. |
+| USlideSprintJumpComponent | DoubleJumpZVelocity | float | SlideSprintJump\|Jump\|AirJump | 850.0f | Upward launch speed in cm/s for mid-air jumps via LaunchCharacter. |
 | USlideSprintJumpComponent | DoubleJumpEndZDampen | float | SlideSprintJump\|Jump\|AirJump | 0.4f | Post-delay Z velocity multiplier for snappy apex cutoff (1.0 = no cutoff). |
 | USlideSprintJumpComponent | DoubleJumpDampDelay | float | SlideSprintJump\|Jump\|AirJump | 0.1f | Delay in seconds after air jump launch before DoubleJumpEndZDampen is applied (when < 1.0). |
 | USlideSprintJumpComponent | DoubleJumpCooldown | float | SlideSprintJump\|Jump\|AirJump | 0.0f | Optional cooldown in seconds between mid-air jumps (0 disables timer gating). |
 | USlideSprintJumpComponent | CoyoteTime | float | SlideSprintJump\|Jump\|Assist | 0.1f | Grace period in seconds after walking off a ledge during which a ground/sprint jump still succeeds (0 disables). |
 | USlideSprintJumpComponent | JumpBufferTime | float | SlideSprintJump\|Jump\|Assist | 0.2f | Seconds an unsuccessful jump input is remembered before landing, so the jump fires when you touch down. Set to 0 to turn it off. |
-| USlideSprintJumpComponent | JumpCameraFOV | float | SlideSprintJump\|Jump\|Camera | 6.0f | Additive FOV in degrees pushed to the built-in Jump camera layer for ground, sprint, and slide jumps. |
-| USlideSprintJumpComponent | JumpCameraFXDuration | float | SlideSprintJump\|Jump\|Camera | 0.25f | Duration in seconds before the built-in Jump camera FX layer clears back to zero for ground, sprint, and slide jumps. |
-| USlideSprintJumpComponent | DoubleJumpCameraFOV | float | SlideSprintJump\|Jump\|Camera | -5.0f | Additive FOV in degrees for mid-air (double) jumps only on the built-in Jump camera layer. |
-| USlideSprintJumpComponent | DoubleJumpCameraFXDuration | float | SlideSprintJump\|Jump\|Camera | 0.12f | Duration in seconds before the built-in Jump camera FX layer clears after a mid-air (double) jump. Default: 0.12 |
+| USlideSprintJumpComponent | SprintCameraOffset | FSlideSprintJumpCameraFXOffset | SlideSprintJump\|FX | - | Additive camera FX offset applied to the built-in Sprint layer (FOV, location, Pitch/Yaw/Roll, spring arm pull). |
+| USlideSprintJumpComponent | bScaleCameraFXBySpeed | bool | SlideSprintJump\|FX | true | When true, SprintCameraOffset scales proportionally with horizontal speed between walk and sprint speed. |
+| USlideSprintJumpComponent | SlideCameraOffset | FSlideSprintJumpCameraFXOffset | SlideSprintJump\|FX | - | Additive camera FX offset applied to the built-in Slide layer (FOV, location, Pitch/Yaw/Roll, spring arm pull). Defaults pitch up +3 deg with zero vertical drop. |
+| USlideSprintJumpComponent | SlideSteerRollDegrees | float | SlideSprintJump\|FX | 0.0f | Optional extra camera roll in degrees added to SlideCameraOffset.RotationOffset.Roll when steering left/right during a slide. |
+| USlideSprintJumpComponent | JumpCameraOffset | FSlideSprintJumpCameraFXOffset | SlideSprintJump\|FX | - | Additive camera FX offset pushed to the built-in Jump layer for ground, sprint, and slide jumps. |
+| USlideSprintJumpComponent | JumpCameraFXDuration | float | SlideSprintJump\|FX | 0.25f | Duration in seconds before the built-in Jump camera FX layer clears back to zero for ground, sprint, and slide jumps. |
+| USlideSprintJumpComponent | DoubleJumpCameraOffset | FSlideSprintJumpCameraFXOffset | SlideSprintJump\|FX | - | Additive camera FX offset pushed to the built-in Jump layer for mid-air (double) jumps only. |
+| USlideSprintJumpComponent | DoubleJumpCameraFXDuration | float | SlideSprintJump\|FX | 0.12f | Duration in seconds before the built-in Jump camera FX layer clears after a mid-air (double) jump. |
 | USlideSprintJumpComponent | AirJumpsUsed | int32 | SlideSprintJump\|Jump\|AirJump | 0 | Number of mid-air jumps used since the last landing reset. |
 | USlideSprintJumpComponent | bOnDoubleJumpCooldown | bool | SlideSprintJump\|Jump\|AirJump | false | True while the optional DoubleJumpCooldown timer is active. |
 
@@ -208,4 +211,4 @@ USlideSprintJumpCameraFXComponent adds FOV, location, rotation, and spring-arm p
 
 | Enum | Values | Description |
 | --- | --- | --- |
-| EJumpVariant | /**, /**, /**, /** | Resolved jump variant selected by USlideSprintJumpComponent::TryJump based on movement state. |
+| EJumpVariant | Ground, Sprint, Slide, Double | Resolved jump variant selected by USlideSprintJumpComponent::TryJump based on movement state. |
