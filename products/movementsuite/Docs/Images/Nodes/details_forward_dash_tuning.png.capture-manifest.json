@@ -1,0 +1,15 @@
+{
+  "expand_cats_requested": [
+    "ForwardDash",
+    "Knockback",
+    "Rules"
+  ],
+  "categories_found": [
+    "Forward Dash",
+    "Rules",
+    "Knockback",
+    "Events"
+  ],
+  "expand_failures": [],
+  "nested_depth": 1
+}

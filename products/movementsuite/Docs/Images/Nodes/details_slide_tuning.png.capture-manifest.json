@@ -1,0 +1,16 @@
+{
+  "expand_cats_requested": [
+    "Slide",
+    "Rules",
+    "Slope"
+  ],
+  "categories_found": [
+    "Slide",
+    "Rules",
+    "Slope",
+    "Camera",
+    "Events"
+  ],
+  "expand_failures": [],
+  "nested_depth": 1
+}

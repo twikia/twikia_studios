@@ -1,0 +1,18 @@
+{
+  "expand_cats_requested": [
+    "Jump",
+    "Assist",
+    "DoubleJump",
+    "WallJump"
+  ],
+  "categories_found": [
+    "Jump",
+    "Assist",
+    "Double Jump",
+    "Wall Jump",
+    "Camera",
+    "Jump Camera Profile"
+  ],
+  "expand_failures": [],
+  "nested_depth": 1
+}
