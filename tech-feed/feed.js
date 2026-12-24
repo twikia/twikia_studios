@@ -34,9 +34,15 @@ function btn(label, run) {
   return n;
 }
 const read = (key, fallback) =>
-  JSON.parse(localStorage.getItem("tf." + key) || "null") ?? fallback;
+  JSON.parse(
+    (key === "auth" ? sessionStorage : localStorage).getItem("tf." + key) ||
+      "null",
+  ) ?? fallback;
 const store = (key, data) =>
-  localStorage.setItem("tf." + key, JSON.stringify(data));
+  (key === "auth" ? sessionStorage : localStorage).setItem(
+    "tf." + key,
+    JSON.stringify(data),
+  );
 let auth = read("auth"), config, feed, renderId = 0, filter = "All", query = "";
 async function post(path, body, token) {
   const headers = { apikey, "Content-Type": "application/json" };
@@ -82,7 +88,7 @@ function gate() {
   archive.replaceChildren();
   const box = el("div", null, "panel gate"), intro = el("div"), list = el("ol");
   intro.append(
-    el("small", "Reader access"),
+    el("small", "Daily targets"),
     el(
       "h2",
       config.siteKey ? "Open the daily edition" : "Reader access is on hold",
