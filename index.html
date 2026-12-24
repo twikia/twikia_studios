@@ -51,28 +51,7 @@
 <body>
 
     <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <a href="#home" class="logo-link">
-                    <img src="src/icons/stuidos logo reuce size.webp" alt="TerraBlitz Logo" class="logo-image">
-                </a>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="tech-feed/" class="nav-link">Tech Feed</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#contact" class="nav-link">Community</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#videos" class="nav-link">Videos</a></li>
-                <li><a href="products/" class="nav-link">Products</a></li>
-            </ul>
-            <div class="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
-        </div>
-    </nav>
+    <div data-site-navigation></div>
 
     <!-- Full Screen 3D Background Canvas -->
     <div id="threejs-background"></div>
@@ -614,59 +593,10 @@
 
 
     <!-- Footer -->
-    <footer id="footer" class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-links-row">
-                    <div class="footer-section">
-                        <h4>Quick Links</h4>
-                        <ul>
-                            <li><a href="https://www.instagram.com/twikia_studios/" target="_blank"
-                                    rel="noopener noreferrer">Studios IG</a></li>
-                            <li><a href="https://www.tiktok.com/@twikia_studios" target="_blank"
-                                    rel="noopener noreferrer">TikTok</a></li>
-                            <li><a href="https://github.com/twikia" target="_blank" rel="noopener noreferrer">GitHub</a>
-                            </li>
-                            <li><a href="https://www.instagram.com/twikia_drones_on?igsh=MXRkcWowN3p0Ym1pdQ=="
-                                    target="_blank" rel="noopener noreferrer">Videography IG</a></li>
-                            <li><a href="https://drive.google.com/file/d/1r5RqI-H6Y-gTCT_XFo1NpUTQvu6Kasj0/view"
-                                    target="_blank" rel="noopener noreferrer">Download
-                                    Resume</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer-section">
-                        <h4>Support</h4>
-                        <ul>
-                            <li><a href="https://discord.gg/vQdEHdub3A" target="_blank"
-                                    rel="noopener noreferrer">Discord</a></li>
-                            <li><a href="https://discord.com/channels/1404270114395914301/1576331468744036492"
-                                    target="_blank" rel="noopener noreferrer">Fab Support Channel</a></li>
-                            <li><a href="mailto:twikiastudios@gmail.com">twikiastudios@gmail.com</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer-section">
-                        <h4>Get Involved!</h4>
-                        <ul>
-                            <li><a href="https://www.instagram.com/twikia_studios/" target="_blank"
-                                    rel="noopener noreferrer">Contact</a></li>
-                            <li><a href="https://discord.gg/vQdEHdub3A" target="_blank"
-                                    rel="noopener noreferrer">Discord Community</a></li>
-                            <li><a href="#games">Play Free Games</a></li>
-                            <li><a href="#contact">Join the Community</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2025 Twikia Studios. All rights reserved. | <a href="privacy_policy.html">Privacy Policy</a> |
-                    <a href="disclaimer.html">Disclaimer</a>
-                </p>
-            </div>
-        </div>
-    </footer>
+    <div data-site-footer></div>
 
     <!-- JavaScript -->
-    <script src="src/js/main.js"></script>
+    <script defer src="src/js/site-shell.js"></script><script src="src/js/main.js"></script>
     <script src="src/js/video-observer.js?v=20261208b"></script>
     <script type="module" src="src/js/three-scene.js"></script>
     <script src="src/js/ui.js"></script>

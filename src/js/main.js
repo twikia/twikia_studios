@@ -64,7 +64,7 @@ function initNavigation() {
     const hamburger = document.querySelector('.hamburger');
     const navMenu = document.querySelector('.nav-menu');
 
-    if (hamburger && navMenu) {
+    if (hamburger && navMenu && !hamburger.hasAttribute('aria-controls')) {
         if (window.innerWidth > 768) {
             hamburger.classList.add('active');
             navMenu.classList.add('active');

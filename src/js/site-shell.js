@@ -1,0 +1,29 @@
+(() => {
+  const navigation = document.querySelector("[data-site-navigation]");
+  const footer = document.querySelector("[data-site-footer]");
+  if (!navigation || !footer) return;
+  navigation.outerHTML = "<nav class=\"navbar\">\r\n        <div class=\"nav-container\">\r\n            <div class=\"nav-logo\">\r\n                <a href=\"#home\" class=\"logo-link\">\r\n                    <img src=\"src/icons/stuidos logo reuce size.webp\" alt=\"TerraBlitz Logo\" class=\"logo-image\">\r\n                </a>\r\n            </div>\r\n            <ul id=\"site-menu\" class=\"nav-menu\">\r\n                <li><a href=\"tech-feed/\" class=\"nav-link\">Tech Feed</a></li>\r\n                <li><a href=\"#about\" class=\"nav-link\">About</a></li>\r\n                <li><a href=\"#contact\" class=\"nav-link\">Community</a></li>\r\n                <li><a href=\"#projects\" class=\"nav-link\">Projects</a></li>\r\n                <li><a href=\"#videos\" class=\"nav-link\">Videos</a></li>\r\n                <li><a href=\"products/\" class=\"nav-link\">Products</a></li>\r\n            </ul>\r\n            <button type=\"button\" class=\"hamburger\" aria-label=\"Toggle navigation\" aria-controls=\"site-menu\" aria-expanded=\"false\">\r\n                <span class=\"bar\"></span>\r\n                <span class=\"bar\"></span>\r\n                <span class=\"bar\"></span>\r\n            </button>\r\n        </div>\r\n    </nav>";
+  footer.outerHTML = "<footer id=\"footer\" class=\"footer\">\r\n        <div class=\"container\">\r\n            <div class=\"footer-content\">\r\n                <div class=\"footer-links-row\">\r\n                    <div class=\"footer-section\">\r\n                        <h4>Quick Links</h4>\r\n                        <ul>\r\n                            <li><a href=\"https://www.instagram.com/twikia_studios/\" target=\"_blank\"\r\n                                    rel=\"noopener noreferrer\">Studios IG</a></li>\r\n                            <li><a href=\"https://www.tiktok.com/@twikia_studios\" target=\"_blank\"\r\n                                    rel=\"noopener noreferrer\">TikTok</a></li>\r\n                            <li><a href=\"https://github.com/twikia\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a>\r\n                            </li>\r\n                            <li><a href=\"https://www.instagram.com/twikia_drones_on?igsh=MXRkcWowN3p0Ym1pdQ==\"\r\n                                    target=\"_blank\" rel=\"noopener noreferrer\">Videography IG</a></li>\r\n                            <li><a href=\"https://drive.google.com/file/d/1r5RqI-H6Y-gTCT_XFo1NpUTQvu6Kasj0/view\"\r\n                                    target=\"_blank\" rel=\"noopener noreferrer\">Download\r\n                                    Resume</a></li>\r\n                        </ul>\r\n                    </div>\r\n                    <div class=\"footer-section\">\r\n                        <h4>Support</h4>\r\n                        <ul>\r\n                            <li><a href=\"https://discord.gg/vQdEHdub3A\" target=\"_blank\"\r\n                                    rel=\"noopener noreferrer\">Discord</a></li>\r\n                            <li><a href=\"https://discord.com/channels/1404270114395914301/1576331468744036492\"\r\n                                    target=\"_blank\" rel=\"noopener noreferrer\">Fab Support Channel</a></li>\r\n                            <li><a href=\"mailto:twikiastudios@gmail.com\">twikiastudios@gmail.com</a></li>\r\n                        </ul>\r\n                    </div>\r\n                    <div class=\"footer-section\">\r\n                        <h4>Get Involved!</h4>\r\n                        <ul>\r\n                            <li><a href=\"https://www.instagram.com/twikia_studios/\" target=\"_blank\"\r\n                                    rel=\"noopener noreferrer\">Contact</a></li>\r\n                            <li><a href=\"https://discord.gg/vQdEHdub3A\" target=\"_blank\"\r\n                                    rel=\"noopener noreferrer\">Discord Community</a></li>\r\n                            <li><a href=\"#games\">Play Free Games</a></li>\r\n                            <li><a href=\"#contact\">Join the Community</a></li>\r\n                        </ul>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"footer-bottom\">\r\n                <p>&copy; 2025 Twikia Studios. All rights reserved. | <a href=\"privacy_policy.html\">Privacy Policy</a> |\r\n                    <a href=\"disclaimer.html\">Disclaimer</a>\r\n                </p>\r\n            </div>\r\n        </div>\r\n    </footer>";
+
+  for (const anchor of document.querySelectorAll(".navbar a, .footer a")) {
+    const href = anchor.getAttribute("href");
+    if (href.startsWith("#") && location.pathname !== "/") anchor.href = "/" + href;
+    else if (!href.startsWith("#")) anchor.href = new URL(href, location.origin + "/").href;
+    if (anchor.pathname === location.pathname && !anchor.hash) anchor.setAttribute("aria-current", "page");
+  }
+  const logo = document.querySelector(".navbar .logo-image");
+  logo.src = "/" + logo.getAttribute("src");
+
+  const button = document.querySelector(".navbar .hamburger");
+  const menu = document.querySelector(".navbar .nav-menu");
+  const setOpen = (open) => {
+    button.classList.toggle("active", open);
+    menu.classList.toggle("active", open);
+    button.setAttribute("aria-expanded", String(open));
+  };
+  setOpen(window.innerWidth > 768);
+  button.addEventListener("click", () => setOpen(!menu.classList.contains("active")));
+  menu.addEventListener("click", (event) => {
+    if (window.innerWidth <= 768 && event.target.closest("a")) setOpen(false);
+  });
+})();

@@ -237,3 +237,11 @@
         height: 40px;
     }
 }
+button.hamburger {
+    border: 0;
+    background: transparent;
+}
+
+.nav-link[aria-current="page"] {
+    color: var(--primary-dim);
+}
