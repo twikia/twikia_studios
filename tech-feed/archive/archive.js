@@ -32,7 +32,10 @@ async function load() {
       const info = document.createElement("small");
       info.textContent = edition.stories + " stories";
       const summary = document.createElement("p");
-      summary.textContent = edition.digest;
+      const digest = edition.digest.trim();
+      summary.textContent = digest.length > 320
+        ? digest.slice(0, 320).replace(/\s+\S*$/, "") + "…"
+        : digest;
       link.append(date, info, summary);
       list.append(link);
       oldest = edition.day;

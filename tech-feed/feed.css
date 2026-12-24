@@ -70,7 +70,7 @@ body { color-scheme: dark; }
   box-shadow: 0 6px 28px #0008;
   display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
 }
-.newsroom:has(.story-dock) { padding-bottom: 106px; }
+body:has(.story-dock) .footer { padding-bottom: 125px; }
 .rating-row, .stars, .story-movement { display: flex; align-items: center; gap: 5px; }
 .rating-row { color: var(--muted); font-size: .8rem; }
 .newsroom .stars button { padding: 0; width: 35px; min-height: 38px; font-size: 1.2rem; color: #ffd584; }
