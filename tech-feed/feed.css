@@ -65,11 +65,12 @@ body { color-scheme: dark; }
 .story-reader details { margin: 14px 0; }
 .story-reader progress { width: 100%; accent-color: var(--sky); }
 .story-dock {
-  position: sticky; bottom: 10px; z-index: 5; max-width: 840px; margin: 12px auto;
+  position: fixed; bottom: max(10px, env(safe-area-inset-bottom)); z-index: 10; left: 50%; transform: translateX(-50%); width: min(840px, calc(100% - 22px));
   background: #111b2d; border: 1px solid #42516c; border-radius: 14px; padding: 9px 12px;
   box-shadow: 0 6px 28px #0008;
   display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
 }
+.newsroom:has(.story-dock) { padding-bottom: 106px; }
 .rating-row, .stars, .story-movement { display: flex; align-items: center; gap: 5px; }
 .rating-row { color: var(--muted); font-size: .8rem; }
 .newsroom .stars button { padding: 0; width: 35px; min-height: 38px; font-size: 1.2rem; color: #ffd584; }
