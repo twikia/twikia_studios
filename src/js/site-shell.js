@@ -69,7 +69,7 @@
             </div>
             <div class="footer-bottom">
                 <p>&copy; 2025 Twikia Studios. All rights reserved. | <a href="privacy_policy.html">Privacy Policy</a> |
-                    <a href="disclaimer.html">Disclaimer</a>
+                    <a href="disclaimer.html">Disclaimer</a> | <a href="/tech-feed/archive/">Past editions</a>
                 </p>
             </div>
         </div>
