@@ -43,7 +43,7 @@ const store = (key, data) =>
     "tf." + key,
     JSON.stringify(data),
   );
-let auth = read("auth"), config, feed, renderId = 0, filter = "All", query = "";
+let auth = read("auth"), config, feed, renderId = 0, turnstileLoading;
 async function post(path, body, token) {
   const headers = { apikey, "Content-Type": "application/json" };
   if (token) headers.Authorization = "Bearer " + token;
@@ -75,7 +75,7 @@ async function api(service, body) {
   return post("/functions/v1/" + service, body, auth.access);
 }
 const subscribe = (b) => post("/functions/v1/newsletter-subscribe", b);
-const content = (b) => api("content-api", b);
+const content = (b) => post("/functions/v1/content-api", b);
 function widget(box, action, callback) {
   return window.turnstile.render(box, {
     sitekey: config.siteKey,
@@ -84,41 +84,46 @@ function widget(box, action, callback) {
     theme: "dark",
   });
 }
-function gate() {
-  archive.replaceChildren();
-  const box = el("div", null, "panel gate"), intro = el("div"), list = el("ol");
-  intro.append(
-    el("small", "Daily targets"),
-    el(
-      "h2",
-      config.siteKey ? "Open the daily edition" : "Reader access is on hold",
-    ),
-    el(
-      "p",
-      config.siteKey
-        ? "Complete the security check to read and save stories without an account."
-        : "The feed and its archive will open once reader verification is available.",
-    ),
-  );
-  for (const [label, num] of [["Technology", "15"], ["Breaking news", "05"]]) {
-    const li = el("li", label);
-    li.append(el("strong", num));
-    list.append(li);
+function loadTurnstile() {
+  turnstileLoading ??= new Promise((resolve, reject) => {
+    const script = el("script");
+    script.onload = resolve;
+    script.onerror = reject;
+    script.src =
+      "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    document.head.append(script);
+  }).catch((error) => {
+    turnstileLoading = undefined;
+    throw error;
+  });
+  return turnstileLoading;
+}
+
+async function openDiscussion(box, id) {
+  if (auth) {
+    try {
+      await discussion(box, id);
+      return;
+    } catch (error) {
+      if (!["400", "401", "403"].includes(error.message)) throw error;
+      auth = null;
+      store("auth", null);
+    }
   }
-  box.append(intro, list);
-  view.replaceChildren(box);
-  if (config.siteKey) {
-    const captcha = el("div");
-    intro.append(captcha);
-    widget(captcha, "reader", async (token) => {
+  config ??= await subscribe({ action: "config" });
+  if (!config.siteKey) return;
+  box.replaceChildren(btn("Join the discussion", async () => {
+    await loadTurnstile();
+    box.replaceChildren();
+    widget(box, "reader", async (token) => {
       try {
         await login({ gotrue_meta_security: { captcha_token: token } });
-        route();
+        await discussion(box, id);
       } catch {
-        failure();
+        box.replaceChildren(el("p", "Could not start a reader session."));
       }
     });
-  }
+  }));
 }
 function failure() {
   view.replaceChildren(
@@ -140,42 +145,8 @@ function dateLabel(day) {
     timeZone: "UTC",
   });
 }
-function navigation(day) {
-  const select = el("select"), label = el("label", "Edition  ");
-  select.setAttribute("aria-label", "Edition archive");
-  const dates = new Set();
-  function add(rows) {
-    for (const x of rows) {
-      if (!dates.has(x.day)) {
-        dates.add(x.day);
-        select.add(new Option(dateLabel(x.day), x.day));
-      }
-    }
-    if (rows.length === 90) select.add(new Option("Older editions…", "more"));
-  }
-  add(feed.dates);
-  if (!dates.has(day)) select.add(new Option(dateLabel(day), day));
-  select.value = day;
-  select.onchange = async () => {
-    if (select.value === "more") {
-      try {
-        const rows = await content({ before: [...dates].at(-1) });
-        select.remove(select.length - 1);
-        add(rows);
-        select.value = day;
-      } catch {
-        failure();
-      }
-    } else {
-      filter = "All";
-      query = "";
-      location.hash = select.value;
-    }
-  };
-  label.append(select);
-  archive.replaceChildren(label, link("Latest", "/tech-feed/", "btn"));
-  archive.className = "tools";
-}
+const today = () =>
+  new Date().toLocaleDateString("sv-SE", { timeZone: "America/New_York" });
 function labels(x) {
   return [
     x.topic,
@@ -216,105 +187,127 @@ function chart(x) {
   box.append(link("View evidence", "#" + feed.edition.day + "/" + x.id));
   return box;
 }
+function renderArchive() {
+  const panel = el("details"), list = el("ul");
+  panel.append(el("summary", "Past editions"), list);
+  let oldest;
+  function add(dates) {
+    for (const { day } of dates) {
+      oldest = day;
+      if (day === feed.edition?.day) continue;
+      const item = el("li");
+      item.append(link(dateLabel(day), "#" + day));
+      list.append(item);
+    }
+  }
+  add(feed.dates || []);
+  if (!list.children.length) list.append(el("li", "No earlier editions"));
+  if (feed.dates?.length === 90) {
+    panel.append(btn("Load older dates", async (button) => {
+      const dates = await content({ before: oldest });
+      add(dates);
+      if (dates.length < 90) button.remove();
+    }));
+  }
+  archive.replaceChildren(panel);
+}
+
 function home() {
-  const { edition: e, stories } = feed;
-  const controls = el("div", null, "tools"), results = el("div");
+  const { edition, stories } = feed;
+  const results = el("div"), controls = el("div", null, "tools");
   const search = el("input");
   search.type = "search";
-  search.placeholder = "Search this edition";
-  search.value = query;
-  search.setAttribute("aria-label", search.placeholder);
-  search.oninput = () => {
-    query = search.value;
-    draw();
-  };
+  search.placeholder = "Search headlines";
+  search.setAttribute("aria-label", "Search headlines");
   const topic = el("select");
-  topic.setAttribute("aria-label", "Filter by topic");
+  topic.setAttribute("aria-label", "Topic");
   for (
-    const t of new Set([
-      "All",
-      "Breaking",
-      "Technology",
-      "Catch-up",
-      "Spotlight",
-      ...stories.map((x) => x.topic),
+    const name of new Set([
+      "All topics",
+      ...stories.map((story) => story.topic),
     ])
-  ) topic.add(new Option(t, t));
-  topic.value = filter;
-  if (!topic.value) topic.value = filter = "All";
-  topic.onchange = () => {
-    filter = topic.value;
-    draw();
-  };
+  ) {
+    topic.add(new Option(name, name));
+  }
   controls.append(
     search,
     topic,
-    btn("Saved (" + Object.keys(saved).length + ")", () => {
-      const box = el("div", null, "panel");
-      box.append(el("h2", "Saved stories"), btn("Back to edition", home));
-      for (const [id, x] of Object.entries(saved)) {
-        const p = el("p");
-        p.append(link(x.day + " · " + x.title, "#" + x.day + "/" + id));
-        box.append(p);
+    btn("Saved stories", () => {
+      const panel = el("div", null, "news-section");
+      panel.append(el("h2", "Saved stories"), btn("Show headlines", home));
+      const entries = Object.entries(saved);
+      if (!entries.length) panel.append(el("p", "No saved stories yet."));
+      for (const [id, story] of entries) {
+        const row = el("p");
+        row.append(link(story.title, "#" + story.day + "/" + id));
+        panel.append(row);
       }
-      box.append(el("h3", "Question queue"));
-      for (const q of questions) box.append(el("p", q));
-      if (questions.length) {
-        box.append(btn("Clear queue", () => {
-          questions.length = 0;
-          store("questions", questions);
-          home();
-        }));
-      }
-      view.replaceChildren(box);
+      for (const question of questions) panel.append(el("p", question));
+      view.replaceChildren(panel);
     }),
   );
-  const stamp = el(
-    "p",
-    "Published " + new Date(e.published).toLocaleString(),
-    "meta",
-  );
-  if (
-    e.day <
-      new Date().toLocaleDateString("sv-SE", { timeZone: "America/New_York" })
-  ) stamp.append(" · Archive edition");
-  view.replaceChildren(stamp, el("p", e.digest), controls, results);
+
+  function group(name, items, className) {
+    if (!items.length) return;
+    const section = el("div", null, "news-section " + className),
+      grid = el("div", null, "news-grid");
+    section.append(el("h2", name), grid);
+    for (const story of items) {
+      const card = link("", "#" + edition.day + "/" + story.id, "news-card");
+      const image = picture(story), copy = el("div", null, "news-card-copy");
+      image.loading = "eager";
+      image.decoding = "async";
+      if (!grid.children.length && className === "breaking") {
+        image.fetchPriority = "high";
+      }
+      copy.append(
+        el("small", labels(story)),
+        el("h3", story.title),
+        el("p", story.teaser),
+      );
+      card.append(image, copy);
+      grid.append(card);
+    }
+    results.append(section);
+  }
+
   function draw() {
-    results.replaceChildren();
-    const matches = stories.filter((x) =>
-      (filter === "All" || filter === x.topic ||
-        filter === "Breaking" && x.breaking ||
-        filter === "Technology" && !x.breaking ||
-        filter === "Spotlight" && x.spotlight ||
-        filter === "Catch-up" && x.catchup) &&
-      [x.topic, x.title, x.teaser].join(" ").toLowerCase().includes(
-        query.trim().toLowerCase(),
+    const query = search.value.trim().toLowerCase();
+    const matches = stories.filter((story) =>
+      (topic.value === "All topics" || topic.value === story.topic) &&
+      [story.title, story.teaser, story.topic].join(" ").toLowerCase().includes(
+        query,
       )
     );
-    if (!matches.length) {
-      results.append(el("p", "No stories match these filters."));
-    }
-    function group(label, items, style) {
-      if (!items.length) return;
-      const grid = el("div", null, style);
-      results.append(el("h2", label), grid);
-      for (const x of items) {
-        const a = link("", "#" + e.day + "/" + x.id, style ? "card" : "wire"),
-          copy = el("div");
-        copy.append(el("small", labels(x)), el("h3", x.title));
-        if (style) copy.append(el("p", x.teaser));
-        a.append(picture(x), copy);
-        grid.append(a);
-      }
-    }
-    group("Breaking news", matches.filter((x) => x.breaking), "grid lead");
-    for (const x of matches) if (x.benchmark?.length) results.append(chart(x));
-    const tech = matches.filter((x) => !x.breaking);
-    group("Top technology", tech.slice(0, 6), "grid");
-    group("Extended wire", tech.slice(6), "");
+    results.replaceChildren();
+    group(
+      "Breaking news",
+      matches.filter((story) => story.breaking),
+      "breaking",
+    );
+    group(
+      "Technology",
+      matches.filter((story) => !story.breaking),
+      "technology",
+    );
+    if (!matches.length) results.append(el("p", "No headlines match."));
   }
+  search.oninput = draw;
+  topic.onchange = draw;
+  view.replaceChildren();
+  if (!location.hash && edition.day !== today()) {
+    view.append(
+      el(
+        "p",
+        "Today’s edition is pending. Showing the latest published edition.",
+        "notice",
+      ),
+    );
+  }
+  view.append(controls, results);
   draw();
 }
+
 async function discussion(box, story, payload = {}) {
   const update = (body) => discussion(box, story, body);
   const { scores, notes } = await api("engagement-api", { story, ...payload });
@@ -408,7 +401,6 @@ function reader(x) {
     buttons = el("div", null, "tools");
   const day = "#" + x.day;
   buttons.append(
-    link("← Edition", day, "btn"),
     bookmark(x),
     btn("Copy link", () => navigator.clipboard.writeText(location.href)),
   );
@@ -481,7 +473,7 @@ function reader(x) {
   }
   layout.append(article, aside);
   view.replaceChildren(buttons, layout);
-  discussion(thread, x.id).catch(() =>
+  openDiscussion(thread, x.id).catch(() =>
     thread.append(el("p", "Discussion unavailable."))
   );
 }
@@ -508,7 +500,7 @@ async function route() {
     );
     return;
   }
-  if (!auth) return gate();
+
   try {
     if (day && !/^\d{4}-\d{2}-\d{2}$/.test(day)) throw Error();
     const reusable = day && feed?.edition?.day === day &&
@@ -524,32 +516,23 @@ async function route() {
       );
       return;
     }
-    navigation(feed.edition.day);
+    const stamp = $("#edition-date");
+    stamp.dateTime = feed.edition.day;
+    stamp.textContent = dateLabel(feed.edition.day);
+    $("#edition-current").hidden = !day;
+    renderArchive();
     if (id && feed.stories.some((s) => s.id === id)) {
       const x = await content({ story: id });
       if (current === renderId) reader(x);
     } else home();
-  } catch (e) {
-    if (e.message === "401" || e.message === "400") {
-      auth = null;
-      store("auth", null);
-      gate();
-    } else failure();
+  } catch {
+    failure();
   }
 }
-async function start() {
-  config = await subscribe({ action: "config" });
-  if (config.siteKey) {
-    await new Promise((resolve, reject) => {
-      const script = el("script");
-      script.onload = resolve;
-      script.onerror = reject;
-      script.src =
-        "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-      document.head.append(script);
-    });
-  }
+async function setupMail() {
+  config ??= await subscribe({ action: "config" });
   if (config.mail) {
+    await loadTurnstile();
     const email = el("input"), box = el("div");
     email.type = "email";
     email.placeholder = "Email address";
@@ -571,7 +554,7 @@ async function start() {
     );
     widget(box, "subscribe", (token) => captcha = token);
   }
-  window.addEventListener("hashchange", route);
-  await route();
 }
-start().catch(failure);
+window.addEventListener("hashchange", route);
+route();
+setupMail().catch(() => {});
