@@ -91,7 +91,9 @@
     menu.classList.toggle("active", open);
     button.setAttribute("aria-expanded", String(open));
   };
-  setOpen(window.innerWidth > 768);
+  const desktop = matchMedia("(min-width: 769px)");
+  setOpen(desktop.matches);
+  desktop.addEventListener("change", event => setOpen(event.matches));
   button.addEventListener("click", () => setOpen(!menu.classList.contains("active")));
   menu.addEventListener("click", (event) => {
     if (window.innerWidth <= 768 && event.target.closest("a")) setOpen(false);
