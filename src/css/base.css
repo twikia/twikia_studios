@@ -89,7 +89,7 @@ body {
     box-shadow: var(--glass-shadow);
 }
 
-/* Full Screen 3D Background */
+/* Full Screen WebGL Background — isolated GPU compositor layer for smooth 60 FPS scrolling */
 #threejs-background {
     position: fixed;
     top: 0;
@@ -98,16 +98,19 @@ body {
     height: 100vh;
     z-index: -1;
     pointer-events: none;
+    transform: translateZ(0);
+    will-change: transform;
+    contain: strict;
 }
 
-/* Dark Overlay for Better Text Readability */
+/* Background Overlay — tint set to 0 for maximum Aurora Glow contrast */
 #background-overlay {
     position: fixed;
     top: 0;
     left: 0;
     width: 100vw;
     height: 100vh;
-    background: rgba(0, 0, 0, 0.4);
+    background: rgba(0, 0, 0, 0);
     z-index: 0;
     pointer-events: none;
 }

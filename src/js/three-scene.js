@@ -1,545 +1,579 @@
-// Interactive Raycasting Points Three.js Scene
-// Standalone version without HTML/CSS dependencies
+// Twikia Studios — Aurora Glow WebGL Star-Knot Background
+// Zero external dependencies (no Three.js needed), 1 draw call, 0 per-frame buffer uploads.
+// Features:
+//   - Bigger centered (3,5) Twilight Knot in Emerald / Cyan / Indigo / Violet
+//   - High-contrast diagonal corner shadow gradient + chasing light pulses
+//   - Strictly monotonic time & scroll (never reverses mid-page)
+//   - Hard 60 FPS cap with jitter-safe frame pacing (no scroll drops to 30/40 FPS)
+//   - Whisper-subtle GPU hover (r = 0.11, zero raycasting) + elastic click burst
+//   - Zero-layout-thrash scroll handler + wheel fallback for short pages (e.g. products/)
 
-import * as THREE from 'three';
+const SECTION_ORDER = ['home', 'games', 'about', 'contact', 'projects', 'videos'];
+const MAX_CLICKS = 4;
+const TARGET_FPS = 60;
+const FRAME_INTERVAL_MS = 1000 / TARGET_FPS;
+const BASE_BG = [0.008, 0.020, 0.039]; // #02050a — deep midnight for maximum contrast
 
-let renderer, scene, camera;
-let pointclouds;
-let raycaster;
-let intersection = null;
-let spheresIndex = 0;
-let clock;
-let toggle = 0;
+function hexToRgb(h) {
+	const s = h.replace('#', '');
+	return [
+		parseInt(s.substring(0, 2), 16) / 255,
+		parseInt(s.substring(2, 4), 16) / 255,
+		parseInt(s.substring(4, 6), 16) / 255
+	];
+}
 
-const pointer = new THREE.Vector2();
-const spheres = [];
+function makeSection(cA, cB, cC, cD, speed, energy) {
+	return {
+		colorA: hexToRgb(cA),
+		colorB: hexToRgb(cB),
+		colorC: hexToRgb(cC),
+		colorD: hexToRgb(cD),
+		speed,
+		energy
+	};
+}
 
-const threshold = 0.1;
-const pointSize = 0.05;
-const width = 80;
-const length = 160;
+const SECTIONS = {
+	home:     makeSection('#10b981', '#22d3ee', '#6366f1', '#c084fc', 0.90, 1.08),
+	games:    makeSection('#34d399', '#38bdf8', '#818cf8', '#e879f9', 1.05, 1.12),
+	about:    makeSection('#2dd4bf', '#60a5fa', '#a5b4fc', '#d8b4fe', 0.70, 0.92),
+	contact:  makeSection('#10b981', '#38bdf8', '#a855f7', '#f472b6', 0.90, 1.06),
+	projects: makeSection('#22d3ee', '#10b981', '#6366f1', '#c084fc', 0.95, 1.08),
+	videos:   makeSection('#5eead4', '#38bdf8', '#818cf8', '#c084fc', 0.82, 1.00)
+};
 
-// FPS control
-let lastFrameTime = 0;
-const targetFPS = 60;
-const frameInterval = 1000 / targetFPS;
+const VERT_SRC = `
+precision highp float;
+attribute vec3 aPos;
+attribute vec4 aSeed;
+uniform float uTime;
+uniform float uScroll;
+uniform float uAspect;
+uniform float uPixelRatio;
+uniform vec3 uColorA;
+uniform vec3 uColorB;
+uniform vec3 uColorC;
+uniform vec3 uColorD;
+uniform float uEnergy;
+uniform vec4 uPointer;
+uniform vec4 uClicks[4];
+varying vec3 vColor;
+varying float vAlpha;
+varying float vAngle;
 
-// Scroll-based variables
-let currentSectionIndex = 0;
+mat2 rot2(float a) {
+	float c = cos(a), s = sin(a);
+	return mat2(c, -s, s, c);
+}
+
+vec3 palette4(float t) {
+	float x = clamp(t, 0.0, 1.0) * 3.0;
+	if (x < 1.0) return mix(uColorA, uColorB, x);
+	if (x < 2.0) return mix(uColorB, uColorC, x - 1.0);
+	return mix(uColorC, uColorD, x - 2.0);
+}
+
+vec3 spectrum(float t) {
+	return 0.5 + 0.5 * cos(6.28318 * (t + vec3(0.0, 0.33, 0.67)));
+}
+
+float dirShade(vec2 ndc, vec2 lightDir, float floorVal, float softness) {
+	float proj = dot(ndc, normalize(lightDir));
+	return mix(floorVal, 1.0, smoothstep(-softness, softness, proj));
+}
+
+float subtleHover(vec2 ndc, float radius, out vec2 dirOut) {
+	vec2 d = ndc - uPointer.xy;
+	vec2 scaled = vec2(d.x * uAspect, d.y);
+	float dist = length(scaled) + 0.0001;
+	dirOut = d / (length(d) + 0.0001);
+	return uPointer.z * exp(-(dist * dist) / (radius * radius));
+}
+
+vec2 helixBurst(vec2 ndc, float ringSpeed, float ringWidth, out float waveOut, out float flashOut) {
+	vec2 push = vec2(0.0);
+	float wTotal = 0.0;
+	float fTotal = 0.0;
+	for (int i = 0; i < 4; i++) {
+		vec4 ck = uClicks[i];
+		if (ck.w > 0.001) {
+			vec2 delta = ndc - ck.xy;
+			vec2 scaled = vec2(delta.x * uAspect, delta.y);
+			float dist = length(scaled) + 0.03;
+			float age = ck.z;
+			float burst = ck.w * exp(-dist * 2.55) * sin(min(age * 2.9, 3.14159)) * exp(-age * 0.88) * 0.22;
+			push += (delta / (length(delta) + 0.03)) * burst;
+			float r = age * ringSpeed;
+			float dr = (dist - r) / ringWidth;
+			float ring = exp(-(dr * dr));
+			float fade = ck.w * max(0.0, 1.0 - age * 0.6);
+			wTotal += ring * fade;
+			fTotal += ring * fade * smoothstep(0.65, 0.0, age * 0.48);
+		}
+	}
+	waveOut = min(wTotal, 2.0);
+	flashOut = min(fTotal, 1.5);
+	return push;
+}
+
+void main() {
+	float t = uTime;
+	float s = aPos.x * 6.28318;
+	float strand = aPos.y * 6.28318;
+	float jitter = aPos.z * 0.28;
+	float angle = s + t * 0.18 + strand * 0.25 + uScroll * 0.95;
+	float majorR = 0.68 + cos(5.0 * angle) * 0.28;
+	float x = majorR * cos(3.0 * angle) + jitter * cos(5.0 * angle);
+	float y = majorR * sin(3.0 * angle) + jitter * sin(5.0 * angle);
+	float z = sin(5.0 * angle) * 0.46 + jitter;
+	float ry = t * 0.15 + uScroll * 1.15;
+	vec2 xz = rot2(ry) * vec2(x, z); x = xz.x; z = xz.y;
+	vec2 yz = rot2(0.46) * vec2(y, z); y = yz.x; z = yz.y;
+	float depth = 1.48 - z * 0.76;
+	vec2 ndc = vec2(x / max(uAspect, 0.7) * 1.32, y) / max(0.58, depth * 0.74);
+
+	vec2 hDir;
+	float hv = subtleHover(ndc, 0.11, hDir);
+	ndc += hDir * hv * 0.022;
+
+	float ck = 0.0, flash = 0.0;
+	ndc += helixBurst(ndc, 1.45, 0.19, ck, flash);
+
+	// High-contrast diagonal gradient: deep shadow bottom-left -> bright aurora upper-right
+	float shade = dirShade(ndc, vec2(0.82, 0.58), 0.06, 0.88);
+	float chase = pow(max(0.0, sin(s * 8.0 - t * 2.2 + strand * 2.0)), 4.2);
+	float twinkle = 0.40 + 0.60 * smoothstep(0.25, 1.0, sin(t * (1.8 + aSeed.x * 2.8) + aSeed.y * 20.0));
+	float lum = clamp((shade * (0.48 + twinkle * 0.36) + chase * 0.96 * (0.24 + 0.76 * shade) + hv * 0.42 + ck * 1.28) * (1.32 - depth * 0.28), 0.0, 1.82);
+
+	vec3 col = palette4(clamp(aPos.x + aPos.y * 0.35 + chase * 0.14, 0.0, 1.0));
+	col = mix(col, spectrum(s * 0.318 + t * 0.06), clamp(hv * 0.22 + flash * 0.45, 0.0, 0.62));
+	vColor = col * (0.62 + lum * 0.68);
+	vAlpha = clamp(lum * uEnergy * 0.88, 0.0, 0.96);
+	vAngle = t * 0.58 * (aSeed.z - 0.5) + aSeed.w * 3.14;
+
+	gl_Position = vec4(ndc, 0.0, 1.0);
+	gl_PointSize = clamp((5.4 + (1.5 - depth) * 9.2 + chase * 5.2 + hv * 3.0 + ck * 15.0) * uPixelRatio, 2.8, 40.0);
+}
+`;
+
+const FRAG_SRC = `
+precision mediump float;
+varying vec3 vColor;
+varying float vAlpha;
+varying float vAngle;
+
+mat2 rot2(float a) {
+	float c = cos(a), s = sin(a);
+	return mat2(c, -s, s, c);
+}
+
+void main() {
+	vec2 p = rot2(vAngle) * (gl_PointCoord - 0.5);
+	float d = abs(p.x) + abs(p.y);
+	float diam = 1.0 - smoothstep(0.14, 0.32, d);
+	float crossRay = exp(-(abs(p.x) * abs(p.y) * 95.0 + (abs(p.x) + abs(p.y)) * 5.6));
+	float core = exp(-dot(p, p) * 32.0);
+	float a = (diam * 0.50 + crossRay * 0.86 + core * 0.78) * vAlpha;
+	if (a < 0.015) discard;
+	gl_FragColor = vec4(vColor * (0.90 + core * 1.05), a);
+}
+`;
+
+function lerp(a, b, t) {
+	return a + (b - a) * t;
+}
+
+function clamp01(v) {
+	return v < 0 ? 0 : (v > 1 ? 1 : v);
+}
+
+function prand(n) {
+	const s = Math.sin(n * 127.1 + 311.7) * 43758.5453123;
+	return s - Math.floor(s);
+}
+
+function buildKnotGeometry() {
+	const strands = 4;
+	const perStrand = 620; // 2,480 points total (15.5x fewer than legacy 38,400)
+	const count = strands * perStrand;
+	const pos = new Float32Array(count * 3);
+	const seed = new Float32Array(count * 4);
+	let idx = 0;
+	for (let s = 0; s < strands; s++) {
+		for (let i = 0; i < perStrand; i++) {
+			pos[idx * 3] = i / Math.max(1, perStrand - 1);
+			pos[idx * 3 + 1] = s / strands;
+			pos[idx * 3 + 2] = prand(idx * 2.11 + 0.67) - 0.5;
+			seed[idx * 4] = prand(idx * 1.27 + 0.89);
+			seed[idx * 4 + 1] = prand(idx * 2.83 + 1.53);
+			seed[idx * 4 + 2] = prand(idx * 4.09 + 2.97);
+			seed[idx * 4 + 3] = prand(idx * 5.71 + 4.49);
+			idx++;
+		}
+	}
+	return { count, pos, seed };
+}
+
+let container = null;
+let canvas = null;
+let gl = null;
+let ctx2d = null;
+let program = null;
+let posBuf = null;
+let seedBuf = null;
+let pointCount = 0;
+let uniforms = null;
+let geom2d = null;
+let resizeObserver = null;
+
+let rafId = 0;
+let running = false;
+let paused = false;
+let reducedMotion = false;
+
+let simTime = 0;
+let lastNow = 0;
+let lastRenderMs = 0;
+let viewWidth = 1;
+let viewHeight = 1;
+let pixelRatio = 1;
+let aspect = 1;
+let maxScroll = 0;
 let scrollProgress = 0;
-let targetSpinRate = 0.005;
-let currentSpinRate = 0.005;
-let targetHeightMultiplier = 1.5; // Match home section height
-let currentHeightMultiplier = 1.5; // Match home section height
-let targetZoom = 25;
-let currentZoom = 25;
+let virtualScroll = 0;
 
-// Base rotation matrix (will be modified based on scroll)
-const baseRotationSpeed = 0.005;
-const reducedRotationSpeed = 0.002;
-let rotateY = new THREE.Matrix4().makeRotationY(baseRotationSpeed);
+let pointerTargetX = 0;
+let pointerTargetY = 0;
+let pointerTargetOn = 0;
+let pointerX = 0;
+let pointerY = 0;
+let pointerOn = 0;
 
-// Extended section configurations
-const sections = [
-	'home', 'home-transition', 'games', 'games-detail', 'about', 'about-detail', 'contact', 'contact-detail',
-	'projects', 'projects-detail', 'videos', 'videos-detail', 'footer'
-];
+const clicks = new Float32Array(MAX_CLICKS * 4);
+let clickCursor = 0;
 
-// Section color schemes (extended) - HIGH CONTRAST VERSIONS
-const sectionColors = {
-	'home': { r: 1, g: 0, b: 0, r2: 0, g2: 1, b2: 0, r3: 0, g3: 0, b3: 1 }, // Red, Green, Blue (high contrast)
-	'home-transition': { r: 1, g: 0, b: 0.5, r2: 0, g2: 1, b2: 0, r3: 1, g3: 1, b3: 0 }, // Red-Purple, Green, Yellow
-	'games': { r: 1, g: 0, b: 0, r2: 0, g2: 1, b2: 0, r3: 1, g3: 0.5, b3: 0 }, // Red, Green, Orange
-	'games-detail': { r: 1, g: 0, b: 0, r2: 0, g2: 0, b2: 1, r3: 1, g3: 1, b3: 0 }, // Red, Blue, Yellow
-	'contact': { r: 1, g: 0, b: 0, r2: 0, g2: 1, b2: 0, r3: 0, g3: 0, b3: 1 }, // Red, Green, Blue
-	'contact-detail': { r: 1, g: 0, b: 0, r2: 0, g2: 0, b2: 1, r3: 1, g3: 1, b3: 0 }, // Red, Blue, Yellow
-	'projects': { r: 0.5, g: 0, b: 1, r2: 0, g2: 1, b2: 1, r3: 1, g3: 0, b3: 1 }, // Purple, Cyan, Magenta
-	'projects-detail': { r: 0.3, g: 0, b: 0.8, r2: 0, g2: 0.8, b2: 1, r3: 1, g3: 0.5, b3: 1 }, // Dark Purple, Light Cyan, Pink
-	'videos': { r: 1, g: 0, b: 0, r2: 0, g2: 1, b2: 0, r3: 1, g3: 1, b3: 0 }, // Red, Green, Yellow
-	'videos-detail': { r: 1, g: 0, b: 0, r2: 0, g2: 0, b2: 1, r3: 1, g3: 0.5, b3: 0 }, // Red, Blue, Orange
-	'about': { r: 1, g: 0, b: 0, r2: 0, g2: 1, b2: 0, r3: 0.5, g3: 0, b3: 1 }, // Red, Green, Purple
-	'about-detail': { r: 1, g: 0, b: 0, r2: 0, g2: 0, b2: 1, r3: 0, g3: 1, b3: 0 }, // Red, Blue, Green
-	'footer': { r: 1, g: 0, b: 0, r2: 0, g2: 0, b2: 1, r3: 1, g3: 1, b3: 0 } // Red, Blue, Yellow
-};
+const currColorA = SECTIONS.home.colorA.slice();
+const currColorB = SECTIONS.home.colorB.slice();
+const currColorC = SECTIONS.home.colorC.slice();
+const currColorD = SECTIONS.home.colorD.slice();
+let currSpeed = SECTIONS.home.speed;
+let currEnergy = SECTIONS.home.energy;
 
-// Section configurations - Adjusted for closer zoom with home furthest and about closest
-const sectionConfigs = {
-	'home': { spinRate: baseRotationSpeed, height: 1.5, zoom: 25 }, // Furthest zoom
-	'home-transition': { spinRate: 0.0035, height: 1.8, zoom: 22 },
-	'games': { spinRate: reducedRotationSpeed, height: 2.0, zoom: 17 },
-	'games-detail': { spinRate: 0.0015, height: 2.5, zoom: 16 },
-	'contact': { spinRate: reducedRotationSpeed, height: 2.0, zoom: 12 },
-	'contact-detail': { spinRate: 0.001, height: 1.8, zoom: 11 },
-	'projects': { spinRate: 0.003, height: 1.5, zoom: 14 },
-	'projects-detail': { spinRate: 0.0012, height: 1.3, zoom: 13 },
-	'videos': { spinRate: reducedRotationSpeed, height: 1.8, zoom: 9 },
-	'videos-detail': { spinRate: 0.0018, height: 2.2, zoom: 8 },
-	'about': { spinRate: reducedRotationSpeed, height: 2.5, zoom: 7 }, // Closest zoom for best readability
-	'about-detail': { spinRate: 0.001, height: 2.8, zoom: 6 }, // Very close for detailed reading
-	'footer': { spinRate: 0.001, height: 1.8, zoom: 12 }
-};
-
-// Current interpolated values - Initialize with home section colors
-let currentColors = { r: 1, g: 0, b: 0, r2: 0, g2: 1, b2: 0, r3: 0, g3: 0, b3: 1 };
-
-// Store original geometry positions for height animation
-let originalPositions = [];
-
-// Click effect variables
-let clickEffectActive = false;
-let clickEffectTimer = 0;
-const clickEffectDuration = 1500; // 1 second
-let clickEffectIntensity = 0;
-
-function generatePointCloudGeometry(color, width, length, geometryIndex) {
-
-	const geometry = new THREE.BufferGeometry();
-	const numPoints = width * length;
-
-	const positions = new Float32Array(numPoints * 3);
-	const colors = new Float32Array(numPoints * 3);
-	const originalPos = new Float32Array(numPoints * 3);
-
-	let k = 0;
-
-	for (let i = 0; i < width; i++) {
-
-		for (let j = 0; j < length; j++) {
-
-			const u = i / width;
-			const v = j / length;
-			const x = u - 0.5;
-			const y = (Math.cos(u * Math.PI * 4) + Math.sin(v * Math.PI * 8)) / 20;
-			const z = v - 0.5;
-
-			positions[3 * k] = x;
-			positions[3 * k + 1] = y;
-			positions[3 * k + 2] = z;
-
-			// Store original positions for animation
-			originalPos[3 * k] = x;
-			originalPos[3 * k + 1] = y;
-			originalPos[3 * k + 2] = z;
-
-			const intensity = (y + 0.1) * 5;
-			colors[3 * k] = color.r * intensity;
-			colors[3 * k + 1] = color.g * intensity;
-			colors[3 * k + 2] = color.b * intensity;
-
-			k++;
-
-		}
-
+function compileShader(type, source) {
+	const sh = gl.createShader(type);
+	gl.shaderSource(sh, source);
+	gl.compileShader(sh);
+	if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+		const err = gl.getShaderInfoLog(sh);
+		gl.deleteShader(sh);
+		throw new Error('Shader compile failed: ' + err);
 	}
-
-	geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-	geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-	geometry.computeBoundingBox();
-
-	// Store original positions for this geometry
-	originalPositions[geometryIndex] = originalPos;
-
-	return geometry;
-
+	return sh;
 }
 
-function generatePointcloud(color, width, length, geometryIndex) {
-
-	const geometry = generatePointCloudGeometry(color, width, length, geometryIndex);
-	const material = new THREE.PointsMaterial({ size: pointSize, vertexColors: true });
-
-	return new THREE.Points(geometry, material);
-
+function updateScrollBounds() {
+	maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+	if (maxScroll > 20) {
+		scrollProgress = clamp01(window.scrollY / maxScroll);
+	}
 }
 
-function generateIndexedPointcloud(color, width, length, geometryIndex) {
-
-	const geometry = generatePointCloudGeometry(color, width, length, geometryIndex);
-	const numPoints = width * length;
-	const indices = new Uint16Array(numPoints);
-
-	let k = 0;
-
-	for (let i = 0; i < width; i++) {
-
-		for (let j = 0; j < length; j++) {
-
-			indices[k] = k;
-			k++;
-
-		}
-
-	}
-
-	geometry.setIndex(new THREE.BufferAttribute(indices, 1));
-
-	const material = new THREE.PointsMaterial({ size: pointSize, vertexColors: true });
-
-	return new THREE.Points(geometry, material);
-
-}
-
-function generateIndexedWithOffsetPointcloud(color, width, length, geometryIndex) {
-
-	const geometry = generatePointCloudGeometry(color, width, length, geometryIndex);
-	const numPoints = width * length;
-	const indices = new Uint16Array(numPoints);
-
-	let k = 0;
-
-	for (let i = 0; i < width; i++) {
-
-		for (let j = 0; j < length; j++) {
-
-			indices[k] = k;
-			k++;
-
-		}
-
-	}
-
-	geometry.setIndex(new THREE.BufferAttribute(indices, 1));
-	geometry.addGroup(0, indices.length);
-
-	const material = new THREE.PointsMaterial({ size: pointSize, vertexColors: true });
-
-	return new THREE.Points(geometry, material);
-
-}
-
-function initThreeBackground() {
-
-	const container = document.getElementById('threejs-background');
-	if (!container) {
-		console.error('Container #threejs-background not found!');
-		return;
-	}
-
-	scene = new THREE.Scene();
-
-	clock = new THREE.Clock();
-
-	camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 1, 10000);
-	camera.position.set(10, 10, 10); // Start at home section zoom distance
-	camera.lookAt(scene.position);
-	camera.updateMatrix();
-
-	//
-
-	const pcBuffer = generatePointcloud(new THREE.Color(1, 0, 0), width, length, 0);
-	pcBuffer.scale.set(5, 10, 10);
-	pcBuffer.position.set(- 5, 0, 0);
-	scene.add(pcBuffer);
-
-	const pcIndexed = generateIndexedPointcloud(new THREE.Color(0, 1, 0), width, length, 1);
-	pcIndexed.scale.set(5, 10, 10);
-	pcIndexed.position.set(0, 0, 0);
-	scene.add(pcIndexed);
-
-	const pcIndexedOffset = generateIndexedWithOffsetPointcloud(new THREE.Color(0, 0, 1), width, length, 2);
-	pcIndexedOffset.scale.set(5, 10, 10);
-	pcIndexedOffset.position.set(5, 0, 0);
-	scene.add(pcIndexedOffset);
-
-	pointclouds = [pcBuffer, pcIndexed, pcIndexedOffset];
-
-	//
-
-	const sphereGeometry = new THREE.SphereGeometry(0.1, 16, 16); // Reduced geometry complexity
-	const sphereMaterial = new THREE.MeshBasicMaterial({ color: 0xff0000 });
-
-	for (let i = 0; i < 25; i++) { // Reduced from 40 to 25 spheres
-
-		const sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
-		scene.add(sphere);
-		spheres.push(sphere);
-
-	}
-
-	//
-
-	renderer = new THREE.WebGLRenderer({
-		antialias: false, // Disable for performance
-		alpha: false,
-		powerPreference: "high-performance",
-		stencil: false,
-		depth: true
-	});
-	renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5)); // Cap pixel ratio for performance
-	renderer.setSize(window.innerWidth, window.innerHeight);
-	renderer.info.autoReset = false; // Disable auto reset for better performance
-	container.appendChild(renderer.domElement);
-
-	//
-
-	raycaster = new THREE.Raycaster();
-	raycaster.params.Points.threshold = threshold;
-
-	//
-
-	window.addEventListener('resize', onWindowResize);
-	document.addEventListener('pointermove', onPointerMove);
-	document.addEventListener('touchmove', onPointerMove, { passive: false }); // Add touch support for mobile
-	document.addEventListener('touchstart', onPointerMove, { passive: false }); // Add touch start support
-	window.addEventListener('scroll', onScroll);
-
-	// Start animation loop
-	animate();
-
-	console.log('Interactive raycasting points scene initialized');
-
-}
-
-// Scroll tracking and section detection with smooth interpolation
 function onScroll() {
-	const scrollTop = window.scrollY;
-	const windowHeight = window.innerHeight;
-	const documentHeight = document.documentElement.scrollHeight;
-
-	// Calculate scroll progress (0 to 1), guarding pages without vertical overflow
-	const scrollableHeight = documentHeight - windowHeight;
-	scrollProgress = scrollableHeight > 0
-		? Math.max(0, Math.min(1, scrollTop / scrollableHeight))
-		: 0;
-
-	// Calculate exact section position with fractional part for interpolation
-	const exactSectionPosition = scrollProgress * (sections.length - 1);
-	const newSectionIndex = Math.floor(exactSectionPosition);
-	const sectionFraction = exactSectionPosition - newSectionIndex;
-
-	// Update current section index
-	currentSectionIndex = Math.min(newSectionIndex, sections.length - 1);
-
-	// Get current and next section configurations
-	const currentSection = sections[currentSectionIndex];
-	const nextSection = sections[Math.min(currentSectionIndex + 1, sections.length - 1)];
-
-	const currentConfig = sectionConfigs[currentSection];
-	const nextConfig = sectionConfigs[nextSection];
-	const currentColorScheme = sectionColors[currentSection];
-	const nextColorScheme = sectionColors[nextSection];
-
-	// Interpolate between current and next section
-	interpolateSection(currentConfig, nextConfig, currentColorScheme, nextColorScheme, sectionFraction);
-}
-
-// Interpolate smoothly between two sections
-function interpolateSection(currentConfig, nextConfig, currentColorScheme, nextColorScheme, fraction) {
-	// Interpolate spin rate
-	targetSpinRate = lerp(currentConfig.spinRate, nextConfig.spinRate, fraction);
-
-	// Interpolate height multiplier
-	targetHeightMultiplier = lerp(currentConfig.height, nextConfig.height, fraction);
-
-	// Interpolate zoom
-	targetZoom = lerp(currentConfig.zoom, nextConfig.zoom, fraction);
-
-	// Interpolate colors
-	currentColors.r = lerp(currentColorScheme.r, nextColorScheme.r, fraction);
-	currentColors.g = lerp(currentColorScheme.g, nextColorScheme.g, fraction);
-	currentColors.b = lerp(currentColorScheme.b, nextColorScheme.b, fraction);
-	currentColors.r2 = lerp(currentColorScheme.r2, nextColorScheme.r2, fraction);
-	currentColors.g2 = lerp(currentColorScheme.g2, nextColorScheme.g2, fraction);
-	currentColors.b2 = lerp(currentColorScheme.b2, nextColorScheme.b2, fraction);
-	currentColors.r3 = lerp(currentColorScheme.r3, nextColorScheme.r3, fraction);
-	currentColors.g3 = lerp(currentColorScheme.g3, nextColorScheme.g3, fraction);
-	currentColors.b3 = lerp(currentColorScheme.b3, nextColorScheme.b3, fraction);
-}
-
-// Linear interpolation function
-function lerp(start, end, factor) {
-	return start + (end - start) * factor;
-}
-
-// Click effect function
-function triggerClickEffect() {
-	clickEffectActive = true;
-	clickEffectTimer = 0;
-	clickEffectIntensity = 1.0;
-}
-
-// Optimization variables
-let frameCount = 0;
-const updateFrequency = 2; // Update every 2 frames for performance
-
-// Update particle colors, heights, and camera zoom based on scroll
-function updateScrollEffects() {
-	// Update click effect timer
-	if (clickEffectActive) {
-		clickEffectTimer += clock.getDelta() * 1000; // Convert to milliseconds
-		clickEffectIntensity = Math.max(0, 1 - (clickEffectTimer / clickEffectDuration));
-
-		if (clickEffectTimer >= clickEffectDuration) {
-			clickEffectActive = false;
-			clickEffectIntensity = 0;
-		}
+	// Zero layout reads during scroll — uses cached maxScroll
+	if (maxScroll > 20) {
+		scrollProgress = clamp01(window.scrollY / maxScroll);
 	}
-
-	// Smooth interpolation for all properties
-	currentSpinRate += (targetSpinRate - currentSpinRate) * 0.08;
-	currentHeightMultiplier += (targetHeightMultiplier - currentHeightMultiplier) * 0.06;
-	currentZoom += (targetZoom - currentZoom) * 0.04;
-
-	// Update rotation matrix
-	rotateY = new THREE.Matrix4().makeRotationY(currentSpinRate);
-
-	// Update camera zoom
-	camera.position.setLength(currentZoom);
-	camera.lookAt(scene.position);
-
-	// Only update colors and positions every few frames for performance
-	frameCount++;
-	if (frameCount % updateFrequency !== 0) return;
-
-	// Update colors and heights for each point cloud using interpolated colors
-	pointclouds.forEach((pointcloud, index) => {
-		const geometry = pointcloud.geometry;
-		const colorAttribute = geometry.getAttribute('color');
-		const positionAttribute = geometry.getAttribute('position');
-		const originalPos = originalPositions[index];
-
-		if (!originalPos) return;
-
-		// Get current interpolated colors for this point cloud
-		let currentColor;
-		if (index === 0) currentColor = { r: currentColors.r, g: currentColors.g, b: currentColors.b };
-		else if (index === 1) currentColor = { r: currentColors.r2, g: currentColors.g2, b: currentColors.b2 };
-		else currentColor = { r: currentColors.r3, g: currentColors.g3, b: currentColors.b3 };
-
-		// Update colors and positions (optimized loop)
-		const count = colorAttribute.count;
-		for (let i = 0; i < count; i++) {
-			const i3 = i * 3;
-
-			// Get original height and calculate new height
-			const originalY = originalPos[i3 + 1];
-			const newY = originalY * currentHeightMultiplier;
-
-			// Apply click effect if active
-			let clickHeightMultiplier = 1.0;
-
-			if (clickEffectActive) {
-				// Generate random multiplier for each point (much more subtle)
-				const randomFactor = 0.2 + (Math.random() * 0.3); // Random between 0.2 and 0.5
-				clickHeightMultiplier = 1.0 + (clickEffectIntensity * randomFactor);
-			}
-
-			// Apply final height with click effect
-			const finalY = newY * clickHeightMultiplier;
-			positionAttribute.setY(i, finalY);
-
-			// Update color based on new height (no click effect on colors)
-			const intensity = (finalY + 0.1) * 5;
-			colorAttribute.setX(i, currentColor.r * intensity);
-			colorAttribute.setY(i, currentColor.g * intensity);
-			colorAttribute.setZ(i, currentColor.b * intensity);
-		}
-
-		// Mark attributes as needing update
-		colorAttribute.needsUpdate = true;
-		positionAttribute.needsUpdate = true;
-	});
 }
 
-function onPointerMove(event) {
-	// Prevent default behavior for touch events to avoid scrolling issues
-	// if (event.type === 'touchmove' || event.type === 'touchstart') {
-	// 	event.preventDefault();
-	// }
+function onWheel(e) {
+	// Gentle fallback for short pages with no vertical overflow
+	if (maxScroll <= 20) {
+		virtualScroll = clamp01(virtualScroll + e.deltaY * 0.00045);
+		scrollProgress = virtualScroll;
+	}
+}
 
-	// Get the correct coordinates for both mouse and touch events
-	const clientX = event.clientX || (event.touches && event.touches[0] ? event.touches[0].clientX : 0);
-	const clientY = event.clientY || (event.touches && event.touches[0] ? event.touches[0].clientY : 0);
+function onPointerMove(e) {
+	pointerTargetX = (e.clientX / viewWidth) * 2.0 - 1.0;
+	pointerTargetY = -((e.clientY / viewHeight) * 2.0 - 1.0);
+	pointerTargetOn = 1.0;
+}
 
-	pointer.x = (clientX / window.innerWidth) * 2 - 1;
-	pointer.y = - (clientY / window.innerHeight) * 2 + 1;
+function onPointerLeave() {
+	pointerTargetOn = 0.0;
+}
 
+function onVisibilityChange() {
+	paused = document.hidden;
+	if (!paused) {
+		const now = performance.now();
+		lastNow = now;
+		lastRenderMs = now - FRAME_INTERVAL_MS;
+	}
 }
 
 function onWindowResize() {
-
-	camera.aspect = window.innerWidth / window.innerHeight;
-	camera.updateProjectionMatrix();
-
-	renderer.setSize(window.innerWidth, window.innerHeight);
-
+	if (!canvas) return;
+	viewWidth = Math.max(1, window.innerWidth);
+	viewHeight = Math.max(1, window.innerHeight);
+	pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+	aspect = viewWidth / viewHeight;
+	const pw = Math.max(1, Math.floor(viewWidth * pixelRatio));
+	const ph = Math.max(1, Math.floor(viewHeight * pixelRatio));
+	if (canvas.width !== pw || canvas.height !== ph) {
+		canvas.width = pw;
+		canvas.height = ph;
+	}
+	if (gl) {
+		gl.viewport(0, 0, pw, ph);
+	}
+	updateScrollBounds();
 }
 
-function animate() {
-
-	requestAnimationFrame(animate);
-
-	// FPS control - limit to 60fps
-	const currentTime = performance.now();
-	if (currentTime - lastFrameTime >= frameInterval) {
-		render();
-		lastFrameTime = currentTime;
-	}
-
+function triggerClickEffect(clientX, clientY) {
+	const x = typeof clientX === 'number' ? clientX : viewWidth * 0.5;
+	const y = typeof clientY === 'number' ? clientY : viewHeight * 0.5;
+	const base = clickCursor * 4;
+	clicks[base] = (x / viewWidth) * 2.0 - 1.0;
+	clicks[base + 1] = -((y / viewHeight) * 2.0 - 1.0);
+	clicks[base + 2] = 0.0;
+	clicks[base + 3] = 1.0;
+	clickCursor = (clickCursor + 1) % MAX_CLICKS;
 }
 
-function render() {
-
-	// Update scroll-based effects
-	updateScrollEffects();
-
-	camera.applyMatrix4(rotateY);
-	camera.updateMatrixWorld();
-
-	raycaster.setFromCamera(pointer, camera);
-
-	const intersections = raycaster.intersectObjects(pointclouds, false);
-	intersection = (intersections.length) > 0 ? intersections[0] : null;
-
-	if (toggle > 0.02 && intersection !== null) {
-
-		spheres[spheresIndex].position.copy(intersection.point);
-		spheres[spheresIndex].scale.set(1, 1, 1);
-		spheresIndex = (spheresIndex + 1) % spheres.length;
-
-		toggle = 0;
-
-	}
-
-	for (let i = 0; i < spheres.length; i++) {
-
-		const sphere = spheres[i];
-		sphere.scale.multiplyScalar(0.98);
-		sphere.scale.clampScalar(0.01, 1);
-
-	}
-
-	toggle += clock.getDelta();
-
-	renderer.render(scene, camera);
-
+function onDocumentClick(e) {
+	triggerClickEffect(e.clientX, e.clientY);
 }
 
-// Compatibility functions
+function renderFrame(dt) {
+	const motionScale = reducedMotion ? 0.15 : 1.0;
+
+	// Smoothly interpolate section colors & animation rate
+	const exact = scrollProgress * (SECTION_ORDER.length - 1);
+	const i0 = Math.floor(exact);
+	const i1 = Math.min(i0 + 1, SECTION_ORDER.length - 1);
+	const f = exact - i0;
+	const s0 = SECTIONS[SECTION_ORDER[i0]];
+	const s1 = SECTIONS[SECTION_ORDER[i1]];
+	const k = 1.0 - Math.exp(-dt * 4.5);
+
+	for (let c = 0; c < 3; c++) {
+		currColorA[c] = lerp(currColorA[c], lerp(s0.colorA[c], s1.colorA[c], f), k);
+		currColorB[c] = lerp(currColorB[c], lerp(s0.colorB[c], s1.colorB[c], f), k);
+		currColorC[c] = lerp(currColorC[c], lerp(s0.colorC[c], s1.colorC[c], f), k);
+		currColorD[c] = lerp(currColorD[c], lerp(s0.colorD[c], s1.colorD[c], f), k);
+	}
+	currSpeed = lerp(currSpeed, lerp(s0.speed, s1.speed, f), k);
+	currEnergy = lerp(currEnergy, lerp(s0.energy, s1.energy, f), k);
+
+	// Strictly monotonic time integration — slowing down never reverses animations
+	simTime += dt * motionScale * Math.max(0.05, currSpeed);
+
+	// Smooth GPU hover pointer
+	const pk = 1.0 - Math.exp(-dt * 9.0);
+	pointerX = lerp(pointerX, pointerTargetX, pk);
+	pointerY = lerp(pointerY, pointerTargetY, pk);
+	pointerOn = lerp(pointerOn, pointerTargetOn, 1.0 - Math.exp(-dt * 5.0));
+
+	// Advance click burst timers
+	for (let i = 0; i < MAX_CLICKS; i++) {
+		const b = i * 4;
+		if (clicks[b + 3] > 0.001) {
+			clicks[b + 2] += dt;
+			if (clicks[b + 2] > 1.8) {
+				clicks[b + 3] = 0.0;
+			}
+		}
+	}
+
+	if (gl) {
+		gl.clearColor(BASE_BG[0], BASE_BG[1], BASE_BG[2], 1.0);
+		gl.clear(gl.COLOR_BUFFER_BIT);
+		gl.uniform1f(uniforms.uTime, simTime);
+		gl.uniform1f(uniforms.uScroll, scrollProgress);
+		gl.uniform1f(uniforms.uAspect, aspect);
+		gl.uniform1f(uniforms.uPixelRatio, pixelRatio);
+		gl.uniform3f(uniforms.uColorA, currColorA[0], currColorA[1], currColorA[2]);
+		gl.uniform3f(uniforms.uColorB, currColorB[0], currColorB[1], currColorB[2]);
+		gl.uniform3f(uniforms.uColorC, currColorC[0], currColorC[1], currColorC[2]);
+		gl.uniform3f(uniforms.uColorD, currColorD[0], currColorD[1], currColorD[2]);
+		gl.uniform1f(uniforms.uEnergy, currEnergy);
+		gl.uniform4f(uniforms.uPointer, pointerX, pointerY, pointerOn, 0.0);
+		gl.uniform4fv(uniforms.uClicks, clicks);
+		gl.drawArrays(gl.POINTS, 0, pointCount);
+	} else if (ctx2d && geom2d) {
+		const w = canvas.width;
+		const h = canvas.height;
+		ctx2d.fillStyle = '#02050a';
+		ctx2d.fillRect(0, 0, w, h);
+		ctx2d.fillStyle = 'rgba(34, 211, 238, 0.55)';
+		const step = 4;
+		for (let i = 0; i < geom2d.count; i += step) {
+			const s = geom2d.pos[i * 3] * 6.28318;
+			const ang = s + simTime * 0.18 + scrollProgress * 0.95;
+			const r = 0.34 + Math.cos(5.0 * ang) * 0.14;
+			const x = (Math.cos(3.0 * ang) * r + 0.5) * w;
+			const y = (Math.sin(3.0 * ang) * r + 0.5) * h;
+			ctx2d.fillRect(x, y, 2.5, 2.5);
+		}
+	}
+}
+
+function animate(now) {
+	if (!running) return;
+	rafId = requestAnimationFrame(animate);
+	if (paused) return;
+
+	// Hard 60 FPS cap with generous 3ms tolerance so 60Hz VSync never skips to 30/40 FPS
+	const elapsed = now - lastRenderMs;
+	if (elapsed < FRAME_INTERVAL_MS - 3.0) return;
+	lastRenderMs = now;
+
+	const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) * 0.001));
+	lastNow = now;
+	renderFrame(dt);
+}
+
+function initThreeBackground() {
+	if (running) return;
+	container = document.getElementById('threejs-background');
+	if (!container) return;
+
+	reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	canvas = document.createElement('canvas');
+	canvas.style.width = '100%';
+	canvas.style.height = '100%';
+	canvas.style.display = 'block';
+	canvas.setAttribute('aria-hidden', 'true');
+	container.innerHTML = '';
+	container.appendChild(canvas);
+
+	const opts = {
+		alpha: false,
+		antialias: false,
+		depth: false,
+		stencil: false,
+		powerPreference: 'default',
+		preserveDrawingBuffer: false
+	};
+	gl = canvas.getContext('webgl', opts) || canvas.getContext('experimental-webgl', opts);
+
+	const data = buildKnotGeometry();
+	pointCount = data.count;
+
+	if (gl) {
+		const vs = compileShader(gl.VERTEX_SHADER, VERT_SRC);
+		const fs = compileShader(gl.FRAGMENT_SHADER, FRAG_SRC);
+		program = gl.createProgram();
+		gl.attachShader(program, vs);
+		gl.attachShader(program, fs);
+		gl.linkProgram(program);
+		gl.deleteShader(vs);
+		gl.deleteShader(fs);
+		if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+			throw new Error('Program link failed: ' + gl.getProgramInfoLog(program));
+		}
+
+		gl.useProgram(program);
+		gl.disable(gl.DEPTH_TEST);
+		gl.enable(gl.BLEND);
+		gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+
+		posBuf = gl.createBuffer();
+		gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+		gl.bufferData(gl.ARRAY_BUFFER, data.pos, gl.STATIC_DRAW);
+		const aPos = gl.getAttribLocation(program, 'aPos');
+		gl.enableVertexAttribArray(aPos);
+		gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
+
+		seedBuf = gl.createBuffer();
+		gl.bindBuffer(gl.ARRAY_BUFFER, seedBuf);
+		gl.bufferData(gl.ARRAY_BUFFER, data.seed, gl.STATIC_DRAW);
+		const aSeed = gl.getAttribLocation(program, 'aSeed');
+		gl.enableVertexAttribArray(aSeed);
+		gl.vertexAttribPointer(aSeed, 4, gl.FLOAT, false, 0, 0);
+
+		uniforms = {
+			uTime: gl.getUniformLocation(program, 'uTime'),
+			uScroll: gl.getUniformLocation(program, 'uScroll'),
+			uAspect: gl.getUniformLocation(program, 'uAspect'),
+			uPixelRatio: gl.getUniformLocation(program, 'uPixelRatio'),
+			uColorA: gl.getUniformLocation(program, 'uColorA'),
+			uColorB: gl.getUniformLocation(program, 'uColorB'),
+			uColorC: gl.getUniformLocation(program, 'uColorC'),
+			uColorD: gl.getUniformLocation(program, 'uColorD'),
+			uEnergy: gl.getUniformLocation(program, 'uEnergy'),
+			uPointer: gl.getUniformLocation(program, 'uPointer'),
+			uClicks: gl.getUniformLocation(program, 'uClicks[0]') || gl.getUniformLocation(program, 'uClicks')
+		};
+	} else {
+		ctx2d = canvas.getContext('2d');
+		geom2d = data;
+	}
+
+	onWindowResize();
+
+	if (typeof ResizeObserver !== 'undefined' && document.body) {
+		resizeObserver = new ResizeObserver(updateScrollBounds);
+		resizeObserver.observe(document.body);
+	}
+
+	window.addEventListener('resize', onWindowResize, { passive: true });
+	window.addEventListener('load', updateScrollBounds, { passive: true });
+	window.addEventListener('scroll', onScroll, { passive: true });
+	window.addEventListener('wheel', onWheel, { passive: true });
+	document.addEventListener('pointermove', onPointerMove, { passive: true });
+	document.addEventListener('pointerleave', onPointerLeave, { passive: true });
+	document.addEventListener('visibilitychange', onVisibilityChange);
+	document.addEventListener('click', onDocumentClick, { passive: true });
+
+	running = true;
+	const now = performance.now();
+	lastNow = now;
+	lastRenderMs = now - FRAME_INTERVAL_MS;
+	rafId = requestAnimationFrame(animate);
+}
+
 function resizeThreeBackground() {
 	onWindowResize();
 }
 
 function disposeThreeBackground() {
-	if (renderer) {
-		renderer.dispose();
+	running = false;
+	if (rafId) cancelAnimationFrame(rafId);
+	rafId = 0;
+
+	window.removeEventListener('resize', onWindowResize);
+	window.removeEventListener('load', updateScrollBounds);
+	window.removeEventListener('scroll', onScroll);
+	window.removeEventListener('wheel', onWheel);
+	document.removeEventListener('pointermove', onPointerMove);
+	document.removeEventListener('pointerleave', onPointerLeave);
+	document.removeEventListener('visibilitychange', onVisibilityChange);
+	document.removeEventListener('click', onDocumentClick);
+	if (resizeObserver) {
+		resizeObserver.disconnect();
+		resizeObserver = null;
 	}
 
-	// Clean up geometries and materials
-	pointclouds.forEach(pc => {
-		if (pc.geometry) pc.geometry.dispose();
-		if (pc.material) pc.material.dispose();
-	});
-
-	spheres.forEach(sphere => {
-		if (sphere.geometry) sphere.geometry.dispose();
-		if (sphere.material) sphere.material.dispose();
-	});
-
-	console.log('Raycasting points scene disposed');
+	if (gl) {
+		if (posBuf) gl.deleteBuffer(posBuf);
+		if (seedBuf) gl.deleteBuffer(seedBuf);
+		if (program) gl.deleteProgram(program);
+		posBuf = null;
+		seedBuf = null;
+		program = null;
+		gl = null;
+	}
+	ctx2d = null;
+	geom2d = null;
+	if (canvas && canvas.parentNode) {
+		canvas.parentNode.removeChild(canvas);
+	}
+	canvas = null;
 }
 
-// Export functions
 window.ThreeBackground = {
 	initThreeBackground,
 	resizeThreeBackground,
@@ -547,24 +581,8 @@ window.ThreeBackground = {
 	triggerClickEffect
 };
 
-
-// Add global click listener for 3D scene effect
-function addGlobalClickListener() {
-	document.addEventListener('click', function (e) {
-		// Trigger 3D scene effect on any click
-		if (window.ThreeBackground && window.ThreeBackground.triggerClickEffect) {
-			window.ThreeBackground.triggerClickEffect();
-		}
-	});
-}
-
-// Initialize when DOM is loaded
-document.addEventListener('DOMContentLoaded', function () {
-	console.log('DOM loaded, initializing raycasting points scene...');
+if (document.readyState === 'loading') {
+	document.addEventListener('DOMContentLoaded', initThreeBackground);
+} else {
 	initThreeBackground();
-
-	// Add global click listener for 3D scene effect
-	addGlobalClickListener();
-});
-
-console.log('Raycasting points Three.js scene module loaded');
+}
