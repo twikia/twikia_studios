@@ -416,6 +416,7 @@ function reader(x) {
   photo.alt = x.caption.replace(/^File:/, "");
   const credit = el("figcaption");
   credit.append(
+    "Illustration · " + photo.alt.replace(/\.jpe?g$/i, "") + " · ",
     link(x.artist, x.credit),
     " · " + x.license + " · Resized to WebP",
   );
@@ -510,7 +511,10 @@ async function route() {
   if (!auth) return gate();
   try {
     if (day && !/^\d{4}-\d{2}-\d{2}$/.test(day)) throw Error();
-    const result = await content(day ? { day } : {});
+    const reusable = day && feed?.edition?.day === day &&
+      feed.expires > Date.now();
+    const result = reusable ? feed : await content(day ? { day } : {});
+    if (!reusable) result.expires = Date.now() + 480000;
     if (current !== renderId) return;
     feed = result;
     if (!feed.edition) {
