@@ -147,6 +147,10 @@
     display: block;
 }
 
+.hero-audio-toggle svg[hidden] {
+    display: none;
+}
+
 .hero-volume-slider {
     width: 0;
     opacity: 0;
