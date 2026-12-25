@@ -1,5 +1,11 @@
-const root = "https://rghlbcwfxgaewohaviaj.supabase.co";
-const apikey = "sb_publishable_8J3Pq8bP5xKV2obBFF10kQ_Ush5ayhW";
+import {
+  getNewsletterConfig,
+  loadTurnstile,
+  mountNewsletterForm,
+  postNewsletterJson as post,
+  subscribeNewsletter as subscribe,
+} from "/src/js/newsletter.js?v=20261225";
+
 const $ = (s) => document.querySelector(s);
 const view = $("#view"), mail = $("#mail");
 function el(tag, text, cls) {
@@ -43,22 +49,10 @@ const store = (key, data) =>
     "tf." + key,
     JSON.stringify(data),
   );
-let auth = read("auth"), config, feed, renderId = 0, turnstileLoading;
-async function post(path, body, token) {
-  const headers = { apikey, "Content-Type": "application/json" };
-  if (token) headers.Authorization = "Bearer " + token;
-  const r = await fetch(root + path, {
-    method: "POST",
-    headers,
-    body: JSON.stringify(body),
-  });
-  if (!r.ok) throw Error(String(r.status));
-  return r.json();
-}
+let auth = read("auth"), config, feed, renderId = 0;
 async function api(service, body) {
   return post("/functions/v1/" + service, body, auth?.access);
 }
-const subscribe = (b) => post("/functions/v1/newsletter-subscribe", b);
 const content = (b) => post("/functions/v1/content-api", b);
 function widget(box, action, callback) {
   return window.turnstile.render(box, {
@@ -67,20 +61,6 @@ function widget(box, action, callback) {
     callback,
     theme: "dark",
   });
-}
-function loadTurnstile() {
-  turnstileLoading ??= new Promise((resolve, reject) => {
-    const script = el("script");
-    script.onload = resolve;
-    script.onerror = reject;
-    script.src =
-      "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-    document.head.append(script);
-  }).catch((error) => {
-    turnstileLoading = undefined;
-    throw error;
-  });
-  return turnstileLoading;
 }
 
 function failure() {
@@ -597,82 +577,8 @@ async function route() {
   }
 }
 async function setupMail() {
-  config ??= await subscribe({ action: "config" });
-  const form = el("form"), choices = el("fieldset"), box = el("div");
-  const email = el("input"), status = el("p");
-  Object.assign(email, {
-    type: "email",
-    placeholder: "Email address",
-    autocomplete: "email",
-    required: true,
-    maxLength: 254,
-  });
-  email.setAttribute("aria-label", "Email address");
-  status.setAttribute("role", "status");
-  choices.append(el("legend", "Email updates"));
-  function choice(label) {
-    const line = el("label"), input = el("input");
-    input.type = "checkbox";
-    line.append(input, label);
-    choices.append(line);
-    return input;
-  }
-  const news = choice("Daily news"), plugins = choice("Plugin launches");
-  const submit = el("button", "Subscribe");
-  submit.disabled = true;
-  form.append(choices, email, box, submit, status);
-  mail.replaceChildren(form);
-  if (!config.mail) {
-    email.disabled = choices.disabled = true;
-    status.textContent = "Email signup is coming soon.";
-    return;
-  }
-  form.onsubmit = (event) => event.preventDefault();
-  await loadTurnstile();
-  let captcha;
-  const widgetId = window.turnstile.render(box, {
-    sitekey: config.siteKey,
-    theme: "dark",
-    size: "flexible",
-    action: "subscribe",
-    callback(token) {
-      captcha = token;
-      submit.disabled = false;
-    },
-    "expired-callback"() {
-      captcha = null;
-      submit.disabled = true;
-    },
-  });
-  form.onsubmit = async (event) => {
-    event.preventDefault();
-    if (!news.checked && !plugins.checked) {
-      status.textContent = "Choose at least one update.";
-      return;
-    }
-    if (!captcha || submit.disabled) return;
-    submit.disabled = true;
-    try {
-      const result = await subscribe({
-        email: email.value,
-        captcha,
-        news: Number(news.checked),
-        plugins: Number(plugins.checked),
-      });
-      mail.replaceChildren(
-        el(
-          "p",
-          result.queued
-            ? "Signup saved. Confirmation email queued."
-            : "Check your inbox to confirm your choices within 24 hours.",
-        ),
-      );
-    } catch {
-      status.textContent = "Could not request confirmation. Please retry.";
-      captcha = null;
-      window.turnstile.reset(widgetId);
-    }
-  };
+  config ??= await getNewsletterConfig();
+  await mountNewsletterForm(mail, { heading: "Email updates" });
 }
 window.addEventListener("DOMContentLoaded", () => {
   const nav = document.querySelector('.navbar a[href$="tech-feed/"]');

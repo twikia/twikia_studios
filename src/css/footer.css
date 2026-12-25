@@ -2,39 +2,47 @@
 .footer {
     background: #0d0f1c !important;
     color: var(--text-primary);
-    padding: 60px 0 20px;
-    text-align: center;
+    padding: 56px 0 24px;
+    text-align: left;
     position: relative;
     z-index: 2;
-    border-top: 1px solid rgba(123, 142, 247, 0.15);
+    border-top: 1px solid rgba(123, 142, 247, 0.16);
 }
 
 .footer-content {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 40px;
-    margin-bottom: 40px;
+    gap: 32px;
+    margin-bottom: 32px;
+}
+
+/* Footer Links Row */
+.footer-links-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 36px;
+    width: 100%;
+    max-width: 1080px;
 }
 
 /* Footer Sections */
 .footer-section {
-    margin-bottom: 30px;
-    width: 100%;
-    max-width: 500px;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
+    text-align: left;
+    margin: 0;
+    width: 100%;
 }
 
 .footer-section h3,
 .footer-section h4 {
     font-family: var(--font-display);
-    margin-bottom: 20px;
+    margin-bottom: 14px;
     color: var(--primary-color);
     font-weight: 600;
-    letter-spacing: -0.01em;
-    font-size: var(--text-base);
+    font-size: var(--text-sm);
     text-transform: uppercase;
     letter-spacing: 0.1em;
 }
@@ -42,40 +50,32 @@
 .footer-section ul {
     list-style: none;
     padding: 0;
-    margin: 0 0 10px 0;
+    margin: 0;
 }
 
 .footer-section ul li {
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 }
 
 .footer-section ul li a {
     font-family: var(--font-body);
-    color: var(--text-secondary);
+    color: rgba(240, 242, 255, 0.78);
     font-size: var(--text-sm);
     text-decoration: none;
-    transition: color 0.3s ease;
+    transition: color 0.2s ease;
+    word-break: break-word;
 }
 
 .footer-section ul li a:hover {
-    color: var(--primary-color);
+    color: var(--accent-color);
 }
 
-/* Footer Links Row */
-.footer-links-row {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 60px;
-    width: 100%;
-    margin-bottom: 30px;
-}
-
-.footer-links-row .footer-section {
-    align-items: center;
-    text-align: center;
-    margin-bottom: 0;
+.footer-section p {
+    font-family: var(--font-body);
+    color: rgba(240, 242, 255, 0.78);
+    font-size: var(--text-sm);
+    line-height: 1.65;
+    margin-bottom: 12px;
 }
 
 /* Footer Bottom */
@@ -83,64 +83,43 @@
     text-align: center;
     padding-top: 20px;
     border-top: 1px solid rgba(123, 142, 247, 0.12);
-    color: var(--text-tertiary);
+    color: rgba(240, 242, 255, 0.68);
     font-family: var(--font-body);
     font-size: var(--text-sm);
-    margin-top: 20px;
 }
 
 .footer-bottom a {
     color: var(--primary-color);
     text-decoration: none;
+    transition: color 0.2s ease;
 }
 
-/* Mobile Responsive */
-@media (max-width: 768px) {
-    .footer-content {
-        gap: 30px;
-    }
+.footer-bottom a:hover {
+    color: var(--accent-color);
+    text-decoration: underline;
+}
 
+/* Tablet */
+@media (max-width: 900px) {
+    .footer-links-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px 36px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 560px) {
     .footer {
-        padding: 40px 0 20px;
-    }
-
-    .footer-section {
-        max-width: 100%;
+        padding: 40px 0 22px;
     }
 
     .footer-links-row {
-        flex-direction: column;
-        gap: 20px;
-        align-items: center;
+        grid-template-columns: 1fr;
+        gap: 24px;
     }
-}
 
-/* Footer support links styling */
-.footer-support-link {
-    color: white !important;
-    text-decoration: underline;
-    transition: color 0.3s ease;
-}
-
-.footer-support-link:hover {
-    color: #667eea !important;
-    text-decoration: underline;
-}
-
-/* Make the support section paragraph have proper spacing */
-.footer-section p {
-    font-family: var(--font-body);
-    color: var(--text-secondary);
-    font-size: var(--text-sm);
-    line-height: 1.7;
-    margin-bottom: 15px;
-}
-
-/* Container for the support links to put them on same line */
-.footer-support-links {
-    display: flex;
-    gap: 15px;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
+    .footer-section {
+        align-items: center;
+        text-align: center;
+    }
 }

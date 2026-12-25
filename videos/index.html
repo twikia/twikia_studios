@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google tag -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NP45SB32"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="4K drone footage, camera reels, and stock libraries by Twikia Studios.">
+    <meta name="keywords" content="Drone, 4K, Videography, Stock Footage, Twikia Studios, Tai Polanowski">
+    <meta name="author" content="Tai Polanowski">
+
+    <title>Videos — Twikia Studios</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/webp" href="../src/icons/T-small.webp">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Modular CSS -->
+    <link rel="stylesheet" href="../src/css/base.css?v=20261224">
+    <link rel="stylesheet" href="../src/css/header.css">
+    <link rel="stylesheet" href="../src/css/videos.css?v=20261224">
+    <link rel="stylesheet" href="../src/css/footer.css?v=20261224">
+</head>
+
+<body>
+
+    <div data-site-navigation></div>
+
+    <!-- Full Screen 3D Background Canvas -->
+    <div id="threejs-background"></div>
+
+    <!-- Dark Overlay for Better Text Readability -->
+    <div id="background-overlay"></div>
+
+    <!-- Full-Screen 4K Drone Hero -->
+    <section class="videos-hero" aria-label="4K Drone Footage Hero">
+        <div class="videos-hero-media">
+            <iframe id="drone-hero-video" class="videos-hero-iframe"
+                src="https://www.youtube.com/embed/sZV5MClaq-4?autoplay=1&mute=1&loop=1&playlist=sZV5MClaq-4&controls=0&modestbranding=1&rel=0&cc_load_policy=0&iv_load_policy=3&disablekb=1&fs=0&playsinline=1&enablejsapi=1"
+                title="4K Drone Footage"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                referrerpolicy="strict-origin-when-cross-origin"
+                tabindex="-1"></iframe>
+        </div>
+        <div class="videos-hero-vignette"></div>
+        <div class="videos-hero-overlay">
+            <h1 class="videos-hero-title">Videography</h1>
+            <p class="videos-hero-subtitle">4K drone flights, graded travel reels, and camera work filmed and edited by Tai.</p>
+        </div>
+        <button type="button" class="videos-hero-scroll" aria-label="Scroll to more videos"
+            onclick="document.getElementById('more-videos').scrollIntoView({ behavior: 'smooth' })">
+            <div class="arrow-down"></div>
+        </button>
+    </section>
+
+    <!-- More Videos & Accounts -->
+    <section id="more-videos" class="videos-gallery">
+        <div class="container">
+            <h2 class="videos-section-heading">More Reels</h2>
+            <p class="videos-section-lead">Drone and handheld footage from across the globe, plus where to find every upload and stock clip.</p>
+
+            <div class="videos-showcase-wide">
+                <div class="videos-frame-16x9">
+                    <iframe id="first-video"
+                        src="https://www.youtube.com/embed/ve1ExeEt8FE?enablejsapi=1&mute=1&loop=1&playlist=ve1ExeEt8FE&cc_load_policy=0"
+                        title="3 Years of Graded Footage"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <div class="videos-split">
+                <div class="videos-frame-vertical">
+                    <iframe id="second-video"
+                        src="https://www.youtube.com/embed/0eyda5ctrZU?enablejsapi=1&mute=1&loop=1&playlist=0eyda5ctrZU&cc_load_policy=0"
+                        title="B-Roll Drink Ad"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen loading="lazy"></iframe>
+                </div>
+
+                <div class="videos-accounts-panel">
+                    <h3>Follow Videography</h3>
+                    <p>Short flights, color-graded edits, and full reels across the dedicated drone accounts.</p>
+                    <div class="videos-account-list">
+                        <a class="videos-account-card"
+                            href="https://www.instagram.com/twikia_drones_on?igsh=MXRkcWowN3p0Ym1pdQ=="
+                            target="_blank" rel="noopener noreferrer">
+                            <img src="../src/icons/social_icons/ig_logo180x180.webp" alt="Instagram" class="videos-account-icon">
+                            <div class="videos-account-meta">
+                                <strong>Instagram</strong>
+                                <span>@twikia_drones_on</span>
+                            </div>
+                        </a>
+                        <a class="videos-account-card"
+                            href="https://www.tiktok.com/@twikia_drones_on?lang=en"
+                            target="_blank" rel="noopener noreferrer">
+                            <img src="../src/icons/social_icons/tiktok_logo_icon_189233.webp" alt="TikTok" class="videos-account-icon">
+                            <div class="videos-account-meta">
+                                <strong>TikTok</strong>
+                                <span>@twikia_drones_on</span>
+                            </div>
+                        </a>
+                        <a class="videos-account-card"
+                            href="https://www.youtube.com/@twikiadroneson..."
+                            target="_blank" rel="noopener noreferrer">
+                            <img src="../src/icons/social_icons/youtube_logo_icon_168737.webp" alt="YouTube" class="videos-account-icon">
+                            <div class="videos-account-meta">
+                                <strong>YouTube</strong>
+                                <span>Twikia drones on...</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="videos-stock-panel">
+                <h3>Stock Footage Libraries</h3>
+                <p>License uncut aerial and camera clips directly from these marketplaces.</p>
+                <div class="stock-links-grid">
+                    <a class="stock-chip" href="https://stock.adobe.com/contributor/212392998/twikia" target="_blank" rel="noopener noreferrer">
+                        <span class="stock-chip-icon-wrap">
+                            <img src="../src/icons/social_icons/adobe_stock.webp" alt="" class="stock-chip-icon">
+                        </span>
+                        Adobe Stock
+                    </a>
+                    <a class="stock-chip" href="https://www.shutterstock.com/en/g/twikiastudios?rid=444843607" target="_blank" rel="noopener noreferrer">
+                        <span class="stock-chip-icon-wrap">
+                            <img src="../src/icons/stock_icons/shutterstock.webp" alt="" class="stock-chip-icon">
+                        </span>
+                        Shutterstock
+                    </a>
+                    <a class="stock-chip" href="https://www.pond5.com/artist/twikiastudios" target="_blank" rel="noopener noreferrer">
+                        <span class="stock-chip-icon-wrap is-light">
+                            <img src="../src/icons/stock_icons/pond5.webp" alt="" class="stock-chip-icon">
+                        </span>
+                        Pond5
+                    </a>
+                    <a class="stock-chip" href="https://www.dreamstime.com/twikiastudios_info" target="_blank" rel="noopener noreferrer">
+                        <span class="stock-chip-icon-wrap">
+                            <img src="../src/icons/stock_icons/dreamstime.webp" alt="" class="stock-chip-icon">
+                        </span>
+                        Dreamstime
+                    </a>
+                    <a class="stock-chip" href="https://www.123rf.com/profile_twikiastudios" target="_blank" rel="noopener noreferrer">
+                        <span class="stock-chip-icon-wrap">
+                            <img src="../src/icons/stock_icons/123rf.webp" alt="" class="stock-chip-icon">
+                        </span>
+                        123RF
+                    </a>
+                    <a class="stock-chip" href="https://depositphotos.com/portfolio-101264428.html" target="_blank" rel="noopener noreferrer">
+                        <span class="stock-chip-icon-wrap is-light">
+                            <img src="../src/icons/stock_icons/depositphotos.webp" alt="" class="stock-chip-icon">
+                        </span>
+                        Depositphotos
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div data-site-footer></div>
+
+    <!-- JavaScript -->
+    <script defer src="../src/js/site-shell.js?v=20261224"></script>
+    <script src="../src/js/main.js?v=20261224"></script>
+    <script src="../src/js/video-observer.js?v=20261224"></script>
+    <script type="module" src="../src/js/three-scene.js?v=20261224"></script>
+    <script src="../src/js/ui.js?v=2"></script>
+</body>
+
+</html>

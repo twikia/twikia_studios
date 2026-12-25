@@ -89,16 +89,16 @@ body {
     box-shadow: var(--glass-shadow);
 }
 
-/* Full Screen WebGL Background — isolated GPU compositor layer for smooth 60 FPS scrolling */
+/* Full Screen WebGL Background — isolated GPU compositor layer for smooth scrolling */
 #threejs-background {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     z-index: -1;
     pointer-events: none;
-    transform: translateZ(0);
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
     will-change: transform;
     contain: strict;
 }
@@ -106,10 +106,9 @@ body {
 /* Background Overlay — tint set to 0 for maximum Aurora Glow contrast */
 #background-overlay {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     background: rgba(0, 0, 0, 0);
     z-index: 0;
     pointer-events: none;

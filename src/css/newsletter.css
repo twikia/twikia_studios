@@ -1,0 +1,183 @@
+/* Shared Newsletter Form (reused by Tech Feed and Homepage) */
+.tw-newsletter-form {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.tw-newsletter-form,
+.tw-newsletter-form * {
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+.tw-newsletter-form > div,
+.tw-newsletter-form input[type="email"] {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.tw-newsletter-form input[type="email"] {
+    color: #edf2ff;
+    background: #151f32;
+    border: 1px solid rgba(123, 142, 247, 0.3);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 0.95rem;
+    min-height: 42px;
+    transition: border-color 0.2s ease;
+}
+
+.tw-newsletter-form input[type="email"]:focus {
+    border-color: #8bdbff;
+    outline: none;
+}
+
+.tw-newsletter-form fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    min-width: 0;
+}
+
+.tw-newsletter-form legend {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #fff;
+    margin: 0 auto 8px;
+}
+
+.tw-newsletter-form label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 0 6px;
+    font-size: 0.9rem;
+    color: rgba(240, 242, 255, 0.88);
+    cursor: pointer;
+}
+
+.tw-newsletter-form input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    min-height: 0;
+    accent-color: #8bdbff;
+    cursor: pointer;
+}
+
+.tw-newsletter-submit {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px solid rgba(139, 219, 255, 0.45);
+    background: #8bdbff;
+    color: #06172a;
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.tw-newsletter-submit:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.tw-newsletter-submit:disabled {
+    opacity: 0.55;
+    cursor: default;
+    background: #151f32;
+    color: rgba(240, 242, 255, 0.72);
+    border-color: rgba(123, 142, 247, 0.25);
+}
+
+.tw-newsletter-status,
+.tw-newsletter-done {
+    margin: 0;
+    text-align: center;
+    font-size: 0.88rem;
+    color: rgba(240, 242, 255, 0.82);
+}
+
+.tw-newsletter-status:empty,
+.tw-newsletter-turnstile:empty {
+    display: none;
+}
+
+/* Homepage Email Card wrapping the shared newsletter form */
+.social-email-row {
+    margin-top: 22px;
+    display: flex;
+    justify-content: center;
+}
+
+.social-email-card {
+    width: 100%;
+    max-width: 480px;
+    padding: 24px 26px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.09);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    text-align: center;
+}
+
+.social-email-direct {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.social-email-direct img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+}
+
+.social-email-address {
+    font-size: 0.9rem;
+    color: rgba(240, 242, 255, 0.88);
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+.social-email-direct .copy-email-btn {
+    margin-top: 0;
+    padding: 6px 14px;
+    font-size: 0.8rem;
+}
+
+.social-email-direct .email-feedback {
+    width: 100%;
+    margin: 0;
+    min-height: 0;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #4ade80;
+}
+
+.social-email-direct .email-feedback:empty {
+    display: none;
+}

@@ -62,8 +62,8 @@
     text-decoration: none;
     color: var(--text-primary);
     background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(24px) saturate(160%);
-    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
     border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 16px;
     overflow: hidden;
@@ -333,5 +333,156 @@ a.plugin-card-cover-link {
     .plugin-button-card {
         width: 100%;
         max-width: 380px;
+    }
+}
+
+/* Dying for Parts Featured Card (moved from homepage, kept same size & centered) */
+.game-featured {
+    width: 100%;
+    margin: 64px auto 12px;
+    display: flex;
+    justify-content: center;
+}
+
+.game-featured-card {
+    max-width: 700px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border-radius: 24px;
+    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        0 2px 8px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.game-featured-card:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.4),
+        0 4px 12px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+}
+
+.game-featured-image-link {
+    display: block;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.game-featured-image {
+    width: 100%;
+    margin-bottom: 25px;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.featured-game-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 20px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.featured-game-img:hover {
+    transform: scale(1.02);
+}
+
+.game-featured-description {
+    margin-bottom: 20px;
+    padding: 0 10px;
+}
+
+.game-featured-description p {
+    font-family: var(--font-body);
+    color: var(--text-primary);
+    font-size: var(--text-base);
+    line-height: 1.75;
+    text-align: center;
+    margin: 0;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.game-featured-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    width: 100%;
+}
+
+.game-action-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 20px;
+    color: white;
+    text-decoration: none;
+    border-radius: 16px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    text-align: center;
+}
+
+.press-kit-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-color: rgba(102, 126, 234, 0.5);
+}
+
+.press-kit-btn:hover {
+    background: linear-gradient(135deg, #7c92f0 0%, #8a5bb0 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+    border-color: rgba(102, 126, 234, 0.8);
+}
+
+.steam-btn {
+    background: linear-gradient(135deg, #1b2838 0%, #2a475e 100%);
+    border-color: rgba(42, 71, 94, 0.5);
+}
+
+.steam-btn:hover {
+    background: linear-gradient(135deg, #2a475e 0%, #3a5f7e 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(42, 71, 94, 0.6);
+    border-color: rgba(42, 71, 94, 0.8);
+}
+
+.feedback-btn {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    border-color: rgba(17, 153, 142, 0.5);
+}
+
+.feedback-btn:hover {
+    background: linear-gradient(135deg, #1baa9e 0%, #4aff8e 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(17, 153, 142, 0.5);
+    border-color: rgba(17, 153, 142, 0.8);
+}
+
+@media (max-width: 600px) {
+    .game-featured {
+        margin-top: 44px;
+    }
+
+    .game-featured-card {
+        padding: 20px;
+    }
+
+    .game-featured-actions {
+        flex-direction: column;
     }
 }

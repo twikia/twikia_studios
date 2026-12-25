@@ -29,34 +29,38 @@ function initWebsite() {
     // Initialize video autoplay functionality
     initVideoAutoplay();
 
-    // Initialize quick-cut slideshow for plugins quadrant card
-    initPluginsSlideshow();
+    // Initialize copy-email buttons
+    initCopyEmailButtons();
 }
 
 /**
- * Cycles through plugins map screenshots with crisp hard cuts and randomized 0.5s-1.5s intervals.
+ * Wires up direct copy-email buttons with inline feedback.
  */
-function initPluginsSlideshow() {
-    const frames = document.querySelectorAll('.plugins-slideshow .card-slideshow-frame');
-    if (frames.length <= 1) {
-        return;
-    }
-
-    let currentIndex = 0;
-
-    function scheduleNextCut() {
-        const delayMs = 500 + Math.random() * 1000;
-        setTimeout(() => {
-            if (!document.hidden) {
-                frames[currentIndex].classList.remove('is-active');
-                currentIndex = (currentIndex + 1) % frames.length;
-                frames[currentIndex].classList.add('is-active');
+function initCopyEmailButtons() {
+    const buttons = document.querySelectorAll('[data-copy-email]');
+    buttons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const email = btn.getAttribute('data-copy-email') || 'twikiastudios@gmail.com';
+            const feedback = btn.closest('.social-link')?.querySelector('.email-feedback') || btn.querySelector('.email-feedback');
+            const label = btn.querySelector('.copy-email-label');
+            const done = () => {
+                if (label) label.textContent = 'Copied!';
+                if (feedback) feedback.textContent = 'Copied to clipboard!';
+                setTimeout(() => {
+                    if (label) label.textContent = 'Copy Email';
+                    if (feedback) feedback.textContent = '';
+                }, 1800);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(email).then(done).catch(() => {
+                    window.prompt('Copy email address:', email);
+                });
+            } else {
+                window.prompt('Copy email address:', email);
             }
-            scheduleNextCut();
-        }, delayMs);
-    }
-
-    scheduleNextCut();
+        });
+    });
 }
 
 // Initialize navigation
@@ -78,12 +82,14 @@ function initNavigation() {
 
 // Initialize smooth scrolling
 function initSmoothScrolling() {
-    // Smooth scroll for anchor links
+    // Smooth scroll for anchor links pointing to elements on the current page
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
+            const href = this.getAttribute('href');
+            if (!href || href === '#') return;
+            const target = document.querySelector(href);
             if (target) {
+                e.preventDefault();
                 smoothScrollTo(target, 1000);
             }
         });

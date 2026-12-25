@@ -3,16 +3,15 @@
 // Features:
 //   - Bigger centered (3,5) Twilight Knot in Emerald / Cyan / Indigo / Violet
 //   - High-contrast diagonal corner shadow gradient + chasing light pulses
-//   - Strictly monotonic time & scroll (never reverses mid-page)
-//   - Hard 60 FPS cap with jitter-safe frame pacing (no scroll drops to 30/40 FPS)
+//   - Strictly monotonic time & pixel-based damped scroll (immune to lazy-load height shifts)
+//   - Native VSync rAF pacing (smooth on 60Hz, 120Hz, 144Hz displays)
 //   - Whisper-subtle GPU hover (r = 0.11, zero raycasting) + elastic click burst
 //   - Zero-layout-thrash scroll handler + wheel fallback for short pages (e.g. products/)
 
 const SECTION_ORDER = ['home', 'games', 'about', 'contact', 'projects', 'videos'];
 const MAX_CLICKS = 4;
-const TARGET_FPS = 60;
-const FRAME_INTERVAL_MS = 1000 / TARGET_FPS;
 const BASE_BG = [0.008, 0.020, 0.039]; // #02050a — deep midnight for maximum contrast
+const SCROLL_PIXELS_PER_RADIAN = 2600.0; // Fixed scale so scrollHeight changes never glitch rotation
 
 function hexToRgb(h) {
 	const s = h.replace('#', '');
@@ -153,7 +152,7 @@ void main() {
 	vAngle = t * 0.58 * (aSeed.z - 0.5) + aSeed.w * 3.14;
 
 	gl_Position = vec4(ndc, 0.0, 1.0);
-	gl_PointSize = clamp((5.4 + (1.5 - depth) * 9.2 + chase * 5.2 + hv * 3.0 + ck * 15.0) * uPixelRatio, 2.8, 40.0);
+	gl_PointSize = clamp((5.4 + (1.5 - depth) * 9.2 + chase * 5.2 + hv * 3.0 + ck * 15.0) * uPixelRatio, 2.8, 32.0);
 }
 `;
 
@@ -175,7 +174,6 @@ void main() {
 	float crossRay = exp(-(abs(p.x) * abs(p.y) * 95.0 + (abs(p.x) + abs(p.y)) * 5.6));
 	float core = exp(-dot(p, p) * 32.0);
 	float a = (diam * 0.50 + crossRay * 0.86 + core * 0.78) * vAlpha;
-	if (a < 0.015) discard;
 	gl_FragColor = vec4(vColor * (0.90 + core * 1.05), a);
 }
 `;
@@ -234,13 +232,16 @@ let reducedMotion = false;
 
 let simTime = 0;
 let lastNow = 0;
-let lastRenderMs = 0;
 let viewWidth = 1;
 let viewHeight = 1;
+let lastResizeHeight = 0;
 let pixelRatio = 1;
 let aspect = 1;
 let maxScroll = 0;
-let scrollProgress = 0;
+let targetScrollY = 0;
+let smoothScrollY = 0;
+let targetScrollProgress = 0;
+let smoothScrollProgress = 0;
 let virtualScroll = 0;
 
 let pointerTargetX = 0;
@@ -274,15 +275,17 @@ function compileShader(type, source) {
 
 function updateScrollBounds() {
 	maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+	targetScrollY = Math.max(0, window.scrollY || window.pageYOffset || 0);
 	if (maxScroll > 20) {
-		scrollProgress = clamp01(window.scrollY / maxScroll);
+		targetScrollProgress = clamp01(targetScrollY / maxScroll);
 	}
 }
 
 function onScroll() {
-	// Zero layout reads during scroll — uses cached maxScroll
+	// Zero layout reads during scroll — uses cached maxScroll and damped pixel scroll
+	targetScrollY = Math.max(0, window.scrollY || window.pageYOffset || 0);
 	if (maxScroll > 20) {
-		scrollProgress = clamp01(window.scrollY / maxScroll);
+		targetScrollProgress = clamp01(targetScrollY / maxScroll);
 	}
 }
 
@@ -290,7 +293,8 @@ function onWheel(e) {
 	// Gentle fallback for short pages with no vertical overflow
 	if (maxScroll <= 20) {
 		virtualScroll = clamp01(virtualScroll + e.deltaY * 0.00045);
-		scrollProgress = virtualScroll;
+		targetScrollProgress = virtualScroll;
+		targetScrollY = virtualScroll * SCROLL_PIXELS_PER_RADIAN;
 	}
 }
 
@@ -307,17 +311,23 @@ function onPointerLeave() {
 function onVisibilityChange() {
 	paused = document.hidden;
 	if (!paused) {
-		const now = performance.now();
-		lastNow = now;
-		lastRenderMs = now - FRAME_INTERVAL_MS;
+		lastNow = performance.now();
 	}
 }
 
-function onWindowResize() {
+function onWindowResize(force) {
 	if (!canvas) return;
-	viewWidth = Math.max(1, window.innerWidth);
-	viewHeight = Math.max(1, window.innerHeight);
-	pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+	const newW = Math.max(1, window.innerWidth);
+	const newH = Math.max(1, window.innerHeight);
+	// Ignore tiny mobile URL-bar height changes during scroll to avoid GPU buffer realloc stalls
+	if (!force && newW === viewWidth && Math.abs(newH - lastResizeHeight) < 90 && canvas.width > 0) {
+		updateScrollBounds();
+		return;
+	}
+	viewWidth = newW;
+	viewHeight = newH;
+	lastResizeHeight = newH;
+	pixelRatio = Math.min(window.devicePixelRatio || 1, 1.25);
 	aspect = viewWidth / viewHeight;
 	const pw = Math.max(1, Math.floor(viewWidth * pixelRatio));
 	const ph = Math.max(1, Math.floor(viewHeight * pixelRatio));
@@ -349,8 +359,14 @@ function onDocumentClick(e) {
 function renderFrame(dt) {
 	const motionScale = reducedMotion ? 0.15 : 1.0;
 
+	// Critically damped scroll smoothing: never snaps on fast flicks or lazy-load height jumps
+	const sk = 1.0 - Math.exp(-dt * 9.0);
+	smoothScrollY = lerp(smoothScrollY, targetScrollY, sk);
+	smoothScrollProgress = lerp(smoothScrollProgress, targetScrollProgress, 1.0 - Math.exp(-dt * 5.0));
+	const scrollRotation = smoothScrollY / SCROLL_PIXELS_PER_RADIAN;
+
 	// Smoothly interpolate section colors & animation rate
-	const exact = scrollProgress * (SECTION_ORDER.length - 1);
+	const exact = smoothScrollProgress * (SECTION_ORDER.length - 1);
 	const i0 = Math.floor(exact);
 	const i1 = Math.min(i0 + 1, SECTION_ORDER.length - 1);
 	const f = exact - i0;
@@ -391,7 +407,7 @@ function renderFrame(dt) {
 		gl.clearColor(BASE_BG[0], BASE_BG[1], BASE_BG[2], 1.0);
 		gl.clear(gl.COLOR_BUFFER_BIT);
 		gl.uniform1f(uniforms.uTime, simTime);
-		gl.uniform1f(uniforms.uScroll, scrollProgress);
+		gl.uniform1f(uniforms.uScroll, scrollRotation);
 		gl.uniform1f(uniforms.uAspect, aspect);
 		gl.uniform1f(uniforms.uPixelRatio, pixelRatio);
 		gl.uniform3f(uniforms.uColorA, currColorA[0], currColorA[1], currColorA[2]);
@@ -411,7 +427,7 @@ function renderFrame(dt) {
 		const step = 4;
 		for (let i = 0; i < geom2d.count; i += step) {
 			const s = geom2d.pos[i * 3] * 6.28318;
-			const ang = s + simTime * 0.18 + scrollProgress * 0.95;
+			const ang = s + simTime * 0.18 + scrollRotation * 0.95;
 			const r = 0.34 + Math.cos(5.0 * ang) * 0.14;
 			const x = (Math.cos(3.0 * ang) * r + 0.5) * w;
 			const y = (Math.sin(3.0 * ang) * r + 0.5) * h;
@@ -425,12 +441,8 @@ function animate(now) {
 	rafId = requestAnimationFrame(animate);
 	if (paused) return;
 
-	// Hard 60 FPS cap with generous 3ms tolerance so 60Hz VSync never skips to 30/40 FPS
-	const elapsed = now - lastRenderMs;
-	if (elapsed < FRAME_INTERVAL_MS - 3.0) return;
-	lastRenderMs = now;
-
-	const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) * 0.001));
+	// Native VSync cadence — no artificial throttle that causes 30fps drops or 120Hz judder
+	const dt = Math.min(0.05, Math.max(0.0005, (now - lastNow) * 0.001));
 	lastNow = now;
 	renderFrame(dt);
 }
@@ -512,7 +524,11 @@ function initThreeBackground() {
 		geom2d = data;
 	}
 
-	onWindowResize();
+	onWindowResize(true);
+	// Snap initial scroll state & warm up GPU shader immediately before first scroll
+	smoothScrollY = targetScrollY;
+	smoothScrollProgress = targetScrollProgress;
+	renderFrame(0.016);
 
 	if (typeof ResizeObserver !== 'undefined' && document.body) {
 		resizeObserver = new ResizeObserver(updateScrollBounds);
@@ -529,14 +545,12 @@ function initThreeBackground() {
 	document.addEventListener('click', onDocumentClick, { passive: true });
 
 	running = true;
-	const now = performance.now();
-	lastNow = now;
-	lastRenderMs = now - FRAME_INTERVAL_MS;
+	lastNow = performance.now();
 	rafId = requestAnimationFrame(animate);
 }
 
 function resizeThreeBackground() {
-	onWindowResize();
+	onWindowResize(true);
 }
 
 function disposeThreeBackground() {

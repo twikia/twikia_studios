@@ -28,11 +28,18 @@
         rel="stylesheet">
 
     <!-- Modular CSS -->
-    <link rel="stylesheet" href="src/css/base.css">
+    <link rel="stylesheet" href="src/css/base.css?v=20261224">
     <link rel="stylesheet" href="src/css/header.css">
     <link rel="stylesheet" href="src/css/hero.css">
-    <link rel="stylesheet" href="src/css/sections.css?v=20261208">
-    <link rel="stylesheet" href="src/css/footer.css">
+    <link rel="stylesheet" href="src/css/sections.css?v=20261224">
+    <link rel="stylesheet" href="src/css/newsletter.css?v=20261225">
+    <link rel="stylesheet" href="src/css/footer.css?v=20261224">
+
+    <script>
+      if (location.hash === '#videos') {
+        location.replace('/videos/');
+      }
+    </script>
 
     <!-- ES Module Shims for better browser compatibility -->
     <script async src="https://unpkg.com/es-module-shims@1.10.0"></script>
@@ -65,7 +72,7 @@
         <div class="hero-quadrant-cards">
             <!-- Top Left - Videos -->
             <div class="card-container top-left">
-                <a href="#videos" class="quadrant-card top-left">
+                <a href="videos/" class="quadrant-card top-left" aria-label="Open Videos page">
                     <video autoplay muted loop playsinline preload="metadata" class="card-video">
                         <source src="src/Vids/HomeScreen/VideosGif (1).webm" type="video/webm">
                     </video>
@@ -85,7 +92,7 @@
 
             <!-- Bottom Left - Games -->
             <div class="card-container bottom-left">
-                <a href="#games" class="quadrant-card bottom-left">
+                <a href="#projects" class="quadrant-card bottom-left">
                     <video autoplay muted loop playsinline preload="metadata" class="card-video">
                         <source src="src/Vids/HomeScreen/GamesGIF.webm" type="video/webm">
                     </video>
@@ -95,37 +102,11 @@
 
             <!-- Bottom Right - Plugins -->
             <div class="card-container bottom-right">
-                <a href="products/" class="quadrant-card bottom-right plugins-slideshow" aria-label="View Plugins and Products">
-                    <img src="src/ProjectImages/plugins-slideshow/grapple_fab_main.webp" alt="Grapple Unreal Engine Plugin"
-                        class="card-video card-slideshow-frame is-active">
-                    <img src="src/ProjectImages/plugins-slideshow/grapple_overview.webp" alt="Grapple Demo Map Overview"
-                        class="card-video card-slideshow-frame">
-                    <img src="src/ProjectImages/plugins-slideshow/grapple_arena.webp" alt="Grapple Demo Arena"
-                        class="card-video card-slideshow-frame">
-                    <img src="src/ProjectImages/plugins-slideshow/wallrun_fab_main.webp" alt="WallRun Unreal Engine Plugin"
-                        class="card-video card-slideshow-frame">
-                    <img src="src/ProjectImages/plugins-slideshow/wallrun_overview.webp" alt="WallRun Demo Map Overview"
-                        class="card-video card-slideshow-frame">
-                    <img src="src/ProjectImages/plugins-slideshow/wallrun_arena.webp" alt="WallRun Demo Arena"
-                        class="card-video card-slideshow-frame">
-                    <img src="src/ProjectImages/plugins-slideshow/movementsuite_overview.webp" alt="MovementSuite Demo Map Overview"
-                        class="card-video card-slideshow-frame">
-                    <img src="src/ProjectImages/plugins-slideshow/movementsuite_arena.webp" alt="MovementSuite Demo Arena"
-                        class="card-video card-slideshow-frame">
-                    <img src="src/ProjectImages/plugins-slideshow/combat_arena.webp" alt="Simple Flying Enemy Combat Arena"
-                        class="card-video card-slideshow-frame">
-                    <img src="src/ProjectImages/plugins-slideshow/combat_enemy_lineup.webp" alt="Simple Flying Enemy Combat Lineup"
-                        class="card-video card-slideshow-frame">
-                    <img src="src/ProjectImages/plugins-slideshow/combat_weapon_explosive.webp" alt="Simple Flying Enemy Combat Explosive Weapon"
-                        class="card-video card-slideshow-frame">
-                    <img src="src/ProjectImages/plugins-slideshow/combat_weapon_ricochet.webp" alt="Simple Flying Enemy Combat Ricochet Weapon"
-                        class="card-video card-slideshow-frame">
-                    <img src="src/ProjectImages/plugins-slideshow/combat_weapon_splitshot.webp" alt="Simple Flying Enemy Combat Splitshot Weapon"
-                        class="card-video card-slideshow-frame">
-                    <img src="src/ProjectImages/plugins-slideshow/geolocation_overview.webp" alt="GeoLocation Demo Map Overview"
-                        class="card-video card-slideshow-frame">
-                    <img src="src/ProjectImages/plugins-slideshow/geolocation_arena.webp" alt="GeoLocation Demo Arena"
-                        class="card-video card-slideshow-frame">
+                <a href="products/" class="quadrant-card bottom-right" aria-label="View Plugins">
+                    <video autoplay muted loop playsinline preload="metadata" poster="src/Vids/HomeScreen/PluginsReelPoster.webp" class="card-video">
+                        <source src="src/Vids/HomeScreen/PluginsReel.webm" type="video/webm">
+                        <source src="src/Vids/HomeScreen/PluginsReel.mp4" type="video/mp4">
+                    </video>
                 </a>
                 <div class="card-label">Plugins</div>
             </div>
@@ -141,104 +122,8 @@
                 <button class="cta-button" onclick="scrollToSection('projects')">Projects!</button>
             </div> -->
         </div>
-        <div class="scroll-down-indicator" onclick="scrollToSection('games')">
+        <div class="scroll-down-indicator" onclick="scrollToSection('about')">
             <div class="arrow-down"></div>
-        </div>
-    </section>
-
-    <!-- Games Section -->
-    <section id="games" class="play">
-        <div class="container">
-            <h2>Games</h2>
-            <div class="game-featured">
-                <div class="game-featured-card">
-                    <a href="https://store.steampowered.com/app/4298070/Dying_for_Parts/" target="_blank"
-                        rel="noopener noreferrer" class="game-featured-image-link">
-                        <div class="game-featured-image">
-                            <img src="src/ProjectImages/BaseRobotWithLogov3.webp" alt="Dying for Parts"
-                                class="featured-game-img">
-                        </div>
-                    </a>
-                    <div class="game-featured-description">
-                        <p>Adapt or be scrapped. In this Roguelite FPS, you are trapped in a merciless junkyard fight
-                            club where movement is a weapon. Survive relentless mutated machines, scavenge their parts,
-                            and evolve into the ultimate killing machine.</p>
-                    </div>
-                    <div class="game-featured-actions">
-                        <a href="https://drive.google.com/drive/folders/1kidIFeQWLAk52fV60M0bYhxta80TnZPx?usp=sharing"
-                            class="game-action-btn press-kit-btn" target="_blank" rel="noopener noreferrer">📄 Press
-                            Kit</a>
-                        <a href="https://store.steampowered.com/app/4298070/Dying_for_Parts/"
-                            class="game-action-btn steam-btn" target="_blank" rel="noopener noreferrer">🎮 Steam
-                            Page</a>
-                        <a href="https://forms.gle/mMavERM4uWtkxJpd8" class="game-action-btn feedback-btn"
-                            target="_blank" rel="noopener noreferrer">💬 Feedback Form</a>
-                    </div>
-                </div>
-            </div>
-            <div class="game-showcase">
-                <div class="game-showcase-card">
-                    <div class="game-video-container">
-                        <iframe
-                            src="https://www.youtube.com/embed/8M3chwBWwTA?enablejsapi=1&mute=1&loop=1&playlist=8M3chwBWwTA&controls=0&modestbranding=1&rel=0&cc_load_policy=0&iv_load_policy=3&disablekb=1&fs=0"
-                            title="Dying for Parts Gameplay" frameborder="0" referrerpolicy="strict-origin-when-cross-origin"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowfullscreen class="game-showcase-video">
-                        </iframe>
-                    </div>
-                    <div class="game-details">
-                        <h3>Dying for Parts Development</h3>
-                        <p>Dying for Parts is being made in Unreal Engine 5.6 with Blueprints and C++. It is a
-                            fast-paced FPS experience where every decision matters. Scavenge parts from fallen
-                            enemies and customize your loadout each run with a dynamic upgrade system. Movement is your
-                            greatest weapon with
-                            wall running, grapples, slides, and countless more momentum-based movements.
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="play-content">
-                <div class="play-gif-showcase">
-                    <iframe
-                        src="https://www.youtube.com/embed/UfEs9zDrTsU?enablejsapi=1&mute=1&loop=1&playlist=UfEs9zDrTsU&controls=0&modestbranding=1&rel=0&cc_load_policy=0&iv_load_policy=3&disablekb=1&fs=0"
-                        title="TerraBlitz Gameplay" frameborder="0" referrerpolicy="strict-origin-when-cross-origin"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen class="play-showcase-video">
-                    </iframe>
-                </div>
-                <div class="play-features-side">
-                    <div class="play-features-header">
-                        <h2>TerraBlitz and More!</h2>
-                        <p>Test your skills in a mobile hardcore physics platformer and explore more games and their
-                            code on GitHub!</p>
-                    </div>
-                    <div class="play-features">
-                        <a href="https://play.google.com/store/apps/details?id=com.twikiastudios.TerraBlitz&pcampaignid=web_share"
-                            class="feature" target="_blank" rel="noopener noreferrer">
-                            <img src="src/icons/blazing_ball_nobg180.webp" alt="TerraBlitz" class="feature-icon">
-                            <div class="feature-content">
-                                <h3>TerraBlitz - Android</h3>
-                                <p>Play it now on Google Play!</p>
-                            </div>
-                        </a>
-                        <a href="https://apps.apple.com/us/app/terrablitz/id6748803271" class="feature" target="_blank"
-                            rel="noopener noreferrer">
-                            <img src="src/icons/blazing_ball_nobg180.webp" alt="TerraBlitz" class="feature-icon">
-                            <div class="feature-content">
-                                <h3>TerraBlitz - IOS</h3>
-                                <p>Play it now on the App Store!</p>
-                            </div>
-                        </a>
-                        <a href="https://github.com/twikia" class="feature" target="_blank" rel="noopener noreferrer">
-                            <img src="src/icons/python_icon.webp" alt="TerraBlitz" class="feature-icon">
-                            <div class="feature-content">
-                                <h3>GitHub - Windows/Linux/Mac</h3>
-                                <p>Try out games and checkout the source code too!</p>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-            </div>
         </div>
     </section>
 
@@ -285,7 +170,7 @@
                     <p>Connect with other members, stay updated, and share your thoughts! Ready to collaborate, get beta
                         access, or just want to say hello? I'd love to hear from you!</p>
                 </div>
-                <div class="social-links">
+                <div class="social-links social-links-primary">
                     <a href="https://www.instagram.com/twikia_studios/" class="social-link" target="_blank"
                         rel="noopener noreferrer">
                         <img src="src/icons/social_icons/ig_logo180x180.webp" alt="Instagram" class="social-icon">
@@ -304,12 +189,6 @@
                         <h3>TikTok</h3>
                         <p>Gameplay and updates!</p>
                     </a>
-                    <a href="https://www.reddit.com/r/TerraBlitz/" class="social-link" target="_blank"
-                        rel="noopener noreferrer">
-                        <img src="src/icons/social_icons/REDDIT.webp" alt="Reddit" class="social-icon">
-                        <h3>Reddit</h3>
-                        <p>Connect with other players!</p>
-                    </a>
                     <a href="https://www.youtube.com/@twikia_studios" class="social-link" target="_blank"
                         rel="noopener noreferrer">
                         <img src="src/icons/social_icons/youtube_logo_icon_168737.webp" alt="YouTube"
@@ -317,25 +196,19 @@
                         <h3>YouTube</h3>
                         <p>Gameplay and updates!</p>
                     </a>
-                    <a href="#" class="social-link"
-                        onclick="navigator.clipboard.writeText('twikiastudios@gmail.com').then(()=>{const t=this; t.querySelector('.email-feedback').textContent='Copied!'; setTimeout(()=>{t.querySelector('.email-feedback').textContent='';}, 1500);}); return false;">
-                        <img src="src/icons/social_icons/EmailBlue.webp" alt="Email" class="social-icon">
-                        <h3>Email</h3>
-                        <p>Instagram DMs preferred but would love to hear from you!</p>
-                        <span class="email-feedback" aria-hidden="true"></span>
-                    </a>
-                    <a href="https://ko-fi.com/twikia_studios" class="social-link" target="_blank"
-                        rel="noopener noreferrer">
-                        <img src="src/icons/social_icons/KOFI.webp" alt="Ko-fi" class="social-icon">
-                        <h3>Ko-fi</h3>
-                        <p>Enjoying the content? Consider supporting the project</p>
-                    </a>
-                    <a href="https://buymeacoffee.com/twikia_studios" class="social-link" target="_blank"
-                        rel="noopener noreferrer">
-                        <img src="src/icons/social_icons/Buymeacoffee.webp" alt="Buy Me a Coffee" class="social-icon">
-                        <h3>Buy me a coffee!</h3>
-                        <p>Support the next long coding session!</p>
-                    </a>
+                </div>
+                <div class="social-email-row">
+                    <div class="social-email-card">
+                        <div id="home-newsletter"></div>
+                        <div class="social-email-direct">
+                            <img src="src/icons/social_icons/EmailBlue.webp" alt="Email">
+                            <span class="social-email-address">twikiastudios@gmail.com</span>
+                            <button type="button" class="copy-email-btn" data-copy-email="twikiastudios@gmail.com">
+                                <span class="copy-email-label">Copy Email</span>
+                            </button>
+                            <span class="email-feedback" aria-live="polite"></span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -351,6 +224,73 @@
                 </a>
             </div>
             <div class="projects-list">
+                <!-- TerraBlitz (moved from removed Games section, exact format preserved) -->
+                <div class="play-content">
+                    <div class="play-gif-showcase">
+                        <iframe
+                            src="https://www.youtube.com/embed/UfEs9zDrTsU?enablejsapi=1&mute=1&loop=1&playlist=UfEs9zDrTsU&controls=0&modestbranding=1&rel=0&cc_load_policy=0&iv_load_policy=3&disablekb=1&fs=0"
+                            title="TerraBlitz Gameplay" frameborder="0" referrerpolicy="strict-origin-when-cross-origin"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen class="play-showcase-video">
+                        </iframe>
+                    </div>
+                    <div class="play-features-side">
+                        <div class="play-features-header">
+                            <h2>TerraBlitz and More!</h2>
+                            <p>Test your skills in a mobile hardcore physics platformer and explore more games and their
+                                code on GitHub!</p>
+                        </div>
+                        <div class="play-features">
+                            <a href="https://play.google.com/store/apps/details?id=com.twikiastudios.TerraBlitz&pcampaignid=web_share"
+                                class="feature" target="_blank" rel="noopener noreferrer">
+                                <img src="src/icons/blazing_ball_nobg180.webp" alt="TerraBlitz" class="feature-icon">
+                                <div class="feature-content">
+                                    <h3>TerraBlitz - Android</h3>
+                                    <p>Play it now on Google Play!</p>
+                                </div>
+                            </a>
+                            <a href="https://apps.apple.com/us/app/terrablitz/id6748803271" class="feature" target="_blank"
+                                rel="noopener noreferrer">
+                                <img src="src/icons/blazing_ball_nobg180.webp" alt="TerraBlitz" class="feature-icon">
+                                <div class="feature-content">
+                                    <h3>TerraBlitz - IOS</h3>
+                                    <p>Play it now on the App Store!</p>
+                                </div>
+                            </a>
+                            <a href="https://github.com/twikia" class="feature" target="_blank" rel="noopener noreferrer">
+                                <img src="src/icons/python_icon.webp" alt="TerraBlitz" class="feature-icon">
+                                <div class="feature-content">
+                                    <h3>GitHub - Windows/Linux/Mac</h3>
+                                    <p>Try out games and checkout the source code too!</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Featured at top of Projects: Dying for Parts Development -->
+                <div class="game-showcase">
+                    <div class="game-showcase-card">
+                        <div class="game-video-container">
+                            <iframe
+                                src="https://www.youtube.com/embed/8M3chwBWwTA?enablejsapi=1&mute=1&loop=1&playlist=8M3chwBWwTA&controls=0&modestbranding=1&rel=0&cc_load_policy=0&iv_load_policy=3&disablekb=1&fs=0"
+                                title="Dying for Parts Gameplay" frameborder="0" referrerpolicy="strict-origin-when-cross-origin"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowfullscreen class="game-showcase-video">
+                            </iframe>
+                        </div>
+                        <div class="game-details">
+                            <h3>Dying for Parts Development</h3>
+                            <p>Dying for Parts is being made in Unreal Engine 5.6 with Blueprints and C++. It is a
+                                fast-paced FPS experience where every decision matters. Scavenge parts from fallen
+                                enemies and customize your loadout each run with a dynamic upgrade system. Movement is your
+                                greatest weapon with
+                                wall running, grapples, slides, and countless more momentum-based movements.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Project 1: Mobile Apps - Video LEFT -->
                 <a href="https://github.com/twikia/Mobile-Games" target="_blank" rel="noopener noreferrer"
                     class="project-link">
@@ -432,6 +372,7 @@
                                 under tight time constraints.</p>
                         </div>
                     </div>
+                </a>
 
                     <!-- Project 4: Python Games - Video RIGHT -->
                     <a href="https://github.com/twikia/Terminal-Galactica" target="_blank" rel="noopener noreferrer"
@@ -513,92 +454,18 @@
         </div>
     </section>
 
-    <!-- Videos Section -->
-    <section id="videos" class="videos">
-        <div class="container">
-            <h2 class="videos-title">Videography</h2>
-            <!-- Centered top text and first video -->
-            <div class="videos-top">
-                <div class="videos-text">
-                    <p>Check out some stunning drone and camera footage all filmed and edited by me!</p>
-                </div>
-                <div class="video-container">
-                    <div class="video-wrapper">
-                        <iframe id="first-video"
-                            src="https://www.youtube.com/embed/ve1ExeEt8FE?enablejsapi=1&mute=1&loop=1&playlist=ve1ExeEt8FE&cc_load_policy=0"
-                            title="YouTube video player" frameborder="0" referrerpolicy="strict-origin-when-cross-origin"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowfullscreen class="video-iframe">
-                        </iframe>
-                    </div>
-                </div>
-            </div>
-            <!-- Third video and feature cards side by side -->
-            <div class="videos-middle">
-                <div class="video-container">
-                    <iframe id="second-video" width="315" height="560"
-                        src="https://www.youtube.com/embed/0eyda5ctrZU?enablejsapi=1&mute=1&loop=1&playlist=0eyda5ctrZU&cc_load_policy=0"
-                        title="YouTube video player" frameborder="0" referrerpolicy="strict-origin-when-cross-origin"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen class="video-iframe-center">
-                    </iframe>
-                </div>
-                <div class="video-features">
-                    <a class="feature video-feature-card"
-                        href="https://www.instagram.com/twikia_drones_on?igsh=MXRkcWowN3p0Ym1pdQ==" target="_blank"
-                        rel="noopener noreferrer">
-                        <img src="src/icons/social_icons/ig_logo180x180.webp" alt="Gameplay"
-                            class="feature-icon video-feature-icon">
-                        <div class="feature-content">
-                            <h3>Full Portfolio!</h3>
-                            <p>All the best videos in one place!</p>
-                        </div>
-                    </a>
-                    <a class="feature video-feature-card" href="https://stock.adobe.com/contributor/212392998/twikia"
-                        target="_blank" rel="noopener noreferrer">
-                        <img src="src/icons/social_icons/adobe_stock.webp" alt="Stock Footage"
-                            class="feature-icon video-feature-icon">
-                        <div class="feature-content">
-                            <h3>Stock Footage!</h3>
-                            <p>Check out some uncut footage on Adobe Stock!</p>
-                        </div>
-                    </a>
-                    <a class="feature video-feature-card" href="#contact">
-                        <img src="src/icons/social_icons/computer_icon.webp" alt="Behind the Scenes"
-                            class="feature-icon video-feature-icon">
-                        <div class="feature-content">
-                            <h3>Collaborate!</h3>
-                            <p>Contact me below and let's create!</p>
-                        </div>
-                    </a>
-                </div>
-            </div>
-            <!-- Second video full width below everything -->
-
-            <div class="video-container">
-                <div class="video-wrapper">
-                    <iframe id="third-video"
-                        src="https://www.youtube.com/embed/sZV5MClaq-4?enablejsapi=1&mute=1&loop=1&playlist=sZV5MClaq-4&cc_load_policy=0"
-                        title="YouTube video player" frameborder="0" referrerpolicy="strict-origin-when-cross-origin"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen class="video-iframe">
-                    </iframe>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-
-
-
     <!-- Footer -->
     <div data-site-footer></div>
 
     <!-- JavaScript -->
-    <script defer src="src/js/site-shell.js?v=2"></script><script src="src/js/main.js"></script>
+    <script defer src="src/js/site-shell.js?v=20261224"></script>
+    <script src="src/js/main.js?v=20261224"></script>
     <script src="src/js/video-observer.js?v=20261208b"></script>
-    <script type="module" src="src/js/three-scene.js"></script>
+    <script type="module" src="src/js/three-scene.js?v=20261224"></script>
+    <script type="module">
+      import { mountNewsletterForm } from "/src/js/newsletter.js?v=20261225";
+      mountNewsletterForm(document.getElementById("home-newsletter"), { heading: "Email updates" }).catch(() => {});
+    </script>
     <script src="src/js/ui.js"></script>
 </body>
 
