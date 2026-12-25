@@ -30,7 +30,7 @@
     <!-- Modular CSS -->
     <link rel="stylesheet" href="../src/css/base.css?v=20261224">
     <link rel="stylesheet" href="../src/css/header.css?v=20261225c">
-    <link rel="stylesheet" href="../src/css/videos.css?v=20261225c">
+    <link rel="stylesheet" href="../src/css/videos.css?v=20261225d">
     <link rel="stylesheet" href="../src/css/footer.css?v=20261225b">
 </head>
 
@@ -63,6 +63,21 @@
             onclick="document.getElementById('more-videos').scrollIntoView({ behavior: 'smooth' })">
             <div class="arrow-down"></div>
         </button>
+        <div class="hero-audio-control" id="hero-audio-control">
+            <button type="button" class="hero-audio-toggle" id="hero-audio-toggle" aria-label="Unmute video" aria-pressed="false">
+                <svg id="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                    <line x1="23" y1="9" x2="17" y2="15"></line>
+                    <line x1="17" y1="9" x2="23" y2="15"></line>
+                </svg>
+                <svg id="icon-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                    <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>
+            </button>
+            <input type="range" id="hero-volume-slider" class="hero-volume-slider" min="0" max="100" value="65" aria-label="Video volume">
+        </div>
     </section>
 
     <!-- Reels, Accounts, Stock & Booking -->
@@ -185,7 +200,61 @@
     <!-- JavaScript -->
     <script defer src="../src/js/site-shell.js?v=20261225c"></script>
     <script src="../src/js/main.js?v=20261225b"></script>
-    <script src="../src/js/video-observer.js?v=20261224"></script>
+    <script src="../src/js/video-observer.js?v=20261225d"></script>
+    <script>
+      (function () {
+        var btn = document.getElementById('hero-audio-toggle');
+        var slider = document.getElementById('hero-volume-slider');
+        var iconMuted = document.getElementById('icon-muted');
+        var iconUnmuted = document.getElementById('icon-unmuted');
+        if (!btn || !slider) return;
+        var lastVol = 65;
+        var isMuted = true;
+
+        function setUI(muted, vol) {
+          isMuted = muted;
+          if (iconMuted) iconMuted.hidden = !muted;
+          if (iconUnmuted) iconUnmuted.hidden = muted;
+          btn.setAttribute('aria-pressed', String(!muted));
+          btn.setAttribute('aria-label', muted ? 'Unmute video' : 'Mute video');
+          if (typeof vol === 'number') slider.value = String(vol);
+        }
+
+        function getPlayer() {
+          return window.TwikiaYouTube ? window.TwikiaYouTube.getPlayer('drone-hero-video') : null;
+        }
+
+        btn.addEventListener('click', function () {
+          var player = getPlayer();
+          if (!player) return;
+          if (isMuted) {
+            var vol = lastVol > 0 ? lastVol : 65;
+            if (typeof player.unMute === 'function') player.unMute();
+            if (typeof player.setVolume === 'function') player.setVolume(vol);
+            setUI(false, vol);
+          } else {
+            if (typeof player.mute === 'function') player.mute();
+            setUI(true, 0);
+          }
+        });
+
+        slider.addEventListener('input', function () {
+          var vol = parseInt(slider.value, 10) || 0;
+          var player = getPlayer();
+          if (vol === 0) {
+            if (player && typeof player.mute === 'function') player.mute();
+            setUI(true, 0);
+          } else {
+            lastVol = vol;
+            if (player) {
+              if (typeof player.unMute === 'function') player.unMute();
+              if (typeof player.setVolume === 'function') player.setVolume(vol);
+            }
+            setUI(false, vol);
+          }
+        });
+      })();
+    </script>
     <script type="module" src="../src/js/three-scene.js?v=20261224"></script>
     <script src="../src/js/ui.js?v=2"></script>
 </body>

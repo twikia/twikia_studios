@@ -13,6 +13,10 @@ firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
 const youtubePlayers = {};
 const youtubePlayerStates = {};
 const visibleYouTubeIframes = new Set();
+window.TwikiaYouTube = {
+    getPlayer: (id) => youtubePlayers[id] || null,
+    isReady: (id) => Boolean(youtubePlayerStates[id] && youtubePlayerStates[id].ready)
+};
 
 function disableCaptions(player) {
     if (!player) return;
