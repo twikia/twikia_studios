@@ -147,7 +147,6 @@ function home() {
     ],
   ];
   const visual = el("div", null, "topic-visual");
-  visual.append(el("h2", edition.visual?.title || "Explore by topic"));
   const chart = el("div", null, "topic-chart");
   const sections = [];
   let selected = "";
@@ -198,6 +197,7 @@ function home() {
       }
       copy.append(el("h3", story.title), el("p", story.teaser));
       open.append(image, copy);
+      if(Number(story.total))copy.append(el("small","\u2605 "+Number(story.average).toFixed(1),"score"));
       card.append(open, link("Full article ↗", story.url, "original"));
       grid.append(card);
     }
@@ -206,7 +206,7 @@ function home() {
   }
   const more = el("details", null, "more-stories");
   const list = el("div", null, "archive-list");
-  more.append(el("summary", "More stories"), list);
+  more.append(el("summary", "More days"), list);
   let before = edition.day;
   async function loadMore() {
     const editions = await content({ archive: 1, before });
@@ -256,7 +256,7 @@ async function withReader(panel, action) {
       await action();
       return;
     } catch (e) {
-      if (e.message !== "401") throw e;
+      if(e.message!=="401"){panel?.();throw e;}
     }
   }
   const dialog = el("dialog", null, "reader-panel");
@@ -265,7 +265,9 @@ async function withReader(panel, action) {
   view.append(dialog);
   dialog.showModal();
   let instance;
+  let synced=false;
   dialog.onclose = () => {
+    if(!synced)panel?.();
     if (instance !== undefined) window.turnstile.remove(instance);
     dialog.remove();
   };
@@ -292,6 +294,7 @@ async function withReader(panel, action) {
           auth = { access: result.access, until: Date.now() + 86300000 };
           store("auth", auth);
           await action();
+          synced=true;
           dialog.close();
         } catch (e) {
           message.textContent = e.message === "429"
@@ -376,51 +379,53 @@ function reader(story) {
   if (story.image) article.append(figure);
   if (story.takeaway) article.append(el("p", story.teaser, "standfirst"));
   for (const paragraph of story.paragraphs) article.append(el("p", paragraph));
-  if (story.quote) {
-    const quote = el("blockquote", "\u201c" + story.quote + "\u201d");
-    quote.append(link(story.artist, story.url));
+  for(const text of story.quotes || (story.quote?[story.quote]:[])){
+    const quote=el("blockquote","\u201c"+text+"\u201d");
+    quote.append(link(story.artist,story.url));
     article.append(quote);
   }
-  if (story.takeaway) {
-    article.append(el("h3", "Why it matters"), el("p", story.takeaway));
-  }
+  if(story.takeaway)article.append(el("p",story.takeaway));
   if (story.benchmark?.length) article.append(chart(story));
   for (const step of story.steps || []) {
     const details = el("details");
     details.append(el("summary", step.label), el("p", step.detail));
     article.append(details);
   }
-  article.append(link("Source", story.url, "source-link"));
+  article.append(link("Source article \u2197", story.url, "btn source-link"));
 
   const dock = el("div", null, "story-dock"), stars = el("div", null, "stars");
   const pending = null, thread = el("div", null, "discussion");
-  let own = 0;
-  function showScores(scores) {
-    own = Number(scores.mine) || 0;
-    [...stars.children].forEach((button, index) => {
-      button.textContent = index < own ? "★" : "☆";
-      button.setAttribute("aria-pressed", String(index < own));
+  const average=el("span"), card=feed.stories.find(x=>x.id===story.id);
+  let own=0,busy=false;
+  function showScores(scores){
+    own=Number(scores.mine)||0;
+    if(scores.total!=null){
+      card.average=scores.average;
+      card.total=scores.total;
+    }
+    average.textContent=Number(card.total)?Number(card.average).toFixed(1)+" / 5 ("+card.total+")":"No ratings yet";
+    [...stars.children].forEach((button,index)=>{
+      button.textContent=index<own?"\u2605":"\u2606";
+      button.setAttribute("aria-pressed",String(index<own));
     });
   }
-  for (let rating = 1; rating <= 5; rating++) {
-    const button = btn("☆", () =>
-      withReader(pending, async () => {
-        const response = await api("engagement-api", {
-          story: story.id,
-          action: "rate",
-          stars: rating === own ? 0 : rating,
-        });
+  for(let rating=1;rating<=5;rating++){
+    const button=btn("\u2606",async()=>{
+      if(busy)return;
+      busy=true;
+      const prior=own,value=own===rating?0:rating;
+      showScores({mine:value});
+      await withReader(()=>{busy=false;showScores({mine:prior})},async()=>{
+        const response=await api("engagement-api",{story:story.id,action:"rate",stars:value});
         showScores(response.scores);
-      }));
-    button.setAttribute("aria-label", "Rate " + rating + " out of 5");
+        busy=false;
+      });
+    });
+    button.setAttribute("aria-label","Rate "+rating+" out of 5");
     stars.append(button);
   }
   showScores({});
-  if (auth) {
-    api("engagement-api", { story: story.id }).then((data) =>
-      showScores(data.scores)
-    ).catch(() => {});
-  }
+  if(auth)api("engagement-api",{story:story.id}).then(data=>{if(!busy)showScores(data.scores)}).catch(()=>{});
   const order = storyOrder(feed.stories),
     index = order.findIndex((item) => item.id === story.id);
   const href = (item) => "#" + story.day + "/" + item.id;
@@ -435,7 +440,10 @@ function reader(story) {
     btn("Post comment", async () => {
       const body = input.value.trim();
       if (!body) return;
-      await withReader(pending, async () => {
+      const draft=el("p",body,"comment");
+      input.value="";
+      list.prepend(draft);
+      await withReader(()=>{draft.remove();input.value=body;}, async () => {
         await discussion(
           thread,
           story.id,
@@ -459,14 +467,9 @@ function reader(story) {
       }
     }).catch(() => {});
   }
-  article.append(
-    link(
-      "Email feedback",
-      "mailto:feedback@twikiastudios.com?subject=" +
-        encodeURIComponent(story.title),
-      "source-link",
-    ),
-  );
+  const ratingBox=el("div",null,"rating-box");
+  ratingBox.append(stars,average);
+  article.append(ratingBox);
   function move(item, label, arrow) {
     const control = item ? link(arrow, href(item), "btn") : el("button", arrow);
     control.setAttribute("aria-label", label);
@@ -476,7 +479,7 @@ function reader(story) {
   }
   dock.append(
     move(previous, "Previous story", "\u2190"),
-    stars,
+    link("All stories","#"+story.day,"btn"),
     move(next, "Next story", "\u2192"),
   );
   view.replaceChildren(back, article, thread, dock);
@@ -488,25 +491,30 @@ async function route() {
   mail.hidden = !!id;
   window.scrollTo(0, 0);
   if (["confirm", "unsubscribe"].includes(day) && /^[a-f0-9]{64}$/.test(id)) {
-    view.replaceChildren(
-      btn(
-        day === "confirm" ? "Confirm subscription" : "Unsubscribe",
-        async () => {
-          await subscribe({ action: day, token: id });
-          view.replaceChildren(
-            el(
-              "p",
-              day === "confirm" ? "Subscription confirmed." : "Unsubscribed.",
-            ),
-            link("Return to feed", "/tech-feed/"),
-          );
-          history.replaceState(null, "", location.pathname);
-        },
-      ),
-    );
+    const box=el("div",null,"preferences"),cancel=link("Cancel","/tech-feed/","btn");
+    view.replaceChildren(box);
+    const options={};
+    if(day==="confirm"){
+      box.append(el("h2","Manage preferences"));
+      try{
+        const choices=await subscribe({action:"preferences",token:id});
+        for(const [key,name] of [["news","Daily news"],["plugins","Plugin launches"]]){
+          const label=el("label"),input=el("input");
+          input.type="checkbox"; input.checked=choices[key];
+          options[key]=input;label.append(input,name);box.append(label);
+        }
+      }catch{box.append(el("p","This link expired or has already been used."),cancel);return;}
+    }
+    const note=el("p");
+    box.append(note,btn(day==="confirm"?"Save":"Unsubscribe",async()=>{
+      const news=Number(!!options.news?.checked),plugins=Number(!!options.plugins?.checked);
+      if(day==="confirm"&&!news&&!plugins){note.textContent="Select at least one update.";return;}
+      await subscribe({action:day,token:id,news,plugins});
+      box.replaceChildren(el("p",day==="confirm"?"Preferences saved.":"Unsubscribed."),link("Return to feed","/tech-feed/"));
+      history.replaceState(null,"",location.pathname);
+    }),cancel);
     return;
   }
-
   try {
     if (day && !/^\d{4}-\d{2}-\d{2}$/.test(day)) throw Error();
     const reusable = day && feed?.edition?.day === day &&
@@ -525,7 +533,7 @@ async function route() {
     const stamp = $("#edition-date");
     stamp.dateTime = feed.edition.day;
     stamp.textContent = dateLabel(feed.edition.day);
-    $("#edition-current").hidden = !day;
+    $("#edition-current").hidden = true;
 
     if (id && feed.stories.some((s) => s.id === id)) {
       const x = await content({ story: id });
