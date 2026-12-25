@@ -147,40 +147,121 @@ function storyOrder(stories) {
 
 function home() {
   const { edition, stories } = feed;
-  const sections = [
+  view.replaceChildren();
+  const groups = [
     [
       "Breaking Frontier AI & Major Incidents",
-      stories.filter((story) => story.frontier && !story.breaking),
+      stories.filter((s) => s.frontier && !s.breaking),
       "frontier",
     ],
-    ["Breaking News", stories.filter((story) => story.breaking), "breaking"],
+    ["Breaking News", stories.filter((s) => s.breaking), "breaking"],
     [
       "Technology",
-      stories.filter((story) => !story.breaking && !story.frontier),
+      stories.filter((s) => !s.breaking && !s.frontier),
       "technology",
     ],
   ];
-  view.replaceChildren();
-  for (const [name, items, style] of sections) {
+  const visual = el("div", null, "topic-visual");
+  visual.append(el("h2", edition.visual?.title || "Explore by topic"));
+  const chart = el("div", null, "topic-chart");
+  const sections = [];
+  let selected = "";
+  const counts = new Map();
+  for (const story of stories) {
+    counts.set(story.topic, (counts.get(story.topic) || 0) + 1);
+  }
+  for (const [topic, count] of [...counts].sort((a, b) => b[1] - a[1])) {
+    const button = btn(topic + " · " + count, () => {
+      selected = selected === topic ? "" : topic;
+      for (const control of chart.children) {
+        control.setAttribute(
+          "aria-pressed",
+          String(control.dataset.topic === selected),
+        );
+      }
+      for (const section of sections) {
+        for (const card of section.querySelectorAll(".news-card")) {
+          card.hidden = !!selected && card.dataset.topic !== selected;
+        }
+        section.hidden = !section.querySelector(".news-card:not([hidden])");
+      }
+    });
+    const bar = el("progress");
+    bar.max = Math.max(...counts.values());
+    bar.value = count;
+    button.append(bar);
+    button.dataset.topic = topic;
+    button.setAttribute("aria-pressed", "false");
+    chart.append(button);
+  }
+  visual.append(chart);
+  for (const [name, items, style] of groups) {
     if (!items.length) continue;
     const section = el("section", null, "news-section " + style);
     const grid = el("div", null, "news-grid");
     section.append(el("h2", name), grid);
     for (const story of items) {
-      const card = link("", "#" + edition.day + "/" + story.id, "news-card");
+      const card = el("div", null, "news-card");
+      card.dataset.topic = story.topic;
+      const open = link("", "#" + edition.day + "/" + story.id, "story-open");
       const image = picture(story);
       image.loading = "eager";
-      image.decoding = "async";
-      if (!grid.children.length && style === "frontier") {
-        image.fetchPriority = "high";
-      }
       const copy = el("div", null, "news-card-copy");
-      copy.append(el("small", story.topic), el("h3", story.title));
-      card.append(image, copy);
+      for (const tag of new Set(story.tags || [story.topic])) {
+        copy.append(el("small", tag));
+      }
+      copy.append(el("h3", story.title), el("p", story.teaser));
+      open.append(image, copy);
+      card.append(open, link("Full article ↗", story.url, "original"));
       grid.append(card);
     }
+    sections.push(section);
     view.append(section);
   }
+  const more = el("details", null, "more-stories");
+  const list = el("div", null, "archive-list");
+  more.append(el("summary", "More stories"), list);
+  let before = edition.day;
+  async function loadMore() {
+    const editions = await content({ archive: 1, before });
+    for (const item of editions) {
+      const row = link("", "#" + item.day, "archive-edition");
+      row.append(
+        el("h3", dateLabel(item.day) + " · " + item.stories + " stories"),
+      );
+      for (const tag of item.tags || []) row.append(el("small", tag));
+      row.append(
+        el(
+          "p",
+          item.digest.length > 230
+            ? item.digest.slice(0, 225).replace(/\s+\S*$/, "") + "…"
+            : item.digest,
+        ),
+      );
+      list.append(row);
+      before = item.day;
+    }
+    if (!list.children.length) list.append(el("p", "No earlier editions."));
+    if (editions.length === 30) {
+      list.append(btn("Older editions", async (button) => {
+        await loadMore();
+        button.remove();
+      }));
+    }
+  }
+  more.ontoggle = async () => {
+    if (more.open && !list.children.length) {
+      try {
+        await loadMore();
+      } catch {
+        list.append(btn("Retry", async (b) => {
+          await loadMore();
+          b.remove();
+        }));
+      }
+    }
+  };
+  view.append(visual, more);
 }
 
 async function withReader(panel, action) {
@@ -224,29 +305,15 @@ async function discussion(box, story, payload = {}, onScores = () => {}) {
   onScores(scores);
   box.hidden = false;
   const field = el("textarea");
-  field.maxLength = 1200;
+  field.maxLength = 400;
   field.placeholder = "Write a comment";
-  field.setAttribute("aria-label", "Comment or private feedback");
+  field.setAttribute("aria-label", "Comment");
   const actions = el("div", null, "tools");
-  for (
-    const [action, label] of [["comment", "Post comment"], [
-      "feedback",
-      "Send privately",
-    ]]
-  ) {
-    actions.append(btn(label, async () => {
-      if (!field.value.trim()) return;
-      await update({ action, body: field.value });
-      box.prepend(
-        el(
-          "p",
-          action === "feedback"
-            ? "Private feedback sent."
-            : "Comment submitted for review.",
-        ),
-      );
-    }));
-  }
+  actions.append(btn("Post comment", async () => {
+    if (!field.value.trim()) return;
+    await update({ action: "comment", body: field.value });
+    box.prepend(el("p", "Comment submitted for review."));
+  }));
   box.replaceChildren(el("h3", "Comments"), field, actions);
   for (const note of notes) {
     const entry = el("div", null, "comment");
@@ -315,8 +382,21 @@ function reader(story) {
   thread.hidden = true;
   const state = el("span");
   state.setAttribute("role", "status");
+  let liked = false;
+  const like = btn("♡ Like", () =>
+    withReader(pending, async () => {
+      const response = await api("engagement-api", {
+        story: story.id,
+        action: "like",
+        value: liked ? 0 : 1,
+      });
+      showScores(response.scores);
+    }));
   let own = 0;
   function showScores(scores) {
+    liked = !!scores.liked;
+    like.textContent = liked ? "♥ Liked" : "♡ Like";
+    like.setAttribute("aria-pressed", String(liked));
     own = Number(scores.mine) || 0;
     state.textContent = scores.average
       ? scores.average + "/5 (" + scores.total + ")"
@@ -349,11 +429,32 @@ function reader(story) {
     index = order.findIndex((item) => item.id === story.id);
   const href = (item) => "#" + story.day + "/" + item.id;
   const previous = order[index - 1], next = order[index + 1];
-  const comments = btn("Comments", () =>
-    withReader(pending, async () => {
-      await discussion(thread, story.id, {}, showScores);
-      thread.scrollIntoView({ block: "start" });
-    }));
+  const comments = btn("Comments", async () => {
+    thread.hidden = false;
+    const notes = await content({ comments: story.id });
+    thread.replaceChildren(el("h3", "Comments"));
+    for (const note of notes) thread.append(el("p", note.body, "comment"));
+    if (!notes.length) thread.append(el("p", "No comments yet."));
+    thread.append(
+      btn(
+        "Write a comment",
+        () =>
+          withReader(
+            pending,
+            () => discussion(thread, story.id, {}, showScores),
+          ),
+      ),
+    );
+    thread.scrollIntoView({ block: "start" });
+  });
+  article.append(
+    link(
+      "Email feedback",
+      "mailto:feedback@twikiastudios.com?subject=" +
+        encodeURIComponent(story.title),
+      "source-link",
+    ),
+  );
   const movement = el("div", null, "story-movement");
   movement.append(
     previous ? link("← Previous", href(previous), "btn") : el("span"),
@@ -361,7 +462,7 @@ function reader(story) {
     next ? link("Next →", href(next), "btn") : el("span"),
   );
   const ratingRow = el("div", null, "rating-row");
-  ratingRow.append(stars, state);
+  ratingRow.append(like, stars, state);
   dock.append(ratingRow, movement, pending);
   view.replaceChildren(article, thread, dock);
 }
