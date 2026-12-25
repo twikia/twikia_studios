@@ -49,7 +49,7 @@ function readerAuth() {
     return null;
   }
 }
-let config, feed, renderId = 0, mailForm;
+let config, feed, renderId = 0;
 async function api(service, body) {
   return post("/functions/v1/" + service, body, readerAuth()?.access);
 }
@@ -491,7 +491,7 @@ function reader(story) {
 async function route() {
   const current = ++renderId;
   const [day, id] = location.hash.slice(1).split("/");
-  mail.hidden = true;
+  mail.hidden = Boolean(id);
   view.setAttribute("aria-busy", "true");
   $(".edition-line").hidden = Boolean(id);
   window.scrollTo(0, 0);
@@ -580,12 +580,7 @@ async function route() {
     if (id && feed.stories.some((s) => s.id === id)) {
       const x = await content({ story: id });
       if (current === renderId) reader(x);
-    } else {
-      home();
-      mailForm ??= mountNewsletterForm($("#feed-newsletter"), { heading: "Email updates" })
-        .catch(() => { mailForm = undefined; });
-      mail.hidden = false;
-    }
+    } else home();
   } catch {
     if (current === renderId) failure();
   } finally {
@@ -598,4 +593,5 @@ window.addEventListener("DOMContentLoaded", () => {
   nav?.setAttribute("aria-current", "page");
 });
 window.addEventListener("hashchange", route);
+mountNewsletterForm($("#feed-newsletter"), { heading: "Email updates" }).catch(() => {});
 route();
