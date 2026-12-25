@@ -13,8 +13,7 @@
             </div>
             <ul id="site-menu" class="nav-menu">
                 <li><a href="/tech-feed/" class="nav-link">Tech Feed</a></li>
-                <li><a href="/#contact" class="nav-link">Community</a></li>
-                <li><a href="/videos/" class="nav-link">Videos</a></li>
+                <li><a href="/videos/" class="nav-link">Videography</a></li>
                 <li><a href="/products/" class="nav-link">Plugins</a></li>
             </ul>
             <button type="button" class="hamburger" aria-label="Toggle navigation" aria-controls="site-menu" aria-expanded="false">
@@ -54,7 +53,7 @@
                         <h4>Dev &amp; Work</h4>
                         <ul>
                             <li><a href="/products/">Plugins</a></li>
-                            <li><a href="/videos/">Videos</a></li>
+                            <li><a href="/videos/">Videography</a></li>
                             <li><a href="https://github.com/twikia" target="_blank" rel="noopener noreferrer">GitHub</a></li>
                             <li><a href="https://drive.google.com/file/d/1r5RqI-H6Y-gTCT_XFo1NpUTQvu6Kasj0/view" target="_blank" rel="noopener noreferrer">Resume</a></li>
                         </ul>
@@ -73,7 +72,14 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; ${year} Twikia Studios. All rights reserved. &middot; <a href="/privacy_policy.html">Privacy Policy</a> &middot; <a href="/disclaimer.html">Disclaimer</a> &middot; <a href="/curious-commuter/privacy.html">Curious Commuter Privacy</a></p>
+                <p class="footer-legal">&copy; ${year} Twikia Studios. All rights reserved. &middot; <a href="/privacy_policy.html">Privacy Policy</a> &middot; <a href="/disclaimer.html">Disclaimer</a> &middot; <a href="/curious-commuter/privacy.html">Curious Commuter Privacy</a></p>
+                <div class="footer-social-icons" aria-label="Social links">
+                    <a class="footer-icon-tile" href="https://discord.gg/vQdEHdub3A" target="_blank" rel="noopener noreferrer" aria-label="Discord"><img src="/src/icons/social_icons/discord.webp" alt=""></a>
+                    <a class="footer-icon-tile" href="https://www.instagram.com/twikia_studios/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/src/icons/social_icons/ig_logo180x180.webp" alt=""></a>
+                    <a class="footer-icon-tile" href="https://www.tiktok.com/@twikia_studios" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="/src/icons/social_icons/tiktok_logo_icon_189233.webp" alt=""></a>
+                    <a class="footer-icon-tile" href="https://www.youtube.com/@twikia_studios" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/src/icons/social_icons/youtube_logo_icon_168737.webp" alt=""></a>
+                    <a class="footer-icon-tile" href="mailto:twikiastudios@gmail.com" aria-label="Email"><img src="/src/icons/social_icons/EmailBlue.webp" alt=""></a>
+                </div>
             </div>
         </div>
     </footer>`;
@@ -91,10 +97,13 @@
     if (!href || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("#")) continue;
     try {
       const target = new URL(href, location.origin + "/");
-      if (target.origin === location.origin && !target.hash && normalize(target.pathname) === currentPath) {
-        if (anchor.classList.contains("nav-link") && currentPath !== "/") {
-          anchor.setAttribute("aria-current", "page");
-          anchor.classList.add("active");
+      const targetPath = normalize(target.pathname);
+      if (target.origin === location.origin && !target.hash && targetPath !== "/") {
+        if (currentPath === targetPath || currentPath.startsWith(targetPath)) {
+          if (anchor.classList.contains("nav-link")) {
+            anchor.setAttribute("aria-current", "page");
+            anchor.classList.add("active");
+          }
         }
       }
     } catch (_) {}

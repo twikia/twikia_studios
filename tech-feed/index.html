@@ -11,7 +11,7 @@
     <link rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="/src/css/base.css?v=20261224">
-    <link rel="stylesheet" href="/src/css/header.css"><link rel="stylesheet" href="/src/css/footer.css?v=20261224"><link rel="stylesheet" href="feed.css?v=14"><script defer src="/src/js/site-shell.js?v=20261224"></script>
+    <link rel="stylesheet" href="/src/css/header.css?v=20261225c"><link rel="stylesheet" href="/src/css/footer.css?v=20261225b"><link rel="stylesheet" href="feed.css?v=20261225c"><script defer src="/src/js/site-shell.js?v=20261225c"></script>
     <script type="importmap">
     {
       "imports": {
@@ -30,7 +30,27 @@
       <header>
         <div class="edition-line"><time id="edition-date"></time><a id="edition-current" href="/tech-feed/" hidden>Today’s edition</a></div>
       </header>
-      <div id="view" ><p>Loading headlines…</p></div>
+      <div id="view" aria-busy="true" aria-label="Loading headlines">
+        <div class="tf-skel-topics" aria-hidden="true">
+          <span class="tf-skel-pill"></span><span class="tf-skel-pill"></span><span class="tf-skel-pill"></span><span class="tf-skel-pill"></span><span class="tf-skel-pill"></span>
+        </div>
+        <div class="news-section tf-skel-section" aria-hidden="true">
+          <div class="tf-skel-heading"></div>
+          <div class="news-grid">
+            <div class="tf-skel-card"><div class="tf-skel-media"></div><div class="tf-skel-body"><div class="tf-skel-tag"></div><div class="tf-skel-line"></div><div class="tf-skel-line short"></div></div></div>
+            <div class="tf-skel-card"><div class="tf-skel-media"></div><div class="tf-skel-body"><div class="tf-skel-tag"></div><div class="tf-skel-line"></div><div class="tf-skel-line short"></div></div></div>
+            <div class="tf-skel-card"><div class="tf-skel-media"></div><div class="tf-skel-body"><div class="tf-skel-tag"></div><div class="tf-skel-line"></div><div class="tf-skel-line short"></div></div></div>
+          </div>
+        </div>
+        <div class="news-section tf-skel-section" aria-hidden="true">
+          <div class="tf-skel-heading"></div>
+          <div class="news-grid">
+            <div class="tf-skel-card"><div class="tf-skel-media"></div><div class="tf-skel-body"><div class="tf-skel-tag"></div><div class="tf-skel-line"></div><div class="tf-skel-line short"></div></div></div>
+            <div class="tf-skel-card"><div class="tf-skel-media"></div><div class="tf-skel-body"><div class="tf-skel-tag"></div><div class="tf-skel-line"></div><div class="tf-skel-line short"></div></div></div>
+            <div class="tf-skel-card"><div class="tf-skel-media"></div><div class="tf-skel-body"><div class="tf-skel-tag"></div><div class="tf-skel-line"></div><div class="tf-skel-line short"></div></div></div>
+          </div>
+        </div>
+      </div>
       <div id="mail"></div>
 
     </main>

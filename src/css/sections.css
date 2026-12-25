@@ -316,13 +316,17 @@
     margin-bottom: 10px;
 }
 
+.play-features-header {
+    text-align: center;
+}
+
 .play-features-header h2,
 .projects .play-features-header h2 {
     font-family: var(--font-display);
     font-size: clamp(var(--text-2xl), 3vw, var(--text-4xl));
     font-weight: 700;
     margin-bottom: 15px;
-    text-align: left;
+    text-align: center;
     background: linear-gradient(135deg, #fff 0%, #c7d2ff 60%, var(--primary-color) 100%);
     background-clip: text;
     -webkit-background-clip: text;
@@ -519,15 +523,40 @@
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* Specific styling for Mobile Apps project */
+.projects-github-cta {
+    margin: 8px 0 10px;
+}
+
+.github-link-lg {
+    padding: 20px 44px;
+    font-size: 1.25rem;
+    border-radius: 22px;
+}
+
+.dfp-showcase-link .game-showcase-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dfp-showcase-link:hover .game-showcase-card {
+    transform: translateY(-5px);
+    box-shadow:
+        0 12px 40px rgba(102, 80, 234, 0.4),
+        0 8px 25px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Specific styling for Mobile Apps project — same full width as others, bigger vertical video */
 #project-mobile-apps {
-    max-width: 900px;
-    margin: 0 auto;
+    width: 100%;
+    padding: 36px;
 }
 
 #project-mobile-apps .project-video-vertical {
-    min-height: 350px;
-    max-height: 450px;
+    height: 540px;
+    min-height: 480px;
+    max-height: 600px;
+    width: auto;
+    max-width: 100%;
 }
 
 .project-card:hover {

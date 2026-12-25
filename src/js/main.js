@@ -42,7 +42,7 @@ function initCopyEmailButtons() {
         btn.addEventListener('click', (e) => {
             e.preventDefault();
             const email = btn.getAttribute('data-copy-email') || 'twikiastudios@gmail.com';
-            const feedback = btn.closest('.social-link')?.querySelector('.email-feedback') || btn.querySelector('.email-feedback');
+            const feedback = btn.closest('.social-link, .videos-contact-panel, .social-email-direct')?.querySelector('.email-feedback') || btn.querySelector('.email-feedback');
             const label = btn.querySelector('.copy-email-label');
             const done = () => {
                 if (label) label.textContent = 'Copied!';

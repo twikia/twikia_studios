@@ -108,6 +108,7 @@ export async function mountNewsletterForm(container, options = {}) {
     sitekey: config.siteKey,
     theme: "dark",
     size: "flexible",
+    appearance: "interaction-only",
     action: "subscribe",
     callback(token) {
       captcha = token;

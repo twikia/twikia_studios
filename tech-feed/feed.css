@@ -133,7 +133,7 @@ body:has(.story-dock) .footer { padding-bottom: 125px; }
 #mail p { text-align:center; color:var(--muted); }
 #mail p:empty, #mail form > div:empty { display:none; }
 
-.navbar .nav-link[href$="tech-feed/"] { background:#243450;color:#fff;border-radius:24px;box-shadow:none; }
+/* Active nav pill styling is now unified in src/css/header.css */
 .edition-line { align-items:center; flex-wrap:wrap; }
 .edition-line time { font:700 clamp(1.55rem,4vw,2.4rem) var(--font-display); color:var(--ink); }
 .topic-visual { margin:16px auto 22px; padding:0; border:0; }
@@ -213,3 +213,24 @@ body:has(.story-dock) .footer { padding-bottom: 125px; }
 .story-source .image-credit { flex-basis:100%; background:none; color:var(--muted); padding:0; }
 .story-dock > a,.story-dock > button { font-size:1rem; justify-content:center; }
 .story-position { min-width:5ch; text-align:center; font-variant-numeric:tabular-nums; }
+
+/* Soft skeleton loading cards while headlines fetch */
+@keyframes tfShimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+.tf-skel-topics { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:20px auto 26px; max-width:760px; }
+.tf-skel-pill, .tf-skel-heading, .tf-skel-media, .tf-skel-tag, .tf-skel-line {
+  background: linear-gradient(90deg, rgba(30,41,62,0.75) 25%, rgba(56,74,108,0.6) 50%, rgba(30,41,62,0.75) 75%);
+  background-size: 220% 100%;
+  animation: tfShimmer 1.45s ease-in-out infinite;
+  border-radius: 8px;
+}
+.tf-skel-pill { width:108px; height:32px; border-radius:999px; }
+.tf-skel-heading { width:190px; height:24px; margin:0 auto 20px; }
+.tf-skel-card { border:1px solid var(--border); border-radius:14px; overflow:hidden; background:linear-gradient(155deg,#182337,#0b1322); }
+.tf-skel-media { width:100%; aspect-ratio:16 / 9; border-radius:0; }
+.tf-skel-body { padding:14px 16px 20px; display:grid; gap:10px; }
+.tf-skel-tag { width:68px; height:18px; border-radius:6px; }
+.tf-skel-line { width:100%; height:16px; }
+.tf-skel-line.short { width:66%; }
