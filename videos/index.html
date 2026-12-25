@@ -30,7 +30,7 @@
     <!-- Modular CSS -->
     <link rel="stylesheet" href="../src/css/base.css?v=20261224">
     <link rel="stylesheet" href="../src/css/header.css?v=20261225c">
-    <link rel="stylesheet" href="../src/css/videos.css?v=20261225e">
+    <link rel="stylesheet" href="../src/css/videos.css?v=20261225f">
     <link rel="stylesheet" href="../src/css/footer.css?v=20261225b">
 </head>
 
@@ -65,12 +65,12 @@
         </button>
         <div class="hero-audio-control" id="hero-audio-control">
             <button type="button" class="hero-audio-toggle" id="hero-audio-toggle" aria-label="Unmute video" aria-pressed="false">
-                <svg id="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
                     <line x1="23" y1="9" x2="17" y2="15"></line>
                     <line x1="17" y1="9" x2="23" y2="15"></line>
                 </svg>
-                <svg id="icon-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                <svg class="icon-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
                     <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
                     <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
@@ -203,18 +203,16 @@
     <script src="../src/js/video-observer.js?v=20261225d"></script>
     <script>
       (function () {
+        var control = document.getElementById('hero-audio-control');
         var btn = document.getElementById('hero-audio-toggle');
         var slider = document.getElementById('hero-volume-slider');
-        var iconMuted = document.getElementById('icon-muted');
-        var iconUnmuted = document.getElementById('icon-unmuted');
-        if (!btn || !slider) return;
+        if (!control || !btn || !slider) return;
         var lastVol = 65;
         var isMuted = true;
 
         function setUI(muted, vol) {
           isMuted = muted;
-          if (iconMuted) iconMuted.hidden = !muted;
-          if (iconUnmuted) iconUnmuted.hidden = muted;
+          control.classList.toggle('is-unmuted', !muted);
           btn.setAttribute('aria-pressed', String(!muted));
           btn.setAttribute('aria-label', muted ? 'Unmute video' : 'Mute video');
           if (typeof vol === 'number') slider.value = String(vol);
@@ -226,14 +224,16 @@
 
         btn.addEventListener('click', function () {
           var player = getPlayer();
-          if (!player) return;
-          if (isMuted) {
+          var currentlyMuted = (player && typeof player.isMuted === 'function') ? player.isMuted() : isMuted;
+          if (currentlyMuted) {
             var vol = lastVol > 0 ? lastVol : 65;
-            if (typeof player.unMute === 'function') player.unMute();
-            if (typeof player.setVolume === 'function') player.setVolume(vol);
+            if (player) {
+              if (typeof player.unMute === 'function') player.unMute();
+              if (typeof player.setVolume === 'function') player.setVolume(vol);
+            }
             setUI(false, vol);
           } else {
-            if (typeof player.mute === 'function') player.mute();
+            if (player && typeof player.mute === 'function') player.mute();
             setUI(true, 0);
           }
         });
@@ -253,6 +253,18 @@
             setUI(false, vol);
           }
         });
+
+        // Keep icon synced with real YouTube player state
+        setInterval(function () {
+          var player = getPlayer();
+          if (!player || typeof player.isMuted !== 'function') return;
+          var muted = player.isMuted();
+          var vol = typeof player.getVolume === 'function' ? player.getVolume() : (muted ? 0 : lastVol);
+          var actuallyMuted = muted || vol === 0;
+          if (actuallyMuted !== isMuted) {
+            setUI(actuallyMuted, actuallyMuted ? 0 : vol);
+          }
+        }, 500);
       })();
     </script>
     <script type="module" src="../src/js/three-scene.js?v=20261224"></script>

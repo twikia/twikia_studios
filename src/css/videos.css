@@ -144,11 +144,22 @@
 .hero-audio-toggle svg {
     width: 20px;
     height: 20px;
+}
+
+.hero-audio-toggle .icon-muted {
     display: block;
 }
 
-.hero-audio-toggle svg[hidden] {
+.hero-audio-toggle .icon-unmuted {
     display: none;
+}
+
+.hero-audio-control.is-unmuted .icon-muted {
+    display: none;
+}
+
+.hero-audio-control.is-unmuted .icon-unmuted {
+    display: block;
 }
 
 .hero-volume-slider {
