@@ -470,6 +470,7 @@ function reader(story) {
 async function route() {
   const current = ++renderId;
   const [day, id] = location.hash.slice(1).split("/");
+  mail.hidden = !!id;
   window.scrollTo(0, 0);
   if (["confirm", "unsubscribe"].includes(day) && /^[a-f0-9]{64}$/.test(id)) {
     view.replaceChildren(
@@ -521,29 +522,54 @@ async function route() {
 }
 async function setupMail() {
   config ??= await subscribe({ action: "config" });
-  if (config.mail) {
-    await loadTurnstile();
-    const email = el("input"), box = el("div");
-    email.type = "email";
-    email.placeholder = "Email address";
-    email.required = true;
-    let captcha;
-    mail.className = "panel";
-    mail.append(
-      el("h3", "Daily email"),
-      el("p", "Receive each new edition after confirming your address."),
-      email,
-      box,
-      btn("Subscribe", async () => {
-        if (!email.reportValidity() || !captcha) return;
-        await subscribe({ email: email.value, captcha });
-        mail.replaceChildren(
-          el("p", "Check your inbox for a confirmation link."),
-        );
-      }),
-    );
-    widget(box, "subscribe", (token) => captcha = token);
+  const form = el("form"), choices = el("fieldset"), box = el("div");
+  const email = el("input"), status = el("p");
+  Object.assign(email,{type:"email",placeholder:"Email address",autocomplete:"email",required:true,maxLength:254});
+  email.setAttribute("aria-label", "Email address");
+  status.setAttribute("role", "status");
+  choices.append(el("legend", "Email updates"));
+  function choice(label) {
+    const line = el("label"), input = el("input");
+    input.type = "checkbox";
+    line.append(input, label);
+    choices.append(line);
+    return input;
   }
+  const news = choice("Daily news"), plugins = choice("Plugin launches");
+  const submit = el("button", "Subscribe");
+  submit.disabled = true;
+  form.append(choices, email, box, submit, status);
+  mail.replaceChildren(form);
+  if (!config.mail) {
+    email.disabled = choices.disabled = true;
+    status.textContent = "Email signup is coming soon.";
+    return;
+  }
+  form.onsubmit = event => event.preventDefault();
+  await loadTurnstile();
+  let captcha;
+  const widgetId = window.turnstile.render(box, {
+    sitekey: config.siteKey, theme: "dark", size: "flexible", action: "subscribe",
+    callback(token) { captcha = token; submit.disabled = false; },
+    "expired-callback"() { captcha = null; submit.disabled = true; },
+  });
+  form.onsubmit = async (event) => {
+    event.preventDefault();
+    if (!news.checked && !plugins.checked) {
+      status.textContent = "Choose at least one update.";
+      return;
+    }
+    if (!captcha || submit.disabled) return;
+    submit.disabled = true;
+    try {
+      await subscribe({ email: email.value, captcha, news: Number(news.checked), plugins: Number(plugins.checked) });
+      mail.replaceChildren(el("p", "Check your inbox to confirm your choices within 24 hours."));
+    } catch {
+      status.textContent = "Could not request confirmation. Please retry.";
+      captcha = null;
+      window.turnstile.reset(widgetId);
+    }
+  };
 }
 window.addEventListener("hashchange", route);
 route();
