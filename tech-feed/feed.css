@@ -111,7 +111,6 @@ body:has(.story-dock) .footer { padding-bottom: 125px; }
 .news-card .original { font-size:.84rem;color:var(--sky);padding:0 8px 16px; }
 .topic-chart { display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px auto; }
 .topic-chart button { font-size:.87rem; }
-.topic-chart progress { display:block;width:100%;height:8px;accent-color:var(--sky);margin-top:6px; }
 .topic-chart button[aria-pressed=true] { border-color:var(--sky);background:#194769; }
 .more-stories { background:#111b2d;border-radius:14px;padding:20px; }
 .more-stories summary { font-weight:700;font-size:1.25rem; }
@@ -194,3 +193,23 @@ body:has(.story-dock) .footer { padding-bottom: 125px; }
 .newsroom .opt-in button{width:min(100%,510px);padding:26px 16px;font-size:clamp(1.35rem,4vw,2rem);font-weight:700;background:#95e4ff;color:#081526;border:none;border-radius:18px;box-shadow:0 10px 50px #52cfff26}
 .newsroom .opt-in button:hover{background:white}
 .opt-in p:not(:empty),.opt-in a{margin-top:20px}
+
+.topic-dot, .newsroom .story-tag { --topic-color: #a8ddff; }
+[data-color="red"] { --topic-color: #ff8d99 !important; }
+[data-color="blue"] { --topic-color: #8ec8ff !important; }
+[data-color="green"] { --topic-color: #79e2af !important; }
+[data-color="purple"] { --topic-color: #c8aeff !important; }
+[data-color="gold"] { --topic-color: #f4d47e !important; }
+[data-color="teal"] { --topic-color: #75dfdb !important; }
+[data-color="pink"] { --topic-color: #f5a9e1 !important; }
+[data-color="lime"] { --topic-color: #c8e887 !important; }
+[data-color="orange"] { --topic-color: #ffbb85 !important; }
+.topic-dot { display:inline-block; width:8px; height:8px; margin-right:7px; border-radius:50%; background:var(--topic-color); }
+.newsroom .story-tag { color:var(--topic-color); background:color-mix(in srgb,var(--topic-color) 13%,#0d1522); }
+.topic-visual + .news-section { margin-top:26px !important; padding-top:22px; }
+.story-source { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin-top:22px; }
+.story-source .source-link { margin-right:0; }
+.story-source time { color:var(--muted); }
+.story-source .image-credit { flex-basis:100%; background:none; color:var(--muted); padding:0; }
+.story-dock > a,.story-dock > button { font-size:1rem; justify-content:center; }
+.story-position { min-width:5ch; text-align:center; font-variant-numeric:tabular-nums; }

@@ -170,10 +170,10 @@ function home() {
         section.hidden = !section.querySelector(".news-card:not([hidden])");
       }
     });
-    const bar = el("progress");
-    bar.max = Math.max(...counts.values());
-    bar.value = count;
-    button.append(bar);
+    const dot = el("span", null, "topic-dot");
+    dot.setAttribute("aria-hidden", "true");
+    dot.dataset.color = topicColor(topic);
+    button.prepend(dot);
     button.dataset.topic = topic;
     button.setAttribute("aria-pressed", "false");
     chart.append(button);
@@ -193,7 +193,7 @@ function home() {
       image.loading = "eager";
       const copy = el("div", null, "news-card-copy");
       for (const tag of new Set(story.tags || [story.topic])) {
-        copy.append(el("small", tag));
+        copy.append(storyTag(tag));
       }
       copy.append(el("h3", story.title), el("p", story.teaser));
       open.append(image, copy);
@@ -355,19 +355,35 @@ async function discussion(box, story, payload = {}, onScores = () => {}) {
   if (payload.before) box.append(btn("Newest comments", () => update({})));
 }
 
+function topicColor(topic) {
+  const key = topic.toLowerCase().trim();
+  if (/\b(ai|frontier|llm|models?)\b/.test(key)) return "red";
+  if (/cyber|security|zero.day/.test(key)) return "blue";
+  if (key === "world") return "green";
+  if (key === "policy") return "purple";
+  if (key === "economy") return "gold";
+  const colors = ["teal", "pink", "lime", "orange", "blue", "purple"];
+  const index = [...key].reduce((hash, char) => (hash * 31 + char.charCodeAt(0)) >>> 0, 0);
+  return colors[index % colors.length];
+}
+
+function storyTag(tag) {
+  const label = el("small", tag, "story-tag");
+  label.dataset.color = topicColor(tag);
+  return label;
+}
+
 function reader(story) {
   const article = el("article", null, "story-reader");
   const back = link("\u2190 Back to stories", "#" + story.day, "btn");
   const photo = picture(story);
   photo.alt = story.caption.replace(/^File:/, "");
   photo.loading = "eager";
-  const figure = el("figure"), credit = el("figcaption");
-  if ("sourceImage" in story) credit.append(link(story.artist, story.url));
-  else {credit.append(
-      link(story.artist, story.credit),
-      " · " + story.license + " · Resized",
-    );}
-  if (story.license.startsWith("CC BY")) {
+  const figure = el("figure"), credit = el("small", null, "image-credit");
+  if (story.license?.startsWith("CC") && story.credit) {
+    credit.append(link(story.artist, story.credit), " · " + story.license + " · Resized");
+  }
+  if (story.license?.startsWith("CC BY")) {
     const kind = story.license.includes("SA") ? "by-sa" : "by";
     credit.append(
       " · ",
@@ -378,8 +394,8 @@ function reader(story) {
       ),
     );
   }
-  figure.append(photo, credit);
-  article.append(el("small", story.topic), el("h2", story.title));
+  figure.append(photo);
+  article.append(storyTag(story.topic), el("h2", story.title));
   if (story.image) article.append(figure);
   if (story.takeaway) article.append(el("p", story.teaser, "standfirst"));
   for (const paragraph of story.paragraphs) article.append(el("p", paragraph));
@@ -395,7 +411,13 @@ function reader(story) {
     details.append(el("summary", step.label), el("p", step.detail));
     article.append(details);
   }
-  article.append(link("Source article \u2197", story.url, "btn source-link"));
+  const source = el("div", null, "story-source");
+  const published = /^\d{4}-\d{2}-\d{2}$/.test(story.date || "") ? story.date : story.day;
+  const date = el("time", dateLabel(published));
+  date.dateTime = published;
+  source.append(link("Source article \u2197", story.url, "btn source-link"), date);
+  if (credit.hasChildNodes()) source.append(credit);
+  article.append(source);
 
   const dock = el("div", null, "story-dock"), stars = el("div", null, "stars");
   const pending = null, thread = el("div", null, "discussion");
@@ -483,7 +505,7 @@ function reader(story) {
   }
   dock.append(
     move(previous, "Previous story", "\u2190"),
-    link("All stories","#"+story.day,"btn"),
+    el("span", (index + 1) + " / " + order.length, "story-position"),
     move(next, "Next story", "\u2192"),
   );
   view.replaceChildren(back, article, thread, dock);
@@ -493,6 +515,7 @@ async function route() {
   const current = ++renderId;
   const [day, id] = location.hash.slice(1).split("/");
   mail.hidden = !!id;
+  $(".edition-line").hidden = Boolean(id);
   window.scrollTo(0, 0);
   if(day==="opt-in" && /^[a-f0-9]{64}$/.test(id)){
     const panel=el("div",null,"opt-in");
