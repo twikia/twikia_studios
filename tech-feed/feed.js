@@ -522,6 +522,23 @@ async function route() {
   const [day, id] = location.hash.slice(1).split("/");
   mail.hidden = !!id;
   window.scrollTo(0, 0);
+  if(day==="opt-in" && /^[a-f0-9]{64}$/.test(id)){
+    const panel=el("div",null,"opt-in");
+    const status=el("p");
+    const confirm=btn("Confirm subscription",async()=>{
+      try{
+        await subscribe({action:"optIn",token:id});
+        history.replaceState(null,"",location.pathname);
+        panel.replaceChildren(el("h2","Subscription confirmed"),link("Read the feed","/tech-feed/","btn"));
+      }catch(e){
+        status.textContent=e.message==="410"?"This link has expired or was already used.":"Please try again.";
+      }
+    });
+    status.setAttribute("role","status");
+    panel.append(confirm,status);
+    view.replaceChildren(panel);
+    return;
+  }
   if (["confirm", "unsubscribe"].includes(day) && /^[a-f0-9]{64}$/.test(id)) {
     const box=el("div",null,"preferences"),cancel=link("Cancel","/tech-feed/","btn");
     view.replaceChildren(box);
