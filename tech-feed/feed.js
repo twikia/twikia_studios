@@ -178,7 +178,35 @@ function home() {
     button.setAttribute("aria-pressed", "false");
     chart.append(button);
   }
-  visual.append(chart);
+  const svg=(tag,attrs)=>{
+    const n=document.createElementNS("http://www.w3.org/2000/svg",tag);
+    for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);
+    return n;
+  };
+  const ring=svg("svg",{viewBox:"0 0 120 120","aria-label":"Stories by topic"});
+  const total=svg("text",{x:60,y:66,"text-anchor":"middle",fill:"currentColor","font-size":20});
+  total.textContent=stories.length;
+  let offset=0;
+  [...chart.children].forEach((control,i)=>{
+    const topic=control.dataset.topic,count=counts.get(topic),share=count/stories.length*100;
+    const color="hsl("+((i*137+198)%360)+" 78% 70%)";
+    const arc=svg("circle",{cx:60,cy:60,r:48,fill:"none",stroke:color,"stroke-width":14,pathLength:100,"stroke-dasharray":(share-.5)+" "+(100-share+.5),"stroke-dashoffset":-offset,transform:"rotate(-90 60 60)"});
+    const title=svg("title",{});title.textContent=topic+" · "+count;arc.append(title);
+    offset+=share;
+    arc.onclick=()=>control.click();
+    arc.onmouseenter=()=>{total.textContent=count};
+    arc.onmouseleave=()=>{total.textContent=counts.get(selected)||stories.length};
+    control.addEventListener("click",()=>{
+      total.textContent=counts.get(selected)||stories.length;
+      [...ring.querySelectorAll("circle")].forEach((slice,j)=>slice.setAttribute("opacity",!selected||chart.children[j].dataset.topic===selected?1:.25));
+    });
+    const dot=svg("svg",{width:12,height:12});dot.append(svg("circle",{cx:6,cy:6,r:5,fill:color}));
+    control.querySelector("progress")?.remove();
+    control.prepend(dot);
+    ring.append(arc);
+  });
+  ring.append(total);
+  visual.append(ring,chart);
   view.append(visual);
   for (const [name, items, style] of groups) {
     if (!items.length) continue;
@@ -320,7 +348,11 @@ async function discussion(box, story, payload = {}, onScores = () => {}) {
   const actions = el("div", null, "tools");
   actions.append(btn("Post comment", async () => {
     if (!field.value.trim()) return;
-    await update({ action: "comment", body: field.value });
+    const body=field.value;
+    const draft=el("p",body,"comment");
+    field.value="";
+    box.prepend(draft);
+    try{await update({action:"comment",body});}catch(e){draft.remove();field.value=body;throw e;}
     box.prepend(el("p", "Comment submitted for review."));
   }));
   box.replaceChildren(el("h3", "Comments"), field, actions);

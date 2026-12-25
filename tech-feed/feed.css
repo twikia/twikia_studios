@@ -166,3 +166,12 @@ body:has(.story-dock) .footer { padding-bottom: 125px; }
 .newsroom .btn.source-link:hover {background:white}
 .newsroom .score {color:#ffd584;background:#302817}
 .newsroom .rating-box button {font-size:1.65rem}
+
+.topic-visual { display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap }
+.topic-visual > svg {width:148px;flex:none}
+.topic-visual > svg circle {cursor:pointer;transition:opacity .15s}
+.topic-visual > svg circle:hover {stroke-width:18}
+.topic-chart {flex:1 1 420px;max-width:880px}
+.topic-chart button svg {margin-right:6px}
+.story-reader,.discussion {background:transparent;border:none;border-radius:0;box-shadow:none;padding:12px 0}
+.newsroom .news-section {margin-top:34px!important}
