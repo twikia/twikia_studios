@@ -55,24 +55,8 @@ async function post(path, body, token) {
   if (!r.ok) throw Error(String(r.status));
   return r.json();
 }
-async function login(body, refresh = false) {
-  const s = await post(
-    "/auth/v1/" + (refresh ? "token?grant_type=refresh_token" : "signup"),
-    body,
-  );
-  if (!s.access_token) throw Error();
-  auth = {
-    access: s.access_token,
-    refresh: s.refresh_token,
-    until: Date.now() + s.expires_in * 1000,
-  };
-  store("auth", auth);
-}
 async function api(service, body) {
-  if (auth.until < Date.now() + 60000) {
-    await login({ refresh_token: auth.refresh }, true);
-  }
-  return post("/functions/v1/" + service, body, auth.access);
+  return post("/functions/v1/" + service, body, auth?.access);
 }
 const subscribe = (b) => post("/functions/v1/newsletter-subscribe", b);
 const content = (b) => post("/functions/v1/content-api", b);
@@ -118,7 +102,8 @@ function dateLabel(day) {
 }
 function picture(x) {
   const img = el("img");
-  img.src = x.image;
+  if (x.image) img.src = x.image;
+  else img.hidden = true;
   img.alt = "";
   img.loading = "lazy";
   img.onerror = () => {
@@ -195,6 +180,7 @@ function home() {
     chart.append(button);
   }
   visual.append(chart);
+  view.append(visual);
   for (const [name, items, style] of groups) {
     if (!items.length) continue;
     const section = el("section", null, "news-section " + style);
@@ -261,42 +247,62 @@ function home() {
       }
     }
   };
-  view.append(visual, more);
+  view.append(more);
 }
 
 async function withReader(panel, action) {
-  if (auth) {
+  if (auth?.access?.length === 64 && auth.until > Date.now()) {
     try {
       await action();
       return;
-    } catch (error) {
-      if (!["400", "401", "403"].includes(error.message)) throw error;
-      auth = null;
-      store("auth", null);
+    } catch (e) {
+      if (e.message !== "401") throw e;
     }
   }
-  config ??= await subscribe({ action: "config" });
-  panel.hidden = false;
-  if (!config.siteKey) {
-    panel.replaceChildren(
-      el("p", "Ratings and comments open when reader verification is enabled."),
-    );
-    return;
+  const dialog = el("dialog", null, "reader-panel");
+  const box = el("div"), message = el("p", "Verify to continue");
+  dialog.append(message, box, btn("Cancel", () => dialog.close()));
+  view.append(dialog);
+  dialog.showModal();
+  let instance;
+  dialog.onclose = () => {
+    if (instance !== undefined) window.turnstile.remove(instance);
+    dialog.remove();
+  };
+  try {
+    config ??= await subscribe({ action: "config" });
+    await loadTurnstile();
+    if (!dialog.open) return;
+    instance = window.turnstile.render(box, {
+      sitekey: config.siteKey,
+      action: "reader",
+      theme: "dark",
+      size: "flexible",
+      "error-callback": () => {
+        message.textContent = "Verification unavailable. Please retry.";
+      },
+      callback: async (captcha) => {
+        if (!dialog.open) return;
+        try {
+          const result = await post("/functions/v1/engagement-api", {
+            action: "session",
+            captcha,
+          });
+          if (!dialog.open) return;
+          auth = { access: result.access, until: Date.now() + 86300000 };
+          store("auth", auth);
+          await action();
+          dialog.close();
+        } catch (e) {
+          message.textContent = e.message === "429"
+            ? "Please wait a minute before trying again."
+            : "Could not save. Please retry.";
+        }
+      },
+    });
+  } catch {
+    message.textContent = "Verification could not load.";
   }
-  await loadTurnstile();
-  panel.replaceChildren(el("p", "Verify to continue."));
-  widget(panel, "reader", async (token) => {
-    try {
-      await login({ gotrue_meta_security: { captcha_token: token } });
-      panel.replaceChildren();
-      panel.hidden = true;
-      await action();
-    } catch {
-      panel.replaceChildren(
-        el("p", "Could not verify your session. Try again."),
-      );
-    }
-  });
 }
 
 async function discussion(box, story, payload = {}, onScores = () => {}) {
@@ -344,14 +350,16 @@ async function discussion(box, story, payload = {}, onScores = () => {}) {
 
 function reader(story) {
   const article = el("article", null, "story-reader");
+  const back = link("\u2190 Back to stories", "#" + story.day, "btn");
   const photo = picture(story);
   photo.alt = story.caption.replace(/^File:/, "");
   photo.loading = "eager";
   const figure = el("figure"), credit = el("figcaption");
-  credit.append(
-    link(story.artist, story.credit),
-    " · " + story.license + " · Resized",
-  );
+  if ("sourceImage" in story) credit.append(link(story.artist, story.url));
+  else {credit.append(
+      link(story.artist, story.credit),
+      " · " + story.license + " · Resized",
+    );}
   if (story.license.startsWith("CC BY")) {
     const kind = story.license.includes("SA") ? "by-sa" : "by";
     credit.append(
@@ -364,8 +372,18 @@ function reader(story) {
     );
   }
   figure.append(photo, credit);
-  article.append(el("small", story.topic), el("h2", story.title), figure);
+  article.append(el("small", story.topic), el("h2", story.title));
+  if (story.image) article.append(figure);
+  if (story.takeaway) article.append(el("p", story.teaser, "standfirst"));
   for (const paragraph of story.paragraphs) article.append(el("p", paragraph));
+  if (story.quote) {
+    const quote = el("blockquote", "\u201c" + story.quote + "\u201d");
+    quote.append(link(story.artist, story.url));
+    article.append(quote);
+  }
+  if (story.takeaway) {
+    article.append(el("h3", "Why it matters"), el("p", story.takeaway));
+  }
   if (story.benchmark?.length) article.append(chart(story));
   for (const step of story.steps || []) {
     const details = el("details");
@@ -375,32 +393,10 @@ function reader(story) {
   article.append(link("Source", story.url, "source-link"));
 
   const dock = el("div", null, "story-dock"), stars = el("div", null, "stars");
-  const pending = el("div", null, "reader-panel"),
-    thread = el("div", null, "discussion");
-  pending.hidden = true;
-  pending.setAttribute("role", "status");
-  thread.hidden = true;
-  const state = el("span");
-  state.setAttribute("role", "status");
-  let liked = false;
-  const like = btn("♡ Like", () =>
-    withReader(pending, async () => {
-      const response = await api("engagement-api", {
-        story: story.id,
-        action: "like",
-        value: liked ? 0 : 1,
-      });
-      showScores(response.scores);
-    }));
+  const pending = null, thread = el("div", null, "discussion");
   let own = 0;
   function showScores(scores) {
-    liked = !!scores.liked;
-    like.textContent = liked ? "♥ Liked" : "♡ Like";
-    like.setAttribute("aria-pressed", String(liked));
     own = Number(scores.mine) || 0;
-    state.textContent = scores.average
-      ? scores.average + "/5 (" + scores.total + ")"
-      : "";
     [...stars.children].forEach((button, index) => {
       button.textContent = index < own ? "★" : "☆";
       button.setAttribute("aria-pressed", String(index < own));
@@ -429,24 +425,40 @@ function reader(story) {
     index = order.findIndex((item) => item.id === story.id);
   const href = (item) => "#" + story.day + "/" + item.id;
   const previous = order[index - 1], next = order[index + 1];
-  const comments = btn("Comments", async () => {
-    thread.hidden = false;
-    const notes = await content({ comments: story.id });
-    thread.replaceChildren(el("h3", "Comments"));
-    for (const note of notes) thread.append(el("p", note.body, "comment"));
-    if (!notes.length) thread.append(el("p", "No comments yet."));
-    thread.append(
-      btn(
-        "Write a comment",
-        () =>
-          withReader(
-            pending,
-            () => discussion(thread, story.id, {}, showScores),
-          ),
-      ),
-    );
-    thread.scrollIntoView({ block: "start" });
+  thread.append(el("h3", "Comments"));
+  const input = el("textarea"), list = el("div");
+  input.placeholder = "Write a comment";
+  input.setAttribute("aria-label", "Comment");
+  input.maxLength = 400;
+  thread.append(
+    input,
+    btn("Post comment", async () => {
+      const body = input.value.trim();
+      if (!body) return;
+      await withReader(pending, async () => {
+        await discussion(
+          thread,
+          story.id,
+          { action: "comment", body },
+          showScores,
+        );
+        thread.prepend(el("p", "Comment submitted for review."));
+      });
+    }),
+    list,
+  );
+  content({ comments: story.id }).then((notes) => {
+    for (const note of notes) list.append(el("p", note.body, "comment"));
+  }).catch(() => {
+    list.textContent = "Comments could not load.";
   });
+  if (auth?.until > Date.now()) {
+    api("engagement-api", { story: story.id }).then(({ notes }) => {
+      if (notes.some((note) => note.mine) && !input.value) {
+        discussion(thread, story.id, {}, showScores).catch(() => {});
+      }
+    }).catch(() => {});
+  }
   article.append(
     link(
       "Email feedback",
@@ -455,16 +467,19 @@ function reader(story) {
       "source-link",
     ),
   );
-  const movement = el("div", null, "story-movement");
-  movement.append(
-    previous ? link("← Previous", href(previous), "btn") : el("span"),
-    comments,
-    next ? link("Next →", href(next), "btn") : el("span"),
+  function move(item, label, arrow) {
+    const control = item ? link(arrow, href(item), "btn") : el("button", arrow);
+    control.setAttribute("aria-label", label);
+    control.title = label;
+    if (!item) control.disabled = true;
+    return control;
+  }
+  dock.append(
+    move(previous, "Previous story", "\u2190"),
+    stars,
+    move(next, "Next story", "\u2192"),
   );
-  const ratingRow = el("div", null, "rating-row");
-  ratingRow.append(like, stars, state);
-  dock.append(ratingRow, movement, pending);
-  view.replaceChildren(article, thread, dock);
+  view.replaceChildren(back, article, thread, dock);
 }
 
 async function route() {
@@ -524,7 +539,13 @@ async function setupMail() {
   config ??= await subscribe({ action: "config" });
   const form = el("form"), choices = el("fieldset"), box = el("div");
   const email = el("input"), status = el("p");
-  Object.assign(email,{type:"email",placeholder:"Email address",autocomplete:"email",required:true,maxLength:254});
+  Object.assign(email, {
+    type: "email",
+    placeholder: "Email address",
+    autocomplete: "email",
+    required: true,
+    maxLength: 254,
+  });
   email.setAttribute("aria-label", "Email address");
   status.setAttribute("role", "status");
   choices.append(el("legend", "Email updates"));
@@ -545,13 +566,22 @@ async function setupMail() {
     status.textContent = "Email signup is coming soon.";
     return;
   }
-  form.onsubmit = event => event.preventDefault();
+  form.onsubmit = (event) => event.preventDefault();
   await loadTurnstile();
   let captcha;
   const widgetId = window.turnstile.render(box, {
-    sitekey: config.siteKey, theme: "dark", size: "flexible", action: "subscribe",
-    callback(token) { captcha = token; submit.disabled = false; },
-    "expired-callback"() { captcha = null; submit.disabled = true; },
+    sitekey: config.siteKey,
+    theme: "dark",
+    size: "flexible",
+    action: "subscribe",
+    callback(token) {
+      captcha = token;
+      submit.disabled = false;
+    },
+    "expired-callback"() {
+      captcha = null;
+      submit.disabled = true;
+    },
   });
   form.onsubmit = async (event) => {
     event.preventDefault();
@@ -562,8 +592,20 @@ async function setupMail() {
     if (!captcha || submit.disabled) return;
     submit.disabled = true;
     try {
-      await subscribe({ email: email.value, captcha, news: Number(news.checked), plugins: Number(plugins.checked) });
-      mail.replaceChildren(el("p", "Check your inbox to confirm your choices within 24 hours."));
+      const result = await subscribe({
+        email: email.value,
+        captcha,
+        news: Number(news.checked),
+        plugins: Number(plugins.checked),
+      });
+      mail.replaceChildren(
+        el(
+          "p",
+          result.queued
+            ? "Signup saved. Confirmation email queued."
+            : "Check your inbox to confirm your choices within 24 hours.",
+        ),
+      );
     } catch {
       status.textContent = "Could not request confirmation. Please retry.";
       captcha = null;
@@ -571,6 +613,11 @@ async function setupMail() {
     }
   };
 }
+window.addEventListener("DOMContentLoaded", () => {
+  const nav = document.querySelector('.navbar a[href$="tech-feed/"]');
+  nav?.classList.add("active");
+  nav?.setAttribute("aria-current", "page");
+});
 window.addEventListener("hashchange", route);
 route();
 setupMail().catch(() => {});
