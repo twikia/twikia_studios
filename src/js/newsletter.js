@@ -50,7 +50,6 @@ export async function mountNewsletterForm(container, options = {}) {
   if (!container) return;
   const form = el("form", null, "tw-newsletter-form");
   const choices = el("fieldset");
-  const box = el("div", null, "tw-newsletter-turnstile");
   const email = el("input");
   const status = el("p", "", "tw-newsletter-status");
 
@@ -81,7 +80,7 @@ export async function mountNewsletterForm(container, options = {}) {
   submit.type = "submit";
   submit.disabled = true;
 
-  form.append(choices, email, box, submit, status);
+  form.append(choices, email, submit, status);
   form.onsubmit = (event) => event.preventDefault();
   container.replaceChildren(form);
 
@@ -100,38 +99,18 @@ export async function mountNewsletterForm(container, options = {}) {
     return;
   }
 
-  form.onsubmit = (event) => event.preventDefault();
-  await loadTurnstile();
-
-  let captcha;
-  const widgetId = window.turnstile.render(box, {
-    sitekey: config.siteKey,
-    theme: "dark",
-    size: "flexible",
-    appearance: "interaction-only",
-    action: "subscribe",
-    callback(token) {
-      captcha = token;
-      submit.disabled = false;
-    },
-    "expired-callback"() {
-      captcha = null;
-      submit.disabled = true;
-    },
-  });
-
+  submit.disabled = false;
   form.onsubmit = async (event) => {
     event.preventDefault();
     if (!news.checked && !plugins.checked) {
       status.textContent = "Choose at least one update.";
       return;
     }
-    if (!captcha || submit.disabled) return;
+    if (submit.disabled) return;
     submit.disabled = true;
     try {
       const result = await subscribeNewsletter({
         email: email.value,
-        captcha,
         news: Number(news.checked),
         plugins: Number(plugins.checked),
       });
@@ -146,8 +125,7 @@ export async function mountNewsletterForm(container, options = {}) {
       );
     } catch {
       status.textContent = "Could not request confirmation. Please retry.";
-      captcha = null;
-      window.turnstile.reset(widgetId);
+      submit.disabled = false;
     }
   };
 }

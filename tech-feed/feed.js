@@ -1,10 +1,9 @@
 import {
-  getNewsletterConfig,
   loadTurnstile,
   mountNewsletterForm,
   postNewsletterJson as post,
   subscribeNewsletter as subscribe,
-} from "/src/js/newsletter.js?v=20261225";
+} from "/src/js/newsletter.js?v=15";
 
 const $ = (s) => document.querySelector(s);
 const view = $("#view"), mail = $("#mail");
@@ -39,30 +38,22 @@ function btn(label, run) {
   };
   return n;
 }
-const read = (key, fallback) =>
-  JSON.parse(
-    (key === "auth" ? sessionStorage : localStorage).getItem("tf." + key) ||
-      "null",
-  ) ?? fallback;
-const store = (key, data) =>
-  (key === "auth" ? sessionStorage : localStorage).setItem(
-    "tf." + key,
-    JSON.stringify(data),
-  );
-let auth = read("auth"), config, feed, renderId = 0;
+const readerKey = "tf.auth";
+function readerAuth() {
+  try {
+    const shared = localStorage.getItem(readerKey);
+    const legacy = sessionStorage.getItem(readerKey);
+    if (!shared && legacy) localStorage.setItem(readerKey, legacy);
+    return JSON.parse(shared || legacy || "null");
+  } catch {
+    return null;
+  }
+}
+let config, feed, renderId = 0, mailForm;
 async function api(service, body) {
-  return post("/functions/v1/" + service, body, auth?.access);
+  return post("/functions/v1/" + service, body, readerAuth()?.access);
 }
 const content = (b) => post("/functions/v1/content-api", b);
-function widget(box, action, callback) {
-  return window.turnstile.render(box, {
-    sitekey: config.siteKey,
-    action,
-    callback,
-    theme: "dark",
-  });
-}
-
 function failure() {
   view.replaceChildren(
     el(
@@ -231,12 +222,17 @@ function home() {
 }
 
 async function withReader(panel, action) {
-  if (auth?.access?.length === 64 && auth.until > Date.now()) {
+  const identity = readerAuth();
+  if (identity?.access?.length === 64) {
     try {
       await action();
       return;
     } catch (e) {
       if(e.message!=="401"){panel?.();throw e;}
+      if (readerAuth()?.access === identity.access) {
+        localStorage.removeItem(readerKey);
+        sessionStorage.removeItem(readerKey);
+      }
     }
   }
   const dialog = el("dialog", null, "reader-panel");
@@ -271,8 +267,9 @@ async function withReader(panel, action) {
             captcha,
           });
           if (!dialog.open) return;
-          auth = { access: result.access, until: Date.now() + 86300000 };
-          store("auth", auth);
+          const identity = JSON.stringify({ access: result.access });
+          localStorage.setItem(readerKey, identity);
+          sessionStorage.removeItem(readerKey);
           await action();
           synced=true;
           dialog.close();
@@ -431,7 +428,7 @@ function reader(story) {
     stars.append(button);
   }
   showScores({});
-  if(auth)api("engagement-api",{story:story.id}).then(data=>{if(!busy)showScores(data.scores)}).catch(()=>{});
+  if(readerAuth()?.access)api("engagement-api",{story:story.id}).then(data=>{if(!busy)showScores(data.scores)}).catch(()=>{});
   const order = storyOrder(feed.stories),
     index = order.findIndex((item) => item.id === story.id);
   const href = (item) => "#" + story.day + "/" + item.id;
@@ -466,7 +463,7 @@ function reader(story) {
   }).catch(() => {
     list.textContent = "Comments could not load.";
   });
-  if (auth?.until > Date.now()) {
+  if (readerAuth()?.access) {
     api("engagement-api", { story: story.id }).then(({ notes }) => {
       if (notes.some((note) => note.mine) && !input.value) {
         discussion(thread, story.id, {}, showScores).catch(() => {});
@@ -494,7 +491,8 @@ function reader(story) {
 async function route() {
   const current = ++renderId;
   const [day, id] = location.hash.slice(1).split("/");
-  mail.hidden = !!id;
+  mail.hidden = true;
+  view.setAttribute("aria-busy", "true");
   $(".edition-line").hidden = Boolean(id);
   window.scrollTo(0, 0);
   if(day==="opt-in" && /^[a-f0-9]{64}$/.test(id)){
@@ -512,16 +510,27 @@ async function route() {
     status.setAttribute("role","status");
     panel.append(confirm,status);
     view.replaceChildren(panel);
+    view.removeAttribute("aria-busy");
     return;
   }
   if (["confirm", "unsubscribe"].includes(day) && /^[a-f0-9]{64}$/.test(id)) {
     const box=el("div",null,"preferences"),cancel=link("Cancel","/tech-feed/","btn");
     view.replaceChildren(box);
+    view.removeAttribute("aria-busy");
     const options={};
     if(day==="confirm"){
       box.append(el("h2","Manage preferences"));
       try{
         const choices=await subscribe({action:"preferences",token:id});
+        box.append(el("p", {
+          active: "Your subscription is active.",
+          pending: choices.canOptIn ? "Your subscription is awaiting confirmation." : "Your invitation expired. Sign up again for a new invitation.",
+          stopped: "You’re unsubscribed.",
+        }[choices.state]));
+        if (choices.state === "pending" && !choices.canOptIn) {
+          box.append(link("Return to signup","/tech-feed/","btn"));
+          return;
+        }
         const tools=el("div",null,"pref-actions");
         const toggle=value=>Object.values(options).forEach(input=>input.checked=value);
         tools.append(btn("Check all",()=>toggle(true)),btn("Uncheck all",()=>toggle(false)));
@@ -571,14 +580,17 @@ async function route() {
     if (id && feed.stories.some((s) => s.id === id)) {
       const x = await content({ story: id });
       if (current === renderId) reader(x);
-    } else home();
+    } else {
+      home();
+      mailForm ??= mountNewsletterForm($("#feed-newsletter"), { heading: "Email updates" })
+        .catch(() => { mailForm = undefined; });
+      mail.hidden = false;
+    }
   } catch {
-    failure();
+    if (current === renderId) failure();
+  } finally {
+    if (current === renderId) view.removeAttribute("aria-busy");
   }
-}
-async function setupMail() {
-  config ??= await getNewsletterConfig();
-  await mountNewsletterForm(mail, { heading: "Email updates" });
 }
 window.addEventListener("DOMContentLoaded", () => {
   const nav = document.querySelector('.navbar a[href$="tech-feed/"]');
@@ -587,4 +599,3 @@ window.addEventListener("DOMContentLoaded", () => {
 });
 window.addEventListener("hashchange", route);
 route();
-setupMail().catch(() => {});
