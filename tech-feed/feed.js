@@ -530,6 +530,10 @@ async function route() {
       box.append(el("h2","Manage preferences"));
       try{
         const choices=await subscribe({action:"preferences",token:id});
+        const tools=el("div",null,"pref-actions");
+        const toggle=value=>Object.values(options).forEach(input=>input.checked=value);
+        tools.append(btn("Check all",()=>toggle(true)),btn("Uncheck all",()=>toggle(false)));
+        box.append(tools);
         for(const [key,name] of [["news","Daily news"],["plugins","Plugin launches"]]){
           const label=el("label"),input=el("input");
           input.type="checkbox"; input.checked=choices[key];
@@ -545,6 +549,11 @@ async function route() {
       box.replaceChildren(el("p",day==="confirm"?"Preferences saved.":"Unsubscribed."),link("Return to feed","/tech-feed/"));
       history.replaceState(null,"",location.pathname);
     }),cancel);
+    if(day==="confirm")box.append(btn("Unsubscribe",async()=>{
+      await subscribe({action:"stopPreferences",token:id});
+      box.replaceChildren(el("p","Unsubscribed from all emails."),link("Return to feed","/tech-feed/"));
+      history.replaceState(null,"",location.pathname);
+    }));
     return;
   }
   try {

@@ -175,3 +175,12 @@ body:has(.story-dock) .footer { padding-bottom: 125px; }
 .topic-chart button svg {margin-right:6px}
 .story-reader,.discussion {background:transparent;border:none;border-radius:0;box-shadow:none;padding:12px 0}
 .newsroom .news-section {margin-top:34px!important}
+
+.newsroom:has(.preferences){min-height:calc(100svh - 115px)}
+.preferences{min-height:70svh;flex-wrap:nowrap}
+.preferences label,.pref-actions{width:min(100%,260px);display:flex;justify-content:flex-start;align-items:center;gap:12px}
+.preferences input{width:19px;height:19px;min-height:0;accent-color:var(--sky)}
+.preferences .pref-actions button{flex:1;padding:8px 4px}
+.preferences>button,.preferences>a.btn{width:min(100%,260px);justify-content:center;box-sizing:border-box}
+.preferences>button:first-of-type{background:var(--sky);color:#101c2c;font-weight:bold}
+.preferences>button:last-child{border-color:transparent;color:#fda4af;background:transparent}
