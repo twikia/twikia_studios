@@ -217,7 +217,7 @@
         /* Position below the navbar */
         left: 0;
         right: 0;
-        background: rgba(0, 0, 0, 0.8);
+        background: rgba(8, 14, 24, 0.97);
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
         border-radius: 0 0 20px 20px;

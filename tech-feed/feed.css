@@ -132,7 +132,7 @@ body:has(.story-dock) .footer { padding-bottom: 125px; }
 .news-card .original { display:block; border-top:1px solid #32435e; padding:12px; text-decoration:none; font-weight:650; background:#152a41; }
 .news-card .original:hover,.news-card .original:focus-visible,.source-link:hover { background:var(--sky); color:#061324; }
 .story-reader blockquote { border-left:3px solid var(--sky); background:#0d263c; margin:24px 0; padding:20px; font-size:1.15rem; line-height:1.6; }
-.story-reader blockquote a { display:block; color:var(--sky); font-size:.83rem; margin-top:10px; }
+.newsroom .story-publisher { display:block; width:fit-content; margin:-12px 0 15px; color:var(--sky); font-size:.78rem; text-decoration:underline; }
 .story-reader h3 { color:#64dfbf; margin-top:24px; }
 .story-reader .standfirst { font-size:1.18rem; color:var(--sky); }
 .story-dock { width:fit-content; max-width:98vw; flex-wrap:nowrap; gap:12px; }

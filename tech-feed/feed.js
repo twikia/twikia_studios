@@ -372,21 +372,26 @@ function reader(story) {
     );
   }
   figure.append(photo);
-  article.append(storyTag(story.topic), el("h2", story.title));
+  const publisher = new URL(story.url).hostname.replace(/^www\./, "");
+  article.append(
+    storyTag(story.topic),
+    el("h2", story.title),
+    link(publisher, story.url, "story-publisher"),
+  );
   if (story.image) article.append(figure);
   if (story.takeaway) article.append(el("p", story.teaser, "standfirst"));
   for (const paragraph of story.paragraphs) article.append(el("p", paragraph));
-  for(const text of story.quotes || (story.quote?[story.quote]:[])){
-    const quote=el("blockquote","\u201c"+text+"\u201d");
-    quote.append(link(story.artist,story.url));
-    article.append(quote);
-  }
   if(story.takeaway)article.append(el("p",story.takeaway));
   if (story.benchmark?.length) article.append(chart(story));
   for (const step of story.steps || []) {
     const details = el("details");
     details.append(el("summary", step.label), el("p", step.detail));
     article.append(details);
+  }
+  const excerpts = story.quotes || (story.quote ? [story.quote] : []);
+  for (const excerpt of excerpts) {
+    const text = excerpt.trim().replace(/^[“"]|[”"]$/g, "");
+    article.append(el("blockquote", "\u201c" + text + "\u201d"));
   }
   const source = el("div", null, "story-source");
   const published = /^\d{4}-\d{2}-\d{2}$/.test(story.date || "") ? story.date : story.day;

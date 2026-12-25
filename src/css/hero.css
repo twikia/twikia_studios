@@ -399,6 +399,9 @@
 
     .hero-content {
         position: relative;
+        width: calc(100% - 24px);
+        max-width: 540px;
+        padding-inline: 8px;
         z-index: 5;
         margin-bottom: 2rem;
     }
