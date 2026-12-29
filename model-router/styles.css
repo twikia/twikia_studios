@@ -35,10 +35,10 @@ body.mr-body {
   position: relative;
   z-index: 2;
   width: min(1320px, calc(100% - 32px));
-  margin: 104px auto 64px;
+  margin: 88px auto 64px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 /* Header */
@@ -411,9 +411,9 @@ body.mr-body {
 .mr-plot-wrap {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 6.7;
-  min-height: 310px;
-  max-height: 490px;
+  aspect-ratio: 16 / 7.9;
+  min-height: 420px;
+  max-height: 620px;
 }
 
 .mr-plot-wrap svg {
@@ -777,6 +777,39 @@ body.mr-body {
 
 .mr-table th:hover {
   color: var(--mr-text);
+}
+
+.mr-help {
+  text-decoration: underline dotted rgba(148, 163, 184, 0.45);
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+.mr-tt-src {
+  display: inline-block;
+  font-family: var(--mr-mono);
+  font-size: 0.62rem;
+  padding: 1px 6px;
+  border-radius: 5px;
+  margin-left: auto;
+}
+
+.mr-tt-src.is-pub {
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.mr-tt-src.is-est {
+  color: #fcd34d;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.mr-tt-body {
+  font-size: 0.74rem;
+  color: #cbd5e1;
+  line-height: 1.45;
 }
 
 .mr-table th.is-num,

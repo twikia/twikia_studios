@@ -199,8 +199,7 @@ window.MODEL_ROUTER_DATA = {
         reliability: 75
       },
       efforts: [
-        { level: "standard", label: "Std",  intelligence: 44, terminalBench: 49, frontierCode: 37, videoVision: 18, writing: 62, reliability: 73, costPerTask: 0.07, latencySec: 520, verified: true, priceOverride: [0.50, 2.50], note: "SWE-Multi 79.8% · TB 2.x 69.3% · AA Coding Agent 62" },
-        { level: "fast",     label: "Fast", intelligence: 45, terminalBench: 51, frontierCode: 38.5, videoVision: 18, writing: 64, reliability: 75, costPerTask: 0.44, latencySec: 390, verified: true, priceOverride: [3.00, 15.00], note: "~30% faster wall-time · $3/$15 per 1M" }
+        { level: "standard", label: "Std",  intelligence: 44, terminalBench: 49, frontierCode: 37, videoVision: 18, writing: 62, reliability: 73, costPerTask: 0.07, latencySec: 520, verified: true, priceOverride: [0.50, 2.50], note: "SWE-Multi 79.8% · TB 2.x 69.3% · AA Coding Agent 62" }
       ]
     },
     {

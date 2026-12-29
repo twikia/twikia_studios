@@ -11,6 +11,24 @@
     videoVision: "Video / Vision Score",
     reliability: "Reliability Score"
   };
+  const BENCH_INFO = {
+    fit: "Heuristic weighted blend of benchmarks for the selected task (trust-me-bro composite).",
+    intelligence: "Artificial Analysis Intelligence Index v5.1 (0–100). Published composite across reasoning, coding, and knowledge.",
+    terminalBench: "Terminal-Bench 4.1 (%) — real CLI, build, and agentic debugging tasks. Composer & Grok mapped from TB 2.x/4.0 (est.).",
+    frontierCode: "FrontierCode-AA 2.0 (%) — real open-source repo PR mergeability. Unlisted tiers interpolated (est.).",
+    videoVision: "Composite Video / MMMU / GUI perception score (trust-me-bro blend: rewards native video in Video mode).",
+    reliability: "Composite consistency, low-hallucination & tool-use reliability (trust-me-bro estimate, 0–100).",
+    harnessCost: "Effective cost in your harness: Est. API $/Task × pool multiplier (est. — e.g., Composer 0.25x, Helium 0.5x, Opus Cursor 2.8x).",
+    costPerTask: "Estimated raw API USD per typical multi-step agent task at that thinking level.",
+    blended: "Weighted 3:1 input:output token list price per 1M tokens.",
+    latencySec: "Estimated wall-clock seconds to complete a typical multi-step task (est.)."
+  };
+  const TASK_DEFAULT_Y = {
+    coding: "terminalBench",
+    video: "videoVision",
+    writing: "intelligence",
+    testing: "reliability"
+  };
   const X_LABELS = {
     harnessCost: "Effective Harness Cost / Task (USD, log)",
     costPerTask: "API Cost / Task (USD, log)",
@@ -207,6 +225,8 @@
       btn.classList.toggle("is-active", t.id === state.task);
       btn.addEventListener("click", () => {
         state.task = t.id;
+        state.yMetric = TASK_DEFAULT_Y[t.id] || "intelligence";
+        $("mr-y-metric").value = state.yMetric;
         syncActiveButtons();
         render();
       });
@@ -547,9 +567,15 @@
     });
     const hint = document.createElement("span");
     hint.className = "mr-legend-hint";
-    hint.textContent = "Dashed line = Pareto optimal";
+    hint.textContent = "Hover dot for details";
     leg.appendChild(hint);
 
+    const ySel = $("mr-y-metric");
+    const xSel = $("mr-x-metric");
+    if (ySel) ySel.title = BENCH_INFO[state.yMetric] || "";
+    if (xSel) xSel.title = BENCH_INFO[state.xMetric] || "";
+    if ($("mr-y-tip")) $("mr-y-tip").title = BENCH_INFO[state.yMetric] || "";
+    if ($("mr-x-tip")) $("mr-x-tip").title = BENCH_INFO[state.xMetric] || "";
     $("mr-reset-pins").hidden = state.pinned.size === 0;
   }
 

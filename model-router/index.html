@@ -25,18 +25,6 @@
   <div data-site-navigation></div>
 
   <main class="mr-shell">
-    <header class="mr-header">
-      <div class="mr-title-group">
-        <span class="mr-eyebrow">Internal Tool · UE5 / Agent Routing</span>
-        <h1>Model Router</h1>
-      </div>
-      <div class="mr-meta">
-        <span class="mr-badge"><span class="mr-dot-solid"></span> Published</span>
-        <span class="mr-badge"><span class="mr-dot-hollow"></span> Interpolated</span>
-        <span class="mr-badge" id="mr-updated">Updated —</span>
-      </div>
-    </header>
-
     <!-- Primary Controls -->
     <section class="mr-controls" aria-label="Routing filters">
       <div class="mr-ctrl-group">
@@ -70,8 +58,8 @@
     <section class="mr-card">
       <div class="mr-card-head">
         <div class="mr-card-title">
-          <h2>Intelligence vs. Cost (All Models &amp; Thinking Levels)</h2>
-          <span class="mr-card-sub">switch task above · hover dot for details · click to pin</span>
+          <h2>Intelligence vs. Cost</h2>
+          <span class="mr-badge" id="mr-updated">Updated —</span>
         </div>
         <div class="mr-card-tools">
           <label class="mr-ctrl-label" for="mr-y-metric">Y</label>
@@ -95,7 +83,7 @@
       </div>
 
       <div class="mr-plot-wrap" id="mr-plot-wrap">
-        <svg id="mr-scatter" viewBox="0 0 980 410" role="img" aria-label="Interactive scatter plot of model cost vs benchmark score across thinking levels"></svg>
+        <svg id="mr-scatter" viewBox="0 0 980 480" role="img" aria-label="Interactive scatter plot of model cost vs benchmark score across thinking levels"></svg>
       </div>
 
       <div class="mr-legend" id="mr-legend"></div>
@@ -158,17 +146,17 @@
             <tr>
               <th data-sort="name">Model</th>
               <th data-sort="effort">Effort</th>
-              <th data-sort="fit" class="is-num">Fit</th>
-              <th data-sort="intelligence" class="is-num">Intel</th>
-              <th data-sort="terminalBench" class="is-num">TB 4.1</th>
-              <th data-sort="frontierCode" class="is-num">FC 2.0</th>
-              <th data-sort="videoVision" class="is-num">Vision</th>
-              <th data-sort="reliability" class="is-num">Rel</th>
-              <th data-sort="priceIn" class="is-num">$/1M In/Out</th>
-              <th data-sort="costPerTask" class="is-num">API $/Task</th>
-              <th data-sort="harnessCost" class="is-num">Harness $/Task</th>
-              <th data-sort="speedTps" class="is-num">tok/s</th>
-              <th>Modality</th>
+              <th data-sort="fit" data-metric="fit" class="is-num mr-help">Fit</th>
+              <th data-sort="intelligence" data-metric="intelligence" class="is-num mr-help">Intel</th>
+              <th data-sort="terminalBench" data-metric="terminalBench" class="is-num mr-help">TB 4.1</th>
+              <th data-sort="frontierCode" data-metric="frontierCode" class="is-num mr-help">FC 2.0</th>
+              <th data-sort="videoVision" data-metric="videoVision" class="is-num mr-help">Vision</th>
+              <th data-sort="reliability" data-metric="reliability" class="is-num mr-help">Rel</th>
+              <th data-sort="priceIn" data-metric="priceIn" class="is-num mr-help">$/1M In/Out</th>
+              <th data-sort="costPerTask" data-metric="costPerTask" class="is-num mr-help">API $/Task</th>
+              <th data-sort="harnessCost" data-metric="harnessCost" class="is-num mr-help">Harness $/Task</th>
+              <th data-sort="speedTps" data-metric="speedTps" class="is-num mr-help">tok/s</th>
+              <th data-metric="modality" class="mr-help">Modality</th>
               <th>Apps</th>
             </tr>
           </thead>

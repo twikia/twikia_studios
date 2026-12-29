@@ -47,6 +47,7 @@
                             <li><a href="https://apps.apple.com/us/app/terrablitz/id6748803271" target="_blank" rel="noopener noreferrer">TerraBlitz (iOS)</a></li>
                             <li><a href="/curious-commuter/">Curious Commuter</a></li>
                             <li><a href="/curious-commuter/delete-account.html">Delete App Account</a></li>
+                            <li><a href="/model-router/">Model Router</a></li>
                         </ul>
                     </div>
                     <div class="footer-section">
@@ -72,7 +73,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p class="footer-legal">&copy; ${year} Twikia Studios. All rights reserved. &middot; <a href="/privacy_policy.html">Privacy Policy</a> &middot; <a href="/disclaimer.html">Disclaimer</a> &middot; <a href="/curious-commuter/privacy.html">Curious Commuter Privacy</a> &middot; <a href="/model-router/">Model Router</a></p>
+                <p class="footer-legal">&copy; ${year} Twikia Studios. All rights reserved. &middot; <a href="/privacy_policy.html">Privacy Policy</a> &middot; <a href="/disclaimer.html">Disclaimer</a> &middot; <a href="/curious-commuter/privacy.html">Curious Commuter Privacy</a></p>
                 <div class="footer-social-icons" aria-label="Social links">
                     <a class="footer-icon-tile" href="https://discord.gg/vQdEHdub3A" target="_blank" rel="noopener noreferrer" aria-label="Discord"><img src="/src/icons/social_icons/discord.webp" alt=""></a>
                     <a class="footer-icon-tile" href="https://www.instagram.com/twikia_studios/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/src/icons/social_icons/ig_logo180x180.webp" alt=""></a>
