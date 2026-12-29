@@ -72,7 +72,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p class="footer-legal">&copy; ${year} Twikia Studios. All rights reserved. &middot; <a href="/privacy_policy.html">Privacy Policy</a> &middot; <a href="/disclaimer.html">Disclaimer</a> &middot; <a href="/curious-commuter/privacy.html">Curious Commuter Privacy</a></p>
+                <p class="footer-legal">&copy; ${year} Twikia Studios. All rights reserved. &middot; <a href="/privacy_policy.html">Privacy Policy</a> &middot; <a href="/disclaimer.html">Disclaimer</a> &middot; <a href="/curious-commuter/privacy.html">Curious Commuter Privacy</a> &middot; <a href="/model-router/">Model Router</a></p>
                 <div class="footer-social-icons" aria-label="Social links">
                     <a class="footer-icon-tile" href="https://discord.gg/vQdEHdub3A" target="_blank" rel="noopener noreferrer" aria-label="Discord"><img src="/src/icons/social_icons/discord.webp" alt=""></a>
                     <a class="footer-icon-tile" href="https://www.instagram.com/twikia_studios/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/src/icons/social_icons/ig_logo180x180.webp" alt=""></a>

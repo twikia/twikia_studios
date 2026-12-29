@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Internal model routing and benchmark comparison tool for Antigravity, Cursor, and Codex.">
+  <title>Model Router · Twikia Studios</title>
+
+  <link rel="icon" type="image/webp" href="/src/icons/T-small.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/src/css/base.css?v=20261224">
+  <link rel="stylesheet" href="/src/css/header.css?v=17">
+  <link rel="stylesheet" href="/src/css/footer.css?v=20261225b">
+  <link rel="stylesheet" href="styles.css?v=1">
+
+  <script defer src="/src/js/site-shell.js?v=20261229"></script>
+</head>
+
+<body class="mr-body">
+  <div data-site-navigation></div>
+
+  <main class="mr-shell">
+    <header class="mr-header">
+      <div class="mr-title-group">
+        <span class="mr-eyebrow">Internal Tool · UE5 / Agent Routing</span>
+        <h1>Model Router</h1>
+      </div>
+      <div class="mr-meta">
+        <span class="mr-badge"><span class="mr-dot-solid"></span> Published</span>
+        <span class="mr-badge"><span class="mr-dot-hollow"></span> Interpolated</span>
+        <span class="mr-badge" id="mr-updated">Updated —</span>
+      </div>
+    </header>
+
+    <!-- Primary Controls -->
+    <section class="mr-controls" aria-label="Routing filters">
+      <div class="mr-ctrl-group">
+        <span class="mr-ctrl-label">Task</span>
+        <div class="mr-seg" id="mr-task-tabs" role="tablist"></div>
+      </div>
+
+      <div class="mr-ctrl-group">
+        <button type="button" class="mr-toggle" id="mr-plan-toggle" aria-pressed="false">
+          <span class="mr-toggle-led"></span>
+          <span>Plan Mode</span>
+        </button>
+      </div>
+
+      <div class="mr-ctrl-group">
+        <span class="mr-ctrl-label">App</span>
+        <div class="mr-seg" id="mr-platform-tabs"></div>
+      </div>
+
+      <div class="mr-slider-wrap" title="Shift weighting between low cost and max capability">
+        <span>Cheap</span>
+        <input type="range" id="mr-priority" min="0" max="100" value="62" aria-label="Cost vs quality priority">
+        <span>Max IQ</span>
+      </div>
+    </section>
+
+    <!-- Verdict Strip -->
+    <section class="mr-verdicts" id="mr-verdicts" aria-live="polite"></section>
+
+    <!-- Diagram 1: Pareto Frontier Scatter Plot -->
+    <section class="mr-card">
+      <div class="mr-card-head">
+        <div class="mr-card-title">
+          <h2>Intelligence vs. Cost (All Models &amp; Thinking Levels)</h2>
+          <span class="mr-card-sub">switch task above · hover dot for details · click to pin</span>
+        </div>
+        <div class="mr-card-tools">
+          <label class="mr-ctrl-label" for="mr-y-metric">Y</label>
+          <select id="mr-y-metric" class="mr-select" aria-label="Y axis metric">
+            <option value="intelligence" selected>AA Intel Index</option>
+            <option value="fit">Task Fit</option>
+            <option value="terminalBench">Terminal-Bench 4.1</option>
+            <option value="frontierCode">FrontierCode 2.0</option>
+            <option value="videoVision">Video / Vision</option>
+            <option value="reliability">Reliability</option>
+          </select>
+          <label class="mr-ctrl-label" for="mr-x-metric">X</label>
+          <select id="mr-x-metric" class="mr-select" aria-label="X axis metric">
+            <option value="harnessCost" selected>Harness Cost / Task (log)</option>
+            <option value="costPerTask">API Cost / Task (log)</option>
+            <option value="blended">$/1M Blended (log)</option>
+            <option value="latencySec">Est. Time / Task (s)</option>
+          </select>
+          <button type="button" class="mr-toggle" id="mr-reset-pins" hidden>Clear pins</button>
+        </div>
+      </div>
+
+      <div class="mr-plot-wrap" id="mr-plot-wrap">
+        <svg id="mr-scatter" viewBox="0 0 980 410" role="img" aria-label="Interactive scatter plot of model cost vs benchmark score across thinking levels"></svg>
+      </div>
+
+      <div class="mr-legend" id="mr-legend"></div>
+    </section>
+
+    <!-- Lower Two Diagrams -->
+    <section class="mr-grid-2">
+      <!-- Diagram 2: Multi-Benchmark Bars -->
+      <div class="mr-card">
+        <div class="mr-card-head">
+          <div class="mr-card-title">
+            <h2>Benchmarks by Effort</h2>
+            <span class="mr-card-sub" id="mr-effort-readout">Auto best</span>
+          </div>
+          <div class="mr-card-tools">
+            <div class="mr-seg" id="mr-effort-tabs">
+              <button type="button" data-effort="auto" class="is-active">Auto</button>
+              <button type="button" data-effort="low">Low</button>
+              <button type="button" data-effort="medium">Med</button>
+              <button type="button" data-effort="high">High</button>
+              <button type="button" data-effort="xhigh">Extra</button>
+              <button type="button" data-effort="max">Max</button>
+            </div>
+          </div>
+        </div>
+        <div class="mr-bench-list" id="mr-bench-list"></div>
+      </div>
+
+      <!-- Diagram 3: Platform Quota & API Burn -->
+      <div class="mr-card">
+        <div class="mr-card-head">
+          <div class="mr-card-title">
+            <h2>Weekly Run Capacity</h2>
+            <span class="mr-card-sub">est. tasks/wk at selected effort</span>
+          </div>
+          <div class="mr-card-tools">
+            <div class="mr-seg" id="mr-tier-tabs">
+              <button type="button" data-tier="pro" class="is-active">Pro $20–30</button>
+              <button type="button" data-tier="max">$100</button>
+              <button type="button" data-tier="ultra">$200</button>
+            </div>
+          </div>
+        </div>
+        <div class="mr-quota-tabs" id="mr-quota-summary"></div>
+        <div class="mr-quota-list" id="mr-quota-list"></div>
+      </div>
+    </section>
+
+    <!-- Compact Sortable Matrix -->
+    <section class="mr-card">
+      <div class="mr-card-head">
+        <div class="mr-card-title">
+          <h2>Model Matrix</h2>
+          <span class="mr-card-sub">click header to sort · row to pin curve</span>
+        </div>
+      </div>
+      <div class="mr-table-wrap">
+        <table class="mr-table" id="mr-table">
+          <thead>
+            <tr>
+              <th data-sort="name">Model</th>
+              <th data-sort="effort">Effort</th>
+              <th data-sort="fit" class="is-num">Fit</th>
+              <th data-sort="intelligence" class="is-num">Intel</th>
+              <th data-sort="terminalBench" class="is-num">TB 4.1</th>
+              <th data-sort="frontierCode" class="is-num">FC 2.0</th>
+              <th data-sort="videoVision" class="is-num">Vision</th>
+              <th data-sort="reliability" class="is-num">Rel</th>
+              <th data-sort="priceIn" class="is-num">$/1M In/Out</th>
+              <th data-sort="costPerTask" class="is-num">API $/Task</th>
+              <th data-sort="harnessCost" class="is-num">Harness $/Task</th>
+              <th data-sort="speedTps" class="is-num">tok/s</th>
+              <th>Modality</th>
+              <th>Apps</th>
+            </tr>
+          </thead>
+          <tbody id="mr-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="mr-footnote">
+      <span>Update schema: <code>/model-router/models-data.js</code> · Solid = published · Hollow = interpolated tier</span>
+      <span>Snapshot: Dec 2026 · AA v5.1 · TB 4.1 · FC-AA 2.0 · Platform pools are estimates</span>
+    </footer>
+  </main>
+
+  <div class="mr-tooltip" id="mr-tooltip" role="tooltip"></div>
+  <div data-site-footer></div>
+
+  <script src="models-data.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+
+</html>
