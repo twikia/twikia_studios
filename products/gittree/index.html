@@ -13,12 +13,12 @@
   <title>GitTree - User Guide</title>
   <style>
 :root {
-  --bg: #0f141a;
+  --bg: #080b0f;
   --surface: #161d26;
   --surface-2: #1c2530;
   --border: #2a3542;
-  --text: #e7edf4;
-  --muted: #9aa7b8;
+  --text: #ffffff;
+  --muted: #e8eef5;
   --accent: #58a6ff;
   --green: #3fb950;
   --amber: #f0a830;
@@ -31,7 +31,7 @@ body {
   font: 15px/1.62 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 .wrap {
-  max-width: 1120px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 36px 24px 72px;
 }
@@ -70,7 +70,7 @@ h2 {
   padding-bottom: 6px;
   border-bottom: 1px solid var(--border);
 }
-h3 { font-size: 17px; margin: 18px 0 6px; color: #f4f8fc; }
+h3 { font-size: 17px; margin: 18px 0 6px; color: #ffffff; }
 p { margin: 8px 0 12px; }
 ul, ol { margin: 8px 0 14px; padding-left: 22px; }
 li { margin: 5px 0; }
@@ -117,6 +117,9 @@ img {
   height: auto;
   border-radius: 8px;
   margin: 8px 0 12px;
+  image-rendering: -webkit-optimize-contrast;
+  cursor: zoom-in;
+  border: 1px solid var(--border);
 }
 img.hero { width: 100%; margin: 14px 0 10px; }
 img.folder-shot { width: 100%; max-width: 720px; margin: 10px 0 6px; }
@@ -190,22 +193,32 @@ img.folder-shot { width: 100%; max-width: 720px; margin: 10px 0 6px; }
 }
 .toc {
   background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 14px 18px;
+  padding: 0;
   margin: 18px 0 28px;
 }
-.toc strong {
-  display: block;
-  margin-bottom: 8px;
+.toc details { padding: 0; }
+.toc summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 12px 16px;
   font-size: 13px;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-weight: 650;
+  color: var(--text);
 }
+.toc summary::-webkit-details-marker { display: none; }
+.toc summary::after {
+  content: " +";
+  color: var(--muted);
+  font-weight: 400;
+}
+.toc details[open] summary::after { content: " -"; }
 .toc-list {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  padding: 0 16px 12px;
 }
 .toc a { display: block; font-size: 14px; }
 .boundary {
@@ -216,7 +229,46 @@ img.folder-shot { width: 100%; max-width: 720px; margin: 10px 0 6px; }
 }
 .boundary h2 { border: 0; margin: 0 0 6px; padding: 0; color: #ffd480; }
 .boundary p { margin: 0; color: var(--text); }
-.step { margin: 22px 0 30px; }
+.step {
+  margin: 22px 0 30px;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.step-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  color: var(--accent);
+  background: rgba(88, 166, 255, 0.12);
+  border: 1px solid rgba(88, 166, 255, 0.35);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.step-badge.cpp {
+  color: #d2a8ff;
+  background: rgba(210, 168, 255, 0.12);
+  border-color: rgba(210, 168, 255, 0.35);
+}
+.guide-media { margin: 10px 0 0; width: 100%; }
+.guide-media img { display: block; height: auto; max-width: 100%; margin: 0 auto; }
+.card .guide-media img { margin: 0 auto; }
+.guide-media figcaption { margin-top: 8px; color: var(--muted); }
+.code-block { position: relative; }
+.code-block pre { padding-right: 82px; }
+.code-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+.code-copy:focus-visible { outline: 2px solid var(--accent); }
 .setup-visuals {
   display: flex;
   gap: 16px;
@@ -523,129 +575,475 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
     <div class="title-row">
       <img class="brand-icon-lg" src="Docs/Images/twikia-studios-logo.png" alt="Twikia Studios" />
       <div>
-        <h1>GitTree - User Guide</h1>
-        <p class="byline">By <strong>Twikia Studios</strong> &middot; UE Plugin &middot; &copy; 2026 Twikia Studios</p>
+        <h1>GitTree (<!-- AUTO:BEGIN version.title.0.0 sha256=83a42e281acf38e98fbbddf590e77746dcb9dfdb12cce4b27d1eb1926e1e5b5d -->v2.7.0<!-- AUTO:END version.title.0.0 -->) - User Guide</h1>
+        <p class="byline">By <strong>Twikia Studios</strong> &middot; UE 5.5 - 5.8 &middot; &copy; 2026 Twikia Studios &middot; <a href="https://twikiastudios.com/products/gittree/">Online User Guide</a> &middot; <a href="https://discord.com/channels/1404270114395914301/1576331468744036492" target="_blank" rel="noopener noreferrer">Discord Support</a></p>
       </div>
     </div>
-    <p class="pitch">Unreal Editor plugin with a dockable Git client. Commit graph, OFPA-resolved changes, LFS locks, native diffs, and Blueprint cherry-pick without leaving the editor. Built for Blueprint and C++ workflows.</p>
+    <p class="pitch">Blueprint and C++ friendly dockable Git client and anchored code review system inside Unreal Editor. Browse commit graphs, OFPA-resolved asset changes, Git LFS locks, side-by-side diffs, Blueprint Cherry-Picker, and node/property PR comments without leaving Unreal Engine.</p>
     
 
-    <div class="toc">
-      <strong>Quick Navigation</strong>
-      <div class="toc-list">
-        <a href="#demo">1. Opening the Git Source Control Tree</a><a href="#setup">2. Installation &amp; Character Setup (Blueprint &amp; C++)</a><a href="#module-reference">3. GitTree Editor Panels &amp; C++ Architecture</a><a href="#troubleshooting">4. Troubleshooting FAQ &amp; Changelog</a><a href="#api-reference">5. API Reference &amp; Dependencies</a>
-      </div>
-    </div>
+    <nav class="toc" aria-label="Quick Navigation">
+      <details>
+        <summary>Quick Navigation</summary>
+        <div class="toc-list">
+          <a href="#demo">1. Opening GitTree</a><a href="#setup">2. Quick Setup (Fab or Source)</a><a href="#module-reference">3. Using GitTree In Your Project</a><a href="#troubleshooting">4. Troubleshooting FAQ &amp; Changelog</a><a href="#api-reference">5. API Reference &amp; Dependencies</a>
+        </div>
+      </details>
+    </nav>
 
-    <h2 id="demo">1. Opening the Git Source Control Tree</h2>
+    <h2 id="demo">1. Opening GitTree</h2>
+    <p><a href="FeatureGuide.html">Browse the complete photo guide</a></p>
     
-    <img class="hero" src="Docs/Images/demo_arena.png" alt="GitTree Demo" />
-    <div class="demo-highlight"><strong>Quick start:</strong> Enable <strong>GitTree</strong>, restart Unreal Editor, and open <strong>Tools &gt; Miscellaneous &gt; Git Source Control Tree</strong> (also under <strong>Window &gt; Developer Tools &gt; Git Source Control Tree</strong>). All functionality will work out of the box in the demo for testing. Requires <code>git</code> 2.25+ on <code>PATH</code>.</div>
+    <img class="hero" src="Docs/Images/Nodes/ui_workspace.png" alt="GitTree workspace showing Staged and Changes panels, the colored multi-lane commit graph, selected commit files, and inline DataTable diff" />
+    <div class="demo-highlight"><strong>Quick start:</strong> Open a project in a Git working tree, enable <strong>GitTree</strong> under <strong>Edit &gt; Plugins</strong>, restart Unreal Editor, and open <strong>Tools &gt; Miscellaneous &gt; GitTree</strong> (also under <strong>Window &gt; Developer Tools</strong>). Opening the included <code>GitTreeDemo.uproject</code> loads <code>ObservatoryDemo</code> and <code>GitTreeSampleRepo</code> immediately with every feature populated for testing. Requires <code>git</code> 2.25+ on <code>PATH</code>.</div>
     <img class="folder-shot" src="Docs/Images/demo_folder.png" alt="GitTree" />
     <div class="callout-warn"><strong>Menu item missing?</strong> Confirm <strong>GitTree</strong> is enabled under <strong>Edit &gt; Plugins</strong> and restart Unreal Editor.</div>
-    <table><thead><tr><th>UI Area</th><th>Action</th></tr></thead><tbody><tr><td><code>Repo / Worktree Dropdown</code></td><td>Switch between detected Git repositories or compare against another worktree</td></tr><tr><td><code>Fetch / Pull / Push + Auto-Fetch</code></td><td>Run non-blocking async Git network operations with cancel and configurable timeouts</td></tr><tr><td><code>Changes / OFPA / LFS Panel</code></td><td>Inspect modified files with World Partition OFPA Actor labels resolved and LFS lock/unlock actions</td></tr><tr><td><code>Source Control Graph &amp; Diff</code></td><td>Browse commit DAG history, inspect changed files per commit, and launch native Unreal Blueprint diffs</td></tr></tbody></table>
+    <table><thead><tr><th>Workspace Area</th><th>What you do here</th></tr></thead><tbody><tr><td><code>Top Toolbar (Repo / Compare / Review / Sync)</code></td><td>Switch repos, compare linked worktrees, open anchored review threads, manage branches/stashes, and run async Fetch/Pull/Push</td></tr><tr><td><code>Left Column (Staged / Changes / OFPA / CL)</code></td><td>Stage/unstage files, group by Flat / OFPA Actor / Changelist, lock or unlock LFS files, and commit or undo the last commit</td></tr><tr><td><code>Top Right (Colored Multi-Lane History)</code></td><td>Trace branch lanes, tags, stashes, and remotes; filter locally or run <strong>Search All</strong> across full Git history</td></tr><tr><td><code>Bottom Right (Commit Files &amp; Inline Diff)</code></td><td>Inspect files in any commit, view structured Blueprint/DataTable/Material/Widget/Text diffs, and launch Native Diff or Cherry-Pick BP</td></tr></tbody></table>
     
 
-    <h2 id="setup">2. Installation &amp; Character Setup (Blueprint &amp; C++)</h2>
+    <h2 id="setup">2. Quick Setup (Fab or Source)</h2>
+    <p>GitTree runs <strong>standalone</strong> directly on your system <code>git</code> CLI with almost no setup. It does not require Unreal&#x27;s built-in Git provider, adds no runtime dependencies to packaged builds, and works immediately in any existing Git repository.</p>
     <div class="two-col">
       <div class="panel">
         <h3>Option A: Fab Library</h3>
-        <ol><li>Open <strong>Epic Games Launcher &gt; Fab Library</strong> and click <strong>Install to Engine</strong> for your target UE version.</li><li>Enable <strong>GitTree</strong> under <strong>Edit &gt; Plugins &gt; Editor</strong> and restart Unreal Editor.</li><li>Ensure <code>git</code> 2.25+ (and optionally <code>git-lfs</code>) is installed and available on your system <code>PATH</code>.</li></ol>
+        <ol><li>Install <strong>GitTree</strong> from <strong>Epic Games Launcher &gt; Fab Library</strong> for your Unreal Engine version (5.5 - 5.8).</li><li>Enable <strong>GitTree</strong> under <strong>Edit &gt; Plugins &gt; Editor</strong> and restart Unreal Editor.</li><li>Confirm <code>git</code> 2.25+ (and optionally <code>git-lfs</code>) is on your system <code>PATH</code>.</li></ol>
       </div>
       <div class="panel">
-        <h3>Option B: Manual Project Install (Source / UE 5.5 - 5.8)</h3>
-        <ol><li>Copy <code>GitTree</code> into <code>&lt;YourProject&gt;/Plugins/GitTree/</code>.</li><li>Ensure <code>git</code> 2.25+ is on <code>PATH</code>, then launch Unreal Editor to compile <code>GitTreeCore</code>, <code>GitTreeUEBridge</code>, and <code>GitTreeUI</code>.</li></ol>
+        <h3>Option B: Source / Project Plugin Install</h3>
+        <ol><li>Copy the <code>GitTree</code> folder into <code>&lt;YourProject&gt;/Plugins/GitTree/</code>.</li><li>Ensure <code>git</code> 2.25+ is on <code>PATH</code>, then open your project to compile the four Editor modules (<code>GitTreeCore</code>, <code>GitTreeReview</code>, <code>GitTreeUEBridge</code>, <code>GitTreeUI</code>). Requires a C++ toolchain (Visual Studio on Windows / Xcode on Mac); Blueprint-only projects should use Option A (Fab Library).</li></ol>
       </div>
     </div>
-    <div class="step"><h3>Step 1: Open Git Source Control Tree</h3><p>Open <strong>Tools &gt; Miscellaneous &gt; Git Source Control Tree</strong> and pick your repository from the Repo dropdown.</p><div class="setup-visuals stacked"><img src="Docs/Images/Nodes/ui_menu_launch.png" alt="Open Git Source Control Tree" /></div></div><div class="step"><h3>Step 2: Stage, Commit, Fetch, Pull &amp; Push Safely</h3><p>Stage modified assets, resolve OFPA World Partition actor names, check LFS locks, and run pull/push with built-in binary conflict safety checks.</p><div class="setup-visuals stacked"><img src="Docs/Images/Nodes/ui_toolbar_network.png" alt="Stage, Commit, Fetch, Pull &amp; Push Safely" /></div></div><div class="step"><h3>Step 3: Inspect History, Diffs &amp; Cherry-Pick Blueprints</h3><p>Select any commit in the Source Control Graph to inspect changed files, launch native Unreal diffs, or Cherry-Pick Blueprint variables/functions/macros.</p><div class="setup-visuals stacked"><img src="Docs/Images/Nodes/ui_blueprint_toolbar.png" alt="Inspect History, Diffs &amp; Cherry-Pick Blueprints" /></div></div>
+    <div class="step">
+      <span class="step-badge">Only Step</span>
+      <h3>Open GitTree and verify with Setup Doctor</h3>
+      <p>Open <strong>Tools &gt; Miscellaneous &gt; GitTree</strong>. Your project repository (or nested sample repo inside a monorepo) is selected automatically. Open <strong>Actions &gt; Setup Doctor &amp; Standalone Git...</strong> once per machine to verify Git CLI, Git LFS, <code>.gitattributes</code>, OFPA <code>.gitignore</code> rules, and optional team presets. On Windows, click <strong>Fix</strong> if Setup Doctor warns that <code>core.longpaths</code> is disabled.</p>
+      <div class="setup-visuals stacked">
+        <figure class="guide-media"><img src="Docs/Images/Nodes/ui_menu_launch.png" alt="GitTree in the Tools Miscellaneous submenu" /><figcaption>Open GitTree from Tools &gt; Miscellaneous &gt; GitTree.</figcaption></figure>
+
+      </div>
+    </div>
     
-        <div class="step" id="cpp-setup">
-      <h3>C++ Setup: Build.cs &amp; Header Include</h3>
-      <p>GitTree is an Editor-only Slate toolset (<code>GitTreeCore</code>, <code>GitTreeUEBridge</code>, <code>GitTreeUI</code>). No runtime Build.cs dependency is required in packaged game builds.</p>
-      <pre><code><span class="tok-cmt">// Editor-only plugin; add &quot;GitTreeCore&quot; only in Editor targets if extending C++.</span></code></pre>
-      <pre><code><span class="tok-pp">#include</span> <span class="tok-str">&quot;GitRepository.h&quot;</span>
+    <div class="step" id="cpp-setup">
+      <span class="step-badge cpp">Optional C++</span>
+      <h3>Editor-Only Automation &amp; C++ Extension</h3>
+      <p>No runtime <code>Build.cs</code> change is needed. If writing Editor-only C++ tools that extend GitTree, reference <code>GitTreeCore</code> (and <code>GitTreeUEBridge</code> when using diff or cherry-pick helpers) in an Editor module and include its public headers:</p>
+      <pre><code><span class="tok-cmt">// Editor-only plugin; never add GitTree modules to runtime game targets.</span>
+<span class="tok-cmt">// Module: GitTreeCore</span>
+<span class="tok-pp">#include</span> <span class="tok-str">&quot;GitRepository.h&quot;</span>
+<span class="tok-cmt">// Module: GitTreeUEBridge</span>
 <span class="tok-pp">#include</span> <span class="tok-str">&quot;GitTreeDiffService.h&quot;</span></code></pre>
     </div>
 
     <div class="boundary" id="end-setup">
       <h2>End of Setup</h2>
-      <p>GitTree runs alongside Epic&#x27;s Git provider or standalone without modifying your packaged game.</p>
+      <p>That is all the setup required. The rest of this guide focuses on how to use each part of GitTree during daily Unreal Engine development.</p>
     </div>
-    
 
-    <h2 id="module-reference">3. GitTree Editor Panels &amp; C++ Architecture</h2>
+    <div class="card" style="margin:20px 0;">
+      <h3>How GitTree Works &amp; Everyday Safe Workflow</h3>
+      <p style="color:var(--muted);margin-bottom:12px;">Zero startup lag: GitTree talks directly to <code>git</code> asynchronously off the game thread, keeps Unreal&#x27;s slow built-in Git provider optional, and guards every Blueprint &amp; binary asset edit.</p>
+      <svg viewBox="0 0 980 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GitTree Standalone Fast Path diagram" style="width:100%;height:auto;display:block;border-radius:8px;background:#0e141b;border:1px solid #2a3542;margin-bottom:14px;">
+        <defs><marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/></marker></defs>
+        <rect x="20" y="55" width="170" height="72" rx="10" fill="#162230" stroke="#58a6ff" stroke-width="1.5"/>
+        <text x="105" y="86" text-anchor="middle" fill="#f0f6fc" font-size="13" font-weight="700">Your Project (.git)</text>
+        <text x="105" y="106" text-anchor="middle" fill="#9eb1c7" font-size="11">Any Git 2.25+ Repo</text>
+        <line x1="190" y1="91" x2="238" y2="91" stroke="#58a6ff" stroke-width="2" marker-end="url(#arr1)"/>
+        <rect x="242" y="45" width="210" height="92" rx="10" fill="#152b22" stroke="#3fb950" stroke-width="1.8"/>
+        <text x="347" y="79" text-anchor="middle" fill="#e6ffed" font-size="13" font-weight="700">GitTree Direct Git CLI</text>
+        <text x="347" y="99" text-anchor="middle" fill="#9be9a8" font-size="11">Async Queue &bull; Fast Startup</text>
+        <text x="347" y="117" text-anchor="middle" fill="#9be9a8" font-size="10">No UE Git Provider Required</text>
+        <line x1="452" y1="70" x2="510" y2="38" stroke="#58a6ff" stroke-width="1.6" marker-end="url(#arr1)"/>
+        <line x1="452" y1="84" x2="510" y2="82" stroke="#58a6ff" stroke-width="1.6" marker-end="url(#arr1)"/>
+        <line x1="452" y1="98" x2="510" y2="124" stroke="#58a6ff" stroke-width="1.6" marker-end="url(#arr1)"/>
+        <line x1="452" y1="115" x2="510" y2="160" stroke="#f0a830" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr1)"/>
+        <rect x="514" y="16" width="210" height="36" rx="8" fill="#1c2530" stroke="#3c4d61"/>
+        <text x="619" y="39" text-anchor="middle" fill="#f0f6fc" font-size="12" font-weight="600">Commit Graph (Dark UI)</text>
+        <rect x="514" y="62" width="210" height="36" rx="8" fill="#1c2530" stroke="#3c4d61"/>
+        <text x="619" y="85" text-anchor="middle" fill="#f0f6fc" font-size="12" font-weight="600">Native + Universal Details Diff</text>
+        <rect x="514" y="108" width="210" height="36" rx="8" fill="#1c2530" stroke="#3c4d61"/>
+        <text x="619" y="131" text-anchor="middle" fill="#f0f6fc" font-size="12" font-weight="600">BP Cherry-Pick &amp; Worktrees</text>
+        <rect x="514" y="148" width="210" height="28" rx="7" fill="#2a2214" stroke="#f0a830" stroke-dasharray="4 3"/>
+        <text x="619" y="166" text-anchor="middle" fill="#ffd98a" font-size="11">Optional: 1-Click UE Git Connect</text>
+        <rect x="758" y="45" width="202" height="92" rx="10" fill="#1f1a2e" stroke="#a371f7" stroke-width="1.5"/>
+        <text x="859" y="79" text-anchor="middle" fill="#f0e6ff" font-size="13" font-weight="700">Bots, CMD &amp; MCP</text>
+        <text x="859" y="99" text-anchor="middle" fill="#d2a8ff" font-size="11">UGitTreeEditorSubsystem</text>
+        <text x="859" y="117" text-anchor="middle" fill="#d2a8ff" font-size="10">GitTree.* Console Commands</text>
+        <line x1="724" y1="80" x2="754" y2="80" stroke="#a371f7" stroke-width="1.6"/>
+      </svg>
+      <svg viewBox="0 0 980 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GitTree everyday safe workflow" style="width:100%;height:auto;display:block;border-radius:8px;background:#0e141b;border:1px solid #2a3542;">
+        <defs><marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#3fb950"/></marker></defs>
+        <rect x="18" y="20" width="166" height="56" rx="8" fill="#161d26" stroke="#3c4d61"/>
+        <text x="101" y="45" text-anchor="middle" fill="#58a6ff" font-size="12" font-weight="700">1. Edit Assets</text>
+        <text x="101" y="62" text-anchor="middle" fill="#c5d1df" font-size="10">BP, Materials, Maps, C++</text>
+        <line x1="184" y1="48" x2="210" y2="48" stroke="#3fb950" stroke-width="2" marker-end="url(#arr2)"/>
+        <rect x="214" y="20" width="166" height="56" rx="8" fill="#161d26" stroke="#3c4d61"/>
+        <text x="297" y="45" text-anchor="middle" fill="#58a6ff" font-size="12" font-weight="700">2. OFPA Changes</text>
+        <text x="297" y="62" text-anchor="middle" fill="#c5d1df" font-size="10">Readable Actor Labels</text>
+        <line x1="380" y1="48" x2="406" y2="48" stroke="#3fb950" stroke-width="2" marker-end="url(#arr2)"/>
+        <rect x="410" y="20" width="166" height="56" rx="8" fill="#161d26" stroke="#3c4d61"/>
+        <text x="493" y="45" text-anchor="middle" fill="#58a6ff" font-size="12" font-weight="700">3. Compare &amp; Pick</text>
+        <text x="493" y="62" text-anchor="middle" fill="#c5d1df" font-size="10">Details Diff / BP Cherry-Pick</text>
+        <line x1="576" y1="48" x2="602" y2="48" stroke="#3fb950" stroke-width="2" marker-end="url(#arr2)"/>
+        <rect x="606" y="20" width="166" height="56" rx="8" fill="#161d26" stroke="#3c4d61"/>
+        <text x="689" y="45" text-anchor="middle" fill="#58a6ff" font-size="12" font-weight="700">4. Stage &amp; Commit</text>
+        <text x="689" y="62" text-anchor="middle" fill="#c5d1df" font-size="10">Async Commit + Optional LFS Lock</text>
+        <line x1="772" y1="48" x2="798" y2="48" stroke="#3fb950" stroke-width="2" marker-end="url(#arr2)"/>
+        <rect x="802" y="20" width="160" height="56" rx="8" fill="#152b22" stroke="#3fb950"/>
+        <text x="882" y="45" text-anchor="middle" fill="#e6ffed" font-size="12" font-weight="700">5. Safe Pull / Push</text>
+        <text x="882" y="62" text-anchor="middle" fill="#9be9a8" font-size="10">Binary Conflict Guard</text>
+      </svg>
+    </div>
+
+    <h2 id="module-reference">3. Using GitTree In Your Project</h2>
+    <p class="caption">Use the filter pills or search box below to jump straight to any daily GitTree workflow. Every screenshot shows live output from the <code>ObservatoryDemo</code> sample project.</p>
     <div class="filter-bar">
       <div class="filter-controls">
-        <input id="node-search" class="filter-input" type="search" placeholder="Search GitTree panels, services, and C++ classes..." aria-label="Filter GitTree nodes" />
-        <div class="filter-pills" role="group" aria-label="Module category filter">
-          <button type="button" class="filter-btn node-filter-btn active" data-filter="all">All (3)</button><button type="button" class="filter-btn node-filter-btn" data-filter="ui">Editor UI (3)</button>
+        <input id="node-search" class="filter-input" type="search" placeholder="Search workflows (OFPA, changelist, cherry-pick, review, LFS, worktree, stash)..." aria-label="Filter GitTree workflows" />
+        <div class="filter-pills" role="group" aria-label="Workflow category filter">
+          <button type="button" class="filter-btn node-filter-btn active" data-filter="all">All (13)</button>
+          <button type="button" class="filter-btn node-filter-btn" data-filter="daily">Daily Workflow (3)</button>
+          <button type="button" class="filter-btn node-filter-btn" data-filter="blueprints">Blueprints &amp; Diffs (4)</button>
+          <button type="button" class="filter-btn node-filter-btn" data-filter="reviews">Reviews &amp; Teams (3)</button>
+          <button type="button" class="filter-btn node-filter-btn" data-filter="history">History &amp; Recovery (3)</button>
         </div>
       </div>
       <div class="filter-status">
-        <span id="filter-count">Showing 3 of 3 items</span>
+        <span id="filter-count">Showing 13 of 13 items</span>
       </div>
     </div>
 
     <div class="scroll-panel" id="module-scroll">
-    <div class="module-group" data-group="ui">
-<h2 id="extras-ui">Editor Workspace Panels</h2>
-<div class="grid">
-<div class="card small"><h3>Changes, OFPA Resolution &amp; LFS</h3><img src="Docs/Images/Nodes/ui_changes_ofpa_lfs.png" alt="Changes, OFPA Resolution &amp; LFS" /><p>Stage/Unstage/Discard with World Partition OFPA Actor label resolution and Git LFS lock/unlock actions.</p></div>
-<div class="card large"><h3>Source Control Commit Graph</h3><img src="Docs/Images/Nodes/ui_commit_graph.png" alt="Source Control Commit Graph" /><p>DAG commit graph with branch/merge lanes, commit search filter, and context-menu operations.</p></div>
-<div class="card large"><h3>Selected Commit Files &amp; Diff Viewer</h3><img src="Docs/Images/Nodes/ui_commit_files_diff.png" alt="Selected Commit Files &amp; Diff Viewer" /><p>Inspect commit file lists, text diffs, and launch Unreal native Blueprint asset diffs.</p></div>
-</div>
-</div>
+    <div class="module-group" data-group="daily">
+      <h2 id="wf-daily">Daily Workflow</h2>
+      <div class="grid">
+        <div class="card large">
+          <h3>Stage, commit, and undo safely</h3>
+          <p>Move individual files or whole groups into <strong>Staged</strong> before committing, and use soft undo whenever you need to adjust the latest commit without losing edits.</p>
+          <ol>
+            <li>Click <strong>+</strong> beside any changed file (or <strong>Stage All</strong> / <strong>Stage Group</strong>) to stage it.</li>
+            <li>Write a short commit message in the top-left text box and click <strong>Commit</strong> (or open <strong>Actions</strong> for Commit, Stash, and Refresh).</li>
+            <li>Need to revise what you just committed? Open <strong>Actions &gt; Undo Last Commit (Soft Reset)</strong> to put the files right back in Staged.</li>
+          </ol>
+          <p><strong>Good to know:</strong> Pre-commit checks warn about unsaved assets or C++ edits before you create a broken commit.</p>
+          <figure class="guide-media"><img src="Docs/Images/Nodes/ui_commit_controls.png" alt="Commit message and Actions dropdown menu in GitTree" /><figcaption>Commit controls and the Actions dropdown keep common Git operations one click away.</figcaption></figure>
+
+        </div>
+        <div class="card large">
+          <h3>Group World Partition OFPA actors &amp; named Changelists</h3>
+          <p>World Partition stores every placed actor as an opaque GUID path inside <code>__ExternalActors__</code>. GitTree turns those into readable Unreal actor labels and lets you organize WIP tasks into Perforce-style changelists.</p>
+          <ol>
+            <li>Look under <strong>Changes</strong>: click the view toggle button to cycle between <strong>OFPA</strong> (groups actors under their <code>.umap</code> with names like <code>NorthDoor_OFPA</code>), <strong>CL</strong> (named changelists such as <em>Door &amp; Access</em> and <em>Turret &amp; HUD</em>), and <strong>Flat</strong>.</li>
+            <li>Use <strong>Stage Group</strong> on any OFPA map group or changelist to stage an entire task in one click.</li>
+            <li>Right-click any file to assign it to a changelist without touching Git branches.</li>
+          </ol>
+          <figure class="guide-media"><img src="Docs/Images/Nodes/ui_changes_ofpa_lfs.png" alt="Staged and Unstaged assets grouped with OFPA actors and LFS ownership tags" /><figcaption>OFPA mode resolves external actor GUIDs to readable actor labels and classes.</figcaption></figure>
+          <figure class="guide-media"><img src="Docs/Images/Nodes/ui_changelists_view.png" alt="Changes panel grouped by Door and Access, Turret and HUD, and Materials and OFPA changelists" /><figcaption>CL mode separates unrelated tasks into named local changelists.</figcaption></figure>
+        </div>
+        <div class="card large">
+          <h3>Sync, Fetch, Pull, Push &amp; Incoming Summary</h3>
+          <p>Keep your branch synced with teammates off the game thread while avoiding surprise binary overwrites on <code>.uasset</code> and <code>.umap</code> files.</p>
+          <ol>
+            <li>Check the top-right <strong>Sync</strong> pill to see ahead/behind commit counts at a glance.</li>
+            <li>Before pulling, open <strong>Actions &gt; Incoming Summary...</strong> to see incoming commits grouped by Map, Actor, Blueprint, or C++ and spot colliding local assets.</li>
+            <li>Click <strong>Sync</strong> (or choose <strong>Fetch</strong> / <strong>Pull</strong> / <strong>Push</strong> in <strong>Actions</strong>). Network calls run asynchronously with configurable timeouts and cancel support.</li>
+          </ol>
+          <figure class="guide-media"><img src="Docs/Images/Nodes/ui_toolbar_network.png" alt="Top toolbar showing Repo, Compare, Review badge, and Sync status" /><figcaption>Ahead/behind counts and unread Review badges stay visible across the entire workspace.</figcaption></figure>
+          <figure class="guide-media"><img src="Docs/Images/Nodes/ui_pull_safety.png" alt="Incoming Summary listing remote commits and file groups before pulling or merging" /><figcaption>Incoming Summary previews remote commits and file groups before you pull or merge, and highlights colliding binary assets when local edits overlap.</figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="module-group" data-group="blueprints">
+      <h2 id="wf-blueprints">Blueprints &amp; Asset Diffs</h2>
+      <div class="grid">
+        <div class="card large">
+          <h3>Inspect inline Details, DataTable, Material, Widget &amp; Text diffs</h3>
+          <p>Click any file in <strong>Changes</strong> or <strong>Commit Files</strong> to inspect what actually changed without launching an external app or diff window first.</p>
+          <ol>
+            <li>Select a modified <code>.uasset</code>/<code>.umap</code> in <strong>Changes</strong>, or click a commit in <strong>History</strong> and pick a file in <strong>Commit Files</strong>.</li>
+            <li>Use the <strong>All / Added / Modified / Removed</strong> pills and <strong>Filter properties...</strong> box to focus on exact changes.</li>
+            <li>Click <strong>Copy</strong> to copy a value, <strong>Review</strong> to anchor a comment directly on that diff row, or <strong>Copy CMD</strong> in the footer to grab the matching CLI/MCP command.</li>
+          </ol>
+          <figure class="guide-media"><img src="Docs/Images/Nodes/ui_commit_files_diff.png" alt="Selected commit b9b27a1 files list beside inline DT_TurretConfigs DataTable diff tree" /><figcaption>Structured DataTable diff showing added, modified, and removed rows right beside Commit Files.</figcaption></figure>
+          <figure class="guide-media"><img src="Docs/Images/Nodes/ui_details_diff.png" alt="GitTree inline Details and Components diff tree" /><figcaption>Two-pane Blueprint Details &amp; Components diff showing changed variables, graphs, and defaults.</figcaption></figure>
+
+        </div>
+        <div class="card large">
+          <h3>Launch Unreal&#x27;s Native Blueprint Diff</h3>
+          <p>When you need the full side-by-side node graph comparison, launch Unreal&#x27;s built-in Blueprint Diff directly from GitTree with zero manual file exports.</p>
+          <ol>
+            <li>Select any Blueprint in <strong>Changes</strong> or <strong>Commit Files</strong>.</li>
+            <li>Click <strong>Native Diff</strong> in the top-right header of the inline diff pane (or <strong>Native</strong> on a Commit Files row).</li>
+            <li>Step through changed graphs, functions, variables, and class defaults side by side inside Unreal&#x27;s native window.</li>
+          </ol>
+          <figure class="guide-media"><img src="Docs/Images/Nodes/ui_blueprint_diff.png" alt="Native Unreal Blueprint Diff comparing two revisions of BP_ObservatoryDoor" /><figcaption>Unreal&#x27;s native Blueprint Diff compares HEAD against your working tree side by side.</figcaption></figure>
+
+        </div>
+        <div class="card large">
+          <h3>Selective Blueprint Cherry-Pick</h3>
+          <p>Need to recover one function or variable from an older commit without wiping out everything else in your Blueprint? Cherry-Pick copies only what you check.</p>
+          <ol>
+            <li>Click <strong>Cherry-Pick BP</strong> in GitTree&#x27;s inline diff toolbar, <strong>Pick BP</strong> on a Commit Files row, or <strong>Cherry-Pick from Commit</strong> inside the Blueprint Editor toolbar.</li>
+            <li>Check the specific variables, functions, or macros you want to pull in from the target revision.</li>
+            <li>Click <strong>Apply Selected</strong>. Uncheck <em>Replace existing functions and macros with the same name</em> to keep your current implementations untouched.</li>
+          </ol>
+          <p><strong>Safety net:</strong> GitTree automatically takes a Blueprint snapshot before applying so you can always revert cleanly.</p>
+          <figure class="guide-media"><img src="Docs/Images/Nodes/ui_blueprint_toolbar.png" alt="GitTree Blueprint Editor toolbar with Snapshot & History Scrubber and Cherry-Pick from Commit" /><figcaption>GitTree adds Diff vs Last Compile, Snapshot &amp; History Scrubber, and Cherry-Pick directly to the Blueprint Editor toolbar.</figcaption></figure>
+          <figure class="guide-media"><img src="Docs/Images/Nodes/ui_blueprint_cherry_pick.png" alt="Cherry-Pick into BP_ObservatoryDoor showing variables and modified EvaluateAccess function" /><figcaption>Pick individual variables, functions, or macros instead of reverting the whole binary asset.</figcaption></figure>
+
+        </div>
+        <div class="card large">
+          <h3>Snapshot &amp; History Scrubber</h3>
+          <p>Every time an opened Blueprint compiles cleanly (<code>BS_UpToDate</code>) outside PIE (with a 2-second per-package cooldown), GitTree keeps up to <code>SnapshotCapPerBlueprint</code> (default <code>25</code>) rolling local snapshots so you can compare against earlier iterations even before committing to Git.</p>
+          <ol>
+            <li>Open any Blueprint and click <strong>Snapshot &amp; History Scrubber</strong> in the toolbar (or <strong>Diff vs Last Compile</strong> for the latest comparison).</li>
+            <li>Review the timestamped snapshots stored under <code>Saved/GitTreeSnapshots/</code>.</li>
+            <li>Click <strong>Diff vs Current</strong> to inspect changes, <strong>Cherry-Pick</strong> to pull one item forward, or <strong>Restore</strong> to roll back safely.</li>
+          </ol>
+          <figure class="guide-media"><img src="Docs/Images/Nodes/ui_asset_timeline_menu.png" alt="Snapshot and History Scrubber listing timestamped Blueprint compile snapshots" /><figcaption>Compare, cherry-pick, or restore local compile snapshots right inside Unreal Editor.</figcaption></figure>
+          <svg viewBox="0 0 980 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Blueprint Snapshot and Selective Cherry-Pick Safety Pipeline" style="width:100%;height:auto;display:block;border-radius:8px;background:#0e141b;border:1px solid #2a3542;margin-top:14px;">
+            <defs><marker id="arr-bp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/></marker></defs>
+            <rect x="18" y="24" width="205" height="72" rx="9" fill="#162230" stroke="#58a6ff" stroke-width="1.5"/>
+            <text x="120" y="54" text-anchor="middle" fill="#f0f6fc" font-size="12.5" font-weight="700">1. Clean Compile (Opened BP)</text>
+            <text x="120" y="74" text-anchor="middle" fill="#9eb1c7" font-size="10.5">Saved/GitTreeSnapshots/ (cap: 25)</text>
+            <line x1="223" y1="60" x2="257" y2="60" stroke="#58a6ff" stroke-width="2" marker-end="url(#arr-bp)"/>
+            <rect x="261" y="24" width="205" height="72" rx="9" fill="#1c2530" stroke="#3c4d61" stroke-width="1.5"/>
+            <text x="363" y="54" text-anchor="middle" fill="#f0f6fc" font-size="12.5" font-weight="700">2. Diff &amp; Inspect</text>
+            <text x="363" y="74" text-anchor="middle" fill="#9eb1c7" font-size="10.5">Details, DataTable &amp; Native BP Diff</text>
+            <line x1="466" y1="60" x2="500" y2="60" stroke="#58a6ff" stroke-width="2" marker-end="url(#arr-bp)"/>
+            <rect x="504" y="24" width="215" height="72" rx="9" fill="#1f1a2e" stroke="#a371f7" stroke-width="1.5"/>
+            <text x="611" y="54" text-anchor="middle" fill="#f0e6ff" font-size="12.5" font-weight="700">3. Selective Cherry-Pick</text>
+            <text x="611" y="74" text-anchor="middle" fill="#d2a8ff" font-size="10.5">Pick Variables, Functions or Macros</text>
+            <line x1="719" y1="60" x2="753" y2="60" stroke="#58a6ff" stroke-width="2" marker-end="url(#arr-bp)"/>
+            <rect x="757" y="24" width="205" height="72" rx="9" fill="#152b22" stroke="#3fb950" stroke-width="1.6"/>
+            <text x="859" y="54" text-anchor="middle" fill="#e6ffed" font-size="12.5" font-weight="700">4. Backup &amp; Apply</text>
+            <text x="859" y="74" text-anchor="middle" fill="#9be9a8" font-size="10.5">Auto-Snapshot Before Apply</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="module-group" data-group="reviews">
+      <h2 id="repository-review">Plugin repositories and asset conflicts</h2>
+      <div class="grid">
+        <div class="card large">
+          <h3>Find the repository that owns a plugin asset</h3>
+          <p>Right-click a mounted plugin asset in the Content Browser and choose <strong>Git Asset Timeline &amp; Compare</strong>. GitTree uses the deepest matching repository for history, locks and badges. Your current graph stays open.</p>
+          <p>Open <strong>Actions &gt; Repositories and Reviews</strong>. Choose a Graph button to switch repositories. Compare the parent pointer with the child commit. Commit and push changes in the plugin first. Choose <strong>Update pointer</strong> and confirm the hash to commit just that path in the parent.</p>
+          <p>Use <strong>Fetch all</strong>, wait for network activity to finish, then reopen this view. Pull all requires an upstream on every repository. Check for binary conflicts before pulling. Pulls run in sequence and stop at the first failure. Earlier pulls remain in place.</p>
+          <figure class="guide-media"><img src="Docs/Images/Nodes/ui_repository-dashboard.png" alt="GitTree repository dashboard with plugin pointers and review counts"/><figcaption>Compare local changes and incoming work across the project and its plugins.</figcaption></figure>
+        </div>
+        <div class="card large">
+          <h3>Review a conflict before staging</h3>
+          <p>In Changes, select <strong>3-Way Merge</strong> beside a conflicted package. Read each row across Base, Ours and Theirs. When both branches added the same path there is no common base. Compare sides opens a separate inspection window. Native merge (legacy) is optional for Blueprints with a base.</p>
+          <p>Check the members to take from Theirs and choose <strong>Apply picks to Ours</strong>. This requires the working file to match Ours. Supported picks include Blueprint variables, functions, macros and editable scalar Data Asset properties. Widget trees, animation graphs, level graphs, maps, materials and tables require a whole side. Save dirty assets and close affected levels first.</p>
+          <p><strong>Apply Ours</strong> or <strong>Apply Theirs</strong> replaces and stages the package. Keep Mine and Keep Theirs also make a copy under <code>Saved/GitTreeBackups</code>. Inspect staged changes before continuing the merge.</p>
+          <figure class="guide-media"><img src="Docs/Images/Nodes/ui_asset-review.png" alt="Conflict review comparing base and both Blueprint revisions"/><figcaption>Review the changes before choosing a side.</figcaption></figure>
+        </div>
+        <div class="card large">
+          <h3>Run team checks before submission</h3>
+          <p>Set <code>"requireLockBeforeCommit": true</code> in the repository&rsquo;s <code>.gittree-preset.json</code> and mark protected paths <code>lockable</code> in <code>.gitattributes</code>. Refresh LFS locks and acquire your lock before committing.</p>
+          <p>Choose <strong>Install checks</strong> on a repository to install local pre-commit and pre-push hooks. Existing hooks are preserved. Each hook launches Unreal and can take time. For CI run <code>UnrealEditor-Cmd.exe Project.uproject -run=GitTreePreSubmit -Repo="C:/Work/Game" -Report="C:/Work/checks.json" -unattended -NullRHI -nop4</code>. A nonzero exit means checks failed or the report could not be written. Use a clean checkout with the proposed changes staged.</p>
+          <p>Run <code>GitTree.Pro.Submodules</code> to open the dashboard, <code>GitTree.Pro.ResolveRepo /Game/Blueprints/BP_Door</code> to log the owner or <code>GitTree.Pro.MergeReview Content/Blueprints/BP_Door.uasset</code> to inspect an unresolved path. All three commands ship with GitTree.</p>
+        </div>
+      </div>
+      <h2 id="wf-reviews">Code Reviews &amp; Team Locks</h2>
+      <div class="grid">
+        <div class="card large">
+          <h3>Anchored Blueprint &amp; Asset Reviews (Git Notes + PRs)</h3>
+          <p>GitHub and GitLab cannot anchor review comments inside binary Blueprint graphs. GitTree anchors feedback directly to Unreal node GUIDs, pin IDs, DataTable/diff rows, and text lines without dirtying your <code>.uasset</code> files.</p>
+          <ol>
+            <li><strong>Leave a comment:</strong> Right-click a Blueprint node or pin, Material expression, Level actor, Content Browser asset, or diff row and choose <strong>Comment for Review...</strong> (or click <strong>Review</strong> on any inline diff row).</li>
+            <li><strong>Read &amp; jump:</strong> Click <strong>Review (N)</strong> in the GitTree toolbar to open the <strong>GitTree Review</strong> panel. Filter Open, Resolved, and Outdated threads, then click <strong>Jump</strong> to open the exact asset and focus the target node.</li>
+            <li><strong>Live non-destructive bubbles:</strong> Open threads appear automatically as <code>[GitTree Review: N]</code> comment bubbles above target nodes in Blueprint/Material editors. GitTree strips overlays before save so assets stay clean, and you can click <strong>Pin</strong> to turn any thread into a permanent <code>UEdGraphNode_Comment</code>.</li>
+            <li><strong>Share &amp; sync:</strong> Comments save to <code>refs/notes/gittree-review</code> and push with <code>origin</code>. When authenticated via Git Credential Manager, <code>gh</code> CLI, or a stored token, threads can also mirror to an open GitHub pull request or GitLab merge request in the active repository. GitLab shows up to 100 discussions. Request Changes posts a note on GitLab. A comment made in another repository goes to its local Git notes. Select that graph to sync it. Stored tokens use Windows DPAPI or macOS Keychain. Linux uses an unencrypted file readable and writable only by its owner. Both <code>bPushReviewNotes</code> and <code>bMirrorToPullRequest</code> default to <code>true</code> and can be toggled off under <strong>Project Settings &gt; GitTree &gt; Review</strong>.</li>
+          </ol>
+          <figure class="guide-media"><img src="Docs/Images/Nodes/ui_review_panel.png" alt="GitTree Review dockable panel listing anchored node, pin, diff row, and text threads" /><figcaption>Filter and jump to every anchored node, pin, DataTable row, and text review thread.</figcaption></figure>
+          <figure class="guide-media"><img src="Docs/Images/Nodes/ui_review_bubble.png" alt="BP_ObservatoryDoor EventGraph showing non-destructive GitTree Review comment bubbles" /><figcaption>Live comment bubbles render directly above target nodes without dirtying the Blueprint.</figcaption></figure>
+
+          <svg viewBox="0 0 980 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anchored Blueprint Review Sync Architecture" style="width:100%;height:auto;display:block;border-radius:8px;background:#0e141b;border:1px solid #2a3542;margin-top:14px;">
+            <defs><marker id="arr-rev" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#3fb950"/></marker></defs>
+            <rect x="18" y="26" width="205" height="76" rx="9" fill="#162230" stroke="#58a6ff" stroke-width="1.5"/>
+            <text x="120" y="56" text-anchor="middle" fill="#f0f6fc" font-size="12.5" font-weight="700">Right-Click Target</text>
+            <text x="120" y="76" text-anchor="middle" fill="#9eb1c7" font-size="10.5">Node, Pin, Material, Actor or Row</text>
+            <line x1="223" y1="64" x2="257" y2="64" stroke="#3fb950" stroke-width="2" marker-end="url(#arr-rev)"/>
+            <rect x="261" y="26" width="210" height="76" rx="9" fill="#1c2530" stroke="#f0a830" stroke-width="1.5"/>
+            <text x="366" y="56" text-anchor="middle" fill="#ffd98a" font-size="12.5" font-weight="700">GUID Anchor Record</text>
+            <text x="366" y="76" text-anchor="middle" fill="#c5d1df" font-size="10.5">Zero .uasset Mutation on Save</text>
+            <line x1="471" y1="64" x2="505" y2="64" stroke="#3fb950" stroke-width="2" marker-end="url(#arr-rev)"/>
+            <rect x="509" y="16" width="215" height="44" rx="8" fill="#152b22" stroke="#3fb950" stroke-width="1.5"/>
+            <text x="616" y="42" text-anchor="middle" fill="#e6ffed" font-size="11.5" font-weight="700">refs/notes/gittree-review</text>
+            <rect x="509" y="68" width="215" height="44" rx="8" fill="#1f1a2e" stroke="#a371f7" stroke-width="1.5"/>
+            <text x="616" y="94" text-anchor="middle" fill="#f0e6ff" font-size="11.5" font-weight="700">GitHub PR Comment Mirror</text>
+            <line x1="724" y1="64" x2="758" y2="64" stroke="#3fb950" stroke-width="2" marker-end="url(#arr-rev)"/>
+            <rect x="762" y="26" width="200" height="76" rx="9" fill="#162230" stroke="#58a6ff" stroke-width="1.5"/>
+            <text x="862" y="56" text-anchor="middle" fill="#f0f6fc" font-size="12.5" font-weight="700">Live Graph Bubble</text>
+            <text x="862" y="76" text-anchor="middle" fill="#9eb1c7" font-size="10.5">BP &amp; Material Nodes; Jump/Pin All</text>
+          </svg>
+        </div>
+        <div class="card large">
+          <h3>Git LFS Locks Browser</h3>
+          <p>Avoid unmergeable binary conflicts by locking Blueprints, maps, and DataTables before editing and seeing who owns every active lock across your team.</p>
+          <ol>
+            <li>In <strong>Changes</strong>, check ownership badges (<code>LFS: Me</code>, <code>LFS: Alice</code>, <code>LFS: Carol</code>) and click <strong>Lock</strong> or <strong>Unlock</strong> directly on any row.</li>
+            <li>Open <strong>Actions &gt; Git LFS Locks...</strong> to browse all repository locks, spot stale locks, and force-unlock when needed.</li>
+            <li>Configure Discord/Slack webhook alerts and stale-lock thresholds in Project Settings to nudge teammates cleanly. Automatic lock-on-edit (<code>bAutoLockOnEdit</code>) is opt-in and defaults to <code>false</code>.</li>
+          </ol>
+          <figure class="guide-media"><img src="Docs/Images/Nodes/ui_lfs_locks.png" alt="Git LFS Locks Browser listing Mine, Alice, and Carol locks on demo assets" /><figcaption>See every active lock owner across your team inside Unreal Editor.</figcaption></figure>
+        </div>
+        <div class="card large">
+          <h3>Lead Overview &amp; Team Health</h3>
+          <p>Get a fast pulse check on active work across branches without digging through CLI commands or web dashboards.</p>
+          <ol>
+            <li>Open <strong>Actions &gt; Lead Overview...</strong> from the GitTree toolbar.</li>
+            <li>Review contributor commit activity, unpushed local commits, unmerged feature branches, and oversized files in one window.</li>
+          </ol>
+          <figure class="guide-media"><img src="Docs/Images/Nodes/ui_lead_overview.png" alt="Lead Overview dialog summarizing unpushed commits, unmerged local branches, author activity, and large files" /><figcaption>Track team activity, unpushed work, and branch drift at a glance.</figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="module-group" data-group="history">
+      <h2 id="wf-history">History, Worktrees &amp; Recovery</h2>
+      <div class="grid">
+        <div class="card large">
+          <h3>Colored Multi-Lane Commit Graph &amp; Search</h3>
+          <p>Trace branches, merges, tags, stashes, and remote tracking refs visually with color-coded lanes and fast history search.</p>
+          <ol>
+            <li>Scan the left lane rails to follow parallel feature branches, merge points, <code>HEAD</code>, <code>origin/main</code>, tags, and <code>refs/stash</code> entries.</li>
+            <li>Type in <strong>Filter or Enter to search all...</strong> to filter loaded commits by subject, author, or hash. Press <strong>Enter</strong> or click <strong>Search All</strong> to run a full <code>git log --grep</code> search across the entire repo history.</li>
+            <li>Select any commit to inspect its files below, or click <strong>Cherry-Pick Commit</strong> to pull a full commit onto your active branch.</li>
+          </ol>
+          <figure class="guide-media"><img src="Docs/Images/Nodes/ui_commit_graph.png" alt="Commit graph with colored branch lanes, tags, HEAD pill, and search filter" /><figcaption>Color-coded lanes, branch/tag badges, and full-history search make multi-branch work easy to read.</figcaption></figure>
+        </div>
+        <div class="card large">
+          <h3>Linked Worktree Manager &amp; Compare</h3>
+          <p>Work on two branches simultaneously or compare assets side by side across checkouts without stashing local WIP or re-cloning the project.</p>
+          <ol>
+            <li>Use the <strong>Compare</strong> dropdown in the top toolbar to diff your working tree against another linked worktree (such as <code>GitTreeDemoWorktree</code>).</li>
+            <li>Open <strong>Actions &gt; Worktrees &amp; Compare...</strong> to browse existing checkouts, pick a folder, create a worktree on a new or existing branch, or remove old ones.</li>
+          </ol>
+          <figure class="guide-media"><img src="Docs/Images/Nodes/ui_repo_worktree.png" alt="Compare Worktree selector in the top toolbar" /><figcaption>Switch Compare targets directly from the top toolbar.</figcaption></figure>
+          <figure class="guide-media"><img src="Docs/Images/Nodes/ui_worktree_setup.png" alt="Git Worktree Manager and Setup dialog" /><figcaption>Add, compare, and remove linked Git worktrees cleanly inside Unreal Editor.</figcaption></figure>
+        </div>
+        <div class="card large">
+          <h3>Branches, Stashes &amp; Setup Doctor</h3>
+          <p>Safely park WIP changes, switch branches, repair repo configuration, or apply shared team presets without memorizing CLI flags.</p>
+          <ol>
+            <li>Open <strong>Actions &gt; Branches (Create / Delete)...</strong> to create, switch, or clean up local branches.</li>
+            <li>Open <strong>Actions &gt; Stashes (List / Pop)...</strong> to inspect all saved WIP patches with 1-click <strong>Pop</strong> or <strong>Drop</strong>.</li>
+            <li>Open <strong>Actions &gt; Setup Doctor &amp; Standalone Git...</strong> to run environment checks, initialize a repo with an Unreal <code>.gitignore</code>, toggle Epic&#x27;s built-in Git provider, or apply a <code>.gittree-preset.json</code> team preset.</li>
+          </ol>
+          <figure class="guide-media"><img src="Docs/Images/Nodes/ui_branches_stashes.png" alt="Stashes manager showing stashed Observatory WIP patches" /><figcaption>Browse, push, pop, and drop WIP stashes directly from the dialog.</figcaption></figure>
+          <figure class="guide-media"><img src="Docs/Images/Nodes/ui_doctor_standalone.png" alt="GitTree Setup Doctor and Standalone Git panel" /><figcaption>Verify Git/LFS setup, apply team presets, or toggle Unreal Git integration in one click.</figcaption></figure>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <div class="card" style="margin:24px 0;">
+      <h3>Automation, Console Commands &amp; Four-Module Architecture</h3>
+      <p>GitTree separates responsibilities across four Editor-only modules (<code>GitTreeCore</code> for async Git CLI &amp; DAG layout, <code>GitTreeReview</code> for anchored review notes &amp; non-destructive bubbles, <code>GitTreeUEBridge</code> for native diffs/cherry-pick/safety/API, and <code>GitTreeUI</code> for the dark Slate workspace). Every core action is also scriptable via <code>UGitTreeEditorSubsystem</code> and console commands:</p>
+      <table><thead><tr><th>Console Command</th><th>Purpose</th></tr></thead><tbody>
+        <tr><td><code>GitTree.Status</code> / <code>GitTree.Log [N]</code></td><td>Active repo, branch, staged/unstaged files, and commit history (JSON)</td></tr>
+        <tr><td><code>GitTree.Stage</code> / <code>GitTree.Commit</code> / <code>GitTree.CherryPickCommit &lt;Hash&gt;</code></td><td>Stage paths, commit changes, or cherry-pick a full commit</td></tr>
+        <tr><td><code>GitTree.Diff.Properties &lt;Old&gt; &lt;New|WT&gt; &lt;Path&gt;</code> / <code>GitTree.DiffTree &lt;Path&gt; [Rev]</code></td><td>Universal Details/Property &amp; tree diff report as JSON (<code>tree</code> + <code>entries</code>)</td></tr>
+        <tr><td><code>GitTree.BP.Inspect</code> / <code>GitTree.BP.CherryPick</code></td><td>Inspect &amp; cherry-pick Blueprint Variables, Functions, and Macros (JSON; console command uses <code>bReplaceExisting = true</code>)</td></tr>
+        <tr><td><code>GitTree.Worktree.List</code> / <code>Add</code> / <code>Diff</code></td><td>List, create, and compare Git worktrees (JSON)</td></tr>
+        <tr><td><code>GitTree.SetupUnrealGit [disconnect]</code> / <code>InitRepo</code> / <code>Doctor</code></td><td>Manage standalone vs. Unreal Git setup and diagnostics (JSON)</td></tr>
+        <tr><td><code>GitTree.Review.Context</code> / <code>Auth</code> / <code>List</code> / <code>Sync</code></td><td>Review context, auth status, thread listing, and git notes/PR sync (JSON)</td></tr>
+        <tr><td><code>GitTree.Review.Comment</code> / <code>Reply</code> / <code>Resolve</code> / <code>Pin</code> / <code>Jump</code> / <code>Approve</code></td><td>Create (asset-level via console), reply, resolve, pin, focus, or approve anchored reviews</td></tr>
+      </tbody></table>
+      <p class="caption">Type <code>GitTree.</code> in the Unreal Output Log console (or inspect <code>UGitTreeEditorSubsystem</code>) to list registered commands.</p>
     </div>
     
 
     <h2 id="troubleshooting">4. Troubleshooting FAQ</h2>
     <p class="caption">Need help or want to report a bug? Ask directly in the <a href="https://discord.com/channels/1404270114395914301/1576331468744036492" target="_blank" rel="noopener noreferrer">Twikia Studios Discord Support Channel</a>.</p>
     <div class="faq-list">
-      <details class="faq-item"><summary>Does GitTree replace Unreal&#x27;s built-in Revision Control provider?</summary><p>No. GitTree is an independent dockable Git client and does not add Content Browser status icons or check-out/check-in hooks, so it runs cleanly alongside Epic's Git provider or standalone.</p></details>
-      <details class="faq-item"><summary>Why did a Pull prompt about binary conflicts or unsaved assets?</summary><p>GitTree's safety harness checks for incoming binary asset conflicts and avoids forced level saves before pulling so you never overwrite unmerged <code>\1</code>/<code>\1</code> files accidentally.</p></details>
+      <details class="faq-item"><summary>Does GitTree replace Unreal&#x27;s built-in Revision Control provider?</summary><p>No. GitTree runs independently or alongside Epic's provider. Optional Content Browser badges and the Outliner Git column show local changes, conflicts and LFS ownership. Git hooks are installed separately, only when you choose Install checks.</p></details>
+      <details class="faq-item"><summary>Why did Pull prompt about binary conflicts or unsaved assets?</summary><p>GitTree checks for incoming changes that collide with local <code>.uasset</code> or <code>.umap</code> files. It prompts before continuing so you can decide how to handle affected files without forcing a save of every open level.</p></details>
     </div>
 
     <details class="changelog-dropdown" id="changelog">
-      <summary>Changelog - v1.1.1</summary>
+      <summary>Changelog</summary>
+      <h4>v2.7.0</h4>
+      <p>Added plugin repository routing, asset conflict review, pre-submit checks and GitLab discussions. Conflict side choices now save a backup.</p>
+      <h4>v2.6.0</h4>
+      <ul><li>Added the <code>GitTreeReview</code> module: anchored review comments for Blueprint nodes, pins, Details properties, Material expressions, Content Browser assets, Level actors, and inline diff rows.</li><li>Added non-destructive live node comment bubbles (stripped before package save and restored after) plus optional <strong>Pin</strong> to create permanent <code>UEdGraphNode_Comment</code> boxes.</li><li>Added always-on <code>refs/notes/gittree-review</code> storage with origin sync, optional GitHub PR file-level mirroring (via Git Credential Manager, <code>gh</code> CLI, or OS-protected token), offline Outbox queue, <code>SGitReviewPanel</code>, and 10 <code>GitTree.Review.*</code> commands/UFUNCTIONs.</li></ul>
+      <h4>v2.5.0</h4>
+      <ul><li>Added Ambient Content Browser/Outliner badges, pre-commit Unreal guardrails, team presets, Discord/Slack unlock alerts, incoming change summaries, lead overview, and local changelists.</li></ul>
+      <h4>v2.2.0</h4>
+      <ul><li>Removed the Light theme; rebuilt GitTree with a modern dark-only design system, grouped Tools dropdown, rounded cards, and 30px graph rows.</li><li>Added the inline two-pane Details &amp; Components Diff Tree (Blueprint Components, Variables, Functions/Signatures, Class Settings/Defaults, Widget trees, and OFPA Actor components) plus <code>GitTree.DiffTree</code> and JSON <code>tree</code> output.</li></ul>
+      <h4>v2.1.0</h4>
+      <ul><li>Updated the guide with live editor captures and walkthroughs of the GitTree workspace.</li></ul>
+      <h4>v2.0.0</h4>
+      <ul><li>Added worktree comparison and management, structured Data Table and Widget Blueprint diffs, and Git command shortcuts.</li></ul>
+      <h4>v1.1.3</h4>
+      <ul><li>Blueprint cherry-pick with Replace Existing unchecked leaves variables, functions, and macros that already exist on the target unchanged (including default values).</li><li>Network git commands use the configured timeout with a 120-second minimum enforced at the command queue.</li></ul>
+      <h4>v1.1.2</h4>
+      <ul><li>Blueprint cherry-pick copies member default values onto the target class without overwriting unrelated variables.</li><li>Linux git CLI invocations pass the repository directory explicitly (UE 5.8.4 launcher workaround).</li><li>Pull safety harness validates branch and HEAD before mutating operations; loaded-asset rename/copy stays protected.</li></ul>
+      <h4>v1.1.1</h4>
       <ul><li>Fetch and auto-fetch; cancel and configurable network timeout.</li><li>Abort in-progress merge/rebase/cherry-pick; safer pull harness (fetch first, binary conflict confirmation, no forced level save, blank map swap).</li><li>Undo Last Commit and Discard confirmations; LFS lock/unlock UI and 'Me' detection; graph context menu; class-based Blueprint detection.</li></ul>
     </details>
 
     <h2 id="api-reference">5. API Reference &amp; Dependencies</h2>
     <div class="filter-bar">
       <div class="filter-controls">
-        <input id="api-search" class="filter-input" type="search" placeholder="Search 27 API entries (classes, properties, methods, delegates, interfaces, dependencies)..." aria-label="Filter GitTree API Reference" />
-        <a class="download-btn" href="Docs/DetailedDocs.md" download="GitTree_v1.1.1_DetailedDocs.md">Download Detailed API (.md)</a>
+        <input id="api-search" class="filter-input" type="search" placeholder="Search <!-- AUTO:BEGIN count.search.0.1 sha256=41cfc0d1f2d127b04555b7246d84019b4d27710a3f3aff6e7764375b1e06e05d -->52<!-- AUTO:END count.search.0.1 --> API entries (classes, properties, methods, delegates, interfaces, dependencies)..." aria-label="Filter GitTree API Reference" />
+        <a class="download-btn" href="Docs/DetailedDocs.md" download="GitTree_<!-- AUTO:BEGIN version.download.0.1 sha256=83a42e281acf38e98fbbddf590e77746dcb9dfdb12cce4b27d1eb1926e1e5b5d -->v2.7.0<!-- AUTO:END version.download.0.1 -->_DetailedDocs.md">Download Detailed API (.md)</a>
       </div>
       <div class="filter-pills" role="group" aria-label="API category filter">
-        <button type="button" class="filter-btn api-filter-btn active" data-api-filter="all">All (27)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="dependencies">Dependencies (4)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="nice-to-knows">Nice to Knows (4)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="architecture">Architecture (2)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="classes">Classes (9)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="properties">Properties (8)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="methods">Methods (0)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="delegates">Delegates (0)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="types">Interfaces &amp; Types (0)</button>
+        <button type="button" class="filter-btn api-filter-btn active" data-api-filter="all">All (<!-- AUTO:BEGIN count.pill.all sha256=41cfc0d1f2d127b04555b7246d84019b4d27710a3f3aff6e7764375b1e06e05d -->52<!-- AUTO:END count.pill.all -->)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="dependencies">Dependencies (<!-- AUTO:BEGIN count.pill.dependencies sha256=4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a -->4<!-- AUTO:END count.pill.dependencies -->)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="nice-to-knows">Nice to Knows (<!-- AUTO:BEGIN count.pill.nice-to-knows sha256=ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d -->5<!-- AUTO:END count.pill.nice-to-knows -->)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="architecture">Architecture (<!-- AUTO:BEGIN count.pill.architecture sha256=d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35 -->2<!-- AUTO:END count.pill.architecture -->)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="classes">Classes (<!-- AUTO:BEGIN count.pill.classes sha256=3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278 -->13<!-- AUTO:END count.pill.classes -->)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="properties">Properties (<!-- AUTO:BEGIN count.pill.properties sha256=59e19706d51d39f66711c2653cd7eb1291c94d9b55eb14bda74ce4dc636d015a -->28<!-- AUTO:END count.pill.properties -->)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="methods">Methods (<!-- AUTO:BEGIN count.pill.methods sha256=5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9 -->0<!-- AUTO:END count.pill.methods -->)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="delegates">Delegates (<!-- AUTO:BEGIN count.pill.delegates sha256=5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9 -->0<!-- AUTO:END count.pill.delegates -->)</button><button type="button" class="filter-btn api-filter-btn" data-api-filter="types">Interfaces &amp; Types (<!-- AUTO:BEGIN count.pill.types sha256=5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9 -->0<!-- AUTO:END count.pill.types -->)</button>
       </div>
       <div class="filter-status">
-        <span id="api-filter-count">Showing 27 of 27 entries</span>
+        <span id="api-filter-count">Showing <!-- AUTO:BEGIN count.visible.0.1 sha256=41cfc0d1f2d127b04555b7246d84019b4d27710a3f3aff6e7764375b1e06e05d -->52<!-- AUTO:END count.visible.0.1 --> of <!-- AUTO:BEGIN count.visible.0.2 sha256=41cfc0d1f2d127b04555b7246d84019b4d27710a3f3aff6e7764375b1e06e05d -->52<!-- AUTO:END count.visible.0.2 --> entries</span>
       </div>
     </div>
 
     <div class="scroll-panel" id="api-scroll">
       <div class="grid" id="api-grid">
 <div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">External Tooling</span></div><h3>Required CLI: git 2.25+ (Optional: git-lfs)</h3><p>Requires <code>git</code> 2.25+ on your system <code>PATH</code> (and <code>git-lfs</code> if your repo tracks LFS files). Zero required UE engine plugins.</p></div>
-<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">UE Module Dependencies</span></div><h3>Editor Modules: GitTreeCore, GitTreeUEBridge, GitTreeUI</h3><p>Three Editor modules (<code>GitTreeCore</code>, <code>GitTreeUEBridge</code>, <code>GitTreeUI</code>). Never packaged into game runtime builds.</p></div>
-<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Runtime Scope</span></div><h3>Development Platforms</h3><p>Windows, Mac, and Linux Unreal Editor (<code>Win64</code>, <code>Mac</code>, <code>Linux</code>).</p></div>
-<div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Runtime Scope</span></div><h3>Target Platforms (Editor-Only)</h3><p>Editor-only plugin for Windows, Mac, and Linux (<code>PlatformAllowList: ["Win64", "Mac", "Linux"]</code>). Not packaged into game runtime builds.</p></div>
+<!-- AUTO:BEGIN dependency.modules.0 sha256=6b3925e27cb962aa7d4b6b5dbe1ea46186178d8053027b5b63e00e2a3e226348 --><div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">UE Module Dependencies</span></div><h3>Editor Modules: GitTreeCore, GitTreeReview, GitTreeUEBridge, GitTreeUI</h3><p>Four Editor modules (<code>GitTreeCore</code>, <code>GitTreeReview</code>, <code>GitTreeUEBridge</code>, <code>GitTreeUI</code>). Never packaged into game runtime builds.</p></div><!-- AUTO:END dependency.modules.0 -->
+<!-- AUTO:BEGIN dependency.development.0 sha256=2a4e7b5bcff75bc33d5c8aab1146a14b3a3ef88485b1095881ca91a6c9cb8374 --><div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Runtime Scope</span></div><h3>Development Platforms</h3><p>Verified in Unreal Editor on Windows.</p></div><!-- AUTO:END dependency.development.0 -->
+<!-- AUTO:BEGIN dependency.target.0 sha256=32705c3df966efa9f041663543e8ce8c41b10b9499f012a03e9d0982b170b1a5 --><div class="card small api-card" data-api-cat="dependencies"><div class="api-card-head"><span class="api-tag tag-dep">Dependency</span><span class="api-owner">Runtime Scope</span></div><h3>Target Platforms (Editor-Only)</h3><p>Verified editor target: Windows.</p><p>The descriptor declares <code>PlatformAllowList: ["Win64", "Mac", "Linux"]</code>. The modules load in Editor targets.</p></div><!-- AUTO:END dependency.target.0 -->
 <div class="card medium api-card" data-api-cat="nice-to-knows"><div class="api-card-head"><span class="api-tag tag-arch">Nice to Know</span><span class="api-owner">FGitProcessRunner</span></div><h3>Non-Blocking Async Git CLI</h3><p>All status, graph, fetch, pull, and push commands run asynchronously off the game thread via <code>FGitProcessRunner</code> with cancelation and configurable network timeouts so Unreal Editor stays responsive.</p></div>
 <div class="card medium api-card" data-api-cat="nice-to-knows"><div class="api-card-head"><span class="api-tag tag-arch">Nice to Know</span><span class="api-owner">GitTreeUEBridge</span></div><h3>OFPA World Partition Actor Resolution</h3><p>World Partition <code>__ExternalActors__</code> paths are automatically mapped to human-readable Actor labels in the Changes and Commit Files panels.</p></div>
 <div class="card medium api-card" data-api-cat="nice-to-knows"><div class="api-card-head"><span class="api-tag tag-arch">Nice to Know</span><span class="api-owner">FGitTreeSafetyHarness</span></div><h3>Pull &amp; Binary Conflict Safety</h3><p>Pulls fetch first, inspect incoming binary asset conflicts (<code>.uasset</code>/<code>.umap</code>), avoid forced level saves, and can swap to a blank map before modifying loaded packages.</p></div>
 <div class="card medium api-card" data-api-cat="nice-to-knows"><div class="api-card-head"><span class="api-tag tag-arch">Nice to Know</span><span class="api-owner">FBlueprintCherryPicker</span></div><h3>Blueprint Cherry-Pick &amp; Snapshot Scrubber</h3><p>Select any historical commit on a Blueprint row to copy variables, functions, or macros into your live Blueprint, or scrub local Blueprint snapshots directly from the Blueprint Editor toolbar.</p></div>
-<div class="card medium api-card" data-api-cat="architecture"><div class="api-card-head"><span class="api-tag tag-arch">Architecture</span></div><h3>Three-Module Editor Separation</h3><p>GitTreeCore handles non-blocking async git CLI execution (FGitProcessRunner), repository state/graph parsing (FGitRepository), and commit DAG lane layout (FGitGraphLayout) with zero Unreal Editor dependencies.</p><p>GitTreeUEBridge bridges Unreal Editor workflows: native Blueprint diffs (FGitTreeDiffService), safe pull/abort guards (FGitTreeSafetyHarness), OFPA actor name resolution, asset timelines (FGitTreeAssetTimeline), and Blueprint Cherry-Picking / Snapshot Scrubbing.</p></div>
+<div class="card medium api-card" data-api-cat="nice-to-knows"><div class="api-card-head"><span class="api-tag tag-arch">Nice to Know</span><span class="api-owner">FGitTreeReviewService</span></div><h3>Non-Destructive Node Bubbles &amp; Optional PR Login</h3><p>Anchored Blueprint and Material comments display as temporary in-memory bubbles stripped before any package save, backed by <code>refs/notes/gittree-review</code> and optional GitHub PR mirroring via Git Credential Manager, <code>gh</code> CLI, or a stored token.</p></div>
+<div class="card medium api-card" data-api-cat="architecture"><div class="api-card-head"><span class="api-tag tag-arch">Architecture</span></div><h3>Four-Module Editor Separation</h3><p><code>GitTreeCore</code> handles non-blocking async git CLI execution (<code>FGitProcessRunner</code>), repository state/graph parsing (<code>FGitRepository</code>), and commit DAG lane layout (<code>FGitGraphLayout</code>) with zero Unreal Editor dependencies.</p><p><code>GitTreeReview</code> manages anchored Blueprint/asset review threads across <code>refs/notes/gittree-review</code>, optional GitHub PR mirroring, and non-destructive node comment overlays (<code>FGitTreeReviewService</code>, <code>FGitTreeNodeOverlay</code>).</p><p><code>GitTreeUEBridge</code> bridges Unreal Editor workflows: native Blueprint diffs (<code>FGitTreeDiffService</code>), safe pull/abort guards (<code>FGitTreeSafetyHarness</code>), OFPA actor name resolution, asset timelines (<code>FGitTreeAssetTimeline</code>), and Blueprint Cherry-Picking / Snapshot Scrubbing.</p></div>
 <div class="card medium api-card" data-api-cat="architecture"><div class="api-card-head"><span class="api-tag tag-arch">Architecture</span></div><h3>Slate Dockable Workspace &amp; Menus</h3><p>GitTreeUI registers the GitTreeWorkspace nomad tab (SGitTreeMainWidget), Blueprint Editor toolbar extensions (FGitTreeMenus), and Content Browser asset timeline/compare context actions.</p></div>
-<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">GitTreeSettings.h</span></div><h3><code>UGitTreeSettings</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UDeveloperSettings</code></p><p>Editor settings for the GitTree Source Control Graph plugin.</p></div>
-<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGitTreeSettings</span></div><h3><code>GitExecutablePath</code></h3><p class="api-meta"><code>FFilePath</code> &middot; <strong>Category:</strong> Git &middot; <strong>Default:</strong> <code>-</code></p><p>Optional override path to the git executable. Leave empty to auto-detect from PATH.</p></div>
+<!-- AUTO:BEGIN api.classes.0 sha256=c9e2a96c55f11cd58d8ed4545cfd02e55f1c108b0d6e3f0a300310c16bb078d7 --><div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">GitTreeSettings.h</span></div><h3><code>UGitTreeSettings</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UDeveloperSettings</code></p><p>Editor settings for the GitTree Source Control Graph plugin.</p></div><!-- AUTO:END api.classes.0 -->
+<!-- AUTO:BEGIN api.properties.0 sha256=6ced289000323f7b92677f291ec676b2cfa03501c4320a9c7f663b4f6a0828ee --><div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGitTreeSettings</span></div><h3><code>GitExecutablePath</code></h3><p class="api-meta"><code>FFilePath</code> &middot; <strong>Category:</strong> Git &middot; <strong>Default:</strong> <code>-</code></p><p>Optional override path to the git executable. Leave empty to auto-detect from PATH.</p></div>
 <div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGitTreeSettings</span></div><h3><code>LfsPollSeconds</code></h3><p class="api-meta"><code>int32</code> &middot; <strong>Category:</strong> LFS &middot; <strong>Default:</strong> <code>30</code></p><p>Polling interval in seconds for git-lfs locks when the GitTree tab is active. Set to 0 to disable.</p></div>
 <div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGitTreeSettings</span></div><h3><code>SnapshotCapPerBlueprint</code></h3><p class="api-meta"><code>int32</code> &middot; <strong>Category:</strong> Blueprints &middot; <strong>Default:</strong> <code>25</code></p><p>Maximum number of auto-compile snapshots retained per Blueprint asset.</p></div>
 <div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGitTreeSettings</span></div><h3><code>bSnapshotOnCompile</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> Blueprints &middot; <strong>Default:</strong> <code>true</code></p><p>Automatically save a snapshot copy of a Blueprint whenever it compiles cleanly (BS_UpToDate).</p></div>
 <div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGitTreeSettings</span></div><h3><code>DiffCacheMaxMB</code></h3><p class="api-meta"><code>int32</code> &middot; <strong>Category:</strong> Diff Cache &middot; <strong>Default:</strong> <code>2048</code></p><p>Maximum disk size in megabytes for Saved/GitTreeDiffCache before oldest cached revisions are evicted.</p></div>
 <div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGitTreeSettings</span></div><h3><code>LfsUserNameOverride</code></h3><p class="api-meta"><code>FString</code> &middot; <strong>Category:</strong> LFS &middot; <strong>Default:</strong> <code>-</code></p><p>Optional override for the Git LFS lock owner name used to mark locks as yours. Leave empty to use git config user.name.</p></div>
 <div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGitTreeSettings</span></div><h3><code>AutoFetchSeconds</code></h3><p class="api-meta"><code>int32</code> &middot; <strong>Category:</strong> Git &middot; <strong>Default:</strong> <code>0</code></p><p>Interval in seconds between automatic git fetch runs while GitTree is loaded. Set to 0 to disable. Range 0 to 3600.</p></div>
-<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGitTreeSettings</span></div><h3><code>NetworkTimeoutSeconds</code></h3><p class="api-meta"><code>int32</code> &middot; <strong>Category:</strong> Git &middot; <strong>Default:</strong> <code>1800</code></p><p>Maximum seconds a network git command (pull, push, fetch, lfs lock/unlock) may run before it is stopped. Range 60 to 86400.</p></div>
-<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">GitTreeCore/Public/GitRepository.h</span></div><h3><code>FGitRepository</code></h3><p class="api-meta"><strong>Module:</strong> <code>GitTreeCore</code></p><p>Manages repository discovery, status, staging, commits, branches, worktrees, LFS locks, and commit graph queries.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGitTreeSettings</span></div><h3><code>NetworkTimeoutSeconds</code></h3><p class="api-meta"><code>int32</code> &middot; <strong>Category:</strong> Git &middot; <strong>Default:</strong> <code>1800</code></p><p>Maximum seconds a network git command (pull, push, fetch, lfs lock/unlock) may run before it is stopped. Set to 0 for no auto-kill. Range 0 to 86400.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGitTreeSettings</span></div><h3><code>LfsExecutablePath</code></h3><p class="api-meta"><code>FFilePath</code> &middot; <strong>Category:</strong> LFS &middot; <strong>Default:</strong> <code>-</code></p><p>Optional override path to the git-lfs executable. Leave empty to auto-detect from PATH and standard Homebrew locations.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGitTreeSettings</span></div><h3><code>PullMode</code></h3><p class="api-meta"><code>EGitTreePullMode</code> &middot; <strong>Category:</strong> Git &middot; <strong>Default:</strong> <code>EGitTreePullMode::NoRebaseMerge</code></p><p>Strategy passed to git pull (--ff-only, --no-rebase, or --rebase).</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGitTreeSettings</span></div><h3><code>WorkingTreeTimeoutSeconds</code></h3><p class="api-meta"><code>int32</code> &middot; <strong>Category:</strong> Git &middot; <strong>Default:</strong> <code>600</code></p><p>Maximum seconds a local working-tree-mutating git command (checkout, cherry-pick, stash pop, discard, abort, undo) may run before it is stopped. Set to 0 for no auto-kill. Range 0 to 86400.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGitTreeSettings</span></div><h3><code>PreferredReviewBackend</code></h3><p class="api-meta"><code>EGitTreeReviewBackend</code> &middot; <strong>Category:</strong> Review &middot; <strong>Default:</strong> <code>EGitTreeReviewBackend::Auto</code></p><p>Preferred review storage backend (Auto uses GitHub PRs alongside git notes).</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGitTreeSettings</span></div><h3><code>ReviewPollSeconds</code></h3><p class="api-meta"><code>int32</code> &middot; <strong>Category:</strong> Review &middot; <strong>Default:</strong> <code>60</code></p><p>Polling interval in seconds for refreshing review threads while the editor is open.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGitTreeSettings</span></div><h3><code>bShowReviewBubblesOnNodes</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> Review &middot; <strong>Default:</strong> <code>true</code></p><p>Show non-destructive review comment bubbles on Blueprint and Material graph nodes.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGitTreeSettings</span></div><h3><code>bMirrorToPullRequest</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> Review &middot; <strong>Default:</strong> <code>true</code></p><p>Mirror new review comments to the active GitHub Pull Request when an open PR and login are available.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGitTreeSettings</span></div><h3><code>bPushReviewNotes</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> Review &middot; <strong>Default:</strong> <code>true</code></p><p>Push local review notes (refs/notes/gittree-review) to origin so teammates see branch feedback.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGitTreeSettings</span></div><h3><code>bAllowMergeFromEditor</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> Review &middot; <strong>Default:</strong> <code>false</code></p><p>Allow merging pull requests directly from inside Unreal Editor when enabled by studio policy.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGitTreeSettings</span></div><h3><code>DiscordWebhookUrl</code></h3><p class="api-meta"><code>FString</code> &middot; <strong>Category:</strong> Team &middot; <strong>Default:</strong> <code>-</code></p><p>Optional Discord incoming webhook URL for unlock request pings and team alerts.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGitTreeSettings</span></div><h3><code>ReviewApiBaseOverride</code></h3><p class="api-meta"><code>FString</code> &middot; <strong>Category:</strong> Review &middot; <strong>Default:</strong> <code>-</code></p><p>Optional Enterprise API base URL override for GitHub/GitLab (for example https://github.example.com/api/v3).</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGitTreeSettings</span></div><h3><code>SlackWebhookUrl</code></h3><p class="api-meta"><code>FString</code> &middot; <strong>Category:</strong> Team &middot; <strong>Default:</strong> <code>-</code></p><p>Optional Slack incoming webhook URL for unlock request pings and team alerts.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGitTreeSettings</span></div><h3><code>StaleLockDays</code></h3><p class="api-meta"><code>int32</code> &middot; <strong>Category:</strong> LFS &middot; <strong>Default:</strong> <code>7</code></p><p>Number of days after which an LFS lock is flagged as stale in the LFS Locks Browser.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGitTreeSettings</span></div><h3><code>bAlertOnCppChange</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> Team &middot; <strong>Default:</strong> <code>true</code></p><p>Post a team alert to configured webhooks when incoming changes include C++ source files (.h/.cpp/.cs).</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGitTreeSettings</span></div><h3><code>bAlertOnPush</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> Team &middot; <strong>Default:</strong> <code>false</code></p><p>Post a team alert to configured webhooks after pushing commits.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGitTreeSettings</span></div><h3><code>bAutoLockOnEdit</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> LFS &middot; <strong>Default:</strong> <code>false</code></p><p>Automatically acquire a Git LFS lock the first time you modify a lockable binary .uasset or .umap file.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGitTreeSettings</span></div><h3><code>bEnableAmbientBadges</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> Ambient &middot; <strong>Default:</strong> <code>true</code></p><p>Show lightweight GitTree status badges in the Content Browser and World Outliner.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGitTreeSettings</span></div><h3><code>bEnablePreCommitChecklist</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> Guardrails &middot; <strong>Default:</strong> <code>true</code></p><p>Run pre-commit Unreal guardrails (unsaved assets, &gt;100 MB non-LFS files, redirectors, conflict markers, locks) before committing.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGitTreeSettings</span></div><h3><code>bWarnOnLockedOpen</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> Ambient &middot; <strong>Default:</strong> <code>true</code></p><p>Warn when opening or saving an asset locked by another teammate.</p></div>
+<div class="card small api-card" data-api-cat="properties"><div class="api-card-head"><span class="api-tag tag-prop">Property</span><span class="api-owner">UGitTreeSettings</span></div><h3><code>bWarnOnOtherBranchEdit</code></h3><p class="api-meta"><code>bool</code> &middot; <strong>Category:</strong> Ambient &middot; <strong>Default:</strong> <code>true</code></p><p>Warn when opening or saving an asset that was modified on another fetched remote branch.</p></div><!-- AUTO:END api.properties.0 -->
+<!-- AUTO:BEGIN api.classes.1 sha256=68749cffe4be350560d6fce225ce6f69abbb8ac91c0bc3d3f5a48584782dedd2 --><div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">GitTreeCore/Public/GitRepository.h</span></div><h3><code>FGitRepository</code></h3><p class="api-meta"><strong>Module:</strong> <code>GitTreeCore</code></p><p>Manages repository discovery, status, staging, commits, branches, worktrees, LFS locks, and commit graph queries.</p></div>
 <div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">GitTreeCore/Public/GitProcessRunner.h</span></div><h3><code>FGitProcessRunner</code></h3><p class="api-meta"><strong>Module:</strong> <code>GitTreeCore</code></p><p>Executes async, cancelable <code>git</code> CLI processes with timeout handling off the Editor UI thread.</p></div>
 <div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">GitTreeCore/Public/GitGraphLayout.h</span></div><h3><code>FGitGraphLayout</code></h3><p class="api-meta"><strong>Module:</strong> <code>GitTreeCore</code></p><p>Computes DAG lane assignments and branch connection segments for the Source Control Graph view.</p></div>
 <div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">GitTreeUEBridge/Public/GitTreeDiffService.h</span></div><h3><code>FGitTreeDiffService</code></h3><p class="api-meta"><strong>Module:</strong> <code>GitTreeUEBridge</code></p><p>Launches Unreal native side-by-side Blueprint/asset diff windows against historical commits or snapshots.</p></div>
@@ -653,11 +1051,15 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
 <div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">GitTreeUEBridge/Public/BlueprintCherryPicker.h</span></div><h3><code>FBlueprintCherryPicker</code></h3><p class="api-meta"><strong>Module:</strong> <code>GitTreeUEBridge</code></p><p>Copies variables, functions, and macros from historical Blueprint commits into the active Blueprint.</p></div>
 <div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">GitTreeUEBridge/Public/BlueprintSnapshotManager.h</span></div><h3><code>FBlueprintSnapshotManager</code></h3><p class="api-meta"><strong>Module:</strong> <code>GitTreeUEBridge</code></p><p>Captures and scrubs local Blueprint snapshots for instant diffing from the Blueprint Editor toolbar.</p></div>
 <div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">GitTreeUI/Private/SGitTreeMainWidget.h</span></div><h3><code>SGitTreeMainWidget</code></h3><p class="api-meta"><strong>Module:</strong> <code>GitTreeUI</code></p><p>Root Slate workspace widget rendering the repo bar, changes/OFPA/LFS tree, commit DAG, and diff panel.</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">GitTreeEditorSubsystem.h</span></div><h3><code>UGitTreeEditorSubsystem</code></h3><p class="api-meta"><strong>Inherits:</strong> <code>public UEditorSubsystem</code></p><p>Editor Subsystem exposing every GitTree capability to Python, Editor Utility Blueprints, automation scripts, and MCP tools via deterministic JSON-returning UFUNCTIONs.</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">GitTreeReview/Public/GitTreeReviewService.h</span></div><h3><code>FGitTreeReviewService</code></h3><p class="api-meta"><strong>Module:</strong> <code>GitTreeReview</code></p><p>Coordinates anchored review threads across git notes, optional GitHub PR mirroring, offline Outbox retries, and polling.</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">GitTreeReview/Public/GitTreeNodeOverlay.h</span></div><h3><code>FGitTreeNodeOverlay</code></h3><p class="api-meta"><strong>Module:</strong> <code>GitTreeReview</code></p><p>Displays in-memory review comment bubbles on open Blueprint and Material graph nodes and strips them cleanly before any save.</p></div>
+<div class="card small api-card" data-api-cat="classes"><div class="api-card-head"><span class="api-tag tag-class">Class</span><span class="api-owner">GitTreeReview/Public/GitTreeAnchorResolver.h</span></div><h3><code>FGitTreeAnchorResolver</code></h3><p class="api-meta"><strong>Module:</strong> <code>GitTreeReview</code></p><p>Builds GUID and property-path anchors from Unreal Editor objects and jumps back to live nodes, pins, actors, and diff targets.</p></div><!-- AUTO:END api.classes.1 -->
       </div>
     </div>
 
     <div class="footer">
-      <span class="footer-brand"><img class="brand-icon-sm" src="Docs/Images/twikia-studios-logo.png" alt="Twikia Studios" /><span>GitTree v1.1.1 - Twikia Studios</span></span>
+      <span class="footer-brand"><img class="brand-icon-sm" src="Docs/Images/twikia-studios-logo.png" alt="Twikia Studios" /><span>GitTree <!-- AUTO:BEGIN version.footer.0.0 sha256=83a42e281acf38e98fbbddf590e77746dcb9dfdb12cce4b27d1eb1926e1e5b5d -->v2.7.0<!-- AUTO:END version.footer.0.0 --> - Twikia Studios</span></span>
       <span><a href="https://twikiastudios.com/products/gittree/">https://twikiastudios.com/products/gittree/</a> &middot; &copy; 2026 Twikia Studios. All rights reserved.</span>
     </div>
   </div>
@@ -666,6 +1068,38 @@ img:not(.brand-icon-lg):not(.brand-icon-sm):hover {
   </div>
   <script>
     (function () {
+      document.querySelectorAll('pre > code').forEach(function (code) {
+        var pre = code.parentNode;
+        var wrapper = document.createElement('div');
+        wrapper.className = 'code-block';
+        pre.parentNode.insertBefore(wrapper, pre);
+        wrapper.appendChild(pre);
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'code-copy';
+        button.textContent = 'Copy';
+        button.setAttribute('aria-label', 'Copy code');
+        wrapper.appendChild(button);
+        button.addEventListener('click', async function () {
+          try {
+            await navigator.clipboard.writeText(code.textContent);
+            button.textContent = 'Copied';
+          } catch (_) {
+            var area = document.createElement('textarea');
+            area.value = code.textContent;
+            area.readOnly = true;
+            area.style.position = 'fixed';
+            area.style.opacity = '0';
+            document.body.appendChild(area);
+            area.select();
+            button.textContent = document.execCommand('copy') ? 'Copied' : 'Copy failed';
+            area.remove();
+            button.focus();
+          }
+          setTimeout(function () { button.textContent = 'Copy'; }, 1600);
+        });
+      });
+
       var box = document.getElementById('img-lightbox');
       var target = document.getElementById('img-lightbox-target');
       document.querySelectorAll('img:not(.brand-icon-lg):not(.brand-icon-sm)').forEach(function (img) {
