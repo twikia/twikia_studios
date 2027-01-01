@@ -1,4 +1,5 @@
 import {
+  NEWSLETTER_ROOT,
   getNewsletterConfig,
   loadTurnstile,
   mountNewsletterForm,
@@ -106,9 +107,43 @@ function seedFeed(result) {
   }
   return result;
 }
+const STATIC_FEED_BASE = NEWSLETTER_ROOT + "/storage/v1/object/public/radar-public/";
 function getFeed(day) {
   const key = "feed:" + (day || "latest");
-  return once(key, async () => seedFeed(await content(day ? { day } : {})));
+  return once(key, async () => {
+    try {
+      const url = STATIC_FEED_BASE + (day ? "editions/" + day + ".json" : "latest.json");
+      const r = await fetch(url, { method: "GET" });
+      if (r.ok) return seedFeed(await r.json());
+    } catch {}
+    return seedFeed(await content(day ? { day } : {}));
+  });
+}
+function hydrateLiveScores(day) {
+  if (!day || !feed?.stories?.length) return;
+  once("scores:" + day, () => content({ scores: day }))
+    .then(({ scores }) => {
+      if (!Array.isArray(scores) || feed?.edition?.day !== day) return;
+      const byId = new Map(scores.map((s) => [s.story, s]));
+      for (const story of feed.stories) {
+        const live = byId.get(story.id);
+        story.average = live ? live.average : null;
+        story.total = live ? live.total : 0;
+        const cardEl = view.querySelector(`.news-card[data-story-id="${story.id}"]`);
+        if (!cardEl) continue;
+        const copy = cardEl.querySelector(".news-card-copy");
+        if (!copy) continue;
+        const existing = copy.querySelector(".score");
+        if (Number(story.total)) {
+          const text = "\u2605 " + Number(story.average).toFixed(1);
+          if (existing) existing.textContent = text;
+          else copy.append(el("small", text, "score"));
+        } else if (existing) {
+          existing.remove();
+        }
+      }
+    })
+    .catch(() => {});
 }
 function getStory(id) {
   if (stories.has(id)) return Promise.resolve(stories.get(id));
@@ -276,6 +311,7 @@ function home(restoreScroll = false) {
     for (const story of items) {
       const card = el("div", null, "news-card");
       card.dataset.topic = story.topic;
+      card.dataset.storyId = story.id;
       const open = link("", "#" + edition.day + "/" + story.id, "story-open");
       const priority = cardIndex < 3 ? "high" : cardIndex < 6 ? "eager" : "lazy";
       cardIndex++;
@@ -344,6 +380,7 @@ function home(restoreScroll = false) {
     }
   };
   view.append(more);
+  hydrateLiveScores(edition.day);
   if (restoreScroll && lastListScroll > 0) {
     const targetY = lastListScroll;
     requestAnimationFrame(() => window.scrollTo(0, targetY));
@@ -756,13 +793,14 @@ function readerShell(card, day) {
     }
     return control;
   }
-  const allBtn = link("All stories", "#" + day, "btn dock-all");
-  allBtn.addEventListener("click", (e) => goToList(e, day));
+  const position = link((index + 1) + " / " + order.length, "#" + day, "btn story-position");
+  position.setAttribute("aria-label", "All stories (" + (index + 1) + " of " + order.length + ")");
+  position.title = "Back to all stories";
+  position.addEventListener("click", (e) => goToList(e, day));
 
   dock.append(
     move(previous, "Previous story", "\u2190"),
-    allBtn,
-    el("span", (index + 1) + " / " + order.length, "story-position"),
+    position,
     move(next, "Next story", "\u2192"),
   );
 
@@ -799,11 +837,14 @@ function openStory(id, day, token) {
   const ui = readerShell(card, day);
   view.replaceChildren(ui.back, ui.article, ui.thread, ui.dock);
 
+  const hasAuth = readerAuth()?.access?.length === 64;
+
   const loadFull = () => {
     const cached = stories.get(id);
     if (cached) {
       ui.fillBody(cached);
-      if (!Array.isArray(cached.comments)) {
+      // Always fetch live comments from Supabase (authenticated engagement call already includes them)
+      if (!hasAuth) {
         getComments(id)
           .then((notes) => token === renderId && ui.fillComments(notes))
           .catch(() => token === renderId && ui.commentsError());
@@ -815,7 +856,7 @@ function openStory(id, day, token) {
       .then((full) => {
         if (token !== renderId) return;
         ui.fillBody(full);
-        if (!Array.isArray(full.comments)) {
+        if (!hasAuth && !Array.isArray(full.comments)) {
           getComments(id)
             .then((notes) => token === renderId && ui.fillComments(notes))
             .catch(() => token === renderId && ui.commentsError());
@@ -832,7 +873,7 @@ function openStory(id, day, token) {
   loadFull();
 
   // Only call engagement-api for readers who already verified a session (never for anonymous views)
-  if (readerAuth()?.access?.length === 64) {
+  if (hasAuth) {
     getEngagement(id)
       .then((data) => token === renderId && ui.applyEngagement(data))
       .catch(() => {});

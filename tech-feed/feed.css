@@ -237,8 +237,8 @@ body:has(.story-dock) .footer { padding-bottom: 125px; }
 .rating-status.is-error { color: var(--rose); }
 .newsroom .stars button { transition: transform .1s ease; }
 .newsroom .stars button:active { transform: scale(1.22); }
-.story-dock { gap: 8px; padding: 8px 10px; }
-.story-dock .dock-all { white-space: nowrap; font-size: .9rem; padding: 6px 12px; }
+.story-dock { gap: 10px; padding: 8px 10px; }
+.story-dock .story-position { min-width: 5ch; text-align: center; font-variant-numeric: tabular-nums; font-size: .9rem; padding: 6px 12px; white-space: nowrap; }
 .tf-toast {
   position: fixed; bottom: max(76px, calc(env(safe-area-inset-bottom) + 68px)); left: 50%; transform: translateX(-50%);
   z-index: 20; max-width: min(440px, calc(100% - 28px)); padding: 10px 16px;
@@ -247,8 +247,7 @@ body:has(.story-dock) .footer { padding-bottom: 125px; }
 }
 .tf-toast:empty { display: none; }
 @media (max-width: 480px) {
-  .story-dock { gap: 6px; padding: 7px 8px; }
-  .story-dock > a, .story-dock > button { padding: 4px 8px; }
-  .story-dock .dock-all { font-size: .82rem; padding: 6px 9px; }
-  .story-position { min-width: 4ch; font-size: .84rem; }
+  .story-dock { gap: 8px; padding: 7px 8px; }
+  .story-dock > a, .story-dock > button { padding: 4px 10px; }
+  .story-dock .story-position { min-width: 4.5ch; font-size: .86rem; padding: 6px 10px; }
 }
