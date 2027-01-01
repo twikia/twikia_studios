@@ -1,6 +1,8 @@
 export const NEWSLETTER_ROOT = "https://rghlbcwfxgaewohaviaj.supabase.co";
 export const NEWSLETTER_APIKEY = "sb_publishable_8J3Pq8bP5xKV2obBFF10kQ_Ush5ayhW";
 
+const MAIL_CONFIG_KEY = "tf.mailcfg.v1";
+const MAIL_CONFIG_TTL_MS = 86_400_000;
 let turnstileLoading;
 let cachedConfig;
 
@@ -27,8 +29,20 @@ export const subscribeNewsletter = (body) =>
   postNewsletterJson("/functions/v1/newsletter-subscribe", body);
 
 export async function getNewsletterConfig() {
-  cachedConfig ??= await subscribeNewsletter({ action: "config" });
-  return cachedConfig;
+  if (cachedConfig) return cachedConfig;
+  try {
+    const saved = JSON.parse(localStorage.getItem(MAIL_CONFIG_KEY) || "null");
+    if (saved?.data && Date.now() - saved.at < MAIL_CONFIG_TTL_MS) {
+      cachedConfig = saved.data;
+      return cachedConfig;
+    }
+  } catch {}
+  const data = await subscribeNewsletter({ action: "config" });
+  cachedConfig = data;
+  try {
+    localStorage.setItem(MAIL_CONFIG_KEY, JSON.stringify({ at: Date.now(), data }));
+  } catch {}
+  return data;
 }
 
 export function loadTurnstile() {
