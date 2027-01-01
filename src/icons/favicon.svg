@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="aurora" gradientUnits="userSpaceOnUse" x1="205" y1="280" x2="740" y2="750">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1024" height="1024" fill="#060a14"/>
+
+  <g fill="url(#aurora)">
+    <!-- Left wing -->
+    <polygon points="287,256 556,256 428,384 205,384"/>
+    <!-- Right wing + upper stem -->
+    <polygon points="595,256 818,256 736,384 575,384 575,391 448,518 448,403"/>
+    <!-- Lower stem -->
+    <polygon points="575,429 575,768 448,768 448,556"/>
+  </g>
+</svg>
