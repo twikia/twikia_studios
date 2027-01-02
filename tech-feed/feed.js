@@ -325,9 +325,11 @@ function home(restoreScroll = false) {
       if (Number(story.total)) {
         copy.append(el("small", "\u2605 " + Number(story.average).toFixed(1), "score"));
       }
-      // Press-loading: start fetching only the card the user actually pressed (no hover/scroll/idle preload)
-      open.addEventListener("pointerdown", () => {
-        if (!stories.has(story.id)) getStory(story.id).catch(() => {});
+      // Press-loading on mouse only (avoid wasted fetches when scrolling on touch devices)
+      open.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse" && e.button === 0 && !stories.has(story.id)) {
+          getStory(story.id).catch(() => {});
+        }
       }, { passive: true });
       open.addEventListener("click", (e) => openStoryNav(e, edition.day, story.id, "push"));
       card.append(open, link("Full article ↗", story.url, "original"));
@@ -387,71 +389,118 @@ function home(restoreScroll = false) {
   }
 }
 
-async function withReader(panel, action) {
+let activeReaderPromise = null;
+function openReaderDialog(panel, action) {
+  if (activeReaderPromise) {
+    panel?.();
+    return Promise.resolve(false);
+  }
+  const promise = new Promise((resolve) => {
+    const dialog = el("dialog", null, "reader-panel");
+    const box = el("div", null, "reader-captcha"), message = el("p", "Verify to continue");
+    const cancelBtn = el("button", "Cancel");
+    cancelBtn.type = "button";
+    cancelBtn.onclick = () => dialog.close();
+    dialog.append(message, box, cancelBtn);
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+    document.body.append(dialog);
+    let instance;
+    let synced = false;
+    let settled = false;
+    const finish = (ok) => {
+      if (settled) return;
+      settled = true;
+      activeReaderPromise = null;
+      resolve(ok);
+    };
+    dialog.onclose = () => {
+      if (!synced) panel?.();
+      if (instance !== undefined && window.turnstile) {
+        try { window.turnstile.remove(instance); } catch {}
+      }
+      dialog.remove();
+      finish(synced);
+    };
+    try {
+      dialog.showModal();
+    } catch {
+      dialog.remove();
+      panel?.();
+      finish(false);
+      return;
+    }
+    (async () => {
+      try {
+        const config = await getNewsletterConfig();
+        await loadTurnstile();
+        if (!dialog.open) return;
+        instance = window.turnstile.render(box, {
+          sitekey: config.siteKey,
+          action: "reader",
+          theme: "dark",
+          size: window.innerWidth < 380 ? "compact" : "normal",
+          "error-callback": () => {
+            message.textContent = "Verification unavailable. Please retry.";
+          },
+          "expired-callback": () => {
+            message.textContent = "Verification expired. Please retry.";
+          },
+          callback: async (captcha) => {
+            if (!dialog.open) return;
+            message.textContent = "Saving\u2026";
+            try {
+              const result = await post("/functions/v1/engagement-api", {
+                action: "session",
+                captcha,
+              });
+              if (!dialog.open) return;
+              const nextAuth = JSON.stringify({ access: result.access });
+              localStorage.setItem(readerKey, nextAuth);
+              sessionStorage.removeItem(readerKey);
+              await action();
+              synced = true;
+              dialog.close();
+            } catch (e) {
+              message.textContent = e.message === "429"
+                ? "Please wait a minute before trying again."
+                : "Could not save. Please retry.";
+            }
+          },
+        });
+      } catch {
+        if (dialog.open) {
+          message.textContent = "Verification could not load. Check your connection or ad blocker.";
+        }
+      }
+    })();
+  });
+  activeReaderPromise = promise;
+  return promise;
+}
+
+function withReader(panel, action) {
   const identity = readerAuth();
   if (identity?.access?.length === 64) {
-    try {
-      await action();
-      return;
-    } catch (e) {
-      if (e.message !== "401") {
-        panel?.();
-        throw e;
-      }
-      if (readerAuth()?.access === identity.access) {
-        localStorage.removeItem(readerKey);
-        sessionStorage.removeItem(readerKey);
-      }
-    }
-  }
-  const dialog = el("dialog", null, "reader-panel");
-  const box = el("div"), message = el("p", "Verify to continue");
-  dialog.append(message, box, btn("Cancel", () => dialog.close()));
-  view.append(dialog);
-  dialog.showModal();
-  let instance;
-  let synced = false;
-  dialog.onclose = () => {
-    if (!synced) panel?.();
-    if (instance !== undefined) window.turnstile.remove(instance);
-    dialog.remove();
-  };
-  try {
-    const config = await getNewsletterConfig();
-    await loadTurnstile();
-    if (!dialog.open) return;
-    instance = window.turnstile.render(box, {
-      sitekey: config.siteKey,
-      action: "reader",
-      theme: "dark",
-      size: "flexible",
-      "error-callback": () => {
-        message.textContent = "Verification unavailable. Please retry.";
-      },
-      callback: async (captcha) => {
-        if (!dialog.open) return;
-        try {
-          const result = await post("/functions/v1/engagement-api", {
-            action: "session",
-            captcha,
-          });
-          if (!dialog.open) return;
-          const nextAuth = JSON.stringify({ access: result.access });
-          localStorage.setItem(readerKey, nextAuth);
-          sessionStorage.removeItem(readerKey);
-          await action();
-          synced = true;
-          dialog.close();
-        } catch (e) {
-          message.textContent = e.message === "429"
-            ? "Please wait a minute before trying again."
-            : "Could not save. Please retry.";
+    return (async () => {
+      try {
+        await action();
+        return true;
+      } catch (e) {
+        if (e.message !== "401") {
+          panel?.();
+          throw e;
         }
-      },
-    });
-  } catch {
-    message.textContent = "Verification could not load.";
+        if (readerAuth()?.access === identity.access) {
+          localStorage.removeItem(readerKey);
+          sessionStorage.removeItem(readerKey);
+        }
+        return openReaderDialog(panel, action);
+      }
+    })();
   }
+  return openReaderDialog(panel, action);
 }
 
 async function discussion(box, storyId, payload = {}, onScores = () => {}, preloaded = null) {
@@ -602,10 +651,7 @@ function readerShell(card, day) {
     while (own !== sent) {
       const value = own;
       try {
-        let cancelled = false;
-        await withReader(() => {
-          cancelled = true;
-        }, async () => {
+        const ok = await withReader(null, async () => {
           const response = await api("engagement-api", {
             story: card.id,
             action: "rate",
@@ -623,7 +669,7 @@ function readerShell(card, day) {
             paintRating();
           }
         });
-        if (cancelled) {
+        if (!ok) {
           own = sent;
           paintRating();
           break;
@@ -895,7 +941,14 @@ function refreshFeedInBackground(day) {
   }).catch(() => {});
 }
 
+let lastRouteHash = null;
+function onRouteEvent() {
+  const key = location.hash || "#";
+  if (key === lastRouteHash) return;
+  route();
+}
 async function route() {
+  lastRouteHash = location.hash || "#";
   const current = ++renderId;
   const [day, id] = location.hash.slice(1).split("/");
   mail.hidden = Boolean(id);
@@ -1040,6 +1093,7 @@ window.addEventListener("DOMContentLoaded", () => {
   nav?.classList.add("active");
   nav?.setAttribute("aria-current", "page");
 });
-window.addEventListener("hashchange", route);
+window.addEventListener("hashchange", onRouteEvent);
+window.addEventListener("popstate", onRouteEvent);
 mountNewsletterForm($("#feed-newsletter"), { heading: "Email updates" }).catch(() => {});
 route();

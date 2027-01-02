@@ -246,8 +246,35 @@ body:has(.story-dock) .footer { padding-bottom: 125px; }
   font-size: .9rem; box-shadow: 0 8px 28px #0009; text-align: center;
 }
 .tf-toast:empty { display: none; }
+
+/* Mobile touch targets, iOS zoom prevention, and standalone verification dialog */
+.newsroom button, .newsroom .btn, .reader-panel button { touch-action: manipulation; }
+.newsroom input, .newsroom textarea { font-size: 16px; }
+.newsroom .stars button { min-width: 40px; min-height: 44px; font-size: 1.55rem; }
+dialog.reader-panel {
+  box-sizing: border-box;
+  width: min(360px, calc(100vw - 24px));
+  max-height: 90svh;
+  overflow: auto;
+  padding: 20px 16px;
+  background: #0d192b;
+  border: 1px solid #29364b;
+  border-radius: 16px;
+  color: #edf2ff;
+  text-align: center;
+  box-shadow: 0 18px 50px #000b;
+}
+dialog.reader-panel::backdrop { background: #020711bf; }
+dialog.reader-panel p { margin: 0 0 12px; line-height: 1.45; }
+dialog.reader-panel .reader-captcha { display: flex; justify-content: center; margin: 14px auto; min-height: 65px; }
+dialog.reader-panel button {
+  color: #edf2ff; background: #151f32; border: 1px solid #29364b; border-radius: 8px;
+  padding: 10px 20px; font: inherit; font-size: .95rem; min-height: 44px; cursor: pointer;
+}
+dialog.reader-panel button:hover { border-color: #8bdbff; }
 @media (max-width: 480px) {
   .story-dock { gap: 8px; padding: 7px 8px; }
-  .story-dock > a, .story-dock > button { padding: 4px 10px; }
+  .story-dock > a, .story-dock > button { padding: 4px 10px; min-height: 42px; }
   .story-dock .story-position { min-width: 4.5ch; font-size: .86rem; padding: 6px 10px; }
+  .newsroom .stars button { min-width: 42px; min-height: 44px; }
 }
